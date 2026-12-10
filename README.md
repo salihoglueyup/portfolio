@@ -1,8 +1,24 @@
-# Portfolio
+**Türkçe** · [English](README.en.md)
 
-[Eyüp Zeki Salihoğlu](https://github.com/salihoglueyup)'nun kişisel sitesi: hizmetler, projeler ve özgeçmiş.
+# Eyüp Zeki Salihoğlu · Portfolio
 
-Next.js (App Router), TypeScript, Tailwind CSS ve MDX.
+[![Kontrol](https://github.com/salihoglueyup/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/salihoglueyup/portfolio/actions/workflows/ci.yml)
+
+Yapay Zekâ Sistem Analisti ve Full-Stack Developer olarak yaptığım işleri anlatan kişisel sitem. Müşterinin benimle konuşmadan önce kim olduğumu, ne yaptığımı ve bana nasıl ulaşacağını görmesi için tasarlandı.
+
+![Ana sayfa: başlık ve öne çıkan üç projenin yelpazesi](docs/gorseller/ana-sayfa.webp)
+
+## Sitede neler var
+
+- **Ana sayfa:** proje yelpazesi, hizmetler, öne çıkan projeler, çalışma adımları, iletişim
+- **Projeler:** etikete göre filtrelenen liste ve her proje için ayrı sayfa
+- **Hakkımda:** deneyim, eğitim, sertifikalar, gönüllülük
+- **Arama motorları ve yapay zekâ araçları için:** `sitemap.xml`, `robots.txt`, `llms.txt`, Schema.org kişi bilgisi
+- **Erişilebilirlik:** klavyeyle gezinme, azaltılmış hareket tercihine uyum, mobil uyum
+
+## Teknolojiler
+
+Next.js (App Router, Cache Components) · React · TypeScript · Tailwind CSS · MDX. Animasyonların neredeyse tamamı saf CSS.
 
 ## Çalıştırma
 
@@ -13,28 +29,30 @@ npm install
 npm run dev
 ```
 
-Kontroller:
+Göndermeden önce:
 
 ```bash
 npm run lint
 npm run build
 ```
 
-## İçerik güncelleme
+## Klasörler
 
-| Ne | Nerede |
-|---|---|
-| Ad, tanıtım, iletişim, teknolojiler | `lib/data/profile.ts` |
-| Hizmet kartları | `lib/data/services.ts` |
-| Çalışma adımları | `lib/data/process.ts` |
-| Deneyim, eğitim, sertifikalar | `lib/data/resume.ts` |
-| Projeler | `content/projeler/*.mdx` |
-| Renkler | `app/globals.css` içindeki `@theme` |
+```
+app/              sayfalar ve SEO dosyaları
+components/       layout, sections, ui
+content/projeler/ her proje bir .mdx dosyası
+lib/data/         profil, hizmetler, süreç, özgeçmiş
+docs/             belgeler
+```
 
-Yeni proje için `content/projeler/_sablon.mdx` dosyasını kopyala. Her dosya `/projeler/<ad>` sayfası olur; en az bir proje yayında kalmalı.
+## Belgeler
 
-Yalnızca doğrulanabilir ve paylaşmaya yetkili olduğun bilgileri ekle.
+- [Mimari](docs/mimari.md)
+- [İçerik rehberi](docs/icerik-rehberi.md)
+- [Yayına alma](docs/yayin.md)
+- [Yol haritası](docs/yol-haritasi.md)
 
 ## Haklar
 
-© Eyüp Zeki Salihoğlu. Tüm hakları saklıdır. Kod incelenebilir; izinsiz kopyalanamaz veya yeniden yayınlanamaz.
+© Eyüp Zeki Salihoğlu. Tüm hakları saklıdır. Kod incelenebilir; izinsiz kopyalanamaz veya yeniden yayınlanamaz. Ayrıntı: [LICENSE](LICENSE).
