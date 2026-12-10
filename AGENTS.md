@@ -7,3 +7,13 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Çalışma düzeni
+
+- Her tamamlanan işten sonra commit at ve `main` dalına push et.
+- `npm run lint` ve `npm run build` geçmeden commit atma.
+- Commit mesajı Türkçe ve `feat:`, `fix:`, `docs:` veya `chore:` ile başlar.
+- Zorla push (`--force`) yapma, geçmişi yeniden yazma.
+- Depo herkese açık: CV, telefon, anahtar, `.env` ve müşteri bilgisi asla eklenmez.
+- Şirket işlerinde iç sistem adı, ekran görüntüsü ve depo linki koyma.
+- Vercel'e yayın ve domain işleri ayrıca onay ister.
