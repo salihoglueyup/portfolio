@@ -1,73 +1,58 @@
-export interface MetricItem {
-  label: string;
-  value: string;
-  subtext?: string;
-}
-
-export interface SystemStatus {
-  service: string;
-  status: "operational" | "degraded" | "passing";
-  latency?: string;
-  detail: string;
-}
-
-export interface Pillar {
-  id: string;
-  iconName: string;
+export interface Profile {
+  name: string;
   title: string;
-  description: string;
-  skills: string[];
-  colSpan: string; // Tailwind grid span
-  accentColor: "blue" | "indigo" | "emerald" | "amber";
+  headline: string;
+  intro: string;
+  about: string[];
+  location: string;
+  email: string;
+  github: string;
+  linkedin: string;
+  siteUrl: string;
+  /** Ayraç şeridinde görünen kısa liste */
+  featuredSkills: string[];
+  skillGroups: { title: string; items: string[] }[];
 }
 
-export interface ArchitectureLayer {
-  id: number;
-  stepNumber: string;
-  title: string;
-  subtitle: string;
-  iconName: string;
-  technologies: string[];
-  description: string;
-  keyFeatures: string[];
-  flowDetail: {
-    input: string;
-    processing: string;
-    output: string;
-  };
-}
-
-export interface CaseStudy {
+export interface Service {
   id: string;
   title: string;
-  category: string;
-  isAiPowered?: boolean;
-  problem: string;
-  architecture: string;
-  technicalDetails: string;
-  results: {
-    label: string;
-    value: string;
-  }[];
-  techStack: string[];
+  question: string;
+  description: string;
 }
 
+
+export interface ProcessStep {
+  title: string;
+  description: string;
+  output: string;
+}
+
+export const PROJECT_TAGS = ["AI", "Otomasyon", "Web", "Güvenlik"] as const;
+export const PROJECT_TYPES = ["kişisel", "freelance", "şirket", "hackathon", "eğitim"] as const;
+export const PROJECT_STATUSES = ["canlı", "geliştiriliyor", "tamamlandı", "arşiv"] as const;
+export const PROJECT_VISUALS = ["dashboard", "chat", "security", "report", "campus"] as const;
+
+/** content/projeler/<slug>.mdx dosyasının üst bilgisi */
 export interface Project {
-  id: string;
+  slug: string;
   title: string;
-  description: string;
-  category: "Enterprise SaaS" | "Applied AI" | "Full-Stack" | "DevOps";
-  tags: string[];
-  metrics?: string;
-  githubUrl?: string;
-  demoUrl?: string;
-}
-
-export interface TechCategory {
-  category: string;
-  items: {
-    name: string;
-    badgeText?: string;
-    isPrimary?: boolean;
-  }[];
+  summary: string;
+  tags: (typeof PROJECT_TAGS)[number][];
+  stack: string[];
+  order: number;
+  featured: boolean;
+  visual: (typeof PROJECT_VISUALS)[number];
+  start?: string;
+  end?: string;
+  role?: string;
+  type?: (typeof PROJECT_TYPES)[number];
+  status?: (typeof PROJECT_STATUSES)[number];
+  liveUrl?: string;
+  repoUrl?: string;
+  cover?: { src: string; alt: string };
+  /** Gövdedeki "## Problem" bölümünün ilk paragrafı */
+  problem?: string;
+  /** Gövdedeki "## Benim rolüm" maddeleri */
+  highlights: string[];
 }

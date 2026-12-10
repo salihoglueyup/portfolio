@@ -1,36 +1,23 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolyo
 
-## Getting Started
+Eyüp Zeki Salihoğlu'nun kişisel sitesi. Next.js, TypeScript ve Tailwind CSS.
 
-First, run the development server:
+## Çalıştırma
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## İçerik güncelleme
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Metinler `lib/data/` altındadır:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `profile.ts`: ad, tanıtım, iletişim, teknolojiler
+- `services.ts`: hizmet kartları
+- Projeler `content/projeler/*.mdx` altındadır; yeni proje için `_sablon.mdx` dosyasını kopyala (her dosya `/projeler/<ad>` sayfası olur, en az bir yayında proje kalmalı)
+- `process.ts`: çalışma adımları
 
-## Learn More
+Yalnızca doğrulanabilir ve paylaşmaya yetkili olduğun bilgileri ekle.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Renkler `app/globals.css` içindeki `@theme` bloğundadır.

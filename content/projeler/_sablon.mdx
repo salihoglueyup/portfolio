@@ -1,0 +1,127 @@
+---
+# ─────────────────────────────────────────────────────────────
+# PROJE ŞABLONU
+# Kopyala → content/projeler/<proje-adi>.mdx olarak kaydet.
+# Dosya adı = URL: content/projeler/ecozyon.mdx → /projeler/ecozyon
+# "_" ile başlayan dosyalar (bu şablon) sitede görünmez.
+# İngilizce sürüm ileride content/projects/ altına gelecek (henüz okunmuyor).
+# ─────────────────────────────────────────────────────────────
+
+title: "Proje Adı"
+summary: "Tek cümle: ne yaptı, kime ne kazandırdı. Liste kartında ve meta description'da görünür (en fazla ~160 karakter)."
+
+# Tarih: YYYY-MM. Devam ediyorsa end boş kalsın.
+start: "2026-01"
+end: "2026-06"
+
+# Benim rolüm (kısa): "Tek başına geliştirdim", "Full-stack geliştirici", "Analiz ve otomasyon" vb.
+role: "Full-stack geliştirici"
+
+# Proje türü: kişisel | freelance | şirket | hackathon | eğitim
+type: "kişisel"
+
+# Filtre etiketleri: sadece bu 4'ünden seç, liste sayfasındaki filtreler bunlarla çalışır.
+# AI | Otomasyon | Web | Güvenlik
+tags: ["AI", "Web"]
+
+# Kullanılan teknolojiler (rozet olarak gösterilir)
+stack: ["Next.js", "FastAPI", "PostgreSQL", "Docker"]
+
+# Durum: canlı | geliştiriliyor | tamamlandı | arşiv
+status: "canlı"
+
+# Linkler: yoksa satırı sil. Şirket/müşteri projesinde repo linki VERME.
+liveUrl: "https://ornek.com"
+repoUrl: "https://github.com/salihoglueyup/ornek"
+
+# Kapak görseli: public/projeler/<proje-adi>/kapak.webp (16:9, ~1600x900, WebP)
+# Görsel yoksa iki satırı da sil; yerine temsili çizim gösterilir.
+cover: "/projeler/proje-adi/kapak.webp"
+coverAlt: "Projenin ana ekranı: ... gösteriliyor"
+
+# Temsili çizim türü: dashboard | chat | security | report | campus
+visual: "dashboard"
+
+# Ana sayfada "Öne çıkan projeler"de görünsün mü? (en fazla 3 proje true olsun)
+featured: false
+
+# Sıralama: küçük sayı önce gelir
+order: 10
+
+# Taslak: true ise sitede görünmez, yayına hazır olunca false yap
+draft: true
+---
+
+{/*
+  KONTROL LİSTESİ (yayına almadan önce)
+  [ ] Görsellerde gerçek müşteri adı, telefon, e-posta, IP, sunucu adı yok
+  [ ] Şirket projesiyse: iç panel görüntüsü yok, yazılı izin alındı ya da görsel kullanılmadı
+  [ ] Rakamlar gerçek ve doğrulanabilir (tahminse "yaklaşık" yazdım)
+  [ ] Her görselin alt metni var
+  [ ] summary 160 karakteri geçmiyor
+  [ ] draft: false yapıldı
+*/}
+
+## Problem
+
+{/* 2–4 cümle. Kimin, ne sorunu vardı? Neden önemliydi?
+    Teknik değil, iş diliyle yaz: okuyan bir işe alımcı da olabilir. */}
+
+Örnek: Ekip, gelen talepleri elle bir tabloya giriyor ve her hafta birkaç saatini sadece bu işe harcıyordu. Talepler kayboluyor, kimin neyle ilgilendiği belli olmuyordu.
+
+## Benim rolüm
+
+{/* Ne yaptığını net söyle. Ekip işiyse kendi payını abartma.
+    "Tasarladım", "geliştirdim", "kurdum", "yönettim" fiillerini doğru kullan:
+    bitmemiş işe "geliştirme sürecini yürüttüm" de. */}
+
+- İhtiyaç analizini yaptım ve akışı tasarladım
+- Backend ve otomasyon tarafını geliştirdim
+- Sunucuya kurulumunu ve bakımını üstlendim
+
+## Çözüm
+
+{/* Ne kurdun, nasıl çalışıyor? 1 paragraf genel bakış + istersen 3–5 madde.
+    Mimari çizimi varsa buraya koy (marka/IP/port içermesin). */}
+
+Kısa genel anlatım: sistem ne yapıyor, kullanıcı ne görüyor, arka planda ne oluyor.
+
+- **Özellik 1:** ne işe yarıyor
+- **Özellik 2:** ne işe yarıyor
+- **Özellik 3:** ne işe yarıyor
+
+![Akış şeması: form → API → otomasyon → bildirim](/projeler/proje-adi/akis.webp)
+
+## Teknik kararlar
+
+{/* İsteğe bağlı ama çok değerli: neyi neden seçtin? 2–3 madde yeterli.
+    Bu bölüm seni "şablonu kurdu" seviyesinden "düşünerek karar verdi" seviyesine taşır. */}
+
+- **Neden X?** Kısa gerekçe (maliyet, bakım kolaylığı, ekip büyüklüğü vb.)
+- **Neden Y yerine Z?** Kısa gerekçe
+
+## Sonuç
+
+{/* Ölçülebilir ne değişti? Rakam yoksa somut etki yaz.
+    Uydurma rakam koyma; tahminse "yaklaşık" de. */}
+
+- Haftalık elle yapılan iş yaklaşık X saatten Y dakikaya indi
+- Talep kaybı ortadan kalktı
+- Şu an canlıda / şu kadar kullanıcı tarafından kullanılıyor
+
+## Görseller
+
+{/* 2–4 görsel yeterli. Hepsi WebP, tarayıcı çerçevesi içinde.
+    Yol: public/projeler/<proje-adi>/... */}
+
+![Ana ekran: ... gösteriliyor](/projeler/proje-adi/ekran-1.webp)
+
+![Detay ekranı: ... gösteriliyor](/projeler/proje-adi/ekran-2.webp)
+
+## Öğrendiklerim
+
+{/* 2–3 madde. Dürüst ol: zorlandığın yer, bir dahakine farklı yapacağın şey.
+    İşe alımcılar bu bölümü sever. */}
+
+- Bir dahakine şunu baştan farklı yapardım: ...
+- Bu projede ilk kez şunu kullandım ve şunu öğrendim: ...
