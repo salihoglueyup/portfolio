@@ -32,5 +32,12 @@
   },
   "engines": {
     "node": ">=22"
+  },
+  "description": "Eyüp Zeki Salihoğlu'nun portfolyo sitesi",
+  "author": "Eyüp Zeki Salihoğlu",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/salihoglueyup/portfolio.git"
   }
 }
