@@ -189,51 +189,7 @@ section[id] {
   pointer-events: none;
 }
 
-/* Girişteki temsili akış (flow-demo): 10 saniyelik döngü */
-.flow-play { display: none; }
-.flow-pause { display: flex; }
-.flow-toggle:has(input:checked) .flow-pause { display: none; }
-.flow-toggle:has(input:checked) .flow-play { display: flex; }
-.flow-toggle:has(input:focus-visible) {
-  outline: 2px solid var(--color-accent);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .flow-toggle { display: none; }
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .flow-row,
-  .flow-wait,
-  .flow-busy,
-  .flow-done {
-    animation-duration: 10s;
-    animation-timing-function: step-end;
-    animation-iteration-count: infinite;
-  }
-  .flow-row-0 { animation-name: flow-row-0; }
-  .flow-wait-0 { animation-name: flow-wait-0; }
-  .flow-busy-0 { animation-name: flow-busy-0; }
-  .flow-done-0 { animation-name: flow-done-0; }
-  .flow-row-1 { animation-name: flow-row-1; }
-  .flow-wait-1 { animation-name: flow-wait-1; }
-  .flow-busy-1 { animation-name: flow-busy-1; }
-  .flow-done-1 { animation-name: flow-done-1; }
-  .flow-row-2 { animation-name: flow-row-2; }
-  .flow-wait-2 { animation-name: flow-wait-2; }
-  .flow-busy-2 { animation-name: flow-busy-2; }
-  .flow-done-2 { animation-name: flow-done-2; }
-  .flow-row-3 { animation-name: flow-row-3; }
-  .flow-wait-3 { animation-name: flow-wait-3; }
-  .flow-busy-3 { animation-name: flow-busy-3; }
-  .flow-done-3 { animation-name: flow-done-3; }
-  .flow-spin { animation: spin 1s linear infinite; }
-
-  .flow-demo:hover *,
-  .flow-demo:has(input:checked) * {
-    animation-play-state: paused;
-  }
-
   /* Açılış sırası: --i küçük olan önce yerine oturur */
   .enter {
     animation: enter 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -244,23 +200,6 @@ section[id] {
     animation: drift 14s ease-in-out infinite alternate;
   }
 }
-
-@keyframes flow-row-0 { 0% { opacity: 0.45; } 5% { opacity: 1; } 95% { opacity: 0.45; } }
-@keyframes flow-wait-0 { 0% { opacity: 1; } 5% { opacity: 0; } 95% { opacity: 1; } }
-@keyframes flow-busy-0 { 0% { opacity: 0; } 5% { opacity: 1; } 25% { opacity: 0; } }
-@keyframes flow-done-0 { 0% { opacity: 0; } 25% { opacity: 1; } 95% { opacity: 0; } }
-@keyframes flow-row-1 { 0% { opacity: 0.45; } 25% { opacity: 1; } 95% { opacity: 0.45; } }
-@keyframes flow-wait-1 { 0% { opacity: 1; } 25% { opacity: 0; } 95% { opacity: 1; } }
-@keyframes flow-busy-1 { 0% { opacity: 0; } 25% { opacity: 1; } 45% { opacity: 0; } }
-@keyframes flow-done-1 { 0% { opacity: 0; } 45% { opacity: 1; } 95% { opacity: 0; } }
-@keyframes flow-row-2 { 0% { opacity: 0.45; } 45% { opacity: 1; } 95% { opacity: 0.45; } }
-@keyframes flow-wait-2 { 0% { opacity: 1; } 45% { opacity: 0; } 95% { opacity: 1; } }
-@keyframes flow-busy-2 { 0% { opacity: 0; } 45% { opacity: 1; } 65% { opacity: 0; } }
-@keyframes flow-done-2 { 0% { opacity: 0; } 65% { opacity: 1; } 95% { opacity: 0; } }
-@keyframes flow-row-3 { 0% { opacity: 0.45; } 65% { opacity: 1; } 95% { opacity: 0.45; } }
-@keyframes flow-wait-3 { 0% { opacity: 1; } 65% { opacity: 0; } 95% { opacity: 1; } }
-@keyframes flow-busy-3 { 0% { opacity: 0; } 65% { opacity: 1; } 85% { opacity: 0; } }
-@keyframes flow-done-3 { 0% { opacity: 0; } 85% { opacity: 1; } 95% { opacity: 0; } }
 
 @keyframes enter {
   from {

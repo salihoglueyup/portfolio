@@ -1,4 +1,5 @@
-import { MapPin } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, MapPin } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { profile } from "@/lib/data/profile";
 
@@ -29,6 +30,12 @@ export function About() {
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
+          <Link
+            href="/hakkimda"
+            className="mt-auto inline-flex items-center gap-2 self-start pt-6 text-sm text-accent hover:text-fg"
+          >
+            Deneyim ve eğitim <ArrowRight className="size-4" />
+          </Link>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:col-span-3">
           {profile.skillGroups.map((group) => (

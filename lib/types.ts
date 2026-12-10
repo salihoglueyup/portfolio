@@ -3,6 +3,8 @@ export interface Profile {
   title: string;
   headline: string;
   intro: string;
+  /** Giriş başlığının altındaki kısa satır */
+  tagline: string;
   about: string[];
   location: string;
   email: string;

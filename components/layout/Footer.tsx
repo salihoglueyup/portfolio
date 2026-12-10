@@ -5,7 +5,7 @@ const sections = [
   { href: "/#hizmetler", label: "Hizmetler" },
   { href: "/#projeler", label: "Projeler" },
   { href: "/#surec", label: "Nasıl çalışırım" },
-  { href: "/#hakkimda", label: "Hakkımda" },
+  { href: "/hakkimda", label: "Hakkımda" },
 ];
 
 const contacts = [

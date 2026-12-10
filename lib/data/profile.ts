@@ -6,7 +6,9 @@ export const profile: Profile = {
   headline: "Yapay zekâyla çalışan sistemler kuruyorum.",
   intro:
     "Otomasyon, web uygulamaları ve güvenliği bir araya getirip işinizi kolaylaştıran çözümleri uçtan uca kuruyorum.",
+  tagline: "Otomasyon, web uygulamaları ve güvenlik: sorundan yayına kadar uçtan uca.",
   about: [
+    "Yönetim Bilişim Sistemleri mezunuyum. Yapay zekâ, veri, bilgi teknolojileri ve güvenlik alanlarında stajlar yaptım; AFAD'da gönüllü ekip liderliği yapıyorum.",
     "Bir işe teknolojiden değil sorundan başlarım: önce neyin zaman kaybettirdiğini anlar, sonra ona yetecek kadar sistem kurarım.",
   ],
   location: "İstanbul, Türkiye",
