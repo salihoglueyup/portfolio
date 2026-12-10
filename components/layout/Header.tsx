@@ -32,6 +32,7 @@ export function Header() {
           İletişim
         </Link>
       </div>
+      <span aria-hidden="true" className="scroll-progress absolute inset-x-0 -bottom-px h-px bg-accent" />
     </header>
   );
 }
