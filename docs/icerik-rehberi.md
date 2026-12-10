@@ -1,0 +1,32 @@
+# İçerik rehberi
+
+## Yeni proje
+
+1. `content/projeler/_sablon.mdx` dosyasını kopyala: `content/projeler/proje-adi.mdx`. Dosya adı adres olur.
+2. Üst bilgiyi doldur; bilmediğin satırı sil.
+3. Gövdede en az `## Problem` ve `## Benim rolüm` başlıkları olsun (adlarını değiştirme).
+4. `draft: false` yap, `npm run build` ile kontrol et.
+
+## Görseller
+
+| Tür | Yer | Ölçü |
+|---|---|---|
+| Kapak | `public/projeler/<ad>/kapak.webp` | 16:9, yaklaşık 1600×900 |
+| Yazı içi | `public/projeler/<ad>/` | genişlik en az 1200 |
+
+Kapak yoksa "Temsili çizim" etiketli bir çizim gösterilir. Ekran görüntüsünü örnek verilerle al.
+
+## Diğer içerikler
+
+- Ad, unvan, başlık, iletişim: `lib/data/profile.ts`
+- Hizmetler: `lib/data/services.ts`
+- Çalışma adımları: `lib/data/process.ts` (buradaki "Elinize geçen" satırları müşteriye verilmiş sözdür)
+- Deneyim, eğitim, sertifika: `lib/data/resume.ts`
+
+## Yayından önce kontrol
+
+- [ ] Görsellerde gerçek müşteri adı, telefon, e-posta, IP veya sunucu adı yok
+- [ ] Şirket işiyse yazılı izin var; iç ekran ve iç sistem adı yok
+- [ ] Rakamlar gerçek ve gösterilebilir; tahminse "yaklaşık" yazıyor
+- [ ] Her görselin alt metni var
+- [ ] Depo herkese açık: CV, anahtar ve `.env` eklenmedi
