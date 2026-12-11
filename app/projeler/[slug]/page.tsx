@@ -6,6 +6,9 @@ import { ProjectVisual } from "@/components/ui/ProjectVisual";
 import { getProjects } from "@/lib/projects";
 import { pageMetadata } from "@/lib/seo";
 
+// Sayfalar build sırasında üretiliyor; URL okuması için ara yükleme ekranı gerekmiyor.
+export const instant = false;
+
 type Props = { params: Promise<{ slug: string }> };
 
 const months = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
