@@ -51,8 +51,16 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\u003c") }}
         />
+        <a
+          href="#icerik"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-fg focus:px-5 focus:py-3 focus:text-sm focus:font-medium focus:text-bg"
+        >
+          İçeriğe geç
+        </a>
         <Header />
-        {children}
+        <div id="icerik" tabIndex={-1} className="outline-none">
+          {children}
+        </div>
         <Footer />
         <Spotlight />
       </body>

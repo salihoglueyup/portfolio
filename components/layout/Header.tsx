@@ -1,12 +1,7 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import { NavLinks, NavLinksFallback } from "@/components/layout/NavLinks";
 import { profile } from "@/lib/data/profile";
-
-const links = [
-  { href: "/#hizmetler", label: "Hizmetler" },
-  { href: "/#projeler", label: "Projeler" },
-  { href: "/#surec", label: "Nasıl çalışırım" },
-  { href: "/hakkimda", label: "Hakkımda" },
-];
 
 export function Header() {
   return (
@@ -19,11 +14,9 @@ export function Header() {
           aria-label="Ana menü"
           className="order-last flex w-full justify-between gap-2 text-[13px] text-fg/85 md:order-none md:w-auto md:justify-start md:gap-5 md:text-sm"
         >
-          {links.map((link) => (
-            <Link key={link.href} href={link.href} className="whitespace-nowrap py-1 hover:text-accent">
-              {link.label}
-            </Link>
-          ))}
+          <Suspense fallback={<NavLinksFallback />}>
+            <NavLinks />
+          </Suspense>
         </nav>
         <Link
           href="/#iletisim"
