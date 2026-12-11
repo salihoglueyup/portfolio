@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { Award, Briefcase, GraduationCap, HeartHandshake, Mail } from "lucide-react";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { profile } from "@/lib/data/profile";
 import { certificates, education, experience, volunteering, type Entry } from "@/lib/data/resume";
+import { aboutGraph } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata(
@@ -37,6 +39,7 @@ function Timeline({ title, icon: Icon, entries }: { title: string; icon: typeof 
 export default function AboutPage() {
   return (
     <main className="section-glow mx-auto max-w-3xl px-5 py-16">
+      <JsonLd data={aboutGraph} />
       <h1 className="text-4xl font-medium tracking-tight sm:text-5xl">Hakkımda</h1>
       <p className="mt-4 text-accent">{profile.title}</p>
       <div className="mt-6 space-y-4 text-lg leading-relaxed text-muted">

@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { Spotlight } from "@/components/ui/Spotlight";
+import { siteGraph } from "@/lib/jsonld";
 import { profile } from "@/lib/data/profile";
 import "./globals.css";
 
@@ -17,19 +19,6 @@ const geistMono = Geist_Mono({
 });
 
 const title = `${profile.name} | ${profile.title}`;
-
-// Arama motorları ve yapay zekâ araçları için kişi bilgisi (Schema.org)
-const person = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: profile.name,
-  jobTitle: profile.title,
-  description: profile.intro,
-  url: profile.siteUrl,
-  email: `mailto:${profile.email}`,
-  address: { "@type": "PostalAddress", addressLocality: "İstanbul", addressCountry: "TR" },
-  sameAs: [profile.github, profile.linkedin],
-};
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
@@ -47,10 +36,7 @@ export default function RootLayout({
   return (
     <html lang="tr" data-scroll-behavior="smooth" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body className="bg-bg font-sans antialiased">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\u003c") }}
-        />
+        <JsonLd data={siteGraph} />
         <a
           href="#icerik"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-fg focus:px-5 focus:py-3 focus:text-sm focus:font-medium focus:text-bg"

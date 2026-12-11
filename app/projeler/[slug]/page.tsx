@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { ProjectVisual } from "@/components/ui/ProjectVisual";
+import { projectGraph } from "@/lib/jsonld";
 import { getProjects } from "@/lib/projects";
 import { pageMetadata } from "@/lib/seo";
 
@@ -49,6 +51,7 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <main className="mx-auto max-w-3xl px-5 py-16">
+      <JsonLd data={projectGraph(project)} />
       <Link href="/projeler" className="inline-flex items-center gap-2 text-sm text-muted hover:text-fg">
         <ArrowLeft className="size-4" /> Tüm projeler
       </Link>
