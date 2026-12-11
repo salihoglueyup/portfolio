@@ -23,3 +23,13 @@ Kurumsal sitelerde hız, erişilebilirlik ve arama motoru görünürlüğü ço�
 - Her sayfayı statik olarak önceden üreten, Türkçe ve İngilizce bir site kurdum.
 - Gerçek coğrafya verisiyle çalışan etkileşimli 3D küre ekledim.
 - İletişim formu için sunucusuz servis ile test ve CI akışı hazırladım.
+
+## Nasıl çalışıyor
+
+![Akış şeması: sayfalar yayın öncesi HTML olarak üretilir; form gönderimi sunucusuz fonksiyonda doğrulanır ve yapılandırılmışsa kaydedilip e-postayla bildirilir](/projeler/ecozyon-tech/akis.svg)
+
+## Teknik tercihler
+
+- **Ön üretim:** arama motorları boş bir sayfa yerine hazır HTML görüyor.
+- **Küre sonradan yükleniyor:** 3D kod ilk açılışı yavaşlatmasın diye ayrı parçada.
+- **Hesapsız da çalışır:** veritabanı veya e-posta ayarlanmamışsa form demo modunda kalıyor.

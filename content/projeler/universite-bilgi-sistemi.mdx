@@ -1,6 +1,6 @@
 ---
 title: "Üniversite Bilgi Sistemi"
-summary: "Öğrenci işlemleri, anlık mesajlaşma ve arama içeren kapsamlı bir bilgi sistemi."
+summary: "Öğrenci işlemleri, anlık mesajlaşma ve arama içeren kapsamlı bir bilgi sistemi çalışması."
 tags: ["Web","Güvenlik"]
 stack: ["React","Express","MongoDB","Redis","Socket.io","Docker"]
 repoUrl: "https://github.com/salihoglueyup/University-Information-System"
@@ -19,3 +19,17 @@ draft: false
 - React arayüzünü ve Express API'sini geliştirdim.
 - JWT, CSRF koruması ve Google ile giriş kurdum.
 - Docker ve Kubernetes dağıtım dosyaları ile CI akışını hazırladım.
+
+## Nasıl çalışıyor
+
+![Akış şeması: React arayüzü Express API ile konuşur, veri MongoDB'de tutulur; önbellek, kuyruk, anlık mesaj ve arama ayrı servislerdedir](/projeler/universite-bilgi-sistemi/akis.svg)
+
+## Teknik tercihler
+
+- **Katmanlı koruma:** parolalar özetlenerek saklanıyor; oturum, CSRF koruması, güvenlik başlıkları ve iki adımlı doğrulama ayrı katmanlar.
+- **Ayrı servisler:** arama, önbellek ve kuyruk ana uygulamadan bağımsız çalışıyor.
+- **İzlenebilirlik:** Prometheus ve Grafana ayarları depoda hazır.
+
+## Sınırlar
+
+Resmî bir üniversite sistemi değil, bir geliştirme çalışması. İçindeki kayıtlar örnek veridir.
