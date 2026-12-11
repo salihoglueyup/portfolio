@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 362" font-family="system-ui, sans-serif" text-anchor="middle">
+  <rect width="640" height="362" fill="#030812"/>
+  <g fill="#0a1220" stroke="#2b4163">
+    <rect x="24" y="24" width="292" height="76" rx="12"/>
+    <rect x="24" y="126" width="292" height="76" rx="12"/>
+    <rect x="24" y="228" width="292" height="76" rx="12"/>
+  </g>
+  <g fill="#16314f" stroke="#a8ccf0">
+    <rect x="324" y="24" width="292" height="76" rx="12"/>
+    <rect x="324" y="126" width="292" height="76" rx="12"/>
+    <rect x="324" y="228" width="292" height="76" rx="12"/>
+  </g>
+  <g font-size="19" fill="#f2f7fc">
+    <text x="170" y="57">Trafik kayıtları</text>
+    <text x="170" y="159">Ölçekleme</text>
+    <text x="170" y="261">Dizilere ayırma</text>
+    <text x="470" y="57">Evrişim katmanı</text>
+    <text x="470" y="159">LSTM katmanı</text>
+    <text x="470" y="261">Normal mi, saldırı mı</text>
+  </g>
+  <g font-size="15" fill="#9db0c7">
+    <text x="170" y="82">CICIDS2017</text>
+    <text x="170" y="184">sayısal özellikler</text>
+    <text x="170" y="286">10 kayıtlık pencereler</text>
+    <text x="470" y="82">komşu örüntüler</text>
+    <text x="470" y="184">sıra bilgisi</text>
+    <text x="470" y="286">ikili sınıflandırma</text>
+  </g>
+  <path fill="none" stroke="#a8ccf0" stroke-width="2" d="M170 102v20m-6-7 6 7 6-7 M170 204v20m-6-7 6 7 6-7 M470 102v20m-6-7 6 7 6-7 M470 204v20m-6-7 6 7 6-7"/>
+  <path fill="none" stroke="#a8ccf0" stroke-width="2" stroke-dasharray="4 4" d="M170 306v30H320V10h150v14"/>
+</svg>

@@ -1,13 +1,13 @@
 ---
 title: "CyberGuard AI"
-summary: "Ağ trafiğindeki saldırıları makine öğrenmesiyle tespit etmeyi amaçlayan güvenlik platformu."
+summary: "Ağ trafiği kayıtlarında saldırıları derin öğrenmeyle ayırt etmeyi deneyen güvenlik platformu."
 tags: ["Güvenlik","AI"]
 stack: ["Python","TensorFlow","FastAPI","React","LangChain"]
+type: "eğitim"
 repoUrl: "https://github.com/salihoglueyup/CyberGuard_AI"
 visual: "security"
 featured: true
 order: 30
-type: "eğitim"
 draft: false
 ---
 
@@ -19,4 +19,20 @@ Kural tabanlı sistemler alışılmadık saldırı örüntülerini kaçırabiliy
 
 - Bir akademik makaledeki LSTM tabanlı saldırı tespit mimarisini uyguladım.
 - Modelleri FastAPI servisi ve React arayüzü üzerinden kullanılabilir hâle getirdim.
-- Analizleri sohbet üzerinden başlatabilen bir LLM asistanı ekledim.
+- Yerel model (Ollama) dahil beş sağlayıcıya bağlanabilen bir sohbet asistanı ekledim.
+
+## Nasıl çalışıyor
+
+![Akış şeması: trafik kayıtları ölçeklenip 10 satırlık dizilere ayrılır, evrişim ve LSTM katmanlarından geçip normal veya saldırı olarak sınıflanır](/projeler/cyberguard-ai/akis.svg)
+
+Model, herkese açık **CICIDS2017** veri setindeki trafik kayıtlarıyla eğitildi ve her kayıt grubunu "normal" veya "saldırı" olarak sınıflandırıyor. Canlı ağ trafiğine bağlı bir sistem değil; arayüzdeki bazı ekranlar örnek verilerle çalışıyor.
+
+## Teknik tercihler
+
+- **Evrişim + LSTM:** evrişim katmanı komşu kayıtlardaki örüntüyü, LSTM ise sırayı yakalamak için kullanılıyor.
+- **Makaledeki parametreler:** katman boyutları ve eğitim ayarları makalede verilen değerlerle kuruldu.
+- **Sağlayıcıdan bağımsız asistan:** sohbet tarafı tek bir arayüz üzerinden farklı model sağlayıcılarına geçebiliyor.
+
+## Sınırlar
+
+Depodaki sonuç dosyalarında çok yüksek doğruluk değerleri var; **onları burada başarı olarak göstermiyorum**. Ölçümde veri, birbiriyle örtüşen dizilere ayrıldıktan sonra rastgele bölündüğü için eğitim ve test kümeleri aynı kayıtları paylaşıyor. Güvenilir bir sonuç için bölmenin dizilerden önce yapılması ve modelin yeniden ölçülmesi gerekiyor.
