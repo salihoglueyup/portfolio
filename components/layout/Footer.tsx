@@ -10,6 +10,7 @@ export function Footer({ locale }: { locale: Locale }) {
     { href: paths[locale].section("hizmetler"), label: t.nav.services },
     { href: paths[locale].projects, label: t.nav.projects },
     { href: paths[locale].section("surec"), label: t.nav.process },
+    { href: paths[locale].blog, label: t.nav.blog },
     { href: paths[locale].about, label: t.nav.about },
   ];
   const contacts = [

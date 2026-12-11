@@ -6,12 +6,13 @@ import { profiles } from "./data/profile";
 import { resume, type Entry } from "./data/resume";
 import { servicesByLocale } from "./data/services";
 import { paths, type Locale } from "./i18n";
+import { POSTS_DIR, getPosts } from "./posts";
 import { CONTENT, getProjects } from "./projects";
 import { ui } from "./ui";
 
 /** Proje metnini düz yazıya indirir: yorumlar ve görseller atılır, başlıklar bir düzey iner. */
-function body(locale: Locale, slug: string) {
-  const file = path.join(process.cwd(), "content", CONTENT[locale].dir, `${slug}.mdx`);
+function body(dir: string, slug: string) {
+  const file = path.join(process.cwd(), "content", dir, `${slug}.mdx`);
   return matter(fs.readFileSync(file, "utf8"))
     .content.replace(/\r/g, "")
     .replace(/\{\/\*[\s\S]*?\*\/\}/g, "")
@@ -49,8 +50,16 @@ export function llmsText(locale: Locale, full: boolean) {
     ...getProjects(locale).flatMap((p) => {
       const link = `${base}${paths[locale].project(p.slug)}`;
       return full
-        ? [`### ${p.title}`, `${p.summary} (${link})`, `${t.projects.technologies}: ${p.stack.join(", ")}`, "", body(locale, p.slug), ""]
+        ? [`### ${p.title}`, `${p.summary} (${link})`, `${t.projects.technologies}: ${p.stack.join(", ")}`, "", body(CONTENT[locale].dir, p.slug), ""]
         : [`- [${p.title}](${link}): ${p.summary}`];
+    }),
+    "",
+    `## ${t.blog.title}`,
+    ...getPosts(locale).flatMap((post) => {
+      const link = `${base}${paths[locale].post(post.slug)}`;
+      return full
+        ? [`### ${post.title}`, `${post.summary} (${link})`, "", body(POSTS_DIR[locale], post.slug), ""]
+        : [`- [${post.title}](${link}): ${post.summary}`];
     }),
     "",
     ...(full

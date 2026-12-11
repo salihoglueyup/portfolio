@@ -1,0 +1,52 @@
+---
+title: "Why my 99.96% accuracy could not be trusted"
+summary: "Test data leaked into training when I evaluated the intrusion detection model in CyberGuard AI. Where the bug is and how to fix it."
+date: "2026-12-11"
+project: "cyberguard-ai"
+---
+
+In CyberGuard AI I built a model that labels network traffic records as "normal" or "attack". The results file showed **99.96% accuracy**. Reading the code again, it became clear that this number says nothing about how the model would do on new data.
+
+## How the data was prepared
+
+The model does not look at a single record but at 10 consecutive ones. So the data is cut into windows that slide forward one record at a time. The order was this:
+
+```python
+X = scaler.fit_transform(X)              # 1. scale using all data
+X_seq = [X[i:i + 10] for i in range(len(X) - 9)]  # 2. overlapping windows
+train_test_split(X_seq, y_seq, test_size=0.2)     # 3. split windows randomly
+```
+
+## Where it goes wrong
+
+Two neighbouring windows share 9 of their 10 records. When windows are dealt out at random, there is about a **96% chance** that at least one immediate neighbour of a test window ends up in the training set. The model has already seen nearly all the records it is tested on.
+
+The second problem is smaller but of the same kind: the scaler was fitted on all the data before splitting, so the mean and spread of the test data leaked into training.
+
+## The right order
+
+Split the data first, then build windows inside each part. The scaler learns from the training part only:
+
+```python
+cut = int(len(X) * 0.8)
+X_train, X_test = X[:cut], X[cut:]       # 1. split first
+
+scaler.fit(X_train)                      # 2. learn from training only
+X_train = scaler.transform(X_train)
+X_test = scaler.transform(X_test)
+
+train_seq = windows(X_train)             # 3. windows last
+test_seq = windows(X_test)
+```
+
+In CICIDS2017 different attack types were captured on different days, so cutting off the first 80% can leave some attacks only in the test set. Splitting inside each file, or holding out whole days, makes it clearer what is being measured.
+
+## Where it stands
+
+I have not retrained and measured the model this way yet, so I have no new number to put in its place. The repository README and the project page say that the old value is not reliable.
+
+## What I take from it
+
+- When a result is better than expected, look at the data preparation first.
+- With windowed data, the split must always come before the windowing.
+- Every step that "learns" from data, the scaler included, should see only the training set.

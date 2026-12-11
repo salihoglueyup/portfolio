@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { profiles } from "./data/profile";
-import type { Locale } from "./i18n";
+import { paths, type Locale } from "./i18n";
 
 const OG_LOCALE = { tr: "tr_TR", en: "en_US" };
+
+/** <head> içinde RSS akışının adresi */
+export const feedLink = (locale: Locale) => ({ "application/rss+xml": paths[locale].rss });
 
 /** İki dilli sayfanın canonical adresi ve dil eşleri. */
 export function languageAlternates(locale: Locale, urls: Record<Locale, string>) {
@@ -20,18 +23,21 @@ export function pageMetadata(options: {
   description: string;
   urls: Record<Locale, string>;
   ownImage?: boolean;
+  /** Yazı sayfası: paylaşımda "makale" olarak ve tarihiyle görünür. */
+  publishedTime?: string;
 }): Metadata {
-  const { locale, title, description, urls, ownImage } = options;
+  const { locale, title, description, urls, ownImage, publishedTime } = options;
   const name = profiles[locale].name;
   return {
     title,
     description,
-    alternates: languageAlternates(locale, urls),
+    // Alt sayfada alternates yeniden tanımlanınca kökteki RSS bağlantısı düşer.
+    alternates: { ...languageAlternates(locale, urls), types: feedLink(locale) },
     openGraph: {
       title: `${title} | ${name}`,
       description,
       url: urls[locale],
-      type: "website",
+      ...(publishedTime ? { type: "article", publishedTime } : { type: "website" }),
       locale: OG_LOCALE[locale],
       // Alt sayfada openGraph yeniden tanımlanınca kökteki görsel düşer; açıkça ekleniyor.
       ...(!ownImage && { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${title} | ${name}` }] }),
@@ -48,6 +54,7 @@ export function rootMetadata(locale: Locale): Metadata {
     title: { default: title, template: `%s | ${profile.name}` },
     description: profile.intro,
     authors: [{ name: profile.name }],
+    alternates: { types: feedLink(locale) },
     openGraph: {
       title,
       description: profile.intro,

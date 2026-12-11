@@ -2,6 +2,7 @@ import { profile as base, profiles } from "./data/profile";
 import { resume } from "./data/resume";
 import { servicesByLocale } from "./data/services";
 import { paths, type Locale } from "./i18n";
+import type { Post } from "./posts";
 import type { Project, Service } from "./types";
 import { ui } from "./ui";
 
@@ -89,6 +90,30 @@ export const projectGraph = (locale: Locale, project: Project) =>
     breadcrumbs(locale, [
       [ui[locale].projects.pageTitle, paths[locale].projects],
       [project.title, paths[locale].project(project.slug)],
+    ]),
+  );
+
+export const postListGraph = (locale: Locale) =>
+  graph(
+    { "@type": "Blog", url: url(paths[locale].blog), inLanguage: locale, isPartOf: { "@id": siteId }, author: { "@id": personId } },
+    breadcrumbs(locale, [[ui[locale].blog.title, paths[locale].blog]]),
+  );
+
+export const postGraph = (locale: Locale, post: Post) =>
+  graph(
+    {
+      "@type": "BlogPosting",
+      headline: post.title,
+      description: post.summary,
+      url: url(paths[locale].post(post.slug)),
+      datePublished: post.date,
+      inLanguage: locale,
+      author: { "@id": personId },
+      isPartOf: { "@id": siteId },
+    },
+    breadcrumbs(locale, [
+      [ui[locale].blog.title, paths[locale].blog],
+      [post.title, paths[locale].post(post.slug)],
     ]),
   );
 

@@ -15,6 +15,9 @@ export const paths = {
     home: "/",
     projects: "/projeler",
     about: "/hakkimda",
+    blog: "/yazilar",
+    rss: "/rss.xml",
+    post: (slug: string) => `/yazilar/${slug}`,
     project: (slug: string) => `/projeler/${slug}`,
     service: (slug: string) => `/hizmetler/${slug}`,
     section: (id: string) => `/#${id}`,
@@ -23,19 +26,26 @@ export const paths = {
     home: "/en",
     projects: "/en/projects",
     about: "/en/about",
+    blog: "/en/blog",
+    rss: "/en/rss.xml",
+    post: (slug: string) => `/en/blog/${slug}`,
     project: (slug: string) => `/en/projects/${slug}`,
     service: (slug: string) => `/en/services/${slug}`,
     section: (id: string) => `/en#${id}`,
   },
 };
 
-/** Bulunulan adresin diğer dildeki karşılığı. Proje adları iki dilde aynıdır. */
+/** Bulunulan adresin diğer dildeki karşılığı. Proje ve yazı adları iki dilde aynıdır. */
 export function switchPath(pathname: string, to: Locale) {
   const from: Locale = pathname === "/en" || pathname.startsWith("/en/") ? "en" : "tr";
   if (from === to) return pathname;
 
   if (pathname === paths[from].projects) return paths[to].projects;
   if (pathname === paths[from].about) return paths[to].about;
+
+  if (pathname === paths[from].blog) return paths[to].blog;
+  const post = pathname.startsWith(paths[from].post("")) && pathname.slice(paths[from].post("").length);
+  if (post) return paths[to].post(post);
 
   const project = pathname.startsWith(paths[from].project("")) && pathname.slice(paths[from].project("").length);
   if (project) return paths[to].project(project);

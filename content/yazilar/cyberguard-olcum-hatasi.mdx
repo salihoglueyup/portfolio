@@ -1,0 +1,52 @@
+---
+title: "Yüzde 99,96 doğruluk neden güvenilir değildi"
+summary: "CyberGuard AI'daki saldırı tespit modelimin ölçümünde test verisi eğitime sızıyordu. Hata nerede ve nasıl düzeltilir?"
+date: "2026-12-11"
+project: "cyberguard-ai"
+---
+
+CyberGuard AI'da ağ trafiği kayıtlarını "normal" veya "saldırı" olarak ayıran bir model kurdum. Sonuç dosyasında doğruluk **yüzde 99,96** görünüyordu. Kodu yeniden okuduğumda bu sayının modelin yeni veride ne yapacağını göstermediği ortaya çıktı.
+
+## Veri nasıl hazırlanıyordu
+
+Model tek bir kayda değil, art arda gelen 10 kayda birlikte bakıyor. Bu yüzden veri, birer kayarak ilerleyen pencerelere ayrılıyor. Sıra şöyleydi:
+
+```python
+X = scaler.fit_transform(X)              # 1. tüm veriyle ölçekle
+X_seq = [X[i:i + 10] for i in range(len(X) - 9)]  # 2. örtüşen pencereler
+train_test_split(X_seq, y_seq, test_size=0.2)     # 3. pencereleri rastgele böl
+```
+
+## Sorun nerede
+
+Yan yana iki pencere 10 kaydın 9'unu paylaşıyor. Pencereler rastgele dağıtılınca, test kümesindeki bir pencerenin hemen yanındaki pencerelerden en az biri yaklaşık **yüzde 96 olasılıkla** eğitim kümesine düşüyor. Model testte gördüğü kayıtların neredeyse hepsini eğitimde zaten görmüş oluyor.
+
+İkinci sorun daha küçük ama aynı türden: ölçekleyici, bölmeden önce tüm veriye uydurulduğu için test verisinin ortalaması ve yayılımı da eğitime karışıyor.
+
+## Doğrusu
+
+Önce veri bölünür, sonra her parça kendi içinde pencerelenir. Ölçekleyici yalnızca eğitim parçasından öğrenir:
+
+```python
+cut = int(len(X) * 0.8)
+X_train, X_test = X[:cut], X[cut:]       # 1. önce böl
+
+scaler.fit(X_train)                      # 2. yalnızca eğitimden öğren
+X_train = scaler.transform(X_train)
+X_test = scaler.transform(X_test)
+
+train_seq = windows(X_train)             # 3. pencereler en son
+test_seq = windows(X_test)
+```
+
+CICIDS2017 verisinde saldırı türleri farklı günlerde toplandığı için, baştan yüzde 80'i kesmek bazı saldırıları yalnızca teste bırakabilir. Bölmeyi her dosyanın kendi içinde yapmak veya bütün günleri ayrı tutmak, neyin ölçüldüğünü daha açık kılar.
+
+## Şu an durum
+
+Modeli bu yöntemle henüz yeniden eğitip ölçmedim, o yüzden yerine koyacak yeni bir sayım yok. Deponun README dosyasında ve proje sayfasında eski değerin güvenilir olmadığını yazdım.
+
+## Aklımda kalan
+
+- Sonuç beklenenden iyi çıkıyorsa önce veri hazırlığına bakmak gerekiyor.
+- Pencereli veride bölme her zaman pencerelemeden önce gelmeli.
+- Veriden bir şey "öğrenen" her adım, ölçekleyici dahil, yalnızca eğitim kümesini görmeli.

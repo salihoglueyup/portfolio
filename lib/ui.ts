@@ -2,8 +2,15 @@ import type { Locale } from "./i18n";
 
 const tr = {
   skip: "İçeriğe geç",
-  nav: { label: "Ana menü", services: "Hizmetler", projects: "Projeler", process: "Nasıl çalışırım", about: "Hakkımda", contact: "İletişim" },
+  nav: { label: "Ana menü", services: "Hizmetler", projects: "Projeler", process: "Nasıl çalışırım", blog: "Yazılar", about: "Hakkımda", contact: "İletişim" },
   language: { label: "Switch to English", short: "EN" },
+  blog: {
+    title: "Yazılar",
+    lead: "Projelerde karşılaştığım sorunlar ve onlardan öğrendiklerim.",
+    all: "Tüm yazılar",
+    minutes: "dk okuma",
+    related: "İlgili proje",
+  },
   footer: { label: "Alt menü", sections: "Bölümler", contact: "İletişim", email: "E-posta" },
   hero: { projects: "Projeleri gör", contact: "İletişime geç" },
   strip: "Kullandığım teknolojiler",
@@ -85,8 +92,15 @@ const tr = {
 
 const en: typeof tr = {
   skip: "Skip to content",
-  nav: { label: "Main menu", services: "Services", projects: "Projects", process: "How I work", about: "About", contact: "Contact" },
+  nav: { label: "Main menu", services: "Services", projects: "Projects", process: "How I work", blog: "Blog", about: "About", contact: "Contact" },
   language: { label: "Türkçe sürüme geç", short: "TR" },
+  blog: {
+    title: "Blog",
+    lead: "Problems I ran into in my projects and what I learned from them.",
+    all: "All posts",
+    minutes: "min read",
+    related: "Related project",
+  },
   footer: { label: "Footer menu", sections: "Sections", contact: "Contact", email: "Email" },
   hero: { projects: "See the projects", contact: "Get in touch" },
   strip: "Technologies I use",

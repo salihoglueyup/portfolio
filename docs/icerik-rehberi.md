@@ -11,6 +11,20 @@
 
 Her proje iki dosyadır: `content/projeler/<ad>.mdx` ve `content/projects/<ad>.mdx`. Etiket, tür ve durum değerleri iki dosyada da Türkçe yazılır (ekranda çevrilir). İngilizce gövdede rol başlığı `## My role` olmalı. Karşılığı eksik proje testte hata verir. Şemaların İngilizce sürümü `akis.en.svg` adıyla durur.
 
+## Yazılar
+
+Her yazı iki dosyadır: `content/yazilar/<ad>.mdx` ve `content/blog/<ad>.mdx` (ad aynı olmalı). Üst bilgi:
+
+```yaml
+title: "Başlık"
+summary: "En fazla 160 karakter"
+date: "2026-12-11"        # tırnak içinde
+project: "cyberguard-ai"  # isteğe bağlı, ilgili proje
+draft: true               # yayınlanmasın (depoda yine görünür)
+```
+
+Liste, RSS, site haritası ve llms dosyaları kendiliğinden güncellenir. En az bir yayınlanmış yazı kalmalı, yoksa build durur.
+
 ## Görseller
 
 | Tür | Yer | Ölçü |
