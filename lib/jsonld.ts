@@ -1,7 +1,7 @@
 import { profile } from "./data/profile";
 import { certificates, education } from "./data/resume";
 import { services } from "./data/services";
-import type { Project } from "./types";
+import type { Project, Service } from "./types";
 
 // Schema.org verileri. Yalnızca sitede de görünen, doğru bilgiler yazılır.
 
@@ -104,3 +104,16 @@ export const faqGraph = (items: { question: string; answer: string }[]) =>
       acceptedAnswer: { "@type": "Answer", text: item.answer },
     })),
   });
+
+export const serviceGraph = (service: Service) =>
+  graph(
+    {
+      "@type": "Service",
+      name: service.title,
+      description: service.description,
+      url: url(`/hizmetler/${service.slug}`),
+      provider: { "@id": personId },
+      areaServed: { "@type": "Country", name: "Türkiye" },
+    },
+    breadcrumbs([[service.title, `/hizmetler/${service.slug}`]]),
+  );

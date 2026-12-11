@@ -18,6 +18,7 @@ content/projeler/*.mdx ──┘
 | `/projeler` | `app/projeler/page.tsx` |
 | `/projeler/<ad>` | `app/projeler/[slug]/page.tsx` |
 | `/hakkimda` | `app/hakkimda/page.tsx` |
+| `/hizmetler/<ad>` | `app/hizmetler/[slug]/page.tsx` (içerik `lib/data/services.ts`) |
 | `/sitemap.xml`, `/robots.txt` | `app/sitemap.ts`, `app/robots.ts` |
 | `/llms.txt`, `/llms-full.txt` | `app/llms*.txt/route.ts` (metin `lib/llms.ts` içinde) |
 

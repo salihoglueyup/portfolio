@@ -36,7 +36,7 @@ export function llmsText(full: boolean) {
     ...profile.about,
     "",
     "## Hizmetler",
-    ...services.map((s) => `- ${s.title}: ${s.description}`),
+    ...services.map((s) => `- [${s.title}](${profile.siteUrl}/hizmetler/${s.slug}): ${s.description}`),
     "",
     "## Projeler",
     ...projects.flatMap((p) =>

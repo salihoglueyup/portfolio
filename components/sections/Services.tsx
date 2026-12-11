@@ -1,4 +1,5 @@
-import { AppWindow, BrainCircuit, FileText, Lock, ShieldCheck, Workflow } from "lucide-react";
+import Link from "next/link";
+import { AppWindow, ArrowRight, BrainCircuit, FileText, Lock, ShieldCheck, Workflow } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { services } from "@/lib/data/services";
 
@@ -100,6 +101,12 @@ export function Services() {
               <div className="mt-auto pt-6" aria-hidden="true">
                 {visual}
               </div>
+              <Link
+                href={`/hizmetler/${service.slug}`}
+                className="mt-6 inline-flex items-center gap-2 self-start text-sm text-accent hover:text-fg"
+              >
+                {service.title} ayrıntıları <ArrowRight className="size-4" />
+              </Link>
             </article>
           );
         })}

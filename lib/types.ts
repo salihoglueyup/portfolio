@@ -18,6 +18,13 @@ export interface Profile {
 
 export interface Service {
   id: string;
+  /** /hizmetler/<slug> */
+  slug: string;
+  /** İlgili projeleri bulmak için proje etiketi */
+  tag: "AI" | "Otomasyon" | "Web" | "Güvenlik";
+  signs: string[];
+  scope: string[];
+  needs: string[];
   title: string;
   question: string;
   description: string;
