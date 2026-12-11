@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 464" font-family="system-ui, sans-serif" text-anchor="middle">
+  <rect width="640" height="464" fill="#030812"/>
+  <g font-size="16" fill="#a8ccf0">
+    <text x="170" y="38">Hazırlık (açılışta)</text>
+    <text x="470" y="38">Her soruda</text>
+  </g>
+  <g fill="#0a1220" stroke="#2b4163">
+    <rect x="24" y="62" width="292" height="76" rx="12"/>
+    <rect x="24" y="164" width="292" height="76" rx="12"/>
+    <rect x="24" y="266" width="292" height="76" rx="12"/>
+    <rect x="24" y="368" width="292" height="76" rx="12"/>
+    <rect x="324" y="62" width="292" height="76" rx="12"/>
+    <rect x="324" y="164" width="292" height="76" rx="12"/>
+  </g>
+  <g fill="#16314f" stroke="#a8ccf0">
+    <rect x="324" y="266" width="292" height="76" rx="12"/>
+    <rect x="324" y="368" width="292" height="76" rx="12"/>
+  </g>
+  <g font-size="19" fill="#f2f7fc">
+    <text x="170" y="95">Örnek veri seti</text>
+    <text x="170" y="197">Parçalara bölme</text>
+    <text x="170" y="299">Türkçe gömme modeli</text>
+    <text x="170" y="401">Vektör deposu</text>
+    <text x="470" y="95">Kullanıcının sorusu</text>
+    <text x="470" y="197">Soru vektöre çevrilir</text>
+    <text x="470" y="299">En yakın 5 parça</text>
+    <text x="470" y="401">Gemini yanıt yazar</text>
+  </g>
+  <g font-size="15" fill="#9db0c7">
+    <text x="170" y="120">2.292 kayıt</text>
+    <text x="170" y="222">3 cümle, 1 örtüşme</text>
+    <text x="170" y="324">her parça bir vektör</text>
+    <text x="170" y="426">bellekte (Haystack)</text>
+    <text x="470" y="120">sohbet ekranı</text>
+    <text x="470" y="222">aynı gömme modeli</text>
+    <text x="470" y="324">benzerlik araması</text>
+    <text x="470" y="426">kaynak göstererek</text>
+  </g>
+  <path fill="none" stroke="#a8ccf0" stroke-width="2" d="M170 140v20m-6-7 6 7 6-7 M170 242v20m-6-7 6 7 6-7 M170 344v20m-6-7 6 7 6-7 M470 140v20m-6-7 6 7 6-7 M470 242v20m-6-7 6 7 6-7 M470 344v20m-6-7 6 7 6-7"/>
+</svg>

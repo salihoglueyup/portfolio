@@ -1,8 +1,9 @@
 ---
 title: "UniverCity"
-summary: "Üniversite ve bölümler hakkındaki sorulara kaynak göstererek yanıt veren rehber asistan."
+summary: "Üniversite ve bölüm sorularına kaynak göstererek yanıt veren bir RAG çalışması. Örnek veriyle çalışır."
 tags: ["AI"]
 stack: ["Python","Haystack","Gemini","Streamlit"]
+type: "eğitim"
 repoUrl: "https://github.com/salihoglueyup/UniverCity-Universite-Rehber-Asistani"
 visual: "chat"
 featured: true
@@ -19,3 +20,18 @@ Tercih döneminde puan, kontenjan ve bölüm bilgisini farklı yerlerden toplama
 - Üniversite verisi üzerinde anlamsal arama yapan bir RAG akışı kurdum.
 - Yanıtları Gemini ile ürettim ve kullanılan kaynakları gösterdim.
 - Sohbet ve keşif ekranlarını Streamlit ile hazırladım.
+
+## Veri hakkında
+
+Taban puanları ve kontenjanlar **gerçek değildir**. Sistemi geliştirmek için 187 üniversite adı ve 12 bölümden oluşan 2.292 kayıtlık bir örnek veri seti ürettim. Bu çalışma tercih danışmanlığı için değil, RAG akışını göstermek içindir.
+
+## Nasıl çalışıyor
+
+![Akış şeması: veri parçalanıp vektör deposuna yazılır; soru gelince en yakın 5 parça bulunur ve Gemini yalnızca bunlardan yanıt yazar](/projeler/univercity/akis.svg)
+
+## Teknik tercihler
+
+- **Türkçe gömme modeli:** sorular ve kayıtlar Türkçe olduğu için Türkçe eğitilmiş bir cümle modeli kullandım.
+- **Bellek içi depo:** ayrı bir veritabanı kurmadan, uygulama açılırken dizin oluşturuluyor.
+- **Sıkı yanıt kuralları:** modelden yalnızca bulunan parçaları kullanması, bilgi yetmiyorsa bunu söylemesi ve kaynakları listelemesi isteniyor.
+- **Kaynaklar ekranda:** yanıtın altında hangi kayıtlardan yararlanıldığı açılıp görülebiliyor.
