@@ -33,6 +33,7 @@ Before pushing:
 
 ```bash
 npm run lint
+npm test
 npm run build
 ```
 

@@ -3,8 +3,6 @@ import path from "node:path";
 import matter from "gray-matter";
 import { PROJECT_STATUSES, PROJECT_TAGS, PROJECT_TYPES, PROJECT_VISUALS, type Project } from "./types";
 
-const dir = path.join(process.cwd(), "content", "projeler");
-
 function oneOf<T extends string>(list: readonly T[], value: unknown, fail: (m: string) => never, field: string) {
   if (value === undefined || value === "") return undefined;
   if (!list.includes(value as T)) fail(`${field} şunlardan biri olmalı: ${list.join(" | ")}`);
@@ -20,7 +18,8 @@ function section(body: string, heading: string) {
     .replace(/\[(.+?)\]\(.+?\)/g, "$1");
 }
 
-function read(file: string): Project | null {
+function read(root: string, file: string): Project | null {
+  const dir = path.join(root, "content", "projeler");
   const { data, content } = matter(fs.readFileSync(path.join(dir, file), "utf8"));
   if (data.draft === true) return null;
 
@@ -34,7 +33,7 @@ function read(file: string): Project | null {
   for (const tag of data.tags) oneOf(PROJECT_TAGS, tag, fail, "tags");
   if (data.cover) {
     if (!data.coverAlt) fail("cover varsa coverAlt zorunlu");
-    if (!fs.existsSync(path.join(process.cwd(), "public", data.cover))) fail(`kapak görseli bulunamadı: ${data.cover}`);
+    if (!fs.existsSync(path.join(root, "public", data.cover))) fail(`kapak görseli bulunamadı: ${data.cover}`);
   }
 
   const type = oneOf(PROJECT_TYPES, data.type, fail, "type");
@@ -65,11 +64,13 @@ function read(file: string): Project | null {
   };
 }
 
-export function getProjects(): Project[] {
+/** `root` yalnızca testlerde değişir. */
+export function getProjects(root = process.cwd()): Project[] {
+  const dir = path.join(root, "content", "projeler");
   const projects = fs
     .readdirSync(dir)
     .filter((file) => file.endsWith(".mdx") && !file.startsWith("_"))
-    .map(read)
+    .map((file) => read(root, file))
     .filter((project) => project !== null)
     .sort((a, b) => a.order - b.order);
 

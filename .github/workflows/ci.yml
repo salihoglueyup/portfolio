@@ -19,6 +19,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
+      - run: npm test
       - run: npm run build
       # next-env.d.ts build sırasında üretildiği için tip kontrolü sonda
       - run: npx tsc --noEmit
