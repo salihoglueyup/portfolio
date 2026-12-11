@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { ProjectVisual } from "@/components/ui/ProjectVisual";
 import { getProjects } from "@/lib/projects";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -22,7 +23,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = findProject((await params).slug);
-  return project ? { title: project.title, description: project.summary } : {};
+  return project ? pageMetadata(project.title, project.summary, `/projeler/${project.slug}`) : {};
 }
 
 export default async function ProjectPage({ params }: Props) {

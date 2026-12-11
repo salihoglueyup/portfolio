@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
 import { ProjectList } from "@/components/ui/ProjectList";
 import { getProjects } from "@/lib/projects";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Projeler",
-  description: "Yapay zekâ, otomasyon, web ve güvenlik alanlarındaki projelerim.",
-};
+export const metadata = pageMetadata(
+  "Projeler",
+  "Yapay zekâ, otomasyon, web ve güvenlik alanlarındaki projelerim.",
+  "/projeler",
+);
 
 export default function ProjectsPage() {
   return (

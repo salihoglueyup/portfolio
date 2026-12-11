@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Award, Briefcase, GraduationCap, HeartHandshake, Mail } from "lucide-react";
 import { profile } from "@/lib/data/profile";
 import { certificates, education, experience, volunteering, type Entry } from "@/lib/data/resume";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Hakkımda",
-  description: `${profile.name}: deneyim, eğitim, sertifikalar ve gönüllülük.`,
-};
+export const metadata = pageMetadata(
+  "Hakkımda",
+  `${profile.name}: deneyim, eğitim, sertifikalar ve gönüllülük.`,
+  "/hakkimda",
+);
 
 function Timeline({ title, icon: Icon, entries }: { title: string; icon: typeof Award; entries: Entry[] }) {
   return (
