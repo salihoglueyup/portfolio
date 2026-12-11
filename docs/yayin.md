@@ -1,6 +1,6 @@
 # Yayına alma
 
-Henüz yapılmadı. Aşağıdaki adımlar sırayla uygulanır.
+Site Vercel üzerinde yayında: https://salihoglueyup.vercel.app. `main` dalına yapılan her push otomatik olarak canlıya çıkar. Aşağıdaki adımlar yeniden kurulum ve domain içindir.
 
 ## Önce
 
