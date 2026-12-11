@@ -5,7 +5,7 @@ import { profile } from "./data/profile";
  * Sayfaya özel paylaşım bilgisi. Next.js `openGraph` alanını sayfalar arasında
  * birleştirmediği için her alan burada yeniden verilir.
  */
-export function pageMetadata(title: string, description: string, path: string): Metadata {
+export function pageMetadata(title: string, description: string, path: string, image = "/opengraph-image"): Metadata {
   return {
     title,
     description,
@@ -17,7 +17,7 @@ export function pageMetadata(title: string, description: string, path: string): 
       type: "website",
       locale: "tr_TR",
       // Alt sayfada openGraph yeniden tanımlanınca kökteki görsel düşer; açıkça ekleniyor.
-      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: profile.name }],
+      images: [{ url: image, width: 1200, height: 630, alt: `${title} | ${profile.name}` }],
     },
   };
 }

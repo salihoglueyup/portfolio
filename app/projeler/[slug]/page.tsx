@@ -28,7 +28,9 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = findProject((await params).slug);
-  return project ? pageMetadata(project.title, project.summary, `/projeler/${project.slug}`) : {};
+  if (!project) return {};
+  const path = `/projeler/${project.slug}`;
+  return pageMetadata(project.title, project.summary, path, `${path}/opengraph-image`);
 }
 
 export default async function ProjectPage({ params }: Props) {

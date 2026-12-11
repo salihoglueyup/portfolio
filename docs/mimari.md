@@ -18,7 +18,8 @@ content/projeler/*.mdx ──┘
 | `/projeler` | `app/projeler/page.tsx` |
 | `/projeler/<ad>` | `app/projeler/[slug]/page.tsx` |
 | `/hakkimda` | `app/hakkimda/page.tsx` |
-| `/sitemap.xml`, `/robots.txt`, `/llms.txt` | `app/sitemap.ts`, `app/robots.ts`, `app/llms.txt/route.ts` |
+| `/sitemap.xml`, `/robots.txt` | `app/sitemap.ts`, `app/robots.ts` |
+| `/llms.txt`, `/llms-full.txt` | `app/llms*.txt/route.ts` (metin `lib/llms.ts` içinde) |
 
 ## Proje sistemi
 
@@ -50,3 +51,9 @@ Renkler `app/globals.css` içindeki `@theme` bloğunda. Işık, ızgara ve anima
 - `next.config.ts` içinde `cacheComponents` açık. Dinamik rotada `generateStaticParams` en az bir kayıt döndürmeli, yani en az bir proje yayında kalmalı.
 - Next.js sürümü yeni; kod yazmadan önce `node_modules/next/dist/docs/` altındaki ilgili kılavuza bakılır (`AGENTS.md`).
 - Üretim sunucusu açıkken yeniden build alınırsa sunucuyu yeniden başlat, yoksa stil dosyaları 500 verir.
+
+## Arama ve yapay zekâ görünürlüğü
+
+- Yapılandırılmış veri `lib/jsonld.ts` içinde üretilir (kişi, site, proje, liste, gezinti, soru-cevap).
+- Sayfaya özel paylaşım bilgisi `lib/seo.ts` ile verilir; proje sayfalarının kendi paylaşım görseli vardır.
+- Yalnızca sayfada da görünen, doğru bilgiler yapılandırılmış veriye yazılır.

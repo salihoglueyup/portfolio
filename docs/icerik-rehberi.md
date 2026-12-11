@@ -22,6 +22,7 @@ Kapak yoksa "Temsili çizim" etiketli bir çizim gösterilir. Ekran görüntüs�
 - Hizmetler: `lib/data/services.ts`
 - Çalışma adımları: `lib/data/process.ts` (buradaki "Elinize geçen" satırları müşteriye verilmiş sözdür)
 - Deneyim, eğitim, sertifika: `lib/data/resume.ts`
+- Sık sorulan sorular: `lib/data/faq.ts` (her yanıt tek başına anlaşılmalı; fiyat veya süre sözü yazma)
 
 ## Yayından önce kontrol
 
