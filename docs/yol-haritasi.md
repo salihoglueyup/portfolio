@@ -14,7 +14,7 @@ Hedef: hem iş başvurularında hem freelance müşteri bulmada işe yarayan bir
 
 1. **Kanıt:** kalan vaka sayfaları, gerçek ekran görüntüleri, CV indirme
 2. **İletişim ve ölçüm:** iletişim formu, çerezsiz ölçüm, Search Console, hizmet sayfaları
-3. **İngilizce sürüm** (`/en`)
+3. ~~İngilizce sürüm (`/en`)~~ yapıldı
 4. **Blog**
 5. **"Bana sor" asistanı**
 

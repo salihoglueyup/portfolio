@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="system-ui, sans-serif" text-anchor="middle">
+  <rect width="640" height="360" fill="#030812"/>
+  <text x="170" y="34" font-size="16" fill="#a8ccf0">Before release</text>
+  <text x="470" y="34" font-size="16" fill="#a8ccf0">Visitor form</text>
+  <rect x="24" y="54" width="292" height="76" rx="12" fill="#0a1220" stroke="#2b4163"/>
+  <text x="170" y="87" font-size="19" fill="#f2f7fc">React pages</text>
+  <text x="170" y="112" font-size="15" fill="#9db0c7">Turkish and English</text>
+  <path d="M170 132v20m-6-7 6 7 6-7" fill="none" stroke="#a8ccf0" stroke-width="2"/>
+  <rect x="24" y="156" width="292" height="76" rx="12" fill="#16314f" stroke="#a8ccf0"/>
+  <text x="170" y="189" font-size="19" fill="#f2f7fc">Prerendering</text>
+  <text x="170" y="214" font-size="15" fill="#9db0c7">HTML for every URL</text>
+  <path d="M170 234v20m-6-7 6 7 6-7" fill="none" stroke="#a8ccf0" stroke-width="2"/>
+  <rect x="24" y="258" width="292" height="76" rx="12" fill="#0a1220" stroke="#2b4163"/>
+  <text x="170" y="291" font-size="19" fill="#f2f7fc">Static files</text>
+  <text x="170" y="316" font-size="15" fill="#9db0c7">with sitemap and robots</text>
+  <rect x="324" y="54" width="292" height="76" rx="12" fill="#0a1220" stroke="#2b4163"/>
+  <text x="470" y="87" font-size="19" fill="#f2f7fc">Contact form</text>
+  <text x="470" y="112" font-size="15" fill="#9db0c7">browser validation</text>
+  <path d="M470 132v20m-6-7 6 7 6-7" fill="none" stroke="#a8ccf0" stroke-width="2"/>
+  <rect x="324" y="156" width="292" height="76" rx="12" fill="#16314f" stroke="#a8ccf0"/>
+  <text x="470" y="189" font-size="19" fill="#f2f7fc">Serverless function</text>
+  <text x="470" y="214" font-size="15" fill="#9db0c7">server validation</text>
+  <path d="M470 234v20m-6-7 6 7 6-7" fill="none" stroke="#a8ccf0" stroke-width="2"/>
+  <rect x="324" y="258" width="292" height="76" rx="12" fill="#0a1220" stroke="#2b4163"/>
+  <text x="470" y="291" font-size="19" fill="#f2f7fc">Storage and email</text>
+  <text x="470" y="316" font-size="15" fill="#9db0c7">if configured</text>
+</svg>

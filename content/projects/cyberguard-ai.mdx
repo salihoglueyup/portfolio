@@ -1,0 +1,38 @@
+---
+title: "CyberGuard AI"
+summary: "A security platform experimenting with deep learning to tell attacks apart in network traffic records."
+tags: ["Güvenlik","AI"]
+stack: ["Python","TensorFlow","FastAPI","React","LangChain"]
+type: "eğitim"
+repoUrl: "https://github.com/salihoglueyup/CyberGuard_AI"
+visual: "security"
+featured: true
+order: 30
+draft: false
+---
+
+## Problem
+
+Rule-based systems can miss unusual attack patterns.
+
+## My role
+
+- I implemented an LSTM-based intrusion detection architecture from an academic paper.
+- I made the models usable through a FastAPI service and a React interface.
+- I added a chat assistant that can connect to five providers, including a local model (Ollama).
+
+## How it works
+
+![Flow diagram: traffic records are scaled and cut into sequences of ten, pass through convolution and LSTM layers and are classified as normal or attack](/projeler/cyberguard-ai/akis.en.svg)
+
+The model was trained on traffic records from the public **CICIDS2017** data set and classifies each group of records as "normal" or "attack". It is not connected to live network traffic, and some screens in the interface use sample data.
+
+## Technical choices
+
+- **Convolution + LSTM:** the convolution layer captures patterns in neighbouring records, the LSTM captures their order.
+- **Parameters from the paper:** layer sizes and training settings follow the values given in the paper.
+- **Provider-independent assistant:** the chat side can switch between model providers through one interface.
+
+## Limitations
+
+The result files in the repository contain very high accuracy values; **I do not present them as an achievement here**. The data was cut into overlapping sequences and then split at random, so the training and test sets share records. A trustworthy result requires splitting before building the sequences and measuring the model again.

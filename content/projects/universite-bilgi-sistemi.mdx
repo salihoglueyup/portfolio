@@ -1,0 +1,35 @@
+---
+title: "University Information System"
+summary: "A broad information system exercise with student services, instant messaging and search."
+tags: ["Web","Güvenlik"]
+stack: ["React","Express","MongoDB","Redis","Socket.io","Docker"]
+repoUrl: "https://github.com/salihoglueyup/University-Information-System"
+visual: "campus"
+featured: false
+order: 50
+draft: false
+---
+
+## Problem
+
+When student services, announcements and communication are spread across systems, keeping track gets hard.
+
+## My role
+
+- I developed the React interface and the Express API.
+- I set up JWT, CSRF protection and Google sign-in.
+- I prepared Docker and Kubernetes deployment files and a CI flow.
+
+## How it works
+
+![Flow diagram: the React interface talks to the Express API, data lives in MongoDB; caching, queue, messaging and search are separate services](/projeler/universite-bilgi-sistemi/akis.en.svg)
+
+## Technical choices
+
+- **Layered protection:** passwords are stored hashed; session, CSRF protection, security headers and two-factor authentication are separate layers.
+- **Separate services:** search, cache and queue run independently of the main application.
+- **Observability:** Prometheus and Grafana settings are included in the repository.
+
+## Limitations
+
+This is not an official university system but a development exercise. Its records are sample data.

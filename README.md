@@ -13,6 +13,7 @@ Yapay Zekâ Sistem Analisti ve Full-Stack Developer olarak yaptığım işleri a
 - **Ana sayfa:** proje yelpazesi, hizmetler, öne çıkan projeler, çalışma adımları, iletişim
 - **Projeler:** etikete göre filtrelenen liste ve her proje için ayrı sayfa
 - **Hakkımda:** deneyim, eğitim, sertifikalar, gönüllülük
+- **İki dil:** Türkçe (`/`) ve İngilizce (`/en`)
 - **Arama motorları ve yapay zekâ araçları için:** `sitemap.xml`, `robots.txt`, `llms.txt`, Schema.org kişi bilgisi
 - **Erişilebilirlik:** klavyeyle gezinme, azaltılmış hareket tercihine uyum, mobil uyum
 

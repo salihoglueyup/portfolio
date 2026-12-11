@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import type { Locale } from "./i18n";
 import { PROJECT_STATUSES, PROJECT_TAGS, PROJECT_TYPES, PROJECT_VISUALS, type Project } from "./types";
 
 function oneOf<T extends string>(list: readonly T[], value: unknown, fail: (m: string) => never, field: string) {
@@ -18,14 +19,17 @@ function section(body: string, heading: string) {
     .replace(/\[(.+?)\]\(.+?\)/g, "$1");
 }
 
-function read(root: string, file: string): Project | null {
-  const dir = path.join(root, "content", "projeler");
+// Her dilin kendi klasörü ve rol başlığı vardır.
+export const CONTENT = { tr: { dir: "projeler", role: "Benim rolüm" }, en: { dir: "projects", role: "My role" } };
+
+function read(root: string, locale: Locale, file: string): Project | null {
+  const dir = path.join(root, "content", CONTENT[locale].dir);
   const { data, content } = matter(fs.readFileSync(path.join(dir, file), "utf8"));
   if (data.draft === true) return null;
 
   // Hatalı dosya sessizce yayınlanmasın: build burada durur.
   const fail = (message: string): never => {
-    throw new Error(`content/projeler/${file}: ${message}`);
+    throw new Error(`content/${CONTENT[locale].dir}/${file}: ${message}`);
   };
   if (!data.title || !data.summary) fail("title ve summary zorunlu");
   if (data.summary.length > 160) fail(`summary 160 karakteri geçiyor (${data.summary.length})`);
@@ -57,7 +61,7 @@ function read(root: string, file: string): Project | null {
     repoUrl: type === "şirket" ? undefined : data.repoUrl || undefined,
     cover: data.cover ? { src: data.cover, alt: data.coverAlt } : undefined,
     problem: section(content, "Problem").split("\n\n")[0] || undefined,
-    highlights: section(content, "Benim rolüm")
+    highlights: section(content, CONTENT[locale].role)
       .split("\n")
       .filter((line) => line.startsWith("- "))
       .map((line) => line.slice(2)),
@@ -65,12 +69,12 @@ function read(root: string, file: string): Project | null {
 }
 
 /** `root` yalnızca testlerde değişir. */
-export function getProjects(root = process.cwd()): Project[] {
-  const dir = path.join(root, "content", "projeler");
+export function getProjects(locale: Locale = "tr", root = process.cwd()): Project[] {
+  const dir = path.join(root, "content", CONTENT[locale].dir);
   const projects = fs
     .readdirSync(dir)
     .filter((file) => file.endsWith(".mdx") && !file.startsWith("_"))
-    .map((file) => read(root, file))
+    .map((file) => read(root, locale, file))
     .filter((project) => project !== null)
     .sort((a, b) => a.order - b.order);
 

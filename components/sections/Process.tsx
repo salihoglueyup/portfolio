@@ -1,15 +1,18 @@
 import { ClipboardList, Code2, MessagesSquare, Rocket } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { processSteps } from "@/lib/data/process";
+import { processByLocale } from "@/lib/data/process";
+import type { Locale } from "@/lib/i18n";
+import { ui } from "@/lib/ui";
 
 const icons = [MessagesSquare, ClipboardList, Code2, Rocket];
 
-export function Process() {
+export function Process({ locale }: { locale: Locale }) {
+  const t = ui[locale].process;
   return (
     <section id="surec" className="section-glow mx-auto max-w-6xl px-5 py-24">
-      <SectionHeading label="Nasıl çalışırım" title="Sürpriz yok: dört adım." />
+      <SectionHeading label={t.label} title={t.title} />
       <ol className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-        {processSteps.map((step, i) => {
+        {processByLocale[locale].map((step, i) => {
           const Icon = icons[i];
           return (
             <li key={step.title} className="reveal flex flex-col">
@@ -24,7 +27,7 @@ export function Process() {
               <p className="mt-2 leading-relaxed text-muted">{step.description}</p>
               <div className="mt-auto pt-5">
                 <p className="rounded-xl border border-line bg-surface/60 px-4 py-3 text-sm">
-                  <span className="block font-mono text-[11px] text-muted">Elinize geçen</span>
+                  <span className="block font-mono text-[11px] text-muted">{t.output}</span>
                   {step.output}
                 </p>
               </div>

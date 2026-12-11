@@ -1,4 +1,6 @@
 import { profile } from "@/lib/data/profile";
+import type { Locale } from "@/lib/i18n";
+import { ui } from "@/lib/ui";
 
 function Row({ copy }: { copy?: boolean }) {
   return (
@@ -17,9 +19,9 @@ function Row({ copy }: { copy?: boolean }) {
 }
 
 /** Bölüm ayracı. Dar ekranda yavaşça kayar, geniş ekranda tekrarsız tek sıra durur. */
-export function TechStrip() {
+export function TechStrip({ locale }: { locale: Locale }) {
   return (
-    <div className="marquee overflow-hidden border-y border-line bg-surface/50 py-6" aria-label="Kullandığım teknolojiler">
+    <div className="marquee overflow-hidden border-y border-line bg-surface/50 py-6" aria-label={ui[locale].strip}>
       <div className="marquee-track flex w-max md:w-full md:justify-center md:px-5">
         <Row />
         <Row copy />

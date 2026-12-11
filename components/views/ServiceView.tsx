@@ -1,30 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { ArrowLeft, Check, Mail } from "lucide-react";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { ProjectCard } from "@/components/ui/ProjectCard";
-import { processSteps } from "@/lib/data/process";
-import { services } from "@/lib/data/services";
+import { processByLocale } from "@/lib/data/process";
+import { paths, type Locale } from "@/lib/i18n";
 import { serviceGraph } from "@/lib/jsonld";
 import { getProjects } from "@/lib/projects";
-import { pageMetadata } from "@/lib/seo";
-
-// Sayfalar build sırasında üretiliyor; URL okuması için ara yükleme ekranı gerekmiyor.
-export const instant = false;
-
-type Props = { params: Promise<{ slug: string }> };
-
-const findService = (slug: string) => services.find((service) => service.slug === slug);
-
-export function generateStaticParams() {
-  return services.map(({ slug }) => ({ slug }));
-}
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const service = findService((await params).slug);
-  return service ? pageMetadata(service.title, service.description, `/hizmetler/${service.slug}`) : {};
-}
+import type { Service } from "@/lib/types";
+import { ui } from "@/lib/ui";
 
 function List({ title, items }: { title: string; items: string[] }) {
   return (
@@ -42,32 +25,30 @@ function List({ title, items }: { title: string; items: string[] }) {
   );
 }
 
-export default async function ServicePage({ params }: Props) {
-  const service = findService((await params).slug);
-  if (!service) notFound();
-
-  const related = getProjects()
+export function ServiceView({ locale, service }: { locale: Locale; service: Service }) {
+  const t = ui[locale].service;
+  const related = getProjects(locale)
     .filter((project) => project.tags.includes(service.tag))
     .slice(0, 2);
 
   return (
     <main className="section-glow mx-auto max-w-3xl px-5 py-16">
-      <JsonLd data={serviceGraph(service)} />
-      <Link href="/#hizmetler" className="inline-flex items-center gap-2 text-sm text-muted hover:text-fg">
-        <ArrowLeft className="size-4" /> Hizmetler
+      <JsonLd data={serviceGraph(locale, service)} />
+      <Link href={paths[locale].section("hizmetler")} className="inline-flex items-center gap-2 text-sm text-muted hover:text-fg">
+        <ArrowLeft className="size-4" /> {t.back}
       </Link>
       <p className="mt-10 font-mono text-xs uppercase tracking-[0.2em] text-accent">{service.title}</p>
       <h1 className="mt-3 text-balance text-4xl font-medium tracking-tight sm:text-5xl">{service.question}</h1>
       <p className="mt-5 text-lg leading-relaxed text-muted">{service.description}</p>
 
-      <List title="Ne zaman işinize yarar" items={service.signs} />
-      <List title="Neler yapıyorum" items={service.scope} />
-      <List title="Başlamak için sizden gerekenler" items={service.needs} />
+      <List title={t.signs} items={service.signs} />
+      <List title={t.scope} items={service.scope} />
+      <List title={t.needs} items={service.needs} />
 
       <section className="mt-12">
-        <h2 className="text-xl font-medium tracking-tight">Nasıl ilerliyoruz</h2>
+        <h2 className="text-xl font-medium tracking-tight">{t.process}</h2>
         <ol className="mt-4 space-y-3">
-          {processSteps.map((step, i) => (
+          {processByLocale[locale].map((step, i) => (
             <li key={step.title} className="flex gap-4 leading-relaxed text-muted">
               <span className="font-mono text-sm text-accent">0{i + 1}</span>
               <span>
@@ -80,22 +61,22 @@ export default async function ServicePage({ params }: Props) {
 
       {related.length > 0 && (
         <section className="mt-16">
-          <h2 className="text-xl font-medium tracking-tight">İlgili çalışmalar</h2>
+          <h2 className="text-xl font-medium tracking-tight">{t.related}</h2>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             {related.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
+              <ProjectCard key={project.slug} locale={locale} project={project} />
             ))}
           </div>
         </section>
       )}
 
       <div className="mt-16 border-t border-line pt-8">
-        <p className="text-muted">Durumunuz bunlara benziyorsa birkaç cümleyle anlatın.</p>
+        <p className="text-muted">{t.cta}</p>
         <Link
-          href="/#iletisim"
+          href={paths[locale].section("iletisim")}
           className="mt-4 inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3 text-sm font-medium text-bg hover:bg-accent"
         >
-          <Mail className="size-4" /> İletişime geç
+          <Mail className="size-4" /> {ui[locale].hero.contact}
         </Link>
       </div>
     </main>

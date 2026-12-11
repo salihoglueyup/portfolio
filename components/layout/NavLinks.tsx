@@ -2,16 +2,18 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { paths, switchPath, type Locale } from "@/lib/i18n";
+import { ui } from "@/lib/ui";
 
-const links = [
-  { href: "/#hizmetler", label: "Hizmetler" },
-  { href: "/projeler", label: "Projeler" },
-  { href: "/#surec", label: "Nasıl çalışırım" },
-  { href: "/hakkimda", label: "Hakkımda" },
+const links = (locale: Locale) => [
+  { href: paths[locale].section("hizmetler"), label: ui[locale].nav.services },
+  { href: paths[locale].projects, label: ui[locale].nav.projects },
+  { href: paths[locale].section("surec"), label: ui[locale].nav.process },
+  { href: paths[locale].about, label: ui[locale].nav.about },
 ];
 
-function List({ pathname }: { pathname: string }) {
-  return links.map((link) => {
+function List({ locale, pathname }: { locale: Locale; pathname: string }) {
+  return links(locale).map((link) => {
     // Sayfa içi bağlantılar (#) "etkin sayfa" sayılmaz.
     const active = !link.href.includes("#") && (pathname === link.href || pathname.startsWith(`${link.href}/`));
     return (
@@ -27,11 +29,34 @@ function List({ pathname }: { pathname: string }) {
   });
 }
 
-export function NavLinks() {
-  return <List pathname={usePathname()} />;
+export function NavLinks({ locale }: { locale: Locale }) {
+  return <List locale={locale} pathname={usePathname()} />;
 }
 
 /** Adres henüz bilinmezken (ön üretim) gösterilen, işaretsiz menü. */
-export function NavLinksFallback() {
-  return <List pathname="" />;
+export function NavLinksFallback({ locale }: { locale: Locale }) {
+  return <List locale={locale} pathname="" />;
+}
+
+function Switch({ locale, pathname }: { locale: Locale; pathname: string }) {
+  const other: Locale = locale === "tr" ? "en" : "tr";
+  return (
+    // Diller ayrı kök düzenler olduğu için tam sayfa yüklenir.
+    <a
+      href={pathname ? switchPath(pathname, other) : paths[other].home}
+      hrefLang={other}
+      aria-label={ui[locale].language.label}
+      className="rounded-full border border-line px-3 py-2 font-mono text-xs hover:border-accent"
+    >
+      {ui[locale].language.short}
+    </a>
+  );
+}
+
+export function LanguageSwitch({ locale }: { locale: Locale }) {
+  return <Switch locale={locale} pathname={usePathname()} />;
+}
+
+export function LanguageSwitchFallback({ locale }: { locale: Locale }) {
+  return <Switch locale={locale} pathname="" />;
 }

@@ -1,16 +1,11 @@
 import Link from "next/link";
 import { Award, Briefcase, GraduationCap, HeartHandshake, Mail } from "lucide-react";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { profile } from "@/lib/data/profile";
-import { certificates, education, experience, volunteering, type Entry } from "@/lib/data/resume";
+import { profiles } from "@/lib/data/profile";
+import { resume, type Entry } from "@/lib/data/resume";
+import { paths, type Locale } from "@/lib/i18n";
 import { aboutGraph } from "@/lib/jsonld";
-import { pageMetadata } from "@/lib/seo";
-
-export const metadata = pageMetadata(
-  "Hakkımda",
-  `${profile.name}: deneyim, eğitim, sertifikalar ve gönüllülük.`,
-  "/hakkimda",
-);
+import { ui } from "@/lib/ui";
 
 function Timeline({ title, icon: Icon, entries }: { title: string; icon: typeof Award; entries: Entry[] }) {
   return (
@@ -36,11 +31,15 @@ function Timeline({ title, icon: Icon, entries }: { title: string; icon: typeof 
   );
 }
 
-export default function AboutPage() {
+export function AboutView({ locale }: { locale: Locale }) {
+  const profile = profiles[locale];
+  const t = ui[locale].about;
+  const history = resume[locale];
+
   return (
     <main className="section-glow mx-auto max-w-3xl px-5 py-16">
-      <JsonLd data={aboutGraph} />
-      <h1 className="text-4xl font-medium tracking-tight sm:text-5xl">Hakkımda</h1>
+      <JsonLd data={aboutGraph(locale)} />
+      <h1 className="text-4xl font-medium tracking-tight sm:text-5xl">{t.title}</h1>
       <p className="mt-4 text-accent">{profile.title}</p>
       <div className="mt-6 space-y-4 text-lg leading-relaxed text-muted">
         {profile.about.map((paragraph) => (
@@ -48,18 +47,18 @@ export default function AboutPage() {
         ))}
       </div>
 
-      <Timeline title="Deneyim" icon={Briefcase} entries={experience} />
-      <Timeline title="Eğitim" icon={GraduationCap} entries={education} />
-      <Timeline title="Sertifikalar ve programlar" icon={Award} entries={certificates} />
-      <Timeline title="Gönüllülük ve liderlik" icon={HeartHandshake} entries={volunteering} />
+      <Timeline title={t.experience} icon={Briefcase} entries={history.experience} />
+      <Timeline title={t.education} icon={GraduationCap} entries={history.education} />
+      <Timeline title={t.certificates} icon={Award} entries={history.certificates} />
+      <Timeline title={t.volunteering} icon={HeartHandshake} entries={history.volunteering} />
 
       <div className="mt-16 border-t border-line pt-8">
-        <p className="text-muted">Birlikte çalışmak ister misiniz?</p>
+        <p className="text-muted">{t.together}</p>
         <Link
-          href="/#iletisim"
+          href={paths[locale].section("iletisim")}
           className="mt-4 inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3 text-sm font-medium text-bg hover:bg-accent"
         >
-          <Mail className="size-4" /> İletişime geç
+          <Mail className="size-4" /> {ui[locale].hero.contact}
         </Link>
       </div>
     </main>

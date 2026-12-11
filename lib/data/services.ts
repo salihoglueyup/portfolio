@@ -1,8 +1,9 @@
+import type { Locale } from "../i18n";
 import type { Service } from "../types";
 
 // Her hizmetin /hizmetler/<slug> sayfası vardır.
 // Fiyat, süre, garanti veya doğrulanamayan deneyim iddiası yazma.
-export const services: Service[] = [
+const tr: Service[] = [
   {
     id: "ai",
     slug: "yapay-zeka-ve-rag",
@@ -88,3 +89,83 @@ export const services: Service[] = [
     needs: ["İncelenecek sistem için yazılı izin", "Koda veya test ortamına erişim", "En çok korunması gereken veriler"],
   },
 ];
+
+const english: Record<string, Pick<Service, "slug" | "title" | "question" | "description" | "signs" | "scope" | "needs">> = {
+  ai: {
+    slug: "ai-and-rag",
+    title: "AI and RAG",
+    question: "Does it take too long to find things in your documents?",
+    description: "Assistants that answer from your own documents and cite them, and LLM integration into your existing system.",
+    signs: [
+      "The same questions keep coming up in your team.",
+      "Knowledge is scattered across files and people.",
+      "A general chatbot does not know your organisation's information, or makes it up.",
+    ],
+    scope: [
+      "Splitting documents into parts and making them searchable",
+      "Finding the passages closest to a question and answering only from them",
+      "Showing the source next to the answer",
+      "Answer rules that say so plainly when the information is not enough",
+    ],
+    needs: ["Sample documents", "About ten of the most frequent questions", "Whether the data may leave your premises"],
+  },
+  automation: {
+    slug: "automation",
+    title: "Automation",
+    question: "Are you doing the same task by hand every day?",
+    description: "Flows that connect your tools: moving data, notifications, reporting and repetitive steps.",
+    signs: [
+      "Data copied from one place is pasted into another by hand.",
+      "Tasks that need follow-up get forgotten.",
+      "The same report is prepared again every week.",
+    ],
+    scope: [
+      "Mapping the current steps and deciding what to automate",
+      "Building the flow with n8n or code and connecting the tools",
+      "Steps that retry and tell you when something fails",
+      "A short document explaining how the flow works",
+    ],
+    needs: ["How the task is done today", "The tools you use", "A sample input and the expected output"],
+  },
+  web: {
+    slug: "web-apps",
+    title: "Web applications",
+    question: "Has your work outgrown spreadsheets and group chats?",
+    description: "A website, admin panel or application for your needs, from the interface to the database.",
+    signs: [
+      "In a shared spreadsheet nobody knows who changed what.",
+      "There is no single entry point for customers or the team.",
+      "Off-the-shelf tools do not fit the way you work.",
+    ],
+    scope: [
+      "Turning the need into screens and a data model",
+      "Developing interface, server and database together",
+      "Sign-in and role-based authorisation",
+      "Deploying it and explaining how to use it",
+    ],
+    needs: ["Who will use it and what they will do", "The spreadsheets or forms you use today", "Three must-have features"],
+  },
+  security: {
+    slug: "security",
+    title: "Security",
+    question: "Not sure who can access what?",
+    description: "Authentication, role-based authorisation and a review against common web vulnerabilities.",
+    signs: [
+      "Everyone shares one account or the same permissions.",
+      "Keys and passwords sit inside the code.",
+      "The system's security has never been reviewed.",
+    ],
+    scope: [
+      "Reviewing sign-in, session and permission flows",
+      "Separating secrets from the code",
+      "Checking for common web vulnerabilities (OWASP Top 10)",
+      "Writing up findings by priority with suggested fixes",
+    ],
+    needs: ["Written permission for the system to be reviewed", "Access to the code or a test environment", "The data that matters most"],
+  },
+};
+
+const en: Service[] = tr.map((service) => ({ ...service, ...english[service.id] }));
+
+export const servicesByLocale: Record<Locale, Service[]> = { tr, en };
+export const services = tr;

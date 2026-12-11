@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { Faq } from "@/components/sections/Faq";
@@ -7,20 +6,19 @@ import { Process } from "@/components/sections/Process";
 import { Projects } from "@/components/sections/Projects";
 import { Services } from "@/components/sections/Services";
 import { TechStrip } from "@/components/sections/TechStrip";
+import type { Locale } from "@/lib/i18n";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
-
-export default function Home() {
+export function HomeView({ locale }: { locale: Locale }) {
   return (
     <main>
-      <Hero />
-      <TechStrip />
-      <Services />
-      <Projects />
-      <Process />
-      <About />
-      <Faq />
-      <Contact />
+      <Hero locale={locale} />
+      <TechStrip locale={locale} />
+      <Services locale={locale} />
+      <Projects locale={locale} />
+      <Process locale={locale} />
+      <About locale={locale} />
+      <Faq locale={locale} />
+      <Contact locale={locale} />
     </main>
   );
 }

@@ -12,6 +12,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // İki dilin ayrı kök düzeni olduğu için eşleşmeyen adreslere ortak 404 gerekir.
+  experimental: { globalNotFound: true },
   headers: async () => [{ source: "/:path*", headers: securityHeaders }],
   cacheComponents: true,
   partialPrefetching: true,

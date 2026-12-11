@@ -1,0 +1,38 @@
+---
+title: "CarbonTrace"
+summary: "Emission tracking, cost estimation and reporting for the EU Carbon Border Adjustment Mechanism (CBAM)."
+tags: ["Web","AI"]
+stack: ["FastAPI","React","SQLite","LangChain","OpenAI"]
+visual: "report"
+featured: false
+order: 40
+start: "2026-01"
+end: "2026-02"
+draft: false
+---
+
+## Problem
+
+Exporters who run emission calculations and reports in spreadsheets are prone to errors.
+
+## My role
+
+- I built emission entry and the estimated carbon cost calculation.
+- I added PDF report output and a screen where suppliers enter data through a one-time link.
+- I added an AI assistant that answers from regulation documents.
+
+## How it works
+
+![Flow diagram: emission data is entered, cost is estimated from the carbon price and yearly rate and exported as PDF; separately, regulation PDFs are indexed and questions answered](/projeler/carbontrace/akis.en.svg)
+
+The cost estimate uses a simple formula: **emissions × carbon price × the rate for that year** (2.5% for 2026).
+
+## Technical choices
+
+- **Carbon price:** the price of a freely accessible exchange-traded fund is used as an indicator, with a fixed value if no data arrives. It is not the official EU ETS price.
+- **Supplier link:** a supplier can enter data through a signed link without creating an account.
+- **Document search:** uploaded PDFs are split and added to a vector index (FAISS).
+
+## Limitations
+
+This is a development project and must not be used for official declarations. The AI assistant does not yet show which document it used.

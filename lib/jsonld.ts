@@ -1,67 +1,64 @@
-import { profile } from "./data/profile";
-import { certificates, education } from "./data/resume";
-import { services } from "./data/services";
+import { profile as base, profiles } from "./data/profile";
+import { resume } from "./data/resume";
+import { servicesByLocale } from "./data/services";
+import { paths, type Locale } from "./i18n";
 import type { Project, Service } from "./types";
+import { ui } from "./ui";
 
 // Schema.org verileri. Yalnızca sitede de görünen, doğru bilgiler yazılır.
 
-const url = (path = "") => `${profile.siteUrl}${path}`;
+const url = (path = "") => `${base.siteUrl}${path === "/" ? "" : path}`;
 const personId = url("/#kisi");
 const siteId = url("/#site");
-
-const person = {
-  "@type": "Person",
-  "@id": personId,
-  name: profile.name,
-  url: url(),
-  jobTitle: profile.title,
-  description: profile.intro,
-  email: `mailto:${profile.email}`,
-  address: { "@type": "PostalAddress", addressLocality: "İstanbul", addressCountry: "TR" },
-  alumniOf: education.map((entry) => ({ "@type": "CollegeOrUniversity", name: entry.place })),
-  knowsAbout: [...services.map((s) => s.title), ...profile.featuredSkills],
-  knowsLanguage: "tr",
-  hasCredential: certificates.map((c) => ({
-    "@type": "EducationalOccupationalCredential",
-    name: c.role,
-    recognizedBy: { "@type": "Organization", name: c.place },
-  })),
-  sameAs: [profile.github, profile.linkedin],
-};
+const graph = (...nodes: object[]) => ({ "@context": "https://schema.org", "@graph": nodes });
 
 /** Her sayfada: kişi ve site */
-export const siteGraph = {
-  "@context": "https://schema.org",
-  "@graph": [
-    person,
-    { "@type": "WebSite", "@id": siteId, url: url(), name: profile.name, inLanguage: "tr", publisher: { "@id": personId } },
-  ],
-};
+export function siteGraph(locale: Locale) {
+  const profile = profiles[locale];
+  return graph(
+    {
+      "@type": "Person",
+      "@id": personId,
+      name: profile.name,
+      url: url(),
+      jobTitle: profile.title,
+      description: profile.intro,
+      email: `mailto:${profile.email}`,
+      address: { "@type": "PostalAddress", addressLocality: "İstanbul", addressCountry: "TR" },
+      alumniOf: resume[locale].education.map((e) => ({ "@type": "CollegeOrUniversity", name: e.place })),
+      knowsAbout: [...servicesByLocale[locale].map((s) => s.title), ...profile.featuredSkills],
+      knowsLanguage: "tr",
+      hasCredential: resume[locale].certificates.map((c) => ({
+        "@type": "EducationalOccupationalCredential",
+        name: c.role,
+        recognizedBy: { "@type": "Organization", name: c.place },
+      })),
+      sameAs: [profile.github, profile.linkedin],
+    },
+    { "@type": "WebSite", "@id": siteId, url: url(), name: profile.name, inLanguage: ["tr", "en"], publisher: { "@id": personId } },
+  );
+}
 
-function breadcrumbs(items: [name: string, path: string][]) {
+function breadcrumbs(locale: Locale, items: [name: string, path: string][]) {
+  const all: [string, string][] = [[ui[locale].breadcrumbHome, paths[locale].home], ...items];
   return {
     "@type": "BreadcrumbList",
-    itemListElement: [["Ana sayfa", ""] as [string, string], ...items].map(([name, path], i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      name,
-      item: url(path),
-    })),
+    itemListElement: all.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: url(path) })),
   };
 }
 
-const graph = (...nodes: object[]) => ({ "@context": "https://schema.org", "@graph": nodes });
+export const aboutGraph = (locale: Locale) =>
+  graph(
+    { "@type": "ProfilePage", url: url(paths[locale].about), inLanguage: locale, mainEntity: { "@id": personId }, isPartOf: { "@id": siteId } },
+    breadcrumbs(locale, [[ui[locale].about.title, paths[locale].about]]),
+  );
 
-export const aboutGraph = graph(
-  { "@type": "ProfilePage", url: url("/hakkimda"), mainEntity: { "@id": personId }, isPartOf: { "@id": siteId } },
-  breadcrumbs([["Hakkımda", "/hakkimda"]]),
-);
-
-export const projectListGraph = (projects: Project[]) =>
+export const projectListGraph = (locale: Locale, projects: Project[]) =>
   graph(
     {
       "@type": "CollectionPage",
-      url: url("/projeler"),
+      url: url(paths[locale].projects),
+      inLanguage: locale,
       isPartOf: { "@id": siteId },
       mainEntity: {
         "@type": "ItemList",
@@ -69,29 +66,29 @@ export const projectListGraph = (projects: Project[]) =>
           "@type": "ListItem",
           position: i + 1,
           name: p.title,
-          url: url(`/projeler/${p.slug}`),
+          url: url(paths[locale].project(p.slug)),
         })),
       },
     },
-    breadcrumbs([["Projeler", "/projeler"]]),
+    breadcrumbs(locale, [[ui[locale].projects.pageTitle, paths[locale].projects]]),
   );
 
-export const projectGraph = (project: Project) =>
+export const projectGraph = (locale: Locale, project: Project) =>
   graph(
     {
       "@type": project.repoUrl ? "SoftwareSourceCode" : "CreativeWork",
       name: project.title,
       description: project.summary,
-      url: url(`/projeler/${project.slug}`),
-      inLanguage: "tr",
+      url: url(paths[locale].project(project.slug)),
+      inLanguage: locale,
       keywords: [...project.tags, ...project.stack].join(", "),
       author: { "@id": personId },
       ...(project.repoUrl && { codeRepository: project.repoUrl }),
       ...(project.start && { dateCreated: project.start }),
     },
-    breadcrumbs([
-      ["Projeler", "/projeler"],
-      [project.title, `/projeler/${project.slug}`],
+    breadcrumbs(locale, [
+      [ui[locale].projects.pageTitle, paths[locale].projects],
+      [project.title, paths[locale].project(project.slug)],
     ]),
   );
 
@@ -105,15 +102,15 @@ export const faqGraph = (items: { question: string; answer: string }[]) =>
     })),
   });
 
-export const serviceGraph = (service: Service) =>
+export const serviceGraph = (locale: Locale, service: Service) =>
   graph(
     {
       "@type": "Service",
       name: service.title,
       description: service.description,
-      url: url(`/hizmetler/${service.slug}`),
+      url: url(paths[locale].service(service.slug)),
       provider: { "@id": personId },
       areaServed: { "@type": "Country", name: "Türkiye" },
     },
-    breadcrumbs([[service.title, `/hizmetler/${service.slug}`]]),
+    breadcrumbs(locale, [[service.title, paths[locale].service(service.slug)]]),
   );

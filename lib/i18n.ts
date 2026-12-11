@@ -1,0 +1,48 @@
+export type Locale = "tr" | "en";
+
+export const LOCALES: Locale[] = ["tr", "en"];
+
+/** Hizmet adresleri iki dilde farklıdır; dil değiştirirken eşleştirmek için. */
+export const SERVICE_SLUGS: Record<string, Record<Locale, string>> = {
+  ai: { tr: "yapay-zeka-ve-rag", en: "ai-and-rag" },
+  automation: { tr: "otomasyon", en: "automation" },
+  web: { tr: "web-uygulamasi", en: "web-apps" },
+  security: { tr: "guvenlik", en: "security" },
+};
+
+export const paths = {
+  tr: {
+    home: "/",
+    projects: "/projeler",
+    about: "/hakkimda",
+    project: (slug: string) => `/projeler/${slug}`,
+    service: (slug: string) => `/hizmetler/${slug}`,
+    section: (id: string) => `/#${id}`,
+  },
+  en: {
+    home: "/en",
+    projects: "/en/projects",
+    about: "/en/about",
+    project: (slug: string) => `/en/projects/${slug}`,
+    service: (slug: string) => `/en/services/${slug}`,
+    section: (id: string) => `/en#${id}`,
+  },
+};
+
+/** Bulunulan adresin diğer dildeki karşılığı. Proje adları iki dilde aynıdır. */
+export function switchPath(pathname: string, to: Locale) {
+  const from: Locale = pathname === "/en" || pathname.startsWith("/en/") ? "en" : "tr";
+  if (from === to) return pathname;
+
+  if (pathname === paths[from].projects) return paths[to].projects;
+  if (pathname === paths[from].about) return paths[to].about;
+
+  const project = pathname.startsWith(paths[from].project("")) && pathname.slice(paths[from].project("").length);
+  if (project) return paths[to].project(project);
+
+  const service = pathname.startsWith(paths[from].service("")) && pathname.slice(paths[from].service("").length);
+  const match = service && Object.values(SERVICE_SLUGS).find((slugs) => slugs[from] === service);
+  if (match) return paths[to].service(match[to]);
+
+  return paths[to].home;
+}

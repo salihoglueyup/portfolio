@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 362" font-family="system-ui, sans-serif" text-anchor="middle">
+  <rect width="640" height="362" fill="#030812"/>
+  <g font-size="16" fill="#a8ccf0">
+    <text x="170" y="34">Cost and report</text>
+    <text x="470" y="34">Regulation assistant</text>
+  </g>
+  <g fill="#0a1220" stroke="#2b4163">
+    <rect x="24" y="54" width="292" height="76" rx="12"/>
+    <rect x="24" y="156" width="292" height="76" rx="12"/>
+    <rect x="324" y="54" width="292" height="76" rx="12"/>
+    <rect x="324" y="156" width="292" height="76" rx="12"/>
+  </g>
+  <g fill="#16314f" stroke="#a8ccf0">
+    <rect x="24" y="258" width="292" height="76" rx="12"/>
+    <rect x="324" y="258" width="292" height="76" rx="12"/>
+  </g>
+  <g font-size="19" fill="#f2f7fc">
+    <text x="170" y="87">Emission data</text>
+    <text x="170" y="189">Cost estimate</text>
+    <text x="170" y="291">PDF report</text>
+    <text x="470" y="87">Regulation PDFs</text>
+    <text x="470" y="189">Vector index</text>
+    <text x="470" y="291">Answer</text>
+  </g>
+  <g font-size="15" fill="#9db0c7">
+    <text x="170" y="112">team and suppliers</text>
+    <text x="170" y="214">price × yearly rate</text>
+    <text x="170" y="316">downloadable</text>
+    <text x="470" y="112">uploaded by admin</text>
+    <text x="470" y="214">FAISS</text>
+    <text x="470" y="316">language model</text>
+  </g>
+  <path fill="none" stroke="#a8ccf0" stroke-width="2" d="M170 132v20m-6-7 6 7 6-7 M170 234v20m-6-7 6 7 6-7 M470 132v20m-6-7 6 7 6-7 M470 234v20m-6-7 6 7 6-7"/>
+</svg>

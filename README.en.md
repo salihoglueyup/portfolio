@@ -4,7 +4,7 @@
 
 [![Checks](https://github.com/salihoglueyup/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/salihoglueyup/portfolio/actions/workflows/ci.yml)
 
-My personal site as an AI Systems Analyst and Full-Stack Developer. It is built so a prospective client can see who I am, what I do and how to reach me before we ever talk. The site content is currently in Turkish.
+My personal site as an AI Systems Analyst and Full-Stack Developer. It is built so a prospective client can see who I am, what I do and how to reach me before we ever talk. The site is available in Turkish and English.
 
 ![Home page: headline and a fan of three featured projects](docs/gorseller/ana-sayfa.webp)
 

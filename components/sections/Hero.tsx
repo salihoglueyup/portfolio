@@ -2,7 +2,9 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ArrowDown } from "lucide-react";
 import { ProjectVisual } from "@/components/ui/ProjectVisual";
-import { profile } from "@/lib/data/profile";
+import { profiles } from "@/lib/data/profile";
+import { paths, type Locale } from "@/lib/i18n";
+import { ui } from "@/lib/ui";
 import { getProjects } from "@/lib/projects";
 
 // Ortadaki kart öne, yandakiler eğik. Telefonda yalnızca ortadaki görünür.
@@ -16,8 +18,10 @@ const slots = [
 const order = (i: number) => ({ "--i": i }) as CSSProperties;
 
 /** Giriş: ışıktan yükselen, öne çıkan üç proje */
-export function Hero() {
-  const featured = getProjects().filter((project) => project.featured);
+export function Hero({ locale }: { locale: Locale }) {
+  const profile = profiles[locale];
+  const t = ui[locale];
+  const featured = getProjects(locale).filter((project) => project.featured);
 
   return (
     <section className="relative overflow-hidden px-5 pb-24 pt-12 text-center sm:pt-16">
@@ -37,13 +41,13 @@ export function Hero() {
         </p>
         <div style={order(3)} className="enter mt-7 flex flex-wrap justify-center gap-3">
           <Link
-            href="/#projeler"
+            href={paths[locale].section("projeler")}
             className="inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3 text-sm font-medium text-bg hover:bg-accent"
           >
-            Projeleri gör <ArrowDown className="size-4" />
+            {t.hero.projects} <ArrowDown className="size-4" />
           </Link>
-          <Link href="/#iletisim" className="rounded-full border border-line bg-bg/60 px-6 py-3 text-sm hover:border-accent">
-            İletişime geç
+          <Link href={paths[locale].section("iletisim")} className="rounded-full border border-line bg-bg/60 px-6 py-3 text-sm hover:border-accent">
+            {t.hero.contact}
           </Link>
         </div>
 
@@ -51,10 +55,10 @@ export function Hero() {
           {featured.map((project, i) => (
             <li key={project.slug} style={order(4 + i)} className={`enter ${slots[i]}`}>
               <Link
-                href={`/projeler/${project.slug}`}
+                href={paths[locale].project(project.slug)}
                 className="block rounded-2xl border border-accent/25 bg-bg p-2 text-left shadow-[0_30px_70px_-20px_rgb(90_169_230/0.6)] transition-[translate] duration-300 hover:-translate-y-3"
               >
-                <ProjectVisual project={project} priority />
+                <ProjectVisual locale={locale} project={project} priority />
                 <span className={`block px-2 py-2 text-sm font-medium text-fg ${i === 2 ? "sm:text-right" : ""}`}>{project.title}</span>
               </Link>
             </li>

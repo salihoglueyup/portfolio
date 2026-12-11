@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 362" font-family="system-ui, sans-serif" text-anchor="middle">
+  <rect width="640" height="362" fill="#030812"/>
+  <g fill="#0a1220" stroke="#2b4163">
+    <rect x="24" y="24" width="292" height="76" rx="12"/>
+    <rect x="24" y="126" width="292" height="76" rx="12"/>
+    <rect x="24" y="228" width="292" height="76" rx="12"/>
+  </g>
+  <g fill="#16314f" stroke="#a8ccf0">
+    <rect x="324" y="24" width="292" height="76" rx="12"/>
+    <rect x="324" y="126" width="292" height="76" rx="12"/>
+    <rect x="324" y="228" width="292" height="76" rx="12"/>
+  </g>
+  <g font-size="19" fill="#f2f7fc">
+    <text x="170" y="57">Traffic records</text>
+    <text x="170" y="159">Scaling</text>
+    <text x="170" y="261">Sequencing</text>
+    <text x="470" y="57">Convolution layer</text>
+    <text x="470" y="159">LSTM layer</text>
+    <text x="470" y="261">Normal or attack</text>
+  </g>
+  <g font-size="15" fill="#9db0c7">
+    <text x="170" y="82">CICIDS2017</text>
+    <text x="170" y="184">numeric features</text>
+    <text x="170" y="286">windows of 10</text>
+    <text x="470" y="82">local patterns</text>
+    <text x="470" y="184">order</text>
+    <text x="470" y="286">binary classification</text>
+  </g>
+  <path fill="none" stroke="#a8ccf0" stroke-width="2" d="M170 102v20m-6-7 6 7 6-7 M170 204v20m-6-7 6 7 6-7 M470 102v20m-6-7 6 7 6-7 M470 204v20m-6-7 6 7 6-7"/>
+  <path fill="none" stroke="#a8ccf0" stroke-width="2" stroke-dasharray="4 4" d="M170 306v30H320V10h150v14"/>
+</svg>

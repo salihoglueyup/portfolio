@@ -1,5 +1,7 @@
 import Image from "next/image";
+import type { Locale } from "@/lib/i18n";
 import type { Project } from "@/lib/types";
+import { ui } from "@/lib/ui";
 
 const bar = "rounded-full bg-line";
 
@@ -37,8 +39,8 @@ const sketches: Record<Project["visual"], React.ReactNode> = {
         <div className={`h-2 w-5/6 ${bar}`} />
         <div className={`h-2 w-3/5 ${bar}`} />
         <div className="flex gap-2 pt-1">
-          <span className="rounded border border-accent/40 px-2 py-0.5 font-mono text-[10px] text-accent">kaynak 1</span>
-          <span className="rounded border border-accent/40 px-2 py-0.5 font-mono text-[10px] text-accent">kaynak 2</span>
+          <span className="rounded border border-accent/40 px-2 py-0.5 font-mono text-[10px] text-accent">source 1</span>
+          <span className="rounded border border-accent/40 px-2 py-0.5 font-mono text-[10px] text-accent">source 2</span>
         </div>
       </div>
     </div>
@@ -83,7 +85,7 @@ const sketches: Record<Project["visual"], React.ReactNode> = {
   ),
 };
 
-export function ProjectVisual({ project, priority }: { project: Project; priority?: boolean }) {
+export function ProjectVisual({ locale, project, priority }: { locale: Locale; project: Project; priority?: boolean }) {
   return (
     <div className="overflow-hidden rounded-xl border border-line bg-bg">
       <div className="flex items-center gap-1.5 border-b border-line px-3 py-2" aria-hidden="true">
@@ -108,7 +110,7 @@ export function ProjectVisual({ project, priority }: { project: Project; priorit
               {sketches[project.visual]}
             </div>
             <span className="absolute bottom-2 right-2 rounded bg-bg/90 px-2 py-0.5 text-[10px] text-muted">
-              Temsili çizim
+              {ui[locale].projects.sketch}
             </span>
           </>
         )}

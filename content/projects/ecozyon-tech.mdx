@@ -1,0 +1,35 @@
+---
+title: "Ecozyon Tech"
+summary: "Not a real product: a demo showing how to build a multi-page, bilingual corporate site end to end."
+tags: ["Web"]
+stack: ["React","Vite","Tailwind CSS","Three.js","Vercel"]
+repoUrl: "https://github.com/salihoglueyup/EcozyonTech"
+status: "canlı"
+liveUrl: "https://ecozyon-tech.vercel.app"
+cover: "/projeler/ecozyon-tech/kapak.webp"
+coverAlt: "Home page of the Ecozyon Tech demo site: headline and interactive globe"
+visual: "dashboard"
+featured: false
+order: 60
+draft: false
+---
+
+## Problem
+
+On corporate sites, speed, accessibility and search visibility are often an afterthought.
+
+## My role
+
+- I built a Turkish and English site that prerenders every page as static HTML.
+- I added an interactive 3D globe driven by real geographic data.
+- I wrote a serverless service for the contact form, with tests and a CI flow.
+
+## How it works
+
+![Flow diagram: pages are generated as HTML before release; a form submission is validated in a serverless function and, if configured, stored and emailed](/projeler/ecozyon-tech/akis.en.svg)
+
+## Technical choices
+
+- **Prerendering:** search engines see ready HTML instead of an empty page.
+- **The globe loads later:** the 3D code sits in a separate chunk so it does not slow the first view.
+- **Works without accounts:** with no database or email configured, the form stays in demo mode.

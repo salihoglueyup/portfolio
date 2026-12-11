@@ -1,0 +1,37 @@
+---
+title: "UniverCity"
+summary: "A RAG project that answers questions about universities and programmes and cites its sources. Runs on sample data."
+tags: ["AI"]
+stack: ["Python","Haystack","Gemini","Streamlit"]
+type: "eğitim"
+repoUrl: "https://github.com/salihoglueyup/UniverCity-Universite-Rehber-Asistani"
+visual: "chat"
+featured: true
+order: 20
+draft: false
+---
+
+## Problem
+
+During university application season, collecting scores, quotas and programme details from different places takes time.
+
+## My role
+
+- I built a RAG flow with semantic search over university data.
+- I generated answers with Gemini and showed the sources used.
+- I built the chat and explore screens with Streamlit.
+
+## About the data
+
+The admission scores and quotas are **not real**. To develop the system I generated a sample data set of 2,292 records covering 187 university names and 12 programmes. This project demonstrates the RAG flow and is not meant for admission advice.
+
+## How it works
+
+![Flow diagram: data is split and written to a vector store; for each question the five closest parts are found and Gemini answers only from them](/projeler/univercity/akis.en.svg)
+
+## Technical choices
+
+- **Turkish embedding model:** the questions and records are in Turkish, so I used a sentence model trained on Turkish.
+- **In-memory store:** no separate database; the index is built when the application starts.
+- **Strict answer rules:** the model is told to use only the retrieved parts, to say so when they are not enough, and to list its sources.
+- **Sources on screen:** the records behind each answer can be opened and read.

@@ -2,8 +2,11 @@
 
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
+import type { Locale } from "@/lib/i18n";
+import { ui } from "@/lib/ui";
 
-export function CopyEmailButton({ email }: { email: string }) {
+export function CopyEmailButton({ locale, email }: { locale: Locale; email: string }) {
+  const t = ui[locale].contact;
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
 
   async function copy() {
@@ -24,7 +27,7 @@ export function CopyEmailButton({ email }: { email: string }) {
     >
       {status === "copied" ? <Check className="size-4" /> : <Copy className="size-4" />}
       <span aria-live="polite">
-        {status === "copied" ? "Kopyalandı" : status === "failed" ? "Kopyalanamadı" : "Adresi kopyala"}
+        {status === "copied" ? t.copied : status === "failed" ? t.failed : t.copy}
       </span>
     </button>
   );

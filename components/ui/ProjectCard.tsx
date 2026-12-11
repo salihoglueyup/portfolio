@@ -1,18 +1,20 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ProjectVisual } from "@/components/ui/ProjectVisual";
+import { paths, type Locale } from "@/lib/i18n";
 import type { Project } from "@/lib/types";
+import { label } from "@/lib/ui";
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({ locale, project }: { locale: Locale; project: Project }) {
   return (
     <Link
-      href={`/projeler/${project.slug}`}
+      href={paths[locale].project(project.slug)}
       className="glow-card group flex flex-col rounded-2xl border border-line bg-surface/60 p-4"
     >
-      <ProjectVisual project={project} />
+      <ProjectVisual locale={locale} project={project} />
       <div className="flex flex-1 flex-col px-2 pb-2">
         <span className="mt-5 flex items-center justify-between font-mono text-xs text-accent">
-          {project.tags.join(" · ")}
+          {project.tags.map((tag) => label(locale, tag)).join(" · ")}
           <ArrowRight className="size-4 text-muted transition-transform group-hover:translate-x-1 group-hover:text-accent" />
         </span>
         <h3 className="mt-3 text-2xl font-medium tracking-tight">{project.title}</h3>

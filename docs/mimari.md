@@ -10,17 +10,21 @@ lib/data/*.ts ───────────┐
 content/projeler/*.mdx ──┘
 ```
 
-## Sayfalar
+## Sayfalar ve diller
 
-| Adres | Dosya |
+İki dilin ayrı kök düzeni vardır: `app/(tr)` (`/`) ve `app/(en)/en` (`/en`). Sayfa dosyaları incedir; görünüm `components/views/` içinde ortaktır.
+
+| Türkçe | İngilizce |
 |---|---|
-| `/` | `app/page.tsx` |
-| `/projeler` | `app/projeler/page.tsx` |
-| `/projeler/<ad>` | `app/projeler/[slug]/page.tsx` |
-| `/hakkimda` | `app/hakkimda/page.tsx` |
-| `/hizmetler/<ad>` | `app/hizmetler/[slug]/page.tsx` (içerik `lib/data/services.ts`) |
-| `/sitemap.xml`, `/robots.txt` | `app/sitemap.ts`, `app/robots.ts` |
-| `/llms.txt`, `/llms-full.txt` | `app/llms*.txt/route.ts` (metin `lib/llms.ts` içinde) |
+| `/` | `/en` |
+| `/projeler`, `/projeler/<ad>` | `/en/projects`, `/en/projects/<ad>` |
+| `/hakkimda` | `/en/about` |
+| `/hizmetler/<ad>` | `/en/services/<ad>` |
+| `/llms.txt`, `/llms-full.txt` | `/en/llms.txt`, `/en/llms-full.txt` |
+
+- Arayüz yazıları `lib/ui.ts`, içerik `lib/data/` içinde dile göre tutulur.
+- Dil eşleştirme ve adresler `lib/i18n.ts` içindedir.
+- Eşleşmeyen adresler için `app/global-not-found.tsx` kullanılır.
 
 ## Proje sistemi
 

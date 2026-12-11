@@ -1,15 +1,17 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import { faq } from "./data/faq";
-import { profile } from "./data/profile";
-import { certificates, education, experience, volunteering, type Entry } from "./data/resume";
-import { services } from "./data/services";
-import { getProjects } from "./projects";
+import { faqByLocale } from "./data/faq";
+import { profiles } from "./data/profile";
+import { resume, type Entry } from "./data/resume";
+import { servicesByLocale } from "./data/services";
+import { paths, type Locale } from "./i18n";
+import { CONTENT, getProjects } from "./projects";
+import { ui } from "./ui";
 
 /** Proje metnini düz yazıya indirir: yorumlar ve görseller atılır, başlıklar bir düzey iner. */
-function body(slug: string) {
-  const file = path.join(process.cwd(), "content", "projeler", `${slug}.mdx`);
+function body(locale: Locale, slug: string) {
+  const file = path.join(process.cwd(), "content", CONTENT[locale].dir, `${slug}.mdx`);
   return matter(fs.readFileSync(file, "utf8"))
     .content.replace(/\r/g, "")
     .replace(/\{\/\*[\s\S]*?\*\/\}/g, "")
@@ -26,8 +28,13 @@ const entries = (list: Entry[]) =>
  * Yapay zekâ araçları için düz metin. `full` proje metinlerini ve özgeçmişi de ekler.
  * İçerik dosyalarından üretilir; ayrıca elle güncellenmez.
  */
-export function llmsText(full: boolean) {
-  const projects = getProjects();
+export function llmsText(locale: Locale, full: boolean) {
+  const profile = profiles[locale];
+  const t = ui[locale];
+  const base = profile.siteUrl;
+  const prefix = locale === "en" ? "/en" : "";
+  const history = resume[locale];
+
   return [
     `# ${profile.name}`,
     "",
@@ -35,39 +42,42 @@ export function llmsText(full: boolean) {
     "",
     ...profile.about,
     "",
-    "## Hizmetler",
-    ...services.map((s) => `- [${s.title}](${profile.siteUrl}/hizmetler/${s.slug}): ${s.description}`),
+    `## ${t.nav.services}`,
+    ...servicesByLocale[locale].map((s) => `- [${s.title}](${base}${paths[locale].service(s.slug)}): ${s.description}`),
     "",
-    "## Projeler",
-    ...projects.flatMap((p) =>
-      full
-        ? [`### ${p.title}`, `${p.summary} (${profile.siteUrl}/projeler/${p.slug})`, `Teknolojiler: ${p.stack.join(", ")}`, "", body(p.slug), ""]
-        : [`- [${p.title}](${profile.siteUrl}/projeler/${p.slug}): ${p.summary}`],
-    ),
+    `## ${t.nav.projects}`,
+    ...getProjects(locale).flatMap((p) => {
+      const link = `${base}${paths[locale].project(p.slug)}`;
+      return full
+        ? [`### ${p.title}`, `${p.summary} (${link})`, `${t.projects.technologies}: ${p.stack.join(", ")}`, "", body(locale, p.slug), ""]
+        : [`- [${p.title}](${link}): ${p.summary}`];
+    }),
     "",
     ...(full
       ? [
-          "## Deneyim",
-          ...entries(experience),
+          `## ${t.about.experience}`,
+          ...entries(history.experience),
           "",
-          "## Eğitim",
-          ...entries(education),
+          `## ${t.about.education}`,
+          ...entries(history.education),
           "",
-          "## Sertifikalar",
-          ...entries(certificates),
+          `## ${t.about.certificates}`,
+          ...entries(history.certificates),
           "",
-          "## Gönüllülük",
-          ...entries(volunteering),
+          `## ${t.about.volunteering}`,
+          ...entries(history.volunteering),
           "",
         ]
       : []),
-    "## Sık sorulan sorular",
-    ...faq.flatMap((item) => [`### ${item.question}`, item.answer, ""]),
-    "## İletişim",
-    `- E-posta: ${profile.email}`,
+    `## ${t.faq.title.replace(".", "")}`,
+    ...faqByLocale[locale].flatMap((item) => [`### ${item.question}`, item.answer, ""]),
+    `## ${t.nav.contact}`,
+    `- ${t.footer.email}: ${profile.email}`,
     `- GitHub: ${profile.github}`,
     `- LinkedIn: ${profile.linkedin}`,
-    ...(full ? [] : ["", "## Ayrıntılı sürüm", `- [llms-full.txt](${profile.siteUrl}/llms-full.txt)`]),
+    "",
+    ...(full ? [] : [`- [llms-full.txt](${base}${prefix}/llms-full.txt)`]),
+    `- [${locale === "tr" ? "English" : "Türkçe"}](${base}${locale === "tr" ? "/en" : ""}/llms.txt)`,
     "",
   ].join("\n");
 }

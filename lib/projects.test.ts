@@ -36,17 +36,17 @@ describe("getProjects", () => {
       "ikinci.mdx": mdx({ order: 20 }),
       "birinci.mdx": mdx({ order: 10 }),
     });
-    expect(getProjects(root).map((p) => p.slug)).toEqual(["birinci", "ikinci"]);
+    expect(getProjects("tr", root).map((p) => p.slug)).toEqual(["birinci", "ikinci"]);
   });
 
   it("şirket projesinde depo linkini göstermez", () => {
     const root = site({ "is.mdx": mdx({ type: "şirket", repoUrl: "https://example.com/depo" }) });
-    expect(getProjects(root)[0].repoUrl).toBeUndefined();
+    expect(getProjects("tr", root)[0].repoUrl).toBeUndefined();
   });
 
   it("gövdeden sorunu ve rol maddelerini okur, yorumları atar", () => {
     const body = "\n## Problem\n\n{/* not */}\n\nVeri **dağınık**.\n\n## Benim rolüm\n\n- Tasarladım\n- Geliştirdim\n";
-    const [project] = getProjects(site({ "a.mdx": mdx({}, body) }));
+    const [project] = getProjects("tr", site({ "a.mdx": mdx({}, body) }));
     expect(project.problem).toBe("Veri dağınık.");
     expect(project.highlights).toEqual(["Tasarladım", "Geliştirdim"]);
   });
@@ -58,15 +58,19 @@ describe("getProjects", () => {
     ["olmayan kapak", { cover: "/yok.webp", coverAlt: "x" }, /kapak görseli bulunamadı/],
     ["alt metinsiz kapak", { cover: "/yok.webp" }, /coverAlt zorunlu/],
   ])("hatalı dosyada durur: %s", (_name, extra, message) => {
-    expect(() => getProjects(site({ "a.mdx": mdx(extra) }))).toThrow(message);
+    expect(() => getProjects("tr", site({ "a.mdx": mdx(extra) }))).toThrow(message);
   });
 
   it("üçten fazla öne çıkan projeyi reddeder", () => {
     const files = Object.fromEntries([1, 2, 3, 4].map((i) => [`p${i}.mdx`, mdx({ featured: true })]));
-    expect(() => getProjects(site(files))).toThrow(/en fazla 3/);
+    expect(() => getProjects("tr", site(files))).toThrow(/en fazla 3/);
   });
 
   it("yayındaki gerçek proje dosyaları geçerlidir", () => {
     expect(getProjects().length).toBeGreaterThan(0);
+  });
+
+  it("her Türkçe projenin İngilizce karşılığı vardır", () => {
+    expect(getProjects("en").map((p) => p.slug)).toEqual(getProjects("tr").map((p) => p.slug));
   });
 });

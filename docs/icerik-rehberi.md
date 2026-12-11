@@ -7,6 +7,10 @@
 3. Gövdede en az `## Problem` ve `## Benim rolüm` başlıkları olsun (adlarını değiştirme).
 4. `draft: false` yap, `npm run build` ile kontrol et.
 
+## İki dil
+
+Her proje iki dosyadır: `content/projeler/<ad>.mdx` ve `content/projects/<ad>.mdx`. Etiket, tür ve durum değerleri iki dosyada da Türkçe yazılır (ekranda çevrilir). İngilizce gövdede rol başlığı `## My role` olmalı. Karşılığı eksik proje testte hata verir. Şemaların İngilizce sürümü `akis.en.svg` adıyla durur.
+
 ## Görseller
 
 | Tür | Yer | Ölçü |

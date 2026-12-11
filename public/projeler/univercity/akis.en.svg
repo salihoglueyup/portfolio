@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 464" font-family="system-ui, sans-serif" text-anchor="middle">
+  <rect width="640" height="464" fill="#030812"/>
+  <g font-size="16" fill="#a8ccf0">
+    <text x="170" y="38">Setup (at start)</text>
+    <text x="470" y="38">For each question</text>
+  </g>
+  <g fill="#0a1220" stroke="#2b4163">
+    <rect x="24" y="62" width="292" height="76" rx="12"/>
+    <rect x="24" y="164" width="292" height="76" rx="12"/>
+    <rect x="24" y="266" width="292" height="76" rx="12"/>
+    <rect x="24" y="368" width="292" height="76" rx="12"/>
+    <rect x="324" y="62" width="292" height="76" rx="12"/>
+    <rect x="324" y="164" width="292" height="76" rx="12"/>
+  </g>
+  <g fill="#16314f" stroke="#a8ccf0">
+    <rect x="324" y="266" width="292" height="76" rx="12"/>
+    <rect x="324" y="368" width="292" height="76" rx="12"/>
+  </g>
+  <g font-size="19" fill="#f2f7fc">
+    <text x="170" y="95">Sample data set</text>
+    <text x="170" y="197">Splitting</text>
+    <text x="170" y="299">Turkish embeddings</text>
+    <text x="170" y="401">Vector store</text>
+    <text x="470" y="95">User question</text>
+    <text x="470" y="197">Question to vector</text>
+    <text x="470" y="299">5 closest parts</text>
+    <text x="470" y="401">Gemini answers</text>
+  </g>
+  <g font-size="15" fill="#9db0c7">
+    <text x="170" y="120">2,292 records</text>
+    <text x="170" y="222">3 sentences, 1 overlap</text>
+    <text x="170" y="324">one vector per part</text>
+    <text x="170" y="426">in memory (Haystack)</text>
+    <text x="470" y="120">chat screen</text>
+    <text x="470" y="222">same model</text>
+    <text x="470" y="324">similarity search</text>
+    <text x="470" y="426">with sources</text>
+  </g>
+  <path fill="none" stroke="#a8ccf0" stroke-width="2" d="M170 140v20m-6-7 6 7 6-7 M170 242v20m-6-7 6 7 6-7 M170 344v20m-6-7 6 7 6-7 M470 140v20m-6-7 6 7 6-7 M470 242v20m-6-7 6 7 6-7 M470 344v20m-6-7 6 7 6-7"/>
+</svg>

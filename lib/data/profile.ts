@@ -1,6 +1,7 @@
+import type { Locale } from "../i18n";
 import type { Profile } from "../types";
 
-export const profile: Profile = {
+const tr: Profile = {
   name: "Eyüp Zeki Salihoğlu",
   title: "Yapay Zekâ Sistem Analisti · Full-Stack Developer",
   headline: "Yapay zekâyla çalışan sistemler kuruyorum.",
@@ -24,3 +25,25 @@ export const profile: Profile = {
     { title: "Altyapı", items: ["Docker", "Linux", "Git"] },
   ],
 };
+
+const en: Profile = {
+  ...tr,
+  title: "AI Systems Analyst & Full-Stack Developer",
+  headline: "I build systems that run on AI.",
+  intro: "I combine automation, web applications and security, and build solutions end to end that make your work easier.",
+  tagline: "Automation, web applications and security: from the problem to production.",
+  about: [
+    "I hold a degree in Management Information Systems. I have interned in AI, data, IT and security, and I volunteer as a team leader at AFAD, Türkiye's disaster and emergency authority.",
+    "I start from the problem rather than the technology: first I find what wastes time, then I build just enough system to fix it.",
+  ],
+  location: "Istanbul, Türkiye",
+  skillGroups: [
+    { title: "Frontend", items: ["TypeScript", "React", "Next.js"] },
+    { title: "Backend", items: ["Node.js", "Python", "FastAPI"] },
+    { title: "Data and AI", items: ["PostgreSQL", "Redis", "LangChain / RAG"] },
+    { title: "Infrastructure", items: ["Docker", "Linux", "Git"] },
+  ],
+};
+
+export const profiles: Record<Locale, Profile> = { tr, en };
+export const profile = tr;

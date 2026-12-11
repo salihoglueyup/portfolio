@@ -1,24 +1,28 @@
 import Link from "next/link";
 import { AppWindow, ArrowRight, BrainCircuit, FileText, Lock, ShieldCheck, Workflow } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { services } from "@/lib/data/services";
+import { servicesByLocale } from "@/lib/data/services";
+import { paths, type Locale } from "@/lib/i18n";
+import { ui } from "@/lib/ui";
 
 const chip = "rounded-lg border border-line bg-bg px-3 py-2 text-xs text-muted";
 
+type Extra = { icon: typeof Lock; span: string; visual: React.ReactNode };
+
 /** Her hizmetin ne yaptığını gösteren küçük çizim. */
-const extras: Record<string, { icon: typeof Lock; span: string; visual: React.ReactNode }> = {
+const extrasFor = (t: (typeof ui)[Locale]["services"]): Record<string, Extra> => ({
   ai: {
     icon: BrainCircuit,
     span: "md:col-span-4",
     visual: (
       <div className="flex flex-wrap items-center gap-2">
         <span className={`${chip} flex items-center gap-2`}>
-          <FileText className="size-3.5 text-accent" /> Belgeleriniz
+          <FileText className="size-3.5 text-accent" /> {t.documents}
         </span>
         <span className="text-accent">→</span>
-        <span className={chip}>Arama ve model</span>
+        <span className={chip}>{t.search}</span>
         <span className="text-accent">→</span>
-        <span className="rounded-lg border border-accent/40 bg-accent/15 px-3 py-2 text-xs">Kaynaklı yanıt</span>
+        <span className="rounded-lg border border-accent/40 bg-accent/15 px-3 py-2 text-xs">{t.answer}</span>
       </div>
     ),
   },
@@ -27,7 +31,7 @@ const extras: Record<string, { icon: typeof Lock; span: string; visual: React.Re
     span: "md:col-span-2",
     visual: (
       <ol className="ml-1 space-y-3 border-l border-dashed border-accent/40 pl-4 text-xs text-muted">
-        {["Form gelir", "Kayıt açılır", "Ekip haberdar olur"].map((step) => (
+        {t.flow.map((step) => (
           <li key={step} className="relative">
             <span className="absolute -left-[21px] top-1 size-2 rounded-full bg-accent" />
             {step}
@@ -57,11 +61,7 @@ const extras: Record<string, { icon: typeof Lock; span: string; visual: React.Re
     span: "md:col-span-4",
     visual: (
       <ul className="grid gap-2 sm:grid-cols-3">
-        {[
-          ["Yönetici", "Tüm yetkiler"],
-          ["Ekip", "Kendi kayıtları"],
-          ["Misafir", "Yalnızca okuma"],
-        ].map(([role, access]) => (
+        {t.roles.map(([role, access]) => (
           <li key={role} className={chip}>
             <span className="flex items-center gap-1.5 text-fg">
               <Lock className="size-3 text-accent" /> {role}
@@ -72,18 +72,20 @@ const extras: Record<string, { icon: typeof Lock; span: string; visual: React.Re
       </ul>
     ),
   },
-};
+});
 
-export function Services() {
+export function Services({ locale }: { locale: Locale }) {
+  const t = ui[locale];
+  const extras = extrasFor(t.services);
   return (
     <section id="hizmetler" className="section-glow mx-auto max-w-6xl px-5 py-24">
       <SectionHeading
-        label="Hizmetler"
-        title="Hangi derdiniz varsa oradan başlayalım."
-        lead="Her biri tek başına işe yarar, birbirine bağlanınca tek bir sistem olur."
+        label={t.nav.services}
+        title={t.services.title}
+        lead={t.services.lead}
       />
       <div className="grid gap-4 md:grid-cols-6">
-        {services.map((service) => {
+        {servicesByLocale[locale].map((service) => {
           const { icon: Icon, span, visual } = extras[service.id];
           return (
             <article
@@ -102,10 +104,10 @@ export function Services() {
                 {visual}
               </div>
               <Link
-                href={`/hizmetler/${service.slug}`}
+                href={paths[locale].service(service.slug)}
                 className="mt-6 inline-flex items-center gap-2 self-start text-sm text-accent hover:text-fg"
               >
-                {service.title} ayrıntıları <ArrowRight className="size-4" />
+                {service.title} {t.services.more} <ArrowRight className="size-4" />
               </Link>
             </article>
           );
