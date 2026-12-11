@@ -1,9 +1,8 @@
 ---
 title: "CarbonTrace"
-summary: "AB'nin sınırda karbon düzenlemesi (CBAM) için emisyon takibi ve raporlama uygulaması."
+summary: "AB'nin sınırda karbon düzenlemesi (CBAM) için emisyon takibi, maliyet tahmini ve raporlama uygulaması."
 tags: ["Web","AI"]
-stack: ["FastAPI","React","SQLAlchemy","OpenAI"]
-repoUrl: "https://github.com/salihoglueyup/CarbonTrace"
+stack: ["FastAPI","React","SQLite","LangChain","OpenAI"]
 visual: "report"
 featured: false
 order: 40
@@ -18,6 +17,22 @@ draft: false
 
 ## Benim rolüm
 
-- Emisyon girişi ve tahmini karbon yükümlülüğü hesabını geliştirdim.
-- PDF ve XML rapor çıktısı ile tedarikçi veri girişi ekranı hazırladım.
-- Mevzuat soruları için yapay zekâ destekli bir yardımcı ekledim.
+- Emisyon girişi ve tahmini karbon maliyeti hesabını geliştirdim.
+- PDF rapor çıktısı ve tedarikçilerin tek kullanımlık bağlantıyla veri girdiği bir ekran hazırladım.
+- Mevzuat belgelerinden yanıt üreten yapay zekâ yardımcısı ekledim.
+
+## Nasıl çalışıyor
+
+![Akış şeması: emisyon verisi girilir, karbon fiyatı ve yıllık oranla maliyet tahmin edilir, PDF rapor alınır; ayrı kolda mevzuat PDF'leri vektör dizinine eklenip sorular yanıtlanır](/projeler/carbontrace/akis.svg)
+
+Maliyet tahmini basit bir formüle dayanıyor: **emisyon × karbon fiyatı × o yılın uygulama oranı** (2026 için %2,5).
+
+## Teknik tercihler
+
+- **Karbon fiyatı:** ücretsiz erişilebilen bir borsa yatırım fonu fiyatı gösterge olarak alınıyor; veri gelmezse sabit bir değer kullanılıyor. Resmî AB ETS fiyatı değil.
+- **Tedarikçi bağlantısı:** tedarikçi hesap açmadan, imzalı bir bağlantıyla kendi verisini girebiliyor.
+- **Belge arama:** yüklenen PDF'ler parçalanıp bir vektör dizinine (FAISS) ekleniyor.
+
+## Sınırlar
+
+Bu bir geliştirme projesi; resmî beyan için kullanılmaz. Yapay zekâ yardımcısı henüz hangi belgeden yararlandığını göstermiyor.
