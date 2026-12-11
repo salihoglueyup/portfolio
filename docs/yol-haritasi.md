@@ -1,21 +1,21 @@
 # Yol haritası
 
+Hedef: hem iş başvurularında hem freelance müşteri bulmada işe yarayan bir site.
+
 ## Yapıldı
 
 - Site yayında: https://salihoglueyup.vercel.app
+- Yeni tasarım, ana sayfa, proje sistemi ve Hakkımda sayfası
+- Otomatik kontroller (CI) ve testler
+- SEO ve yapay zekâ görünürlüğü: yapılandırılmış veri, sık sorulanlar, `llms` dosyaları, paylaşım görselleri
+- Vaka sayfaları: UniverCity, CyberGuard AI, CarbonTrace
 
-- Yeni tasarım ve ana sayfa
-- MDX proje sistemi, filtreli liste, proje sayfaları
-- Hakkımda sayfası
-- Temel SEO dosyaları
-- Otomatik kontroller (CI)
+## Aşamalar
 
-## Sırada
+1. **Kanıt:** kalan vaka sayfaları, gerçek ekran görüntüleri, CV indirme
+2. **İletişim ve ölçüm:** iletişim formu, çerezsiz ölçüm, Search Console, hizmet sayfaları
+3. **İngilizce sürüm** (`/en`)
+4. **Blog**
+5. **"Bana sor" asistanı**
 
-1. **Gerçek ekran görüntüleri:** öne çıkan üç proje için
-2. **Proje sayfalarını derinleştirme:** teknik kararlar, sonuç, öğrendiklerim
-3. **Domain:** kendi alan adı
-4. **CV indir:** telefonsuz, güncel unvanlı PDF
-5. **İletişim formu:** e-posta servisi ve spam koruması
-6. **İngilizce sürüm**
-7. Sonrası: blog, deneme alanı (lab)
+Sonra: kendi alan adı, açık/koyu tema, deneme alanı (lab).

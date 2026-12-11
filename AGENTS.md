@@ -16,4 +16,5 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Zorla push (`--force`) yapma, geçmişi yeniden yazma.
 - Depo herkese açık: CV, telefon, anahtar, `.env` ve müşteri bilgisi asla eklenmez.
 - Şirket işlerinde iç sistem adı, ekran görüntüsü ve depo linki koyma.
-- Vercel'e yayın ve domain işleri ayrıca onay ister.
+- `main` dalına her push siteyi yayınlar. `lint`, `test` ve `build` geçtiyse ayrıca sorulmaz.
+- Şunlar yine onay ister: domain ve Vercel ayarları, hesap veya ücret gerektiren hizmetler, başka depolardaki değişiklikler, kullanıcı adına yeni iddia (deneyim, sertifika, müşteri, rakam) ve gizlilik konusu olan içerik.
