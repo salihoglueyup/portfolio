@@ -1,4 +1,5 @@
 import { Geist, Geist_Mono } from "next/font/google";
+import { ViewTransition } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -34,7 +35,7 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
         </a>
         <Header locale={locale} />
         <div id="icerik" tabIndex={-1} className="outline-none">
-          {children}
+          <ViewTransition default="sayfa">{children}</ViewTransition>
         </div>
         <Footer locale={locale} />
         <Spotlight />

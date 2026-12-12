@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { ProjectVisual } from "@/components/ui/ProjectVisual";
@@ -74,7 +75,9 @@ export function ProjectView({ locale, project, children }: { locale: Locale; pro
         </section>
 
         <div className="mt-10">
-          <ProjectVisual locale={locale} project={project} priority />
+          <ViewTransition name={`proje-${project.slug}`} share="morph" default="none">
+            <ProjectVisual locale={locale} project={project} priority />
+          </ViewTransition>
         </div>
 
         <ul className="mt-6 flex flex-wrap gap-2" aria-label={t.technologies}>

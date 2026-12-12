@@ -46,6 +46,44 @@ body {
   color: var(--color-fg);
 }
 
+/* Sayfa geçişleri (React <ViewTransition>) */
+::view-transition-group(.morph) {
+  animation-duration: 380ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
+}
+@keyframes via-blur {
+  30% {
+    filter: blur(2px);
+  }
+}
+::view-transition-old(.sayfa) {
+  animation: 140ms ease-out both page-out;
+}
+::view-transition-new(.sayfa) {
+  animation: 220ms ease-out 80ms both page-in;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 /* Kod renklendirme (rehype-pretty-code): koyu varsayılan, açık temada açık renkler */
 code[data-theme*=" "],
 code[data-theme*=" "] span {

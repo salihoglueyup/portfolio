@@ -70,3 +70,5 @@ Renkler `app/globals.css` içindeki `@theme` bloğunda. Işık, ızgara ve anima
 - Renkler `app/globals.css` içinde; açık tema `:root[data-theme="light"]` ile değişkenleri ezer. Tailwind'de `light:` öneki açık temaya özel stil verir.
 - Seçim `localStorage` (`tema`) içinde tutulur, yoksa sistem ayarı izlenir (`lib/theme.ts`). Betik `<body>` başında çalışır; yanlış temanın bir an görünmesini önler.
 - Ctrl+K / ⌘K menüsü (`components/ui/CommandMenu.tsx`) öğelerini build sırasında `Header.tsx` içindeki `commandItems` üretir: sayfalar, hizmetler, projeler, yazılar, dil ve tema.
+
+- Sayfa geçişleri React `<ViewTransition>` ile: proje kartının görseli proje sayfasındaki görsele dönüşür (`proje-<ad>`). Ana sayfada aynı proje iki kez göründüğü için orada ad verilmez. Hareket azaltma ayarında animasyon kapanır.
