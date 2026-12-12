@@ -74,7 +74,7 @@ export const projectListGraph = (locale: Locale, projects: Project[]) =>
     breadcrumbs(locale, [[ui[locale].projects.pageTitle, paths[locale].projects]]),
   );
 
-export const projectGraph = (locale: Locale, project: Project) =>
+export const projectGraph = (locale: Locale, project: Project, services: Service[] = []) =>
   graph(
     {
       "@type": project.repoUrl ? "SoftwareSourceCode" : "CreativeWork",
@@ -86,6 +86,10 @@ export const projectGraph = (locale: Locale, project: Project) =>
       author: { "@id": personId },
       ...(project.repoUrl && { codeRepository: project.repoUrl }),
       ...(project.start && { dateCreated: project.start }),
+      ...(project.updated && { dateModified: project.updated }),
+      ...(services.length > 0 && {
+        about: services.map((s) => ({ "@type": "Service", name: s.title, url: url(paths[locale].service(s.slug)) })),
+      }),
     },
     breadcrumbs(locale, [
       [ui[locale].projects.pageTitle, paths[locale].projects],
@@ -107,6 +111,8 @@ export const postGraph = (locale: Locale, post: Post) =>
       description: post.summary,
       url: url(paths[locale].post(post.slug)),
       datePublished: post.date,
+      dateModified: post.updated ?? post.date,
+      ...(post.project && { about: { "@type": "CreativeWork", url: url(paths[locale].project(post.project)) } }),
       inLanguage: locale,
       author: { "@id": personId },
       isPartOf: { "@id": siteId },

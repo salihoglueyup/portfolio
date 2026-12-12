@@ -6,6 +6,7 @@ import { processByLocale } from "@/lib/data/process";
 import { paths, type Locale } from "@/lib/i18n";
 import { serviceGraph } from "@/lib/jsonld";
 import { getProjects } from "@/lib/projects";
+import { postsForService } from "@/lib/related";
 import type { Service } from "@/lib/types";
 import { ui } from "@/lib/ui";
 
@@ -30,6 +31,7 @@ export function ServiceView({ locale, service }: { locale: Locale; service: Serv
   const related = getProjects(locale)
     .filter((project) => project.tags.includes(service.tag))
     .slice(0, 2);
+  const posts = postsForService(locale, service);
 
   return (
     <main className="section-glow mx-auto max-w-3xl px-5 py-16">
@@ -67,6 +69,21 @@ export function ServiceView({ locale, service }: { locale: Locale; service: Serv
               <ProjectCard key={project.slug} locale={locale} project={project} />
             ))}
           </div>
+        </section>
+      )}
+
+      {posts.length > 0 && (
+        <section className="mt-12">
+          <h2 className="text-xl font-medium tracking-tight">{t.posts}</h2>
+          <ul className="mt-4 space-y-2">
+            {posts.map((post) => (
+              <li key={post.slug}>
+                <Link href={paths[locale].post(post.slug)} className="text-muted hover:text-accent">
+                  {post.title} →
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 

@@ -64,4 +64,8 @@ export interface Project {
   problem?: string;
   /** Gövdedeki "## Benim rolüm" maddeleri */
   highlights: string[];
+  /** Gövdedeki "##" başlıkları (içindekiler) */
+  toc: { id: string; title: string }[];
+  /** Son anlamlı güncelleme, YYYY-AA-GG */
+  updated?: string;
 }

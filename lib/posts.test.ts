@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { getPosts, headings } from "./posts";
+import { headings } from "./headings";
+import { getPosts } from "./posts";
 import { getProjects } from "./projects";
 
 describe("yazılar", () => {

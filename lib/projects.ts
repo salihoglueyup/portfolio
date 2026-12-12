@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import { headings, updatedField } from "./headings";
 import type { Locale } from "./i18n";
 import { PROJECT_STATUSES, PROJECT_TAGS, PROJECT_TYPES, PROJECT_VISUALS, type Project } from "./types";
 
@@ -65,6 +66,8 @@ function read(root: string, locale: Locale, file: string): Project | null {
       .split("\n")
       .filter((line) => line.startsWith("- "))
       .map((line) => line.slice(2)),
+    toc: headings(content),
+    updated: updatedField(data.updated, fail),
   };
 }
 

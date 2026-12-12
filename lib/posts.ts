@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import GithubSlugger from "github-slugger";
 import matter from "gray-matter";
+import { headings, updatedField, type Heading } from "./headings";
 import type { Locale } from "./i18n";
 
 export interface Post {
@@ -14,16 +14,10 @@ export interface Post {
   project?: string;
   minutes: number;
   /** "##" başlıkları; kimlikler rehype-slug ile aynı üretilir. */
-  toc: { id: string; title: string }[];
+  toc: Heading[];
+  updated?: string;
 }
 
-export function headings(markdown: string) {
-  const slugger = new GithubSlugger();
-  return [...markdown.replace(/```[\s\S]*?```/g, "").matchAll(/^## (.+)$/gm)].map(([, title]) => ({
-    id: slugger.slug(title.trim()),
-    title: title.trim(),
-  }));
-}
 
 export const POSTS_DIR: Record<Locale, string> = { tr: "yazilar", en: "blog" };
 
@@ -53,6 +47,7 @@ export function getPosts(locale: Locale = "tr", root = process.cwd()): Post[] {
         project: data.project || undefined,
         minutes: Math.max(1, Math.round(content.split(/\s+/).length / 200)),
         toc: headings(content),
+        updated: updatedField(data.updated, fail),
       };
     })
     .sort((a, b) => b.date.localeCompare(a.date));
