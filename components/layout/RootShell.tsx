@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { Spotlight } from "@/components/ui/Spotlight";
 import type { Locale } from "@/lib/i18n";
 import { siteGraph } from "@/lib/jsonld";
+import { themeScript } from "@/lib/theme";
 import { ui } from "@/lib/ui";
 import "@/app/globals.css";
 
@@ -14,8 +15,16 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin",
 /** İki dilin kök düzeni: <html lang> doğru olsun diye her dil kendi kökünü kurar. */
 export function RootShell({ locale, children }: { locale: Locale; children: React.ReactNode }) {
   return (
-    <html lang={locale} data-scroll-behavior="smooth" className={`${geistSans.variable} ${geistMono.variable}`}>
+    // Tema betiği <html> üzerinde data-theme ayarlar; sunucu HTML'iyle farkı beklenen bir durum.
+    <html
+      lang={locale}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable}`}
+    >
       <body className="bg-bg font-sans antialiased">
+        {/* İçerik boyanmadan önce çalışır, yanlış temanın bir an görünmesini önler. */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <JsonLd data={siteGraph(locale)} />
         <a
           href="#icerik"

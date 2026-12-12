@@ -6,7 +6,8 @@ import { ui } from "@/lib/ui";
 const bar = "rounded-full bg-line";
 
 /** Ekran görüntüsü olmayan projeler için soyut çizimler. Gerçek veri veya rakam içermez. */
-const sketches: Record<Project["visual"], React.ReactNode> = {
+/** Temsili çizimler; dile bağlı tek yazı "kaynak" etiketi. */
+const sketches = (source: string): Record<Project["visual"], React.ReactNode> => ({
   dashboard: (
     <div className="grid h-full grid-cols-[22%_1fr] gap-3">
       <div className="space-y-2 rounded-lg bg-surface p-2">
@@ -39,8 +40,8 @@ const sketches: Record<Project["visual"], React.ReactNode> = {
         <div className={`h-2 w-5/6 ${bar}`} />
         <div className={`h-2 w-3/5 ${bar}`} />
         <div className="flex gap-2 pt-1">
-          <span className="rounded border border-accent/40 px-2 py-0.5 font-mono text-[10px] text-accent">source 1</span>
-          <span className="rounded border border-accent/40 px-2 py-0.5 font-mono text-[10px] text-accent">source 2</span>
+          <span className="rounded border border-accent/40 px-2 py-0.5 font-mono text-[10px] text-accent">{source} 1</span>
+          <span className="rounded border border-accent/40 px-2 py-0.5 font-mono text-[10px] text-accent">{source} 2</span>
         </div>
       </div>
     </div>
@@ -83,7 +84,7 @@ const sketches: Record<Project["visual"], React.ReactNode> = {
       ))}
     </div>
   ),
-};
+});
 
 export function ProjectVisual({ locale, project, priority }: { locale: Locale; project: Project; priority?: boolean }) {
   return (
@@ -107,7 +108,7 @@ export function ProjectVisual({ locale, project, priority }: { locale: Locale; p
         ) : (
           <>
             <div className="absolute inset-0 p-4" aria-hidden="true">
-              {sketches[project.visual]}
+              {sketches(ui[locale].projects.source)[project.visual]}
             </div>
             <span className="absolute bottom-2 right-2 rounded bg-bg/90 px-2 py-0.5 text-[10px] text-muted">
               {ui[locale].projects.sketch}

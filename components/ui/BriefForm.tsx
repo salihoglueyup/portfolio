@@ -80,7 +80,7 @@ export function BriefForm({ locale, email, services }: { locale: Locale; email: 
       </div>
 
       {error && (
-        <p id="brief-error" role="alert" className="mt-3 text-sm text-red-300">
+        <p id="brief-error" role="alert" className="mt-3 text-sm text-red-300 light:text-red-700">
           {error}
         </p>
       )}

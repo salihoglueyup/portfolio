@@ -64,3 +64,9 @@ Renkler `app/globals.css` içindeki `@theme` bloğunda. Işık, ızgara ve anima
 - Yapılandırılmış veri `lib/jsonld.ts` içinde üretilir (kişi, site, proje, liste, gezinti, soru-cevap).
 - Sayfaya özel paylaşım bilgisi `lib/seo.ts` ile verilir; proje sayfalarının kendi paylaşım görseli vardır.
 - Yalnızca sayfada da görünen, doğru bilgiler yapılandırılmış veriye yazılır.
+
+## Tema ve hızlı geçiş
+
+- Renkler `app/globals.css` içinde; açık tema `:root[data-theme="light"]` ile değişkenleri ezer. Tailwind'de `light:` öneki açık temaya özel stil verir.
+- Seçim `localStorage` (`tema`) içinde tutulur, yoksa sistem ayarı izlenir (`lib/theme.ts`). Betik `<body>` başında çalışır; yanlış temanın bir an görünmesini önler.
+- Ctrl+K / ⌘K menüsü (`components/ui/CommandMenu.tsx`) öğelerini build sırasında `Header.tsx` içindeki `commandItems` üretir: sayfalar, hizmetler, projeler, yazılar, dil ve tema.

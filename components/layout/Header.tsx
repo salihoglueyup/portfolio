@@ -3,7 +3,39 @@ import { Suspense } from "react";
 import { LanguageSwitch, LanguageSwitchFallback, NavLinks, NavLinksFallback } from "@/components/layout/NavLinks";
 import { profiles } from "@/lib/data/profile";
 import { paths, type Locale } from "@/lib/i18n";
-import { ui } from "@/lib/ui";
+import { CommandMenu } from "@/components/ui/CommandMenu";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import type { CommandItem } from "@/lib/command";
+import { servicesByLocale } from "@/lib/data/services";
+import { getPosts } from "@/lib/posts";
+import { getProjects } from "@/lib/projects";
+import { label, ui } from "@/lib/ui";
+
+/** Hızlı geçiş menüsünün öğeleri; build sırasında içerikten üretilir. */
+function commandItems(locale: Locale): CommandItem[] {
+  const t = ui[locale];
+  const c = t.command;
+  const p = paths[locale];
+  return [
+    { group: c.pages, label: c.home, href: p.home },
+    { group: c.pages, label: t.nav.projects, href: p.projects },
+    { group: c.pages, label: t.blog.title, href: p.blog },
+    { group: c.pages, label: t.nav.about, href: p.about },
+    { group: c.pages, label: c.resume, href: p.resume },
+    { group: c.pages, label: t.nav.process, href: p.section("surec") },
+    { group: c.pages, label: t.nav.contact, href: p.section("iletisim") },
+    ...servicesByLocale[locale].map((s) => ({ group: c.services, label: s.title, href: p.service(s.slug) })),
+    ...getProjects(locale).map((pr) => ({
+      group: c.projects,
+      label: pr.title,
+      hint: [...pr.tags.map((tag) => label(locale, tag)), ...pr.stack].join(" "),
+      href: p.project(pr.slug),
+    })),
+    ...getPosts(locale).map((post) => ({ group: c.posts, label: post.title, href: p.post(post.slug) })),
+    { group: c.actions, label: c.language, action: "language" },
+    { group: c.actions, label: c.theme, action: "theme" },
+  ];
+}
 
 export function Header({ locale }: { locale: Locale }) {
   return (
@@ -21,6 +53,9 @@ export function Header({ locale }: { locale: Locale }) {
           </Suspense>
         </nav>
         <div className="flex items-center gap-2">
+          <CommandMenu locale={locale} items={commandItems(locale)} />
+          {/* Dar ekranda arama ve tema düğmesine yer yok; tema sistem ayarını izler. */}
+          <ThemeToggle locale={locale} className="max-sm:hidden" />
           <Suspense fallback={<LanguageSwitchFallback locale={locale} />}>
             <LanguageSwitch locale={locale} />
           </Suspense>

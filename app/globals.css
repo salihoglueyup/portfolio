@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Açık tema: <html data-theme="light"> (seçim lib/theme.ts). */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
 /* Renkler tek yerde: temayı değiştirmek için sadece bu bloğu düzenle. */
 @theme {
   --color-bg: #030812;
@@ -10,6 +13,28 @@
   --color-accent: #a8ccf0;
   --font-sans: var(--font-geist-sans), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #f6f8fb;
+  --color-surface: #ffffff;
+  --color-line: #d6deea;
+  --color-fg: #0b1220;
+  --color-muted: #4a5a70;
+  --color-accent: #1d5c96;
+}
+
+/* Işık efektleri açık zeminde daha hafif */
+[data-theme="light"] .light-arc {
+  opacity: 0.45;
+}
+[data-theme="light"] .cta-glow {
+  opacity: 0.35;
 }
 
 html {
@@ -109,8 +134,8 @@ section[id] {
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(to right, rgb(168 204 240 / 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(168 204 240 / 0.07) 1px, transparent 1px);
+    linear-gradient(to right, rgb(from var(--color-accent) r g b / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(from var(--color-accent) r g b / 0.08) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000, transparent 75%);
 }
@@ -163,7 +188,7 @@ section[id] {
 }
 
 .glow-card:hover {
-  border-color: rgb(168 204 240 / 0.55);
+  border-color: rgb(from var(--color-accent) r g b / 0.55);
   background-color: var(--color-surface);
   box-shadow: 0 0 50px -12px rgb(90 169 230 / 0.45);
 }
@@ -251,7 +276,7 @@ section[id] {
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.25s;
-    background: radial-gradient(280px circle at var(--x, 50%) var(--y, 50%), rgb(168 204 240 / 0.16), transparent 70%);
+    background: radial-gradient(280px circle at var(--x, 50%) var(--y, 50%), rgb(from var(--color-accent) r g b / 0.14), transparent 70%);
   }
 
   .glow-card:hover::after {
