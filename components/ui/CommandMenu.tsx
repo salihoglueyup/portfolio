@@ -2,23 +2,42 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Search } from "lucide-react";
+import { ArrowLeft, Search, Sparkles } from "lucide-react";
+import { AskAnswer } from "@/components/ui/AskAnswer";
 import { filterCommands, type CommandItem } from "@/lib/command";
 import { switchPath, type Locale } from "@/lib/i18n";
 import { toggleTheme } from "@/lib/theme";
 import { ui } from "@/lib/ui";
 
 /** Ctrl+K / ⌘K ile açılan, klavyeyle kullanılabilir hızlı geçiş menüsü. */
-export function CommandMenu({ locale, items }: { locale: Locale; items: CommandItem[] }) {
+/** `ask` verilirse (asistan açıksa) yazılan metin siteye soru olarak da sorulabilir. */
+export function CommandMenu({
+  locale,
+  items,
+  ask,
+}: {
+  locale: Locale;
+  items: CommandItem[];
+  ask?: { site: string; email: string };
+}) {
   const t = ui[locale].command;
   const router = useRouter();
   const dialog = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const listId = useId();
-  const results = useMemo(() => filterCommands(items, query), [items, query]);
+  const [question, setQuestion] = useState("");
+  const results = useMemo(() => {
+    const found = filterCommands(items, query);
+    const q = query.trim();
+    if (!ask || q.length < 3) return found;
+    // Sayfa eşleşmesi varsa Enter önce onu açar; soru sorma seçeneği en sonda durur.
+    const askItem = { group: t.askHint, label: `${t.ask}: ${q}`, action: "ask" as const };
+    return found.length ? [...found, askItem] : [askItem];
+  }, [items, query, ask, t]);
 
   function open() {
+    setQuestion("");
     setQuery("");
     setActive(0);
     dialog.current?.showModal();
@@ -37,6 +56,7 @@ export function CommandMenu({ locale, items }: { locale: Locale; items: CommandI
   }, []);
 
   function run(item: CommandItem) {
+    if (item.action === "ask") return setQuestion(query.trim());
     dialog.current?.close();
     if (item.action === "theme") return toggleTheme();
     const other: Locale = locale === "tr" ? "en" : "tr";
@@ -79,6 +99,20 @@ export function CommandMenu({ locale, items }: { locale: Locale; items: CommandI
         onClick={(event) => event.target === dialog.current && dialog.current?.close()}
         className="m-auto mt-[12vh] w-[min(36rem,calc(100vw-2rem))] rounded-2xl border border-line bg-surface p-0 text-fg shadow-2xl backdrop:bg-bg/70 backdrop:backdrop-blur-sm"
       >
+        {question && ask ? (
+          <>
+            <button
+              type="button"
+              autoFocus
+              onClick={() => setQuestion("")}
+              className="flex items-center gap-2 border-b border-line px-4 py-3 text-sm text-muted hover:text-fg"
+            >
+              <ArrowLeft className="size-4" /> {t.back}
+            </button>
+            <AskAnswer locale={locale} question={question} site={ask.site} email={ask.email} />
+          </>
+        ) : (
+          <>
         <div className="flex items-center gap-3 border-b border-line px-4">
           <Search className="size-4 shrink-0 text-muted" aria-hidden="true" />
           <input
@@ -110,12 +144,17 @@ export function CommandMenu({ locale, items }: { locale: Locale; items: CommandI
               onClick={() => run(item)}
               className="flex cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-sm aria-selected:bg-accent/15"
             >
-              <span className="truncate">{item.label}</span>
+              <span className="flex min-w-0 items-center gap-2">
+                {item.action === "ask" && <Sparkles className="size-4 shrink-0 text-accent" aria-hidden="true" />}
+                <span className="truncate">{item.label}</span>
+              </span>
               <span className="shrink-0 font-mono text-[11px] text-muted">{item.group}</span>
             </li>
           ))}
         </ul>
         <p className="border-t border-line px-4 py-2 font-mono text-[11px] text-muted">{t.hint}</p>
+          </>
+        )}
       </dialog>
     </>
   );

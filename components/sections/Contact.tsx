@@ -4,6 +4,7 @@ import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
 import { profile } from "@/lib/data/profile";
 import { servicesByLocale } from "@/lib/data/services";
+import { features } from "@/lib/server/env";
 import type { Locale } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
 
@@ -37,7 +38,9 @@ export function Contact({ locale }: { locale: Locale }) {
             <GithubIcon className="size-4" /> GitHub
           </a>
         </div>
-        <BriefForm locale={locale} email={profile.email} services={servicesByLocale[locale].map((s) => s.title)} />
+        <BriefForm locale={locale} email={profile.email} services={servicesByLocale[locale].map((s) => s.title)}
+          siteKey={features.contact() ? process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY : undefined}
+        />
       </div>
     </section>
   );

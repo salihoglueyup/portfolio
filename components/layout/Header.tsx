@@ -7,6 +7,7 @@ import { CommandMenu } from "@/components/ui/CommandMenu";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import type { CommandItem } from "@/lib/command";
 import { servicesByLocale } from "@/lib/data/services";
+import { features } from "@/lib/server/env";
 import { getPosts } from "@/lib/posts";
 import { getProjects } from "@/lib/projects";
 import { label, ui } from "@/lib/ui";
@@ -53,7 +54,11 @@ export function Header({ locale }: { locale: Locale }) {
           </Suspense>
         </nav>
         <div className="flex items-center gap-2">
-          <CommandMenu locale={locale} items={commandItems(locale)} />
+          <CommandMenu
+            locale={locale}
+            items={commandItems(locale)}
+            ask={features.assistant() ? { site: profiles[locale].siteUrl, email: profiles[locale].email } : undefined}
+          />
           {/* Dar ekranda arama ve tema düğmesine yer yok; tema sistem ayarını izler. */}
           <ThemeToggle locale={locale} className="max-sm:hidden" />
           <Suspense fallback={<LanguageSwitchFallback locale={locale} />}>

@@ -76,3 +76,5 @@ Renkler `app/globals.css` içindeki `@theme` bloğunda. Işık, ızgara ve anima
 ## IndexNow
 
 `.github/workflows/indexnow.yml`, Vercel yayını başarılı olunca site haritasındaki adresleri IndexNow'a bildirir. Anahtar `public/<anahtar>.txt` dosyasıdır ve gizli değildir.
+
+- Sunucu özellikleri (form, sayaç, asistan) ve anahtarlar: `docs/backend.md`. Hepsi `lib/server/env.ts` üzerinden anahtar varsa açılır.

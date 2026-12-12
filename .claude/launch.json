@@ -8,6 +8,20 @@
       "port": 3100
     },
     {
+      "name": "deneme-anahtarli",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start", "--", "--port", "3102"],
+      "port": 3102,
+      "env": {
+        "NEXT_PUBLIC_TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
+        "TURNSTILE_SECRET_KEY": "2x0000000000000000000000000000000AA",
+        "RESEND_API_KEY": "deneme",
+        "ANTHROPIC_API_KEY": "deneme",
+        "UPSTASH_REDIS_REST_URL": "http://127.0.0.1:9",
+        "UPSTASH_REDIS_REST_TOKEN": "deneme"
+      }
+    },
+    {
       "name": "gelistirme",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev", "--", "--port", "3101"],

@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Toc } from "@/components/ui/Toc";
+import { ViewCount } from "@/components/ui/ViewCount";
+import { features } from "@/lib/server/env";
 import { postDate } from "@/components/views/postDate";
 import { paths, type Locale } from "@/lib/i18n";
 import { postGraph } from "@/lib/jsonld";
@@ -22,6 +24,7 @@ export function PostView({ locale, post, children }: { locale: Locale; post: Pos
       </Link>
       <p className="mt-10 font-mono text-xs text-accent">
         <time dateTime={post.date}>{postDate(locale, post.date)}</time> · {post.minutes} {t.minutes}
+        {features.redis() && <ViewCount slug={post.slug} label={t.views} />}
       </p>
       <h1 className="mt-3 text-3xl font-medium tracking-tight sm:text-4xl">{post.title}</h1>
       <p className="mt-5 text-lg leading-relaxed text-muted">{post.summary}</p>

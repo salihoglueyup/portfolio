@@ -13,7 +13,7 @@ export interface CommandItem {
   hint?: string;
   /** Adres ya da eylem adı */
   href?: string;
-  action?: "language" | "theme";
+  action?: "language" | "theme" | "ask";
 }
 
 export function filterCommands(items: CommandItem[], query: string) {

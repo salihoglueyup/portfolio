@@ -1,5 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import { ViewTransition } from "react";
+import { Analytics } from "@vercel/analytics/next";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -39,6 +40,8 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
         </div>
         <Footer locale={locale} />
         <Spotlight />
+        {/* Çerezsiz ziyaret ölçümü; Vercel panelinde açılıp NEXT_PUBLIC_ANALYTICS=1 verilince çalışır. */}
+        {process.env.NEXT_PUBLIC_ANALYTICS === "1" && <Analytics />}
       </body>
     </html>
   );
