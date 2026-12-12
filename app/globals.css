@@ -21,6 +21,26 @@ body {
   color: var(--color-fg);
 }
 
+/* Yazdırma (özgeçmiş PDF'i): beyaz kâğıt, yalnızca içerik. */
+@media print {
+  :root {
+    --color-bg: #fff;
+    --color-surface: #fff;
+    --color-line: #d4d9e0;
+    --color-fg: #0b1220;
+    --color-muted: #3a4658;
+    --color-accent: #1d4f80;
+  }
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  @page {
+    margin: 14mm;
+  }
+}
+
 section[id] {
   scroll-margin-top: 6rem;
 }

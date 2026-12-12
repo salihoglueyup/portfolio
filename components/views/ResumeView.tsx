@@ -1,0 +1,121 @@
+import Link from "next/link";
+import { PrintButton } from "@/components/ui/PrintButton";
+import { profiles } from "@/lib/data/profile";
+import { resume, type Entry } from "@/lib/data/resume";
+import { paths, type Locale } from "@/lib/i18n";
+import { getProjects } from "@/lib/projects";
+import { ui } from "@/lib/ui";
+
+const bare = (url: string) => url.replace(/^https?:\/\//, "");
+
+function Block({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="mt-8 break-inside-avoid-page">
+      <h2 className="border-b border-line pb-1.5 font-mono text-xs uppercase tracking-[0.15em] text-accent">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+function Entries({ entries }: { entries: Entry[] }) {
+  return (
+    <ul className="mt-3 space-y-3">
+      {entries.map((e) => (
+        <li key={`${e.place}-${e.role}`} className="break-inside-avoid">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+            <p className="font-medium">
+              {e.role} <span className="font-normal text-muted">· {e.place}</span>
+            </p>
+            <p className="font-mono text-xs text-muted">{e.period}</p>
+          </div>
+          {e.summary && <p className="mt-1 text-sm leading-relaxed text-muted">{e.summary}</p>}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Sitedeki bilgilerden üretilen, yazdırılabilir özgeçmiş. Telefon numarası bilerek yok. */
+export function ResumeView({ locale }: { locale: Locale }) {
+  const profile = profiles[locale];
+  const history = resume[locale];
+  const t = ui[locale];
+  const projects = getProjects(locale).slice(0, 4);
+  const contacts = [
+    { href: `mailto:${profile.email}`, text: profile.email },
+    { href: profile.siteUrl + (locale === "en" ? "/en" : ""), text: bare(profile.siteUrl) },
+    { href: profile.github, text: bare(profile.github) },
+    { href: profile.linkedin, text: bare(profile.linkedin) },
+  ];
+
+  return (
+    <main className="mx-auto max-w-3xl px-5 py-12 print:max-w-none print:p-0 print:text-[11pt]">
+      <div className="no-print mb-10 flex flex-wrap items-center gap-4 rounded-2xl border border-line bg-surface p-4">
+        <PrintButton label={t.resume.print} />
+        <p className="text-sm text-muted">{t.resume.hint}</p>
+      </div>
+
+      <div>
+        <h1 className="text-3xl font-medium tracking-tight">{profile.name}</h1>
+        <p className="mt-1 text-accent">{profile.title}</p>
+        <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
+          <li>{profile.location}</li>
+          {contacts.map((c) => (
+            <li key={c.href}>
+              <a href={c.href} className="hover:text-fg">
+                {c.text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="mt-6 space-y-2 leading-relaxed text-muted">
+        {profile.about.map((p) => (
+          <p key={p}>{p}</p>
+        ))}
+      </div>
+
+      <Block title={t.resume.skills}>
+        <dl className="mt-3 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
+          {profile.skillGroups.map((g) => (
+            <div key={g.title} className="flex gap-2">
+              <dt className="font-medium">{g.title}:</dt>
+              <dd className="text-muted">{g.items.join(", ")}</dd>
+            </div>
+          ))}
+        </dl>
+      </Block>
+
+      <Block title={t.about.experience}>
+        <Entries entries={history.experience} />
+      </Block>
+
+      <Block title={t.resume.projects}>
+        <ul className="mt-3 space-y-3">
+          {projects.map((p) => (
+            <li key={p.slug} className="break-inside-avoid">
+              <p className="font-medium">
+                <Link href={paths[locale].project(p.slug)} className="hover:text-accent">
+                  {p.title}
+                </Link>{" "}
+                <span className="font-normal text-muted">· {p.stack.slice(0, 4).join(", ")}</span>
+              </p>
+              <p className="mt-1 text-sm leading-relaxed text-muted">{p.summary}</p>
+            </li>
+          ))}
+        </ul>
+      </Block>
+
+      <Block title={t.about.education}>
+        <Entries entries={history.education} />
+      </Block>
+      <Block title={t.about.certificates}>
+        <Entries entries={history.certificates} />
+      </Block>
+      <Block title={t.about.volunteering}>
+        <Entries entries={history.volunteering} />
+      </Block>
+    </main>
+  );
+}

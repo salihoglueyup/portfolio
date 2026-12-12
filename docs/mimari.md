@@ -21,6 +21,7 @@ content/projeler/*.mdx ──┘
 | `/hakkimda` | `/en/about` |
 | `/hizmetler/<ad>` | `/en/services/<ad>` |
 | `/yazilar`, `/yazilar/<ad>`, `/rss.xml` | `/en/blog`, `/en/blog/<ad>`, `/en/rss.xml` |
+| `/ozgecmis` (yazdırılabilir) | `/en/resume` |
 | `/llms.txt`, `/llms-full.txt` | `/en/llms.txt`, `/en/llms-full.txt` |
 
 - Arayüz yazıları `lib/ui.ts`, içerik `lib/data/` içinde dile göre tutulur.

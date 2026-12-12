@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { tr: paths.tr.projects, en: paths.en.projects },
     { tr: paths.tr.about, en: paths.en.about },
     ...Object.values(SERVICE_SLUGS).map((s) => ({ tr: paths.tr.service(s.tr), en: paths.en.service(s.en) })),
+    { tr: paths.tr.resume, en: paths.en.resume },
     { tr: paths.tr.blog, en: paths.en.blog },
     ...getPosts().map((p) => ({ tr: paths.tr.post(p.slug), en: paths.en.post(p.slug) })),
     ...getProjects().map((p) => ({ tr: paths.tr.project(p.slug), en: paths.en.project(p.slug) })),

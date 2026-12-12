@@ -4,6 +4,14 @@ const tr = {
   skip: "İçeriğe geç",
   nav: { label: "Ana menü", services: "Hizmetler", projects: "Projeler", process: "Nasıl çalışırım", blog: "Yazılar", about: "Hakkımda", contact: "İletişim" },
   language: { label: "Switch to English", short: "EN" },
+  resume: {
+    title: "Özgeçmiş",
+    description: "deneyim, beceriler, projeler ve eğitim tek sayfada.",
+    print: "PDF olarak kaydet",
+    hint: "Yazdır penceresinde hedef olarak “PDF olarak kaydet”i seçin.",
+    skills: "Beceriler",
+    projects: "Seçili projeler",
+  },
   blog: {
     title: "Yazılar",
     lead: "Projelerde karşılaştığım sorunlar ve onlardan öğrendiklerim.",
@@ -63,6 +71,7 @@ const tr = {
     certificates: "Sertifikalar ve programlar",
     volunteering: "Gönüllülük ve liderlik",
     together: "Birlikte çalışmak ister misiniz?",
+    resume: "Özgeçmiş (yazdırılabilir)",
   },
   faq: { label: "Sorular", title: "Sık sorulanlar." },
   contact: {
@@ -94,6 +103,14 @@ const en: typeof tr = {
   skip: "Skip to content",
   nav: { label: "Main menu", services: "Services", projects: "Projects", process: "How I work", blog: "Blog", about: "About", contact: "Contact" },
   language: { label: "Türkçe sürüme geç", short: "TR" },
+  resume: {
+    title: "Résumé",
+    description: "experience, skills, projects and education on one page.",
+    print: "Save as PDF",
+    hint: "In the print dialog, choose “Save as PDF” as the destination.",
+    skills: "Skills",
+    projects: "Selected projects",
+  },
   blog: {
     title: "Blog",
     lead: "Problems I ran into in my projects and what I learned from them.",
@@ -153,6 +170,7 @@ const en: typeof tr = {
     certificates: "Certificates and programmes",
     volunteering: "Volunteering and leadership",
     together: "Would you like to work together?",
+    resume: "Résumé (printable)",
   },
   faq: { label: "Questions", title: "Frequently asked." },
   contact: {

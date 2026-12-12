@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Award, Briefcase, GraduationCap, HeartHandshake, Mail } from "lucide-react";
+import { Award, Briefcase, GraduationCap, FileText, HeartHandshake, Mail } from "lucide-react";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { profiles } from "@/lib/data/profile";
 import { resume, type Entry } from "@/lib/data/resume";
@@ -54,12 +54,20 @@ export function AboutView({ locale }: { locale: Locale }) {
 
       <div className="mt-16 border-t border-line pt-8">
         <p className="text-muted">{t.together}</p>
+        <div className="mt-4 flex flex-wrap gap-3">
         <Link
           href={paths[locale].section("iletisim")}
-          className="mt-4 inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3 text-sm font-medium text-bg hover:bg-accent"
+          className="inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3 text-sm font-medium text-bg hover:bg-accent"
         >
           <Mail className="size-4" /> {ui[locale].hero.contact}
         </Link>
+        <Link
+          href={paths[locale].resume}
+          className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 text-sm hover:border-accent"
+        >
+          <FileText className="size-4" /> {t.resume}
+        </Link>
+        </div>
       </div>
     </main>
   );
