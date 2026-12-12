@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { Toc } from "@/components/ui/Toc";
 import { postDate } from "@/components/views/postDate";
 import { paths, type Locale } from "@/lib/i18n";
 import { postGraph } from "@/lib/jsonld";
@@ -13,7 +14,8 @@ export function PostView({ locale, post, children }: { locale: Locale; post: Pos
   const project = getProjects(locale).find((p) => p.slug === post.project);
 
   return (
-    <main className="mx-auto max-w-3xl px-5 py-16">
+    <main className="mx-auto max-w-6xl px-5 py-16 lg:grid lg:grid-cols-[minmax(0,48rem)_14rem] lg:justify-between lg:gap-12">
+      <div className="min-w-0">
       <JsonLd data={postGraph(locale, post)} />
       <Link href={paths[locale].blog} className="inline-flex items-center gap-2 text-sm text-muted hover:text-fg">
         <ArrowLeft className="size-4" /> {t.all}
@@ -34,6 +36,10 @@ export function PostView({ locale, post, children }: { locale: Locale; post: Pos
           {t.related}: {project.title} <ArrowUpRight className="size-4" />
         </Link>
       )}
+      </div>
+      <aside className="pt-[10.5rem]">
+        <Toc title={t.toc} items={post.toc} />
+      </aside>
     </main>
   );
 }

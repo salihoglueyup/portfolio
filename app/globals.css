@@ -46,6 +46,29 @@ body {
   color: var(--color-fg);
 }
 
+/* Kod renklendirme (rehype-pretty-code): koyu varsayılan, açık temada açık renkler */
+code[data-theme*=" "],
+code[data-theme*=" "] span {
+  color: var(--shiki-dark);
+}
+:root[data-theme="light"] code[data-theme*=" "],
+:root[data-theme="light"] code[data-theme*=" "] span {
+  color: var(--shiki-light);
+}
+
+/* Başlık bağlantıları: başlık gibi görünür, üzerine gelince # işareti */
+.heading-link {
+  color: inherit;
+  text-decoration: none;
+}
+.heading-link:hover::after {
+  content: " #";
+  color: var(--color-accent);
+}
+article h2 {
+  scroll-margin-top: 6rem;
+}
+
 /* Yazdırma (özgeçmiş PDF'i): beyaz kâğıt, yalnızca içerik. */
 @media print {
   :root {

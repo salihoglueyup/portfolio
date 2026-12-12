@@ -29,7 +29,16 @@ const nextConfig: NextConfig = {
 
 // Eklenti adı metin olarak verilmeli: Turbopack fonksiyon kabul etmiyor.
 const withMDX = createMDX({
-  options: { remarkPlugins: ["remark-frontmatter"] },
+  options: {
+    remarkPlugins: ["remark-frontmatter"],
+    rehypePlugins: [
+      // Başlıklara kimlik ve bağlantı (içindekiler bu kimlikleri kullanır)
+      "rehype-slug",
+      ["rehype-autolink-headings", { behavior: "wrap", properties: { className: ["heading-link"] } }],
+      // Kod renklendirme build sırasında; tarayıcıya ek JS gitmez.
+      ["rehype-pretty-code", { theme: { dark: "github-dark-dimmed", light: "github-light" }, keepBackground: false }],
+    ],
+  },
 });
 
 export default withMDX(nextConfig);

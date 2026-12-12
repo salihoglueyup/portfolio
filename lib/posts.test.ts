@@ -1,11 +1,19 @@
 import { describe, expect, it } from "vitest";
-import { getPosts } from "./posts";
+import { getPosts, headings } from "./posts";
 import { getProjects } from "./projects";
 
 describe("yazılar", () => {
   it("her Türkçe yazının İngilizce karşılığı vardır", () => {
     const shape = (locale: "tr" | "en") => getPosts(locale).map(({ slug, date, project }) => ({ slug, date, project }));
     expect(shape("en")).toEqual(shape("tr"));
+  });
+
+  it("içindekiler kod bloklarını atlar, kimlikleri Türkçe karakterle üretir", () => {
+    const md = "## Veri nasıl hazırlanıyordu\n\n```py\n## yorum\n```\n## Şu an durum\n### alt";
+    expect(headings(md)).toEqual([
+      { id: "veri-nasıl-hazırlanıyordu", title: "Veri nasıl hazırlanıyordu" },
+      { id: "şu-an-durum", title: "Şu an durum" },
+    ]);
   });
 
   it("ilgili proje alanı var olan bir projeyi gösterir", () => {
