@@ -1,8 +1,17 @@
 import Link from "next/link";
-import { AppWindow, ArrowRight, BrainCircuit, FileText, Lock, ShieldCheck, Workflow } from "lucide-react";
+import {
+  AppWindow,
+  ArrowRight,
+  BrainCircuit,
+  FileText,
+  Lock,
+  ShieldCheck,
+  Workflow,
+} from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { servicesByLocale } from "@/lib/data/services";
 import { paths, type Locale } from "@/lib/i18n";
+import { getProjects } from "@/lib/projects";
 import { ui } from "@/lib/ui";
 
 const chip = "rounded-lg border border-line bg-bg px-3 py-2 text-xs text-muted";
@@ -10,7 +19,9 @@ const chip = "rounded-lg border border-line bg-bg px-3 py-2 text-xs text-muted";
 type Extra = { icon: typeof Lock; span: string; visual: React.ReactNode };
 
 /** Her hizmetin ne yaptığını gösteren küçük çizim. */
-const extrasFor = (t: (typeof ui)[Locale]["services"]): Record<string, Extra> => ({
+const extrasFor = (
+  t: (typeof ui)[Locale]["services"],
+): Record<string, Extra> => ({
   ai: {
     icon: BrainCircuit,
     span: "md:col-span-4",
@@ -22,7 +33,9 @@ const extrasFor = (t: (typeof ui)[Locale]["services"]): Record<string, Extra> =>
         <span className="text-accent">→</span>
         <span className={chip}>{t.search}</span>
         <span className="text-accent">→</span>
-        <span className="rounded-lg border border-accent/40 bg-accent/15 px-3 py-2 text-xs">{t.answer}</span>
+        <span className="rounded-lg border border-accent/40 bg-accent/15 px-3 py-2 text-xs">
+          {t.answer}
+        </span>
       </div>
     ),
   },
@@ -77,8 +90,12 @@ const extrasFor = (t: (typeof ui)[Locale]["services"]): Record<string, Extra> =>
 export function Services({ locale }: { locale: Locale }) {
   const t = ui[locale];
   const extras = extrasFor(t.services);
+  const projects = getProjects(locale);
   return (
-    <section id="hizmetler" className="section-glow mx-auto max-w-6xl px-5 py-24">
+    <section
+      id="hizmetler"
+      className="section-glow mx-auto max-w-6xl px-5 py-24"
+    >
       <SectionHeading
         label={t.nav.services}
         title={t.services.title}
@@ -87,6 +104,8 @@ export function Services({ locale }: { locale: Locale }) {
       <div className="grid gap-4 md:grid-cols-6">
         {servicesByLocale[locale].map((service) => {
           const { icon: Icon, span, visual } = extras[service.id];
+          // Kartı gerçek bir işe bağlar: bu hizmetin etiketini taşıyan ilk proje
+          const example = projects.find((p) => p.tags.includes(service.tag));
           return (
             <article
               key={service.id}
@@ -98,17 +117,39 @@ export function Services({ locale }: { locale: Locale }) {
                 </span>
                 {service.title}
               </p>
-              <h3 className="mt-5 text-xl font-medium tracking-tight">{service.question}</h3>
-              <p className="mt-3 leading-relaxed text-muted">{service.description}</p>
-              <div className="mt-auto pt-6" aria-hidden="true">
-                {visual}
+              <h3 className="mt-5 text-xl font-medium tracking-tight">
+                {service.question}
+              </h3>
+              <p className="mt-3 leading-relaxed text-muted">
+                {service.description}
+              </p>
+              <div className="pt-6" aria-hidden="true">
+                <div className="flex min-h-32 items-center rounded-xl border border-line bg-bg/60 p-4">
+                  <div className="w-full">{visual}</div>
+                </div>
               </div>
-              <Link
-                href={paths[locale].service(service.slug)}
-                className="mt-6 inline-flex items-center gap-2 self-start text-sm text-accent hover:text-fg"
-              >
-                {service.title} {t.services.more} <ArrowRight className="size-4" />
-              </Link>
+              <div className="mt-auto pt-5">
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line pt-4 text-sm">
+                  <Link
+                    href={paths[locale].service(service.slug)}
+                    className="inline-flex items-center gap-2 text-accent hover:text-fg"
+                  >
+                    {service.title} {t.services.more}{" "}
+                    <ArrowRight className="size-4" />
+                  </Link>
+                  {example && (
+                    <Link
+                      href={paths[locale].project(example.slug)}
+                      className="text-muted hover:text-fg"
+                    >
+                      <span className="font-mono text-[11px]">
+                        {t.services.example}:
+                      </span>{" "}
+                      {example.title}
+                    </Link>
+                  )}
+                </div>
+              </div>
             </article>
           );
         })}
