@@ -36,7 +36,7 @@ const withMDX = createMDX({
       "rehype-slug",
       ["rehype-autolink-headings", { behavior: "wrap", properties: { className: ["heading-link"] } }],
       // Kod renklendirme build sırasında; tarayıcıya ek JS gitmez.
-      ["rehype-pretty-code", { theme: { dark: "github-dark-dimmed", light: "github-light" }, keepBackground: false }],
+      ["rehype-pretty-code", { theme: { dark: "github-dark-dimmed", light: "github-light-high-contrast" }, keepBackground: false }],
     ],
   },
 });

@@ -47,7 +47,7 @@ function Switch({ locale, pathname }: { locale: Locale; pathname: string }) {
     <a
       href={pathname ? switchPath(pathname, other) : paths[other].home}
       hrefLang={other}
-      aria-label={ui[locale].language.label}
+      aria-label={`${ui[locale].language.label} (${ui[locale].language.short})`}
       className="rounded-full border border-line px-3 py-2 font-mono text-xs hover:border-accent"
     >
       {ui[locale].language.short}

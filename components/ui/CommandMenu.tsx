@@ -65,7 +65,7 @@ export function CommandMenu({ locale, items }: { locale: Locale; items: CommandI
       <button
         type="button"
         onClick={open}
-        aria-label={t.open}
+        aria-label={`${t.open} (Ctrl K)`}
         aria-keyshortcuts="Control+K Meta+K"
         className="inline-flex items-center gap-2 rounded-full border border-line p-2 text-fg hover:border-accent max-sm:hidden lg:px-3"
       >
