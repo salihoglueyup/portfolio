@@ -1,6 +1,9 @@
 import type { MDXComponents } from "mdx/types";
+import { LeakDemo } from "@/components/lab/LeakDemo";
 
 const components: MDXComponents = {
+  // Yazılara gömülebilen etkileşimli demolar
+  LeakDemo,
   h2: (props) => <h2 className="mt-12 text-xl font-medium tracking-tight" {...props} />,
   p: (props) => <p className="mt-4 leading-relaxed text-muted" {...props} />,
   ul: (props) => <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted" {...props} />,

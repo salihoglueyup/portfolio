@@ -23,6 +23,12 @@ Two neighbouring windows share 9 of their 10 records. When windows are dealt out
 
 The second problem is smaller but of the same kind: the scaler was fitted on all the data before splitting, so the mean and spread of the test data leaked into training.
 
+## Try it yourself
+
+Compare the two methods below. Change the settings and the numbers are recalculated in your browser.
+
+<LeakDemo locale="en" />
+
 ## The right order
 
 Split the data first, then build windows inside each part. The scaler learns from the training part only:

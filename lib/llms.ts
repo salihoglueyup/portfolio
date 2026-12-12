@@ -17,6 +17,8 @@ function body(dir: string, slug: string) {
     .content.replace(/\r/g, "")
     .replace(/\{\/\*[\s\S]*?\*\/\}/g, "")
     .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
+    // Gömülü demolar (ör. <LeakDemo />) düz metinde yer almaz.
+    .replace(/^<[A-Z][^>]*\/>\s*$/gm, "")
     .replace(/^## /gm, "#### ")
     .replace(/\n{3,}/g, "\n\n")
     .trim();

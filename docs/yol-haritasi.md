@@ -18,4 +18,4 @@ Hedef: hem iş başvurularında hem freelance müşteri bulmada işe yarayan bir
 4. ~~Blog (`/yazilar`, `/en/blog`, RSS)~~ yapıldı
 5. **"Bana sor" asistanı**
 
-Sonra: kendi alan adı, açık/koyu tema, deneme alanı (lab).
+Sonra: kendi alan adı. (Açık/koyu tema, Ctrl+K menüsü, yazdırılabilir özgeçmiş, hesapsız teklif formu ve yazıya gömülü sızıntı demosu yapıldı.)

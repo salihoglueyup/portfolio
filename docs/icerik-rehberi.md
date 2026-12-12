@@ -23,6 +23,8 @@ project: "cyberguard-ai"  # isteğe bağlı, ilgili proje
 draft: true               # yayınlanmasın (depoda yine görünür)
 ```
 
+Etkileşimli demo gömmek için bileşeni `mdx-components.tsx` içine ekleyip yazıda `<LeakDemo locale="tr" />` gibi kullanın.
+
 Liste, RSS, site haritası ve llms dosyaları kendiliğinden güncellenir. En az bir yayınlanmış yazı kalmalı, yoksa build durur.
 
 ## Görseller
