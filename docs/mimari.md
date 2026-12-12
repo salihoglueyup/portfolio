@@ -72,3 +72,7 @@ Renkler `app/globals.css` içindeki `@theme` bloğunda. Işık, ızgara ve anima
 - Ctrl+K / ⌘K menüsü (`components/ui/CommandMenu.tsx`) öğelerini build sırasında `Header.tsx` içindeki `commandItems` üretir: sayfalar, hizmetler, projeler, yazılar, dil ve tema.
 
 - Sayfa geçişleri React `<ViewTransition>` ile: proje kartının görseli proje sayfasındaki görsele dönüşür (`proje-<ad>`). Ana sayfada aynı proje iki kez göründüğü için orada ad verilmez. Hareket azaltma ayarında animasyon kapanır.
+
+## IndexNow
+
+`.github/workflows/indexnow.yml`, Vercel yayını başarılı olunca site haritasındaki adresleri IndexNow'a bildirir. Anahtar `public/<anahtar>.txt` dosyasıdır ve gizli değildir.

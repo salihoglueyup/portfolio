@@ -1,0 +1,30 @@
+# Vercel yayını başarıyla bitince site haritasındaki adresleri IndexNow'a bildirir
+# (Bing, Yandex ve IndexNow kullanan diğer arama motorları). Anahtar gizli değildir:
+# sitenin kendisine ait olduğunu kanıtlamak için public/2879a06690b95ab8103b8fdc17b95fdd.txt olarak yayımlanır.
+name: IndexNow
+
+on: status
+
+permissions: {}
+
+jobs:
+  bildir:
+    if: github.event.context == 'Vercel' && github.event.state == 'success' && contains(github.event.branches.*.name, 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SITE: https://salihoglueyup.vercel.app
+      KEY: 2879a06690b95ab8103b8fdc17b95fdd
+    steps:
+      - name: Site haritasındaki adresleri bildir
+        run: |
+          set -euo pipefail
+          urls=$(curl -fsS "$SITE/sitemap.xml" | grep -oE '<loc>[^<]+' | sed 's/<loc>//' | jq -R . | jq -s .)
+          echo "Adres sayısı: $(echo "$urls" | jq length)"
+          jq -n --arg host "${SITE#https://}" --arg key "$KEY" --arg loc "$SITE/$KEY.txt" --argjson urls "$urls" \
+            '{host: $host, key: $key, keyLocation: $loc, urlList: $urls}' > istek.json
+          code=$(curl -sS -o yanit.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' --data @istek.json)
+          echo "IndexNow yanıtı: $code"; cat yanit.txt || true
+          # 200 ve 202 kabul edildi demektir
+          [ "$code" = 200 ] || [ "$code" = 202 ]
