@@ -25,6 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: post.summary,
     urls: { tr: paths.tr.post(post.slug), en: paths.en.post(post.slug) },
     publishedTime: post.date,
+    ownImage: true,
   });
 }
 
