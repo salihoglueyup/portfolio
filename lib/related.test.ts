@@ -9,7 +9,7 @@ describe("iç bağlantılar", () => {
   });
 
   it("CyberGuard yazısı projesine ve güvenlik hizmetine bağlanır", () => {
-    expect(postsForProject("tr", "cyberguard-ai")).toHaveLength(1);
+    expect(postsForProject("tr", "cyberguard-ai").map((p) => p.slug)).toContain("cyberguard-olcum-hatasi");
     const security = servicesByLocale.en.find((s) => s.tag === "Güvenlik")!;
     expect(postsForService("en", security).map((p) => p.slug)).toContain("cyberguard-olcum-hatasi");
   });
