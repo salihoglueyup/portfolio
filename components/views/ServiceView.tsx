@@ -1,10 +1,12 @@
 import Link from "next/link";
-import { ArrowLeft, Check, Mail } from "lucide-react";
+import { Check, Mail } from "lucide-react";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { processByLocale } from "@/lib/data/process";
 import { paths, type Locale } from "@/lib/i18n";
-import { serviceGraph } from "@/lib/jsonld";
+import { faqGraph, serviceGraph } from "@/lib/jsonld";
+import { faqItems, serviceFaq } from "@/lib/serviceFaq";
 import { getProjects } from "@/lib/projects";
 import { postsForService } from "@/lib/related";
 import type { Service } from "@/lib/types";
@@ -32,23 +34,23 @@ export function ServiceView({ locale, service }: { locale: Locale; service: Serv
     .filter((project) => project.tags.includes(service.tag))
     .slice(0, 2);
   const posts = postsForService(locale, service);
+  const faq = serviceFaq(locale, service);
 
   return (
     <main className="section-glow mx-auto max-w-3xl px-5 py-16">
       <JsonLd data={serviceGraph(locale, service)} />
-      <Link href={paths[locale].section("hizmetler")} className="inline-flex items-center gap-2 text-sm text-muted hover:text-fg">
-        <ArrowLeft className="size-4" /> {t.back}
-      </Link>
+      <JsonLd data={faqGraph(faqItems(faq))} />
+      <Breadcrumbs locale={locale} items={[[service.title, paths[locale].service(service.slug)]]} />
       <p className="mt-10 font-mono text-xs uppercase tracking-[0.2em] text-accent">{service.title}</p>
       <h1 className="mt-3 text-balance text-4xl font-medium tracking-tight sm:text-5xl">{service.question}</h1>
       <p className="mt-5 text-lg leading-relaxed text-muted">{service.description}</p>
 
-      <List title={t.signs} items={service.signs} />
-      <List title={t.scope} items={service.scope} />
-      <List title={t.needs} items={service.needs} />
+      <List title={faq.signs.question} items={faq.signs.items} />
+      <List title={faq.scope.question} items={faq.scope.items} />
+      <List title={faq.needs.question} items={faq.needs.items} />
 
       <section className="mt-12">
-        <h2 className="text-xl font-medium tracking-tight">{t.process}</h2>
+        <h2 className="text-xl font-medium tracking-tight">{faq.process.question}</h2>
         <ol className="mt-4 space-y-3">
           {processByLocale[locale].map((step, i) => (
             <li key={step.title} className="flex gap-4 leading-relaxed text-muted">

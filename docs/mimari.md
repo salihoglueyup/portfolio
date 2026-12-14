@@ -78,3 +78,7 @@ Renkler `app/globals.css` içindeki `@theme` bloğunda. Işık, ızgara ve anima
 `.github/workflows/indexnow.yml`, Vercel yayını başarılı olunca site haritasındaki adresleri IndexNow'a bildirir. Anahtar `public/<anahtar>.txt` dosyasıdır ve gizli değildir.
 
 - Sunucu özellikleri (form, sayaç, asistan) ve anahtarlar: `docs/backend.md`. Hepsi `lib/server/env.ts` üzerinden anahtar varsa açılır.
+
+- Her sayfanın `.md` sürümü var (`/projeler/x.md`, ana sayfa `/index.md`): `next.config.ts` yönlendirmesi → `app/md/[...path]`, içerik `lib/markdown.ts`. Sayfalarda `<link rel="alternate" type="text/markdown">` ile duyurulur, `llms.txt` bunlara bağlanır.
+- Görünür sayfa yolu `components/ui/Breadcrumbs.tsx`; yapılandırılmış verideki BreadcrumbList ile aynı öğeler.
+- Hizmet sayfalarındaki bölüm başlıkları soru biçiminde; aynı içerik FAQPage verisi olarak da verilir (`lib/serviceFaq.ts`).

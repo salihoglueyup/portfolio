@@ -1,15 +1,23 @@
 import type { Metadata } from "next";
 import { profiles } from "./data/profile";
 import { paths, type Locale } from "./i18n";
+import { markdownPath } from "./pages";
 
 const OG_LOCALE = { tr: "tr_TR", en: "en_US" };
 
 /** <head> içinde RSS akışının adresi */
 export const feedLink = (locale: Locale) => ({ "application/rss+xml": paths[locale].rss });
 
-/** İki dilli sayfanın canonical adresi ve dil eşleri. */
+/**
+ * İki dilli sayfanın canonical adresi, dil eşleri, RSS akışı ve Markdown sürümü.
+ * Next.js alternates alanını birleştirmediği için hepsi tek yerde verilir.
+ */
 export function languageAlternates(locale: Locale, urls: Record<Locale, string>) {
-  return { canonical: urls[locale], languages: { tr: urls.tr, en: urls.en, "x-default": urls.tr } };
+  return {
+    canonical: urls[locale],
+    languages: { tr: urls.tr, en: urls.en, "x-default": urls.tr },
+    types: { ...feedLink(locale), "text/markdown": markdownPath(urls[locale]) },
+  };
 }
 
 /**
@@ -31,8 +39,7 @@ export function pageMetadata(options: {
   return {
     title,
     description,
-    // Alt sayfada alternates yeniden tanımlanınca kökteki RSS bağlantısı düşer.
-    alternates: { ...languageAlternates(locale, urls), types: feedLink(locale) },
+    alternates: languageAlternates(locale, urls),
     openGraph: {
       title: `${title} | ${name}`,
       description,

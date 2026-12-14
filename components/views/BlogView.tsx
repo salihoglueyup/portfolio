@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { postDate } from "@/components/views/postDate";
 import { paths, type Locale } from "@/lib/i18n";
@@ -12,7 +13,8 @@ export function BlogView({ locale }: { locale: Locale }) {
   return (
     <main className="section-glow mx-auto max-w-3xl px-5 py-16">
       <JsonLd data={postListGraph(locale)} />
-      <h1 className="text-4xl font-medium tracking-tight sm:text-5xl">{t.title}</h1>
+      <Breadcrumbs locale={locale} items={[[t.title, paths[locale].blog]]} />
+      <h1 className="mt-8 text-4xl font-medium tracking-tight sm:text-5xl">{t.title}</h1>
       <p className="mt-4 text-lg text-muted">{t.lead}</p>
       <ul className="mt-10 divide-y divide-line border-y border-line">
         {getPosts(locale).map((post) => (

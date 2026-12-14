@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Toc } from "@/components/ui/Toc";
 import { ViewCount } from "@/components/ui/ViewCount";
@@ -19,9 +20,13 @@ export function PostView({ locale, post, children }: { locale: Locale; post: Pos
     <main className="mx-auto max-w-6xl px-5 py-16 lg:grid lg:grid-cols-[minmax(0,48rem)_14rem] lg:justify-between lg:gap-12">
       <div className="min-w-0">
       <JsonLd data={postGraph(locale, post)} />
-      <Link href={paths[locale].blog} className="inline-flex items-center gap-2 text-sm text-muted hover:text-fg">
-        <ArrowLeft className="size-4" /> {t.all}
-      </Link>
+      <Breadcrumbs
+        locale={locale}
+        items={[
+          [t.title, paths[locale].blog],
+          [post.title, paths[locale].post(post.slug)],
+        ]}
+      />
       <p className="mt-10 font-mono text-xs text-accent">
         <time dateTime={post.date}>{postDate(locale, post.date)}</time> · {post.minutes} {t.minutes}
         {features.redis() && <ViewCount slug={post.slug} label={t.views} />}

@@ -25,6 +25,12 @@ const nextConfig: NextConfig = {
   // İki dilin ayrı kök düzeni olduğu için eşleşmeyen adreslere ortak 404 gerekir.
   experimental: { globalNotFound: true },
   headers: async () => [{ source: "/:path*", headers: securityHeaders }],
+  // Sayfaların Markdown sürümü: /projeler/x.md → app/md/[...path]
+  rewrites: async () => [
+    { source: "/:a.md", destination: "/md/:a" },
+    { source: "/:a/:b.md", destination: "/md/:a/:b" },
+    { source: "/:a/:b/:c.md", destination: "/md/:a/:b/:c" },
+  ],
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

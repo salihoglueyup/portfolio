@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { PrintButton } from "@/components/ui/PrintButton";
 import { profiles } from "@/lib/data/profile";
 import { resume, type Entry } from "@/lib/data/resume";
@@ -50,7 +51,8 @@ export function ResumeView({ locale }: { locale: Locale }) {
 
   return (
     <main className="mx-auto max-w-3xl px-5 py-12 print:max-w-none print:p-0 print:text-[11pt]">
-      <div className="no-print mb-10 flex flex-wrap items-center gap-4 rounded-2xl border border-line bg-surface p-4">
+      <Breadcrumbs locale={locale} items={[[t.resume.title, paths[locale].resume]]} />
+      <div className="no-print mb-10 mt-6 flex flex-wrap items-center gap-4 rounded-2xl border border-line bg-surface p-4">
         <PrintButton label={t.resume.print} />
         <p className="text-sm text-muted">{t.resume.hint}</p>
       </div>

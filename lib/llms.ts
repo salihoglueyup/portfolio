@@ -7,11 +7,12 @@ import { resume, type Entry } from "./data/resume";
 import { servicesByLocale } from "./data/services";
 import { paths, type Locale } from "./i18n";
 import { POSTS_DIR, getPosts } from "./posts";
+import { markdownPath } from "./pages";
 import { CONTENT, getProjects } from "./projects";
 import { ui } from "./ui";
 
-/** Proje metnini düz yazıya indirir: yorumlar ve görseller atılır, başlıklar bir düzey iner. */
-function body(dir: string, slug: string) {
+/** MDX metnini düz Markdown'a indirir: yorumlar, görseller ve gömülü demolar atılır. `demote` başlıkları iki düzey indirir. */
+export function body(dir: string, slug: string, demote = true) {
   const file = path.join(process.cwd(), "content", dir, `${slug}.mdx`);
   return matter(fs.readFileSync(file, "utf8"))
     .content.replace(/\r/g, "")
@@ -19,12 +20,12 @@ function body(dir: string, slug: string) {
     .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
     // Gömülü demolar (ör. <LeakDemo />) düz metinde yer almaz.
     .replace(/^<[A-Z][^>]*\/>\s*$/gm, "")
-    .replace(/^## /gm, "#### ")
+    .replace(/^## /gm, demote ? "#### " : "## ")
     .replace(/\n{3,}/g, "\n\n")
     .trim();
 }
 
-const entries = (list: Entry[]) =>
+export const entries = (list: Entry[]) =>
   list.map((e) => `- ${e.role}, ${e.place} (${e.period})${e.summary ? `: ${e.summary}` : ""}`);
 
 /**
@@ -46,11 +47,11 @@ export function llmsText(locale: Locale, full: boolean) {
     ...profile.about,
     "",
     `## ${t.nav.services}`,
-    ...servicesByLocale[locale].map((s) => `- [${s.title}](${base}${paths[locale].service(s.slug)}): ${s.description}`),
+    ...servicesByLocale[locale].map((s) => `- [${s.title}](${base}${markdownPath(paths[locale].service(s.slug))}): ${s.description}`),
     "",
     `## ${t.nav.projects}`,
     ...getProjects(locale).flatMap((p) => {
-      const link = `${base}${paths[locale].project(p.slug)}`;
+      const link = `${base}${markdownPath(paths[locale].project(p.slug))}`;
       return full
         ? [`### ${p.title}`, `${p.summary} (${link})`, `${t.projects.technologies}: ${p.stack.join(", ")}`, "", body(CONTENT[locale].dir, p.slug), ""]
         : [`- [${p.title}](${link}): ${p.summary}`];
@@ -58,7 +59,7 @@ export function llmsText(locale: Locale, full: boolean) {
     "",
     `## ${t.blog.title}`,
     ...getPosts(locale).flatMap((post) => {
-      const link = `${base}${paths[locale].post(post.slug)}`;
+      const link = `${base}${markdownPath(paths[locale].post(post.slug))}`;
       return full
         ? [`### ${post.title}`, `${post.summary} (${link})`, "", body(POSTS_DIR[locale], post.slug), ""]
         : [`- [${post.title}](${link}): ${post.summary}`];

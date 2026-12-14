@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Award, Briefcase, GraduationCap, FileText, HeartHandshake, Mail } from "lucide-react";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { profiles } from "@/lib/data/profile";
 import { resume, type Entry } from "@/lib/data/resume";
@@ -39,7 +40,8 @@ export function AboutView({ locale }: { locale: Locale }) {
   return (
     <main className="section-glow mx-auto max-w-3xl px-5 py-16">
       <JsonLd data={aboutGraph(locale)} />
-      <h1 className="text-4xl font-medium tracking-tight sm:text-5xl">{t.title}</h1>
+      <Breadcrumbs locale={locale} items={[[t.title, paths[locale].about]]} />
+      <h1 className="mt-8 text-4xl font-medium tracking-tight sm:text-5xl">{t.title}</h1>
       <p className="mt-4 text-accent">{profile.title}</p>
       <div className="mt-6 space-y-4 text-lg leading-relaxed text-muted">
         {profile.about.map((paragraph) => (

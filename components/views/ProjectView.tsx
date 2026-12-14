@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ViewTransition } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { ProjectVisual } from "@/components/ui/ProjectVisual";
 import { Toc } from "@/components/ui/Toc";
@@ -38,9 +39,13 @@ export function ProjectView({ locale, project, children }: { locale: Locale; pro
     <main className="mx-auto max-w-6xl px-5 py-16 lg:grid lg:grid-cols-[minmax(0,48rem)_14rem] lg:justify-between lg:gap-12">
       <JsonLd data={projectGraph(locale, project, services)} />
       <div className="min-w-0">
-        <Link href={paths[locale].projects} className="inline-flex items-center gap-2 text-sm text-muted hover:text-fg">
-          <ArrowLeft className="size-4" /> {t.all}
-        </Link>
+        <Breadcrumbs
+          locale={locale}
+          items={[
+            [t.pageTitle, paths[locale].projects],
+            [project.title, paths[locale].project(project.slug)],
+          ]}
+        />
         <p className="mt-10 font-mono text-xs uppercase tracking-[0.2em] text-accent">
           {project.tags.map((tag) => label(locale, tag)).join(" · ")}
         </p>
