@@ -29,17 +29,26 @@ const components: MDXComponents = {
   strong: (props) => <strong className="font-medium text-fg" {...props} />,
   a: (props) => <a className="text-accent underline underline-offset-4" {...props} />,
   // <p> içinde kalabildiği için çerçeve span ile kuruluyor.
-  img: ({ alt, ...props }) => (
-    <span className="block overflow-hidden rounded-xl border border-line">
-      <span aria-hidden="true" className="flex gap-1.5 border-b border-line bg-surface px-3 py-2">
-        <span className="size-2 rounded-full bg-line" />
-        <span className="size-2 rounded-full bg-line" />
-        <span className="size-2 rounded-full bg-line" />
+  // <p> içinde kalabildiği için çerçeve span ile kuruluyor.
+  // Proje şemalarının açık tema sürümü varsa (akis.acik.svg) temaya göre o gösterilir.
+  img: ({ alt, src, ...props }) => {
+    const sema = typeof src === "string" && /^\/projeler\/[^/]+\/akis(\.en)?\.svg$/.test(src);
+    return (
+      <span className="block overflow-hidden rounded-xl border border-line">
+        <span aria-hidden="true" className="flex gap-1.5 border-b border-line bg-surface px-3 py-2">
+          <span className="size-2 rounded-full bg-line" />
+          <span className="size-2 rounded-full bg-line" />
+          <span className="size-2 rounded-full bg-line" />
+        </span>
+        {/* eslint-disable-next-line @next/next/no-img-element -- MDX görsellerinin boyutu önceden bilinmiyor */}
+        <img alt={alt ?? ""} src={src} loading="lazy" className={sema ? "w-full light:hidden" : "w-full"} {...props} />
+        {sema && (
+          // eslint-disable-next-line @next/next/no-img-element -- aynı şemanın açık sürümü
+          <img alt={alt ?? ""} src={(src as string).replace(/\.svg$/, ".acik.svg")} loading="lazy" className="hidden w-full light:block" {...props} />
+        )}
       </span>
-      {/* eslint-disable-next-line @next/next/no-img-element -- MDX görsellerinin boyutu önceden bilinmiyor */}
-      <img alt={alt ?? ""} loading="lazy" className="w-full" {...props} />
-    </span>
-  ),
+    );
+  },
 };
 
 export function useMDXComponents(): MDXComponents {
