@@ -90,3 +90,6 @@ Renkler `app/globals.css` içindeki `@theme` bloğunda. Işık, ızgara ve anima
 - `npm run lighthouse`: Lighthouse bütçesi (`lighthouserc.json`).
 - İçerik eklenince `npm run yollar` (proxy.ts için bilinen adres listesi); unutulursa birim testi hata verir.
 - Hepsi her pushta
+## Canlı izleme
+
+`.github/workflows/canli-izleme.yml` her gün canlı siteyi yoklar (tüm sayfalar, .md sürümleri, makine dosyaları, gerçek 404, API yanıtları). Sorun varsa "canlı-izleme" etiketli issue açar, düzelince kapatır. Actions sekmesinden elle de çalıştırılabilir.

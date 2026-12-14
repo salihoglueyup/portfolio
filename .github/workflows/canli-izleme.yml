@@ -1,0 +1,64 @@
+# Canlı siteyi her gün yoklar: site haritasındaki tüm sayfalar, Markdown sürümleri,
+# makine dosyaları ve API'ler. Sorun varsa "canlı-izleme" etiketli bir issue açar
+# (GitHub bildirimi gelir); düzelince issue'yu kendisi kapatır.
+name: Canlı izleme
+
+on:
+  schedule:
+    - cron: "17 6 * * *" # her gün 09:17 (Türkiye)
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  yokla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SITE: https://salihoglueyup.vercel.app
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Sayfaları ve API'leri yokla
+        id: yokla
+        run: |
+          set -uo pipefail
+          sorunlar=""
+          kontrol() { # adres, beklenen durum kodları (| ile)
+            kod=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$@" 2>/dev/null || echo 000)
+            echo "$kod"
+          }
+          sayfalar=$(curl -fsS --max-time 20 "$SITE/sitemap.xml" | grep -oE '<loc>[^<]+' | sed 's/<loc>//' || true)
+          [ -z "$sayfalar" ] && sorunlar+="- site haritası okunamadı\n"
+          for url in $sayfalar; do
+            kod=$(kontrol "$url"); [ "$kod" = 200 ] || sorunlar+="- $kod $url\n"
+          done
+          for yol in /index.md /en.md /llms.txt /llms-full.txt /rss.xml /robots.txt /opengraph-image; do
+            kod=$(kontrol "$SITE$yol"); [ "$kod" = 200 ] || sorunlar+="- $kod $yol\n"
+          done
+          kod=$(kontrol "$SITE/projeler/olmayan-sayfa"); [ "$kod" = 404 ] || sorunlar+="- olmayan sayfa $kod döndü (404 beklenirdi)\n"
+          # API'ler: anahtar yoksa 503, varsa doğrulama hatası (400) beklenir; 5xx'in geri kalanı sorun.
+          for api in iletisim sor goruntulenme; do
+            kod=$(kontrol -X POST -H 'Content-Type: application/json' --data '{}' "$SITE/api/$api")
+            case "$kod" in 400|503) ;; *) sorunlar+="- /api/$api $kod döndü\n" ;; esac
+          done
+          sayi=$(echo "$sayfalar" | grep -c . || true)
+          echo "Yoklanan sayfa: $sayi"
+          printf "%b" "$sorunlar" > sorunlar.txt
+          if [ -s sorunlar.txt ]; then echo "Sorunlar:"; cat sorunlar.txt; echo "durum=sorun" >> "$GITHUB_OUTPUT"; else echo "durum=temiz" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Issue aç veya güncelle
+        if: steps.yokla.outputs.durum == 'sorun'
+        run: |
+          gh label create "canlı-izleme" --color D93F0B --description "Canlı izleme iş akışı" 2>/dev/null || true
+          govde=$(printf "Canlı site yoklamasında sorun bulundu (%s):\n\n%s\n\nİş akışı: %s/%s/actions/runs/%s" "$(date -u +%F)" "$(cat sorunlar.txt)" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
+          acik=$(gh issue list --label "canlı-izleme" --state open --json number --jq '.[0].number')
+          if [ -n "$acik" ]; then gh issue comment "$acik" --body "$govde"; else gh issue create --title "Canlı sitede sorun" --label "canlı-izleme" --body "$govde"; fi
+          exit 1
+
+      - name: Düzeldiyse issue'yu kapat
+        if: steps.yokla.outputs.durum == 'temiz'
+        run: |
+          acik=$(gh issue list --label "canlı-izleme" --state open --json number --jq '.[0].number' 2>/dev/null || true)
+          [ -n "$acik" ] && gh issue close "$acik" --comment "Son yoklamada sorun yok, kapatıldı." || true
