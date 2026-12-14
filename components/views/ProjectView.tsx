@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ViewTransition } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { BackToTop } from "@/components/ui/BackToTop";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { ProjectVisual } from "@/components/ui/ProjectVisual";
@@ -179,6 +180,7 @@ export function ProjectView({ locale, project, children }: { locale: Locale; pro
           </Link>
         </div>
       </div>
+      <BackToTop label={ui[locale].blog.top} />
       <aside className="pt-[10.5rem]">
         <Toc title={t.toc} items={project.toc} />
       </aside>

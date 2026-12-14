@@ -16,6 +16,13 @@ export function postsForService(locale: Locale, service: Service) {
   return getPosts(locale).filter((post) => post.tags.includes(service.tag) || (post.project && slugs.has(post.project)));
 }
 
+/** Bir yazının kronolojik komşuları: önceki = daha eski, sonraki = daha yeni (uçlarda yok). */
+export function postNeighbours(locale: Locale, slug: string) {
+  const list = getPosts(locale);
+  const i = list.findIndex((p) => p.slug === slug);
+  return { older: list[i + 1], newer: i > 0 ? list[i - 1] : undefined };
+}
+
 /** Sıradaki ve önceki proje (liste sırası, uçlarda başa sarar) */
 export function neighbours(locale: Locale, slug: string) {
   const list = getProjects(locale);

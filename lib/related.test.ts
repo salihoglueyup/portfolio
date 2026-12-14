@@ -20,3 +20,14 @@ describe("iç bağlantılar", () => {
     expect(neighbours("tr", list.at(-1)!.slug).next.slug).toBe(list[0].slug);
   });
 });
+
+describe("yazı komşuları", () => {
+  it("en yeni yazının sonraki, en eskinin önceki komşusu yok", async () => {
+    const { getPosts } = await import("./posts");
+    const { postNeighbours } = await import("./related");
+    const list = getPosts("tr");
+    expect(postNeighbours("tr", list[0].slug).newer).toBeUndefined();
+    expect(postNeighbours("tr", list[0].slug).older?.slug).toBe(list[1].slug);
+    expect(postNeighbours("tr", list.at(-1)!.slug).older).toBeUndefined();
+  });
+});
