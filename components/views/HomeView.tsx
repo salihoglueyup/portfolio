@@ -2,6 +2,7 @@ import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { Faq } from "@/components/sections/Faq";
 import { Hero } from "@/components/sections/Hero";
+import { LatestPosts } from "@/components/sections/LatestPosts";
 import { Process } from "@/components/sections/Process";
 import { Projects } from "@/components/sections/Projects";
 import { Services } from "@/components/sections/Services";
@@ -15,6 +16,7 @@ export function HomeView({ locale }: { locale: Locale }) {
       <TechStrip locale={locale} />
       <Services locale={locale} />
       <Projects locale={locale} />
+      <LatestPosts locale={locale} />
       <Process locale={locale} />
       <About locale={locale} />
       <Faq locale={locale} />

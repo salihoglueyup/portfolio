@@ -87,7 +87,7 @@ export function BriefForm({ locale, email, services, siteKey }: { locale: Locale
   const optional = <span className="text-muted"> ({t.optional})</span>;
 
   return (
-    <form onSubmit={submit} noValidate className="mx-auto mt-14 max-w-2xl border-t border-line pt-10 text-left">
+    <form onSubmit={submit} noValidate className="mx-auto mt-14 max-w-2xl border-t border-line pt-10 text-left lg:mt-0 lg:max-w-none lg:border-l lg:border-t-0 lg:pl-14 lg:pt-0">
       {server && (
         <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="lazyOnload" onReady={renderWidget} />
       )}

@@ -39,7 +39,9 @@ const tr = {
   },
   blog: {
     title: "Yazılar",
-    lead: "Projelerde karşılaştığım sorunlar ve onlardan öğrendiklerim.",
+    lead: "Yapay zekâ, otomasyon, web ve güvenlik üzerine; projelerde öğrendiklerim ve pratik rehberler.",
+    homeTitle: "Son yazılar.",
+    read: "Oku",
     all: "Tüm yazılar",
     minutes: "dk okuma",
     related: "İlgili proje",
@@ -204,7 +206,9 @@ const en: typeof tr = {
   },
   blog: {
     title: "Blog",
-    lead: "Problems I ran into in my projects and what I learned from them.",
+    lead: "On AI, automation, the web and security: lessons from my projects and practical guides.",
+    homeTitle: "Latest posts.",
+    read: "Read",
     all: "All posts",
     minutes: "min read",
     related: "Related project",
