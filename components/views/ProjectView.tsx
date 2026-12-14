@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ViewTransition } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { RepoUpdated } from "@/components/sections/OpenSource";
 import { BackToTop } from "@/components/ui/BackToTop";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -77,6 +78,7 @@ export function ProjectView({ locale, project, children }: { locale: Locale; pro
                 <dd className="mt-1 text-sm first-letter:uppercase">{value}</dd>
               </div>
             ))}
+            <RepoUpdated locale={locale} repoUrl={project.repoUrl} />
           </dl>
         </section>
 

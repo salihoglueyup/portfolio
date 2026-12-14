@@ -1,4 +1,5 @@
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { OpenSource } from "@/components/sections/OpenSource";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { ProjectList } from "@/components/ui/ProjectList";
 import { paths, type Locale } from "@/lib/i18n";
@@ -17,6 +18,7 @@ export function ProjectsView({ locale }: { locale: Locale }) {
       <h1 className="mt-8 text-4xl font-medium tracking-tight sm:text-5xl">{t.pageTitle}</h1>
       <p className="mb-8 mt-4 max-w-xl text-lg text-muted">{t.pageLead}</p>
       <ProjectList locale={locale} projects={projects} />
+      <OpenSource locale={locale} />
     </main>
   );
 }
