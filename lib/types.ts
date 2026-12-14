@@ -38,6 +38,7 @@ export interface ProcessStep {
 }
 
 export const PROJECT_TAGS = ["AI", "Otomasyon", "Web", "Güvenlik"] as const;
+export type ProjectTag = (typeof PROJECT_TAGS)[number];
 export const PROJECT_TYPES = ["kişisel", "freelance", "şirket", "hackathon", "eğitim"] as const;
 export const PROJECT_STATUSES = ["canlı", "geliştiriliyor", "tamamlandı", "arşiv"] as const;
 export const PROJECT_VISUALS = ["dashboard", "chat", "security", "report", "campus"] as const;

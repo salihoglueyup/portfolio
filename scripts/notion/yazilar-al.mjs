@@ -29,6 +29,7 @@ for (const satir of hazir) {
     ozet: oku(satir, "Özet"),
     tarih: oku(satir, "Tarih"),
     proje: oku(satir, "Proje"),
+    etiketler: oku(satir, "Etiketler") || [],
     markdown: typeof page_markdown === "string" ? page_markdown : (page_markdown?.markdown ?? ""),
   });
   if (sonuc.hatalar) {

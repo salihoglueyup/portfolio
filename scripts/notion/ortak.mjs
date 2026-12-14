@@ -45,6 +45,7 @@ export const yaz = {
   sayi: (n) => ({ number: n }),
   url: (u) => ({ url: u || null }),
   eposta: (e) => ({ email: e || null }),
+  coklu: (adlar) => ({ multi_select: (adlar ?? []).map((name) => ({ name })) }),
 };
 
 export function oku(sayfa, ad) {
@@ -62,6 +63,8 @@ export function oku(sayfa, ad) {
       return p.url ?? "";
     case "number":
       return p.number ?? null;
+    case "multi_select":
+      return p.multi_select.map((o) => o.name);
     default:
       return "";
   }

@@ -17,10 +17,11 @@ describe("Notion → MDX", () => {
   });
 
   it("ön bilgiyi doğrular ve geçerli dosya üretir", () => {
-    const tamam = yaziDosyasi({ baslik: 'RAG "nedir"', slug: "rag-nedir", ozet: "Kısa özet", tarih: "2026-12-14", proje: "", markdown: "x".repeat(250) });
+    const tamam = yaziDosyasi({ baslik: 'RAG "nedir"', slug: "rag-nedir", ozet: "Kısa özet", tarih: "2026-12-14", proje: "", etiketler: ["AI"], markdown: "x".repeat(250) });
     expect(tamam.icerik).toContain('title: "RAG \\"nedir\\""');
     expect(tamam.icerik).not.toContain("project:");
+    expect(tamam.icerik).toContain('tags: ["AI"]');
     const hatali = yaziDosyasi({ baslik: "", slug: "Büyük Harf", ozet: "y".repeat(161), tarih: "", proje: "", markdown: "" });
-    expect(hatali.hatalar).toHaveLength(4); // başlık, slug, özet uzunluğu, tarih
+    expect(hatali.hatalar).toHaveLength(5); // başlık, slug, özet uzunluğu, tarih, etiket
   });
 });

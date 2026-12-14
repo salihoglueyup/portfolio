@@ -26,6 +26,7 @@ Her yazı iki dosyadır: `content/yazilar/<ad>.mdx` ve `content/blog/<ad>.mdx` (
 ```yaml
 title: "Başlık"
 summary: "En fazla 160 karakter"
+tags: ["AI"]             # AI | Otomasyon | Web | Güvenlik
 date: "2026-12-11"        # tırnak içinde
 project: "cyberguard-ai"  # isteğe bağlı, ilgili proje
 draft: true               # yayınlanmasın (depoda yine görünür)

@@ -13,7 +13,7 @@ export const postsForProject = (locale: Locale, slug: string) => getPosts(locale
 
 export function postsForService(locale: Locale, service: Service) {
   const slugs = new Set(getProjects(locale).filter((p) => p.tags.includes(service.tag)).map((p) => p.slug));
-  return getPosts(locale).filter((post) => post.project && slugs.has(post.project));
+  return getPosts(locale).filter((post) => post.tags.includes(service.tag) || (post.project && slugs.has(post.project)));
 }
 
 /** Sıradaki ve önceki proje (liste sırası, uçlarda başa sarar) */

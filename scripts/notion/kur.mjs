@@ -31,6 +31,7 @@ const tablolar = {
       Slug: { rich_text: {} },
       Dil: secenek("tr", "en"),
       Özet: { rich_text: {} },
+      Etiketler: { multi_select: { options: ["AI", "Otomasyon", "Web", "Güvenlik"].map((name) => ({ name })) } },
       Tarih: { date: {} },
       Proje: { rich_text: {} },
       Bağlantı: { url: {} },

@@ -32,7 +32,7 @@ Dört akış var; hepsi anahtar girilene kadar kapalıdır ve site bundan etkile
 
 "Yazılar" tablosunda her yazı için **iki satır** açılır: aynı `Slug`, biri `Dil: tr`, diğeri `Dil: en`
 (site her yazının iki dilde olmasını bekler). Doldurulacaklar: Başlık, Slug (küçük harf ve tire),
-Özet (en fazla 160 karakter), Tarih, isteğe bağlı Proje (ör. `cyberguard-ai`). Metin sayfanın içine yazılır.
+Özet (en fazla 160 karakter), Tarih, Etiketler (AI, Otomasyon, Web, Güvenlik; en az biri), isteğe bağlı Proje (ör. `cyberguard-ai`). Metin sayfanın içine yazılır.
 
 Hazır olunca Durum → **Yayına hazır**. Ertesi sabah (ya da Actions → Notion → Run workflow ile hemen)
 PR açılır ve satır **İncelemede** olur. PR'ı okuyup birleştirince yayına çıkar, satır **Yayında** olur.

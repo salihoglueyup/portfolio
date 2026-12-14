@@ -25,6 +25,7 @@ for (const [dil, [klasor, onEk]] of Object.entries(KLASOR)) {
       Slug: yaz.metin(slug),
       Dil: yaz.secim(dil),
       Özet: yaz.metin(data.summary),
+      Etiketler: yaz.coklu(data.tags),
       Tarih: yaz.tarih(data.date),
       Proje: yaz.metin(data.project ?? ""),
       Bağlantı: yaz.url(`${SITE}${onEk}${slug}`),
