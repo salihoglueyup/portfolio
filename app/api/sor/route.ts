@@ -39,7 +39,13 @@ export async function POST(request: Request) {
         }
         const final = await stream.finalMessage();
         if (final.stop_reason === "refusal") controller.enqueue(encoder.encode("\n\n[reddedildi]"));
-        await redis(["INCRBY", monthKey(), costMicroUsd(assistantModel(), final.usage)], ["EXPIRE", monthKey(), 40 * 86400]).catch(() =>
+        const count = `sor:sayi:${new Date().toISOString().slice(0, 7)}`;
+        await redis(
+          ["INCRBY", monthKey(), costMicroUsd(assistantModel(), final.usage)],
+          ["EXPIRE", monthKey(), 40 * 86400],
+          ["INCR", count],
+          ["EXPIRE", count, 40 * 86400],
+        ).catch(() =>
           console.error("Asistan: harcama kaydedilemedi"),
         );
       } catch (error) {

@@ -1,0 +1,26 @@
+# Her pazartesi Notion'daki "Site raporları" tablosuna haftalık rapor yazar (docs/notion.md).
+name: Notion haftalık rapor
+
+on:
+  schedule:
+    - cron: "0 4 * * 1" # pazartesi 07:00 (Türkiye)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rapor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+      NOTION_RAPOR_ID: ${{ secrets.NOTION_RAPOR_ID }}
+      UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
+      UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: node scripts/notion/rapor.mjs

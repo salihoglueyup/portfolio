@@ -93,3 +93,5 @@ Renkler `app/globals.css` içindeki `@theme` bloğunda. Işık, ızgara ve anima
 ## Canlı izleme
 
 `.github/workflows/canli-izleme.yml` her gün canlı siteyi yoklar (tüm sayfalar, .md sürümleri, makine dosyaları, gerçek 404, API yanıtları). Sorun varsa "canlı-izleme" etiketli issue açar, düzelince kapatır. Actions sekmesinden elle de çalıştırılabilir.
+
+- Notion entegrasyonu: `docs/notion.md` (betikler `scripts/notion/`, iş akışları `notion.yml`, `notion-rapor.yml`).

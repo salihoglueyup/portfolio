@@ -1,0 +1,65 @@
+# Notion ile iki yönlü eşitleme (docs/notion.md). Secrets tanımlı değilse iş akışları sessizce atlar.
+#  - gonder: Vercel yayını bitince yayındaki yazıları Notion'da "Yayında" yapar.
+#  - al: her gün (ve elle) Notion'da "Yayına hazır" yazıları MDX'e çevirip PR açar.
+name: Notion
+
+on:
+  status:
+  schedule:
+    - cron: "0 5 * * *" # her gün 08:00 (Türkiye)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+  NOTION_YAZILAR_ID: ${{ secrets.NOTION_YAZILAR_ID }}
+
+jobs:
+  gonder:
+    if: github.event_name == 'status' && github.event.context == 'Vercel' && github.event.state == 'success' && contains(github.event.branches.*.name, 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: node scripts/notion/yazilar-gonder.mjs
+
+  al:
+    if: github.event_name != 'status'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - id: notion
+        run: node scripts/notion/yazilar-al.mjs
+      - name: Değişiklik varsa denetle ve PR aç
+        env:
+          # Notion metni kabuğa doğrudan yazılmaz (komut enjeksiyonu olmasın), değişkenle geçer.
+          OZET: ${{ steps.notion.outputs.ozet }}
+        run: |
+          if [ -z "$(git status --porcelain content)" ]; then echo "Yeni yazı yok."; exit 0; fi
+          npm run yollar
+          # GitHub, bu iş akışının açtığı PR'da CI'ı başlatmaz; denetim burada yapılır.
+          if npm run lint && npm test && npm run build; then denetim="Lint, test ve build geçti."; taslak=""; else denetim="⚠️ Denetim başarısız; ayrıntı iş akışı kaydında. Sık neden: yazının diğer dildeki karşılığı yok (aynı Slug ile tr ve en satırı gerekir)."; taslak="--draft"; fi
+          dal="notion/yazilar-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$dal"
+          git add content lib/generated
+          git commit -m "docs: Notion'dan gelen yazılar"
+          git push -u origin "$dal"
+          gh pr create $taslak --base main --head "$dal" --title "Notion'dan gelen yazılar" --body "$(printf '%s\n\n%s\n\nBirleştirince yazılar yayına çıkar; Notion satırları yayından sonra kendiliğinden \"Yayında\" olur.' "$OZET" "$denetim")"

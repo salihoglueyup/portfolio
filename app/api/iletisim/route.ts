@@ -2,6 +2,7 @@ import { validateBrief, briefBody, briefSubject } from "@/lib/brief";
 import { profile } from "@/lib/data/profile";
 import type { Locale } from "@/lib/i18n";
 import { features } from "@/lib/server/env";
+import { saveBrief } from "@/lib/server/notion";
 import { allow, json, visitorId } from "@/lib/server/redis";
 
 /** Turnstile: isteğin bir insandan geldiğini Cloudflare'e sorar. */
@@ -35,6 +36,19 @@ export async function POST(request: Request) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null;
   if (typeof input.token !== "string" || !(await human(input.token, ip))) return json({ error: "dogrulanamadi" }, 400);
 
+  // Hedefler bağımsız: biri başarılıysa talep kaybolmamıştır.
+  const [email, notion] = await Promise.allSettled([
+    process.env.RESEND_API_KEY ? sendEmail(locale, brief) : Promise.reject(new Error("yok")),
+    features.notionBriefs() ? saveBrief(locale, brief) : Promise.reject(new Error("yok")),
+  ]);
+  if (email.status === "rejected" && notion.status === "rejected") {
+    console.error("İletişim talebi hiçbir yere iletilemedi");
+    return json({ error: "gonderilemedi" }, 502);
+  }
+  return json({ ok: true });
+}
+
+async function sendEmail(locale: Locale, brief: ReturnType<typeof validateBrief>["brief"]) {
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
@@ -50,7 +64,6 @@ export async function POST(request: Request) {
   // Hata ayrıntısı loglanır ama formdaki kişisel bilgi loglanmaz.
   if (!res.ok) {
     console.error("İletişim e-postası gönderilemedi:", res.status);
-    return json({ error: "gonderilemedi" }, 502);
+    throw new Error("resend");
   }
-  return json({ ok: true });
 }
