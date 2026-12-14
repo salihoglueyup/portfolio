@@ -1,0 +1,52 @@
+---
+title: "Automation for a small business: where to start and what not to automate"
+summary: "A step-by-step way to find repetitive manual work, pick the first workflow and make sure it does not break silently."
+date: "2026-12-14"
+project: "axiar-one"
+draft: true
+---
+
+Automation brings big projects to mind, yet in a small business most of the time usually goes into ordinary work: copying a form request into a spreadsheet, preparing the same report every Monday, telling a customer when their payment arrives. This post is a roadmap for choosing and building your first automation.
+
+## 1. Take notes for a week
+
+Before picking a tool, you need to see the work. For one week, write down every task that repeats: what is done, how many times a week, how many minutes it takes each time, and who does it. At the end of the week, the tasks with the highest "frequency × time" rise to the top.
+
+## 2. Three questions for the first candidate
+
+- **Is the rule clear?** "Add a row when a form arrives" is clear; "give important customers special attention" is not.
+- **Is the data digital?** Work that starts with paper forms needs to be digitised first.
+- **Is the damage small if it goes wrong?** The first workflow should be one whose mistakes are easy to notice and fix. Payments and invoices can wait for the second round.
+
+The most frequent task that gets a "yes" to all three is your first candidate.
+
+## 3. Draw the workflow on paper
+
+Every workflow has three parts: a **trigger** (a form was submitted, it is 09:00, an email arrived), **steps** (take the information, tidy it, write it to another tool) and a **result** (a row was added, the team got a message). Drawing it with boxes and arrows shows the missing step before you touch a tool.
+
+## 4. Choosing a tool
+
+- **Zapier, Make:** ready-made connections and a quick start; the price grows with usage.
+- **n8n:** can also run on your own server, so the data stays with you, and it is flexible for complex workflows; setup and maintenance are your responsibility.
+- **Code:** for systems without ready-made connections or with special rules. The most flexible path, and the one that needs the most maintenance.
+
+For most small businesses a tool with ready-made connections is enough to start; what matters most is designing the workflow well, not the tool.
+
+## 5. Make sure it does not break silently
+
+The most dangerous state of an automation is when it has stopped and nobody has noticed. When you build it, add:
+
+- A notification to you or the team when a step fails.
+- A few retries for temporary errors.
+- A short log of every run: when it ran and how many records it handled.
+- A half-page note on how the workflow works, so it can be understood while the person who built it is on holiday.
+
+## What not to automate
+
+- Work whose rules change every time.
+- A five-minute task done once a month: building and maintaining it takes longer than doing it by hand.
+- The customer relationship itself. A reminder email can go out automatically; the reply to a complaint should come from a person.
+
+## Measure
+
+A month after the workflow goes live, go back to your first list: did the time spent on that task really go down, and were there any errors? This small measurement is the best guide for choosing the next automation.

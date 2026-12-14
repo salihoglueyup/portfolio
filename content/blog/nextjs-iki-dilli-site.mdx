@@ -1,0 +1,48 @@
+---
+title: "A bilingual site with Next.js 16: the setup I built and the traps I hit"
+summary: "How I built the Turkish and English versions of this site from one codebase: matching pages across languages, hreflang and real 404s."
+date: "2026-12-14"
+draft: true
+---
+
+This site runs in two languages: Turkish under `/` and English under `/en`. I did not use a translation library; what I needed was a small number of pages working properly in both languages. In this post I describe the setup and the traps I fell into along the way.
+
+## Two root layouts
+
+The first decision was about the `<html lang>` attribute. If a single root layout reads the language from the URL, the page becomes dynamic. Instead, I used Next.js route groups to create two separate root layouts:
+
+```text
+app/(tr)/layout.tsx     → <html lang="tr">, URLs: /, /projeler, /yazilar …
+app/(en)/en/layout.tsx  → <html lang="en">, URLs: /en, /en/projects, /en/blog …
+```
+
+The page files are thin; the actual views live under `components/views/` and take the language as a parameter. A design change therefore shows up in both languages at once.
+
+This setup has a cost: moving between the two root layouts needs a full page load. That is why the language switch stays a plain `<a>` link. Unmatched URLs also needed a shared 404 page, which the `globalNotFound` option and an `app/global-not-found.tsx` file solved.
+
+## Matching URLs in one place
+
+Turkish `/hakkimda` is English `/en/about`, and service URLs differ between the languages too. I kept all of them in a single file and wrote a small function that answers the language switch's question: "what is this page's counterpart in the other language?" Project and post slugs stay the same in both languages, which made matching easier.
+
+The function has a unit test; every time I added a new kind of page, this is the first place that would have broken.
+
+## Content in two files, checked by a test
+
+Every project and post is two MDX files: one in the Turkish folder, one in the English folder. The easiest thing to forget is the second file. So I wrote a test: if a Turkish piece has no English counterpart, the test fails and the release stops.
+
+## Telling search engines about both languages
+
+- Every page declares its canonical URL and its counterpart in the other language with `hreflang`; `x-default` is the Turkish version.
+- The sitemap lists every URL together with its counterpart.
+- In the structured data (JSON-LD), `inLanguage` follows the page language.
+- `llms.txt` and the `.md` version of each page are generated separately for each language, so AI tools can read the content as plain text.
+
+## The trap: 200 instead of 404
+
+While writing end-to-end tests, a problem came up: a project URL that did not exist returned `200` instead of `404`. I was calling `notFound()` inside the page, but with Cache Components enabled the page shell is sent first and the status code is fixed at `200` at that moment. Next.js adds `noindex` to the page in this case, so search engines do not index it; still, some tools flag it as a "soft 404".
+
+The fix was to check before streaming starts. Proxy, the new name for middleware in Next.js 16, looks the path up in a list of known URLs and sends unknown ones straight to the 404 page. The list is generated from the content at build time, and a unit test warns when it is out of date.
+
+## What I would do differently today
+
+At first I thought about matching languages page by page. Had I kept a single list of "every page's URL in both languages" from the start, I would have reused it earlier for the sitemap, the `.md` versions and the 404 check. In the end I collected that list in one file, and four separate features now draw from the same source.

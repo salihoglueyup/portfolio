@@ -1,0 +1,51 @@
+---
+title: "Running an AI model on your own computer: what hardware is enough?"
+summary: "A rough way to estimate memory for a local language model, the difference between a GPU and a CPU, and what to watch when you start."
+date: "2026-12-14"
+project: "cyberguard-ai"
+draft: true
+---
+
+There are two big reasons to run a language model on your own computer instead of a cloud service: the data never leaves, and you do not pay per use. Tools like Ollama have reduced this to a few commands. The real question is hardware: which model runs on which computer?
+
+## Memory decides
+
+For a model to run, its weights have to fit in memory. A rough calculation:
+
+> memory needed ≈ number of parameters × bytes per weight + 10–20% headroom
+
+Bytes per weight depend on the precision the model is stored in:
+
+| Precision | Per weight | 8 billion parameters | 14 billion | 32 billion | 70 billion |
+|---|---|---|---|---|---|
+| 16-bit | 2 bytes | ~16 GB | ~28 GB | ~64 GB | ~140 GB |
+| 8-bit | 1 byte | ~8 GB | ~14 GB | ~32 GB | ~70 GB |
+| 4-bit | ~0.5 bytes | ~5 GB | ~8 GB | ~18 GB | ~40 GB |
+
+These figures cover the weights and a little headroom; working with long texts needs extra memory for the context. For local use, 4-bit compressed (quantized) versions are the most common choice: the loss in quality is small for most tasks and memory needs drop to a quarter.
+
+## GPU, CPU and unified memory
+
+- **Graphics card (GPU):** The fastest option. If the whole model fits in the card's memory (VRAM), answers come fluently. Roughly: 8 GB of VRAM is enough for 7–8 billion parameter models, 12–16 GB for models up to 14 billion, and 24 GB for models around 30 billion.
+- **CPU only:** It works, but noticeably slower. Fine for trying out small models; daily use takes patience.
+- **Unified memory computers:** On systems where the processor and graphics share the same memory, such as Apple Silicon, a large amount of memory makes bigger models possible.
+- **Mixed use:** If the model does not fit on the GPU, part of it can be left to the CPU. It works, but speed drops quickly as the part that does not fit grows.
+
+## Which model for which job?
+
+- **Small models (1–8 billion):** Summarising, classifying, simple questions, extracting information from text. They run on most laptops.
+- **Medium models (14–32 billion):** More consistent writing, help with code, more complex instructions.
+- **Large models (70 billion and up):** Quality closer to cloud models, but they need serious hardware.
+
+A good method is to start with the smallest model that might do the job: if it does, there is no point moving to a bigger one.
+
+## Getting started
+
+1. Install Ollama and start with a small model (`ollama run` and the model name).
+2. Watch memory use in your task manager and check whether the whole model fits on the GPU.
+3. Prepare ten sample questions from your own work and try them with different models. General comparison tables do not measure your work.
+4. Use Ollama's local API to connect it to your application. The chat assistant in CyberGuard AI can connect to a local model this way, alongside cloud providers.
+
+## When does the cloud make more sense?
+
+If you need the best quality, if usage is irregular, or if you do not want to buy and maintain hardware, cloud services are still more practical. If data privacy and fixed cost come first, a local model is a strong option. You can also use both: process sensitive data locally and the rest in the cloud.

@@ -4,13 +4,25 @@
     {
       "name": "portfolyo",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "start", "--", "--port", "3100"],
+      "runtimeArgs": [
+        "run",
+        "start",
+        "--",
+        "--port",
+        "3100"
+      ],
       "port": 3100
     },
     {
       "name": "deneme-anahtarli",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "start", "--", "--port", "3102"],
+      "runtimeArgs": [
+        "run",
+        "start",
+        "--",
+        "--port",
+        "3102"
+      ],
       "port": 3102,
       "env": {
         "NEXT_PUBLIC_TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
@@ -24,8 +36,29 @@
     {
       "name": "gelistirme",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev", "--", "--port", "3101"],
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "3101"
+      ],
       "port": 3101
+    },
+    {
+      "name": "taslaklar",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "start",
+        "--",
+        "--port",
+        "3103"
+      ],
+      "port": 3103,
+      "env": {
+        "SHOW_DRAFTS": "1"
+      }
     }
   ]
 }

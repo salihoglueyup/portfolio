@@ -16,6 +16,7 @@ export interface Post {
   /** "##" başlıkları; kimlikler rehype-slug ile aynı üretilir. */
   toc: Heading[];
   updated?: string;
+  draft: boolean;
 }
 
 
@@ -29,7 +30,8 @@ export function getPosts(locale: Locale = "tr", root = process.cwd()): Post[] {
     .filter((file) => file.endsWith(".mdx") && !file.startsWith("_"))
     .flatMap((file) => {
       const { data, content } = matter(fs.readFileSync(path.join(dir, file), "utf8"));
-      if (data.draft === true) return [];
+      // Taslaklar yalnızca SHOW_DRAFTS=1 ile (yerel önizleme) görünür, canlı sitede yoktur.
+      if (data.draft === true && process.env.SHOW_DRAFTS !== "1") return [];
 
       const fail = (message: string): never => {
         throw new Error(`content/${POSTS_DIR[locale]}/${file}: ${message}`);
@@ -48,6 +50,7 @@ export function getPosts(locale: Locale = "tr", root = process.cwd()): Post[] {
         minutes: Math.max(1, Math.round(content.split(/\s+/).length / 200)),
         toc: headings(content),
         updated: updatedField(data.updated, fail),
+        draft: data.draft === true,
       };
     })
     .sort((a, b) => b.date.localeCompare(a.date));

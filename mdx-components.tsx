@@ -16,6 +16,16 @@ const components: MDXComponents = {
     />
   ),
   code: (props) => <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[0.9em] text-fg" {...props} />,
+  // Tablolar dar ekranda kendi içinde kayar.
+  table: (props) => (
+    <div className="mt-6 overflow-x-auto rounded-xl border border-line" tabIndex={0}>
+      <table className="w-full border-collapse text-left text-sm" {...props} />
+    </div>
+  ),
+  th: (props) => <th className="border-b border-line bg-surface px-3 py-2 font-medium text-fg" {...props} />,
+  td: (props) => <td className="border-b border-line/60 px-3 py-2 text-muted" {...props} />,
+  blockquote: (props) => <blockquote className="mt-4 border-l-2 border-accent pl-4 text-fg" {...props} />,
+  ol: (props) => <ol className="mt-4 list-decimal space-y-2 pl-5 leading-relaxed text-muted" {...props} />,
   strong: (props) => <strong className="font-medium text-fg" {...props} />,
   a: (props) => <a className="text-accent underline underline-offset-4" {...props} />,
   // <p> içinde kalabildiği için çerçeve span ile kuruluyor.

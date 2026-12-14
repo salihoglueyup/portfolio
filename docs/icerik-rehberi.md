@@ -59,3 +59,9 @@ Kapak yoksa "Temsili çizim" etiketli bir çizim gösterilir. Ekran görüntüs�
 - [ ] Rakamlar gerçek ve gösterilebilir; tahminse "yaklaşık" yazıyor
 - [ ] Her görselin alt metni var
 - [ ] Depo herkese açık: CV, anahtar ve `.env` eklenmedi
+
+## Taslaklar
+
+`draft: true` olan yazılar canlı sitede görünmez. Okumak için `SHOW_DRAFTS=1 npm run build` ve `.claude/launch.json` içindeki `taslaklar` önizlemesi (port 3103); taslak sayfalarda "TASLAK" etiketi çıkar. Yayınlamak için iki dildeki dosyadan da `draft: true` satırını silin.
+
+Tablolar ve üstü çizili metin için `remark-gfm` açık.

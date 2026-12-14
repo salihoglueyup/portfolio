@@ -27,6 +27,9 @@ export function PostView({ locale, post, children }: { locale: Locale; post: Pos
           [post.title, paths[locale].post(post.slug)],
         ]}
       />
+      {post.draft && (
+        <p className="mt-6 inline-block rounded-full border border-accent/50 px-3 py-1 font-mono text-xs text-accent">TASLAK · canlı sitede görünmez</p>
+      )}
       <p className="mt-10 font-mono text-xs text-accent">
         <time dateTime={post.date}>{postDate(locale, post.date)}</time> · {post.minutes} {t.minutes}
         {features.redis() && <ViewCount slug={post.slug} label={t.views} />}

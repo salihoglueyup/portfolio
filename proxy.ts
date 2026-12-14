@@ -19,6 +19,7 @@ export const config = {
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   // .md sürümleri kendi 404'ünü verir
-  if (pathname.endsWith(".md") || paths.has(pathname)) return NextResponse.next();
+  // Taslak önizlemesinde (SHOW_DRAFTS=1) liste dışı yazılar da açılır.
+  if (pathname.endsWith(".md") || paths.has(pathname) || process.env.SHOW_DRAFTS === "1") return NextResponse.next();
   return NextResponse.rewrite(new URL("/_bulunamadi", request.url));
 }

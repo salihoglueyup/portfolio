@@ -1,0 +1,52 @@
+---
+title: "Küçük işletmede otomasyon: neyle başlamalı, neyi otomatikleştirmemeli?"
+summary: "Elle yapılan tekrarlı işleri bulmak, ilk akışı seçmek ve kurduğunuz akışın sessizce bozulmamasını sağlamak için adım adım bir yol."
+date: "2026-12-14"
+project: "axiar-one"
+draft: true
+---
+
+Otomasyon denince akla büyük projeler gelir, oysa küçük bir işletmede en çok zamanı genellikle sıradan işler alır: formdan gelen talebi tabloya kopyalamak, her pazartesi aynı raporu hazırlamak, ödeme gelince müşteriye haber vermek. Bu yazı ilk otomasyonunuzu seçmek ve kurmak için bir yol haritası.
+
+## 1. Bir hafta boyunca not alın
+
+Aracı seçmeden önce işi görmek gerekir. Bir hafta boyunca tekrar eden her işi yazın: ne yapıldığı, haftada kaç kez, her seferinde kaç dakika sürdüğü ve kim yaptığı. Hafta sonunda "sıklık × süre" en yüksek olanlar listenin başına çıkar.
+
+## 2. İlk aday için üç soru
+
+- **Kural net mi?** "Form gelince satır ekle" nettir; "önemli müşterilere özel ilgi göster" değildir.
+- **Veri dijital mi?** Kâğıt formlarla başlayan bir iş önce dijitalleşmeyi bekler.
+- **Hata olursa zararı küçük mü?** İlk akış, yanlış çalıştığında kolayca fark edilip düzeltilebilecek bir iş olmalı. Ödeme ve fatura gibi işler ikinci tura kalabilir.
+
+Üçüne de "evet" diyen en sık iş, ilk adaydır.
+
+## 3. Akışı kâğıt üzerinde çizin
+
+Her akış üç parçadan oluşur: **tetikleyici** (form gönderildi, saat 09:00 oldu, e-posta geldi), **adımlar** (bilgiyi al, düzenle, başka araca yaz) ve **sonuç** (tabloya satır eklendi, ekibe mesaj gitti). Bunu kutu ve okla çizmek, eksik adımı araca dokunmadan önce gösterir.
+
+## 4. Araç seçimi
+
+- **Zapier, Make:** hazır bağlantılar, hızlı başlangıç; kullanım arttıkça ücret artar.
+- **n8n:** kendi sunucunuzda da çalışabilir, veri dışarı çıkmaz, karmaşık akışlarda esnek; kurulum ve bakım sizin sorumluluğunuzda.
+- **Kod:** hazır bağlantı olmayan sistemler veya özel kurallar için. En esnek ama en çok bakım isteyen yol.
+
+Çoğu küçük işletme için başlangıçta hazır bağlantılı bir araç yeterlidir; asıl önemli olan aracın değil akışın doğru tasarlanmasıdır.
+
+## 5. Sessizce bozulmasın
+
+Otomasyonun en tehlikeli hâli, durduğu hâlde kimsenin fark etmemesidir. Kurarken şunları ekleyin:
+
+- Bir adım başarısız olursa size ya da ekibe bildirim.
+- Geçici hatalarda birkaç kez yeniden deneme.
+- Her çalışmanın kısa bir kaydı: ne zaman çalıştı, kaç kayıt işledi.
+- Akışın nasıl çalıştığını anlatan yarım sayfalık bir not. Kuran kişi tatildeyken de anlaşılabilmeli.
+
+## Neyi otomatikleştirmemeli?
+
+- Kuralı her seferinde değişen işler.
+- Ayda bir yapılan ve beş dakika süren işler: kurmak ve bakmak, elle yapmaktan uzun sürer.
+- Müşteriyle ilişkinin kendisi. Hatırlatma e-postası otomatik gidebilir; şikâyete verilen cevap bir insandan gelmeli.
+
+## Ölçün
+
+Akış çalışmaya başladıktan bir ay sonra ilk listeye dönün: o iş için harcanan süre gerçekten azaldı mı, hata oldu mu? Bu küçük ölçüm, sıradaki otomasyonu seçerken en iyi rehberdir.

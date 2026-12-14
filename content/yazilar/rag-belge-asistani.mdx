@@ -1,0 +1,41 @@
+---
+title: "Kendi belgelerinizle çalışan bir asistan: RAG nasıl kurulur, nerede yanılır?"
+summary: "RAG'in dört adımı, en sık yapılan hatalar ve RAG'e hiç gerek olmayan durumlar. Kaynak gösteren bir belge asistanı için pratik bir rehber."
+date: "2026-12-14"
+project: "univercity"
+draft: true
+---
+
+Genel bir sohbet aracına şirketinizin izin yönetmeliğini sorarsanız iki şeyden biri olur: bilmediğini söyler ya da makul görünen ama yanlış bir cevap uydurur. RAG (Retrieval-Augmented Generation, getirme destekli üretim) bu sorunu, modelin cevap vermeden önce sizin belgelerinizden ilgili bölümleri okumasıyla çözer.
+
+## Dört adım
+
+**1. Belgeleri parçalara ayırmak.** PDF, Word ve wiki sayfaları birkaç paragraflık parçalara bölünür. Her parçaya hangi belgeden ve hangi bölümden geldiği bilgisi eklenir; kaynak göstermek için buna sonra ihtiyaç olacak.
+
+**2. Parçaları aranabilir yapmak.** Her parça, anlamını temsil eden bir sayı dizisine (embedding) çevrilir ve bir vektör veritabanında saklanır. Böylece "yıllık izin kaç gün" sorusu, içinde "izin süresi" geçen bir paragrafı kelimeler birebir eşleşmese de bulabilir. Çoğu zaman anlam araması ile klasik kelime aramasını birlikte kullanmak tek başına ikisinden daha iyi sonuç verir.
+
+**3. Soruya en yakın parçaları getirmek.** Kullanıcı soru sorduğunda en ilgili birkaç parça bulunur.
+
+**4. Yalnızca o parçalardan cevap üretmek.** Model bu parçaları ve soruyu birlikte alır. Talimat açıktır: yalnızca verilen metne dayan, kaynağı göster, bilgi yoksa bunu söyle.
+
+## En sık görülen hatalar
+
+- **Parça boyu yanlış.** Çok küçük parçalar bağlamı kaybeder ("bu süre" hangi süre?), çok büyük parçalar alakasız metinle dolar. Başlığı parçanın başına eklemek basit ama etkili bir iyileştirmedir.
+- **"Bilmiyorum" kuralı yok.** Aranan bilgi belgelerde yoksa model yine de bir şey söylemeye çalışır. Talimatta bunu açıkça yasaklamak ve kaynak göstermeyi zorunlu tutmak gerekir.
+- **Ölçüm yok.** "Denedim, iyi görünüyor" yeterli değil. Gerçek kullanıcıların sorduğu yirmi otuz soru ve beklenen cevaplarından oluşan küçük bir test seti, her değişiklikten sonra neyin iyileşip neyin bozulduğunu gösterir.
+- **Belgeler eskiyor.** Yönetmelik güncellenince arama dizini de güncellenmeli. Kimin, ne zaman güncelleyeceği baştan belli olmalı.
+- **Yetkiler unutuluyor.** Herkesin görmemesi gereken belgeler aynı dizine girerse asistan onları herkese anlatır. Arama, soran kişinin görebileceği belgelerle sınırlanmalı.
+
+## Her zaman RAG gerekmez
+
+Toplam metin küçükse arama katmanına hiç gerek olmayabilir. Güncel modeller yüz binlerce kelimeyi tek seferde okuyabiliyor. Bu sitedeki "Bana sor" asistanı da böyle kurulu: sitenin bütün metni zaten birkaç bin kelime olduğu için hepsi modele veriliyor ve önbelleğe alınıyor, ayrı bir vektör veritabanı yok. Daha az parça, daha az bozulacak yer demek.
+
+Kabaca kural şu: içerik tek seferde okunabilecek kadar küçükse önce bunu deneyin; belgeler büyüdükçe, sık değiştikçe ya da farklı kişilere farklı belgeler gösterilmesi gerektikçe RAG'e geçin.
+
+## Başlamadan önce hazırlanacaklar
+
+1. Örnek belgeler ve hangi sürümün güncel olduğu.
+2. Ekipte en sık sorulan on kadar soru.
+3. Verinin dışarıdaki bir servise gidip gidemeyeceği. Gidemiyorsa yerelde çalışan bir model gerekebilir.
+
+Bu üçü belli olduğunda ilk çalışan sürüm genellikle küçük başlar ve test setiyle ölçülerek büyütülür.

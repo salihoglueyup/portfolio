@@ -46,7 +46,8 @@ const nextConfig: NextConfig = {
 // Eklenti adı metin olarak verilmeli: Turbopack fonksiyon kabul etmiyor.
 const withMDX = createMDX({
   options: {
-    remarkPlugins: ["remark-frontmatter"],
+    // remark-gfm: tablolar ve üstü çizili metin
+    remarkPlugins: ["remark-frontmatter", "remark-gfm"],
     rehypePlugins: [
       // Başlıklara kimlik ve bağlantı (içindekiler bu kimlikleri kullanır)
       "rehype-slug",

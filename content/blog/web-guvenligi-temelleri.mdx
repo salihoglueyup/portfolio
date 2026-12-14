@@ -1,0 +1,56 @@
+---
+title: "The most common web application vulnerabilities and measures every team can take"
+summary: "Vulnerability types that have stayed near the top of the OWASP list for years, and practical measures against them that do not need a big budget."
+date: "2026-12-14"
+draft: true
+---
+
+Most vulnerabilities in web applications do not come from sophisticated attacks but from basic checks that were overlooked. The Top 10 list published regularly by OWASP (Open Worldwide Application Security Project) shows this well: the same kinds of vulnerabilities have stayed near the top for years. This post summarises the most common ones and the measures every team can take.
+
+## Broken access control
+
+This is the type at the top of the list: a user can see a record they should not see, or perform an action they should not perform. The classic example is opening someone else's invoice by changing the number in the URL (`/invoice/1043` instead of `/invoice/1042`).
+
+**Measure:** Authorisation must be checked on the server for every request. Hiding a button in the interface is not protection. If the question "may this user access this record?" is asked in one function, as close to the data layer as possible, it becomes hard to forget.
+
+## Injection
+
+This happens when text entered by a user is executed as part of a query or command. SQL injection is the best known.
+
+**Measure:** Use parameters in queries; do not build queries by joining strings. Validate every piece of user input against the expected shape: length, type, allowed values.
+
+## Authentication weaknesses
+
+Login pages that allow unlimited password attempts, predictable password-reset links, sessions that never expire.
+
+**Measure:** Limit attempts on login and password reset, let sessions expire, and offer two-factor authentication where possible. Using an established authentication solution is often safer than storing passwords yourself.
+
+## Misconfiguration
+
+Admin panels left open, detailed error messages visible in production, default passwords, missing security headers.
+
+**Measure:** Tie production settings to a checklist. Browser security headers are a cheap but effective layer: the header that stops your site being embedded in another site, the rule that forms may only submit to your own site, and the policy that switches off unneeded browser permissions take a few lines to add.
+
+## Outdated dependencies
+
+A modern web application uses hundreds of open-source packages; a vulnerability in one of them is a vulnerability in your application too.
+
+**Measure:** Turn on a tool that proposes dependency updates automatically (for example GitHub Dependabot) and do not let the proposals wait. Remove packages you do not use.
+
+## Leaked secrets
+
+API keys embedded in code, or accidentally pushed to a public repository.
+
+**Measure:** Keep keys in environment variables, keep `.env` files out of version control, and when you notice a leaked key, do not just delete it: rotate it at once. Tools that scan for secrets before a push catch this mistake early.
+
+## Where to start
+
+You do not have to do everything at once. A short order:
+
+1. Make sure authorisation is checked on the server.
+2. Automate dependency updates.
+3. Take secrets out of the code.
+4. Limit attempts on the login page.
+5. Add security headers.
+
+These five steps close a good share of the most common vulnerabilities.

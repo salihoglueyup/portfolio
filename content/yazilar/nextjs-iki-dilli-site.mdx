@@ -1,0 +1,48 @@
+---
+title: "Next.js 16 ile iki dilli bir site: kurduğum yapı ve karşılaştığım tuzaklar"
+summary: "Bu sitenin Türkçe ve İngilizce sürümünü tek kod tabanında nasıl kurdum; dil eşleştirme, hreflang ve gerçek 404 için yaptıklarım."
+date: "2026-12-14"
+draft: true
+---
+
+Bu site iki dilde yayında: Türkçe `/` altında, İngilizce `/en` altında. Hazır bir çeviri kütüphanesi kullanmadım; ihtiyacım olan şey az sayıda sayfanın iki dilde düzgün çalışmasıydı. Bu yazıda kurduğum yapıyı ve yolda düştüğüm tuzakları anlatıyorum.
+
+## İki kök düzen
+
+İlk karar `<html lang>` etiketiyle ilgiliydi. Tek bir kök düzende dil adresten okunursa sayfa dinamik hâle gelir. Bunun yerine Next.js'in route group özelliğiyle iki ayrı kök düzen kurdum:
+
+```text
+app/(tr)/layout.tsx     → <html lang="tr">, adresler: /, /projeler, /yazilar …
+app/(en)/en/layout.tsx  → <html lang="en">, adresler: /en, /en/projects, /en/blog …
+```
+
+Sayfa dosyaları çok ince; asıl görünüm `components/views/` altında ve dil parametresiyle çalışıyor. Böylece bir tasarım değişikliği iki dile aynı anda yansıyor.
+
+Bu yapının bir bedeli var: iki kök düzen arasında geçiş tam sayfa yüklemesi gerektiriyor. Dil düğmesini bu yüzden normal bir `<a>` bağlantısı olarak bıraktım. Bir de eşleşmeyen adresler için ortak bir 404 sayfası gerekti; bunu `globalNotFound` ayarı ve `app/global-not-found.tsx` dosyası çözdü.
+
+## Adresleri tek yerde eşleştirmek
+
+Türkçe `/hakkimda`, İngilizce `/en/about`. Hizmet adresleri de iki dilde farklı. Bunların hepsini tek bir dosyada tuttum ve dil düğmesinin "bu sayfanın diğer dildeki karşılığı nedir" sorusunu yanıtlayan küçük bir fonksiyon yazdım. Proje ve yazı adları iki dilde aynı kaldığı için eşleştirme kolaylaştı.
+
+Bu fonksiyonun birim testi var; her yeni sayfa türü eklediğimde ilk bozulan yer burası olurdu.
+
+## İçerik iki dosyada, test kontrol ediyor
+
+Her proje ve yazı iki MDX dosyası: biri Türkçe klasörde, biri İngilizce klasörde. En kolay unutulan şey ikinci dosya. Bunun için bir test yazdım: her Türkçe içeriğin İngilizce karşılığı yoksa test kırılıyor ve yayın durmuş oluyor.
+
+## Arama motoruna iki dili anlatmak
+
+- Her sayfa kendi canonical adresini ve diğer dildeki karşılığını `hreflang` ile bildiriyor; `x-default` Türkçe sürüm.
+- Site haritası her adresi iki dildeki eşiyle birlikte listeliyor.
+- Yapılandırılmış veride (JSON-LD) `inLanguage` alanı sayfanın diline göre değişiyor.
+- `llms.txt` ve her sayfanın `.md` sürümü iki dilde ayrı üretiliyor; yapay zekâ araçları içeriği düz metin olarak okuyabiliyor.
+
+## Tuzak: 404 yerine 200
+
+Uçtan uca testleri yazarken bir sorun çıktı: olmayan bir proje adresi `404` yerine `200` dönüyordu. Sayfa içinde `notFound()` çağırıyordum ama Cache Components açıkken sayfanın kabuğu önce gönderiliyor ve durum kodu o anda `200` olarak sabitleniyor. Next.js bu durumda sayfaya `noindex` ekliyor, yani arama motoru sayfayı dizine almıyor; yine de bazı araçlar bunu "soft 404" olarak işaretliyor.
+
+Çözüm, kontrolü akış başlamadan önce yapmaktı. Next.js 16'da middleware'in yeni adı olan Proxy, bilinen adreslerin listesine bakıp olmayan adresleri doğrudan 404 sayfasına yönlendiriyor. Liste build sırasında içerikten üretiliyor ve güncel olmadığında birim testi uyarıyor.
+
+## Bugün olsa neyi farklı yapardım
+
+Başlangıçta dil eşleştirmesini sayfa sayfa düşünmüştüm; daha baştan "her sayfanın iki dildeki adresi" listesini tek bir yerde tutsaydım site haritası, `.md` sürümleri ve 404 kontrolü için aynı listeyi kullanmaya daha erken geçerdim. Sonunda bu listeyi tek dosyada topladım ve dört ayrı özellik aynı kaynaktan besleniyor.
