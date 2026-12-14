@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { ArrowLeft, Search, Sparkles } from "lucide-react";
 import { AskAnswer } from "@/components/ui/AskAnswer";
 import { filterCommands, type CommandItem } from "@/lib/command";
+import { OPEN_COMMAND_MENU } from "@/lib/events";
 import { switchPath, type Locale } from "@/lib/i18n";
 import { toggleTheme } from "@/lib/theme";
 import { ui } from "@/lib/ui";
@@ -52,7 +53,12 @@ export function CommandMenu({
       }
     }
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    // Telefon menüsü ve 404 sayfası da bu menüyü açabilir.
+    window.addEventListener(OPEN_COMMAND_MENU, open);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      window.removeEventListener(OPEN_COMMAND_MENU, open);
+    };
   }, []);
 
   function run(item: CommandItem) {
@@ -87,7 +93,7 @@ export function CommandMenu({
         onClick={open}
         aria-label={`${t.open} (Ctrl K)`}
         aria-keyshortcuts="Control+K Meta+K"
-        className="inline-flex items-center gap-2 rounded-full border border-line p-2 text-fg hover:border-accent max-sm:hidden lg:px-3"
+        className="inline-flex items-center gap-2 rounded-full border border-line p-2 text-fg hover:border-accent lg:px-3"
       >
         <Search className="size-4" aria-hidden="true" />
         <kbd className="hidden font-mono text-[11px] text-muted lg:inline">Ctrl K</kbd>

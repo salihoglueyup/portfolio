@@ -5,6 +5,7 @@ const tr = {
   nav: { label: "Ana menü", services: "Hizmetler", projects: "Projeler", process: "Nasıl çalışırım", blog: "Yazılar", about: "Hakkımda", contact: "İletişim" },
   language: { label: "Switch to English", short: "EN" },
   theme: { toLight: "Açık temaya geç", toDark: "Koyu temaya geç" },
+  menu: { open: "Menüyü aç", close: "Menüyü kapat", title: "Menü", search: "Ara veya sor" },
   command: {
     open: "Hızlı geçiş menüsünü aç",
     placeholder: "Sayfa, proje veya yazı ara…",
@@ -57,7 +58,7 @@ const tr = {
     toc: "Bu yazıda",
     views: "okuma",
   },
-  footer: { label: "Alt menü", sections: "Bölümler", contact: "İletişim", email: "E-posta" },
+  footer: { label: "Alt menü", sections: "Bölümler", contact: "İletişim", email: "E-posta", language: "Bu sayfa İngilizce:" },
   hero: { projects: "Projeleri gör", contact: "İletişime geç" },
   strip: "Kullandığım teknolojiler",
   services: {
@@ -181,6 +182,7 @@ const en: typeof tr = {
   nav: { label: "Main menu", services: "Services", projects: "Projects", process: "How I work", blog: "Blog", about: "About", contact: "Contact" },
   language: { label: "Türkçe sürüme geç", short: "TR" },
   theme: { toLight: "Switch to light theme", toDark: "Switch to dark theme" },
+  menu: { open: "Open menu", close: "Close menu", title: "Menu", search: "Search or ask" },
   command: {
     open: "Open quick navigation",
     placeholder: "Search pages, projects or posts…",
@@ -233,7 +235,7 @@ const en: typeof tr = {
     toc: "In this post",
     views: "reads",
   },
-  footer: { label: "Footer menu", sections: "Sections", contact: "Contact", email: "Email" },
+  footer: { label: "Footer menu", sections: "Sections", contact: "Contact", email: "Email", language: "This page in Turkish:" },
   hero: { projects: "See the projects", contact: "Get in touch" },
   strip: "Technologies I use",
   services: {

@@ -1,11 +1,37 @@
 import { expect, test } from "@playwright/test";
 
-test("dil düğmesi bulunulan sayfanın karşılığına gider ve geri döner", async ({ page }) => {
+test("dil bağlantısı bulunulan sayfanın karşılığına gider ve geri döner", async ({ page }) => {
   await page.goto("/projeler/cyberguard-ai");
-  await page.locator("header a[hreflang]").click();
+  await page.locator("footer a[hreflang]").click();
   await expect(page).toHaveURL(/\/en\/projects\/cyberguard-ai$/);
-  await page.locator("header a[hreflang]").click();
+  await page.locator("footer a[hreflang]").click();
   await expect(page).toHaveURL(/\/projeler\/cyberguard-ai$/);
+});
+
+test.describe("telefon menüsü", () => {
+  test.skip(({ isMobile }) => !isMobile, "yalnızca dar ekranda");
+
+  test("açılır, sayfaya götürür ve kapanır", async ({ page }) => {
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    await page.getByRole("button", { name: "Menüyü aç" }).click();
+    const menu = page.getByRole("dialog", { name: "Ana menü" });
+    await expect(menu).toBeVisible();
+    await menu.getByRole("link", { name: "Yazılar" }).click();
+    await expect(page).toHaveURL(/\/yazilar$/);
+    await expect(menu).toBeHidden();
+  });
+
+  test("Esc ile kapanır, arama menüsünü açabilir", async ({ page }) => {
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    await page.getByRole("button", { name: "Menüyü aç" }).click();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog", { name: "Ana menü" })).toBeHidden();
+    await page.getByRole("button", { name: "Menüyü aç" }).click();
+    await page.getByRole("button", { name: "Ara veya sor" }).click();
+    await expect(page.getByRole("dialog").getByRole("combobox")).toBeVisible();
+  });
 });
 
 test("proje filtresi listeyi daraltır", async ({ page }) => {
