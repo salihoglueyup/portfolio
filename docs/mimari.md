@@ -97,3 +97,5 @@ Renkler `app/globals.css` içindeki `@theme` bloğunda. Işık, ızgara ve anima
 - Notion entegrasyonu: `docs/notion.md` (betikler `scripts/notion/`, iş akışları `notion.yml`, `notion-rapor.yml`).
 
 - Erişilebilirlik: `e2e/erisilebilirlik.e2e.ts` her sayfayı iki dilde ve iki temada axe ile (WCAG 2.1 AA) tarar; ihlal CI'ı durdurur. Görünen yazılı düğmelerde etiket `aria-label` yerine gizli metinle verilir (görünen yazı adın parçası olsun).
+
+- Yazılara yorum (giscus): `components/ui/Comments.tsx`, kurulum `docs/yorumlar.md`. Kimlikler girilene kadar görünmez.

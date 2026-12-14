@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { BackToTop } from "@/components/ui/BackToTop";
+import { Comments } from "@/components/ui/Comments";
 import { ShareBar } from "@/components/ui/ShareBar";
 import { profiles } from "@/lib/data/profile";
 import { postNeighbours } from "@/lib/related";
@@ -83,6 +84,7 @@ export function PostView({ locale, post, children }: { locale: Locale; post: Pos
           )}
         </nav>
       )}
+      <Comments locale={locale} title={t.comments} />
       <BackToTop label={t.top} />
       </div>
       <aside className="pt-[10.5rem]">
