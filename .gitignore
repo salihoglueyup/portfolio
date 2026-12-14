@@ -42,3 +42,9 @@ next-env.d.ts
 
 # Kişisel bilgi içeren CV dosyaları depoya girmesin
 /*CV*.pdf
+
+# Test çıktıları
+/test-results/
+/playwright-report/
+/.lighthouseci/
+/.playwright-mcp/

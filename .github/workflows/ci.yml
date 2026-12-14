@@ -23,3 +23,20 @@ jobs:
       - run: npm run build
       # next-env.d.ts build sırasında üretildiği için tip kontrolü sonda
       - run: npx tsc --noEmit
+
+  # Uçtan uca testler (iki dil, telefon ve masaüstü), kırık bağlantı taraması ve Lighthouse bütçesi.
+  uctan-uca:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+      # Performans uyarı, erişilebilirlik/SEO/en iyi uygulamalar 95 altına düşerse hata verir.
+      - run: npm run lighthouse

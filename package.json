@@ -7,7 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "lighthouse": "lhci autorun",
+    "yollar": "node -e \"process.env.YOLLARI_YAZ='1';require('child_process').execSync('npx vitest run lib/generated.test.ts',{stdio:'inherit'})\""
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",
@@ -29,6 +32,8 @@
     "shiki": "^4.6.1"
   },
   "devDependencies": {
+    "@lhci/cli": "^0.17.0",
+    "@playwright/test": "^1.66.0",
     "@tailwindcss/turbopack": "^4",
     "@types/node": "^24.19.5",
     "@types/react": "^19",

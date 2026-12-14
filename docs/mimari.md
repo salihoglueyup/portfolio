@@ -82,3 +82,11 @@ Renkler `app/globals.css` içindeki `@theme` bloğunda. Işık, ızgara ve anima
 - Her sayfanın `.md` sürümü var (`/projeler/x.md`, ana sayfa `/index.md`): `next.config.ts` yönlendirmesi → `app/md/[...path]`, içerik `lib/markdown.ts`. Sayfalarda `<link rel="alternate" type="text/markdown">` ile duyurulur, `llms.txt` bunlara bağlanır.
 - Görünür sayfa yolu `components/ui/Breadcrumbs.tsx`; yapılandırılmış verideki BreadcrumbList ile aynı öğeler.
 - Hizmet sayfalarındaki bölüm başlıkları soru biçiminde; aynı içerik FAQPage verisi olarak da verilir (`lib/serviceFaq.ts`).
+
+## Testler
+
+- `npm test`: birim testleri (Vitest).
+- `npm run build && npm run e2e`: uçtan uca testler (Playwright), iki dilde tüm sayfalar, etkileşimler, anahtarsız API davranışı ve kırık bağlantı taraması. Telefon ve masaüstü profilinde çalışır.
+- `npm run lighthouse`: Lighthouse bütçesi (`lighthouserc.json`).
+- İçerik eklenince `npm run yollar` (proxy.ts için bilinen adres listesi); unutulursa birim testi hata verir.
+- Hepsi her pushta
