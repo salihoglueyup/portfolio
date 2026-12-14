@@ -24,6 +24,7 @@ function Panel({ locale, pathname }: { locale: Locale; pathname: string }) {
     { href: p.section("surec"), label: t.nav.process },
     { href: p.blog, label: t.nav.blog },
     { href: p.about, label: t.nav.about },
+    { href: p.tools, label: t.tools.title },
   ];
 
   return (

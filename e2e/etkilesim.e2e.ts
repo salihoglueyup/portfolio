@@ -94,3 +94,14 @@ test("404 sayfası önerilerle açılır ve aramayı başlatır", async ({ page 
   await page.locator("main").getByRole("button", { name: "Ara veya sor" }).click();
   await expect(page.getByRole("dialog").getByRole("combobox")).toBeVisible();
 });
+
+test("araçlar sayfası hesaplar", async ({ page }) => {
+  await page.goto("/araclar");
+  await page.waitForLoadState("networkidle");
+  const memory = page.locator("figure").filter({ hasText: "Hangi model" });
+  await memory.getByRole("radio", { name: /16 bit/ }).click();
+  await expect(memory.locator("[aria-live]")).toContainText("GB");
+  const auto = page.locator("figure").filter({ hasText: "otomatikleştirmek" });
+  await auto.getByRole("spinbutton").fill("100");
+  await expect(auto).toContainText("yıllık karşılık");
+});

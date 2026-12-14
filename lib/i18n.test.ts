@@ -8,6 +8,7 @@ describe("dil eşleştirme", () => {
     ["/hizmetler/guvenlik", "en", "/en/services/security"],
     ["/yazilar/x", "en", "/en/blog/x"],
     ["/ozgecmis", "en", "/en/resume"],
+    ["/araclar", "en", "/en/tools"],
     ["/en/resume", "tr", "/ozgecmis"],
     ["/en/about", "tr", "/hakkimda"],
     ["/bilinmeyen", "en", "/en"],

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Check, Mail } from "lucide-react";
+import { OtomasyonHesap } from "@/components/lab/OtomasyonHesap";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { ProjectCard } from "@/components/ui/ProjectCard";
@@ -62,6 +63,8 @@ export function ServiceView({ locale, service }: { locale: Locale; service: Serv
           ))}
         </ol>
       </section>
+
+      {service.id === "automation" && <OtomasyonHesap locale={locale} />}
 
       {related.length > 0 && (
         <section className="mt-16">

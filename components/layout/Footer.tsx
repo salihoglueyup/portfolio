@@ -19,6 +19,7 @@ export function Footer({ locale }: { locale: Locale }) {
     { href: p.section("surec"), label: t.nav.process },
     { href: p.blog, label: t.nav.blog },
     { href: p.about, label: t.nav.about },
+    { href: p.tools, label: t.tools.title },
     { href: p.resume, label: t.command.resume },
   ];
   const contacts = [
