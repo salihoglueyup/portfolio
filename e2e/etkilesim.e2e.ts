@@ -105,3 +105,17 @@ test("araçlar sayfası hesaplar", async ({ page }) => {
   await auto.getByRole("spinbutton").fill("100");
   await expect(auto).toContainText("yıllık karşılık");
 });
+
+test.describe("klavye kısayolları", () => {
+  test.skip(({ isMobile }) => isMobile, "klavye masaüstünde");
+
+  test("? kısayol listesini, / aramayı açar", async ({ page }) => {
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    await page.keyboard.press("Shift+Slash");
+    await expect(page.getByRole("dialog").getByText("Klavye kısayolları")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await page.keyboard.press("Slash");
+    await expect(page.getByRole("dialog").getByRole("combobox")).toBeFocused();
+  });
+});

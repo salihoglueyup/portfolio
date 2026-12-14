@@ -110,9 +110,9 @@ function Panel({ locale, pathname }: { locale: Locale; pathname: string }) {
               <a
                 href={pathname ? switchPath(pathname, other) : paths[other].home}
                 hrefLang={other}
-                aria-label={`${t.language.label} (${t.language.short})`}
                 className="rounded-full border border-line px-3 py-2 font-mono text-xs hover:border-accent"
               >
+                <span className="sr-only">{t.language.label} </span>
                 {t.language.short}
               </a>
             </div>

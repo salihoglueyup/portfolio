@@ -37,7 +37,10 @@ export function CommandMenu({
     return found.length ? [...found, askItem] : [askItem];
   }, [items, query, ask, t]);
 
-  function open() {
+  const [help, setHelp] = useState(false);
+
+  function open(showHelp = false) {
+    setHelp(showHelp === true);
     setQuestion("");
     setQuery("");
     setActive(0);
@@ -50,14 +53,23 @@ export function CommandMenu({
         event.preventDefault();
         if (dialog.current?.open) dialog.current.close();
         else open();
+        return;
+      }
+      // "/" arama, "?" kısayol listesi; yazı yazılan bir alandayken dinlenmez.
+      const target = event.target as HTMLElement;
+      if (dialog.current?.open || target.closest("input, textarea, select, [contenteditable]")) return;
+      if (event.key === "/" || event.key === "?") {
+        event.preventDefault();
+        open(event.key === "?");
       }
     }
     document.addEventListener("keydown", onKey);
     // Telefon menüsü ve 404 sayfası da bu menüyü açabilir.
-    window.addEventListener(OPEN_COMMAND_MENU, open);
+    const openMenu = () => open();
+    window.addEventListener(OPEN_COMMAND_MENU, openMenu);
     return () => {
       document.removeEventListener("keydown", onKey);
-      window.removeEventListener(OPEN_COMMAND_MENU, open);
+      window.removeEventListener(OPEN_COMMAND_MENU, openMenu);
     };
   }, []);
 
@@ -90,12 +102,12 @@ export function CommandMenu({
     <>
       <button
         type="button"
-        onClick={open}
-        aria-label={`${t.open} (Ctrl K)`}
+        onClick={() => open()}
         aria-keyshortcuts="Control+K Meta+K"
         className="inline-flex items-center gap-2 rounded-full border border-line p-2 text-fg hover:border-accent lg:px-3"
       >
         <Search className="size-4" aria-hidden="true" />
+        <span className="sr-only">{t.open}</span>
         <kbd className="hidden font-mono text-[11px] text-muted lg:inline">Ctrl K</kbd>
       </button>
 
@@ -125,6 +137,7 @@ export function CommandMenu({
             autoFocus
             value={query}
             onChange={(event) => {
+              setHelp(false);
               setQuery(event.target.value);
               setActive(0);
             }}
@@ -138,6 +151,21 @@ export function CommandMenu({
             className="w-full bg-transparent py-4 text-sm placeholder:text-muted focus:outline-none focus-visible:outline-none"
           />
         </div>
+        {help ? (
+          <div className="p-4">
+            <p className="font-mono text-xs uppercase tracking-[0.15em] text-accent">{t.shortcuts}</p>
+            <dl className="mt-3 space-y-2 text-sm">
+              {t.keys.map(([keys, description]) => (
+                <div key={keys} className="flex items-center justify-between gap-4">
+                  <dt className="text-muted">{description}</dt>
+                  <dd>
+                    <kbd className="rounded-md border border-line bg-bg px-2 py-0.5 font-mono text-xs">{keys}</kbd>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ) : (
         <ul id={listId} role="listbox" className="max-h-[min(60vh,24rem)] overflow-y-auto p-2">
           {results.length === 0 && <li className="px-3 py-6 text-center text-sm text-muted">{t.empty}</li>}
           {results.map((item, i) => (
@@ -158,6 +186,7 @@ export function CommandMenu({
             </li>
           ))}
         </ul>
+        )}
         <p className="border-t border-line px-4 py-2 font-mono text-[11px] text-muted">{t.hint}</p>
           </>
         )}
