@@ -171,7 +171,12 @@ const tr = {
   breadcrumbHome: "Ana sayfa",
   breadcrumbLabel: "Sayfa yolu",
   error: { title: "Bir şeyler ters gitti.", text: "Sayfa yüklenemedi. Tekrar deneyebilirsiniz.", retry: "Tekrar dene" },
-  notFound: { title: "Aradığınız sayfa bulunamadı.", home: "Ana sayfaya dön" },
+  notFound: {
+    title: "Aradığınız sayfa bulunamadı.",
+    lead: "Adres değişmiş ya da yanlış yazılmış olabilir. Aramayı deneyin ya da aşağıdan devam edin.",
+    home: "Ana sayfaya dön",
+    suggested: "Belki bunlardan biri",
+  },
   months: ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"],
   // Proje dosyalarındaki sabit değerlerin görünen adları
   values: {} as Record<string, string>,
@@ -348,7 +353,12 @@ const en: typeof tr = {
   breadcrumbHome: "Home",
   breadcrumbLabel: "Breadcrumb",
   error: { title: "Something went wrong.", text: "The page could not be loaded. You can try again.", retry: "Try again" },
-  notFound: { title: "The page you are looking for was not found.", home: "Back to home" },
+  notFound: {
+    title: "The page you are looking for was not found.",
+    lead: "The address may have changed or been mistyped. Try searching, or continue below.",
+    home: "Back to home",
+    suggested: "Perhaps one of these",
+  },
   months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
   values: {
     Otomasyon: "Automation",

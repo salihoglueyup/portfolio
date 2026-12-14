@@ -85,3 +85,12 @@ test("sızıntı demosu yönteme göre sonucu değiştirir", async ({ page }) =>
   await demo.getByRole("radio", { name: /Önce böl/ }).click();
   await expect(demo.locator("dd").first()).toContainText("%0");
 });
+
+test("404 sayfası önerilerle açılır ve aramayı başlatır", async ({ page }) => {
+  const res = await page.goto("/projeler/olmayan-proje");
+  expect(res?.status()).toBe(404);
+  await page.waitForLoadState("networkidle");
+  await expect(page.getByRole("navigation", { name: "Belki bunlardan biri" }).getByRole("link")).toHaveCount(5);
+  await page.locator("main").getByRole("button", { name: "Ara veya sor" }).click();
+  await expect(page.getByRole("dialog").getByRole("combobox")).toBeVisible();
+});

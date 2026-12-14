@@ -8,8 +8,32 @@ import { label, ui } from "@/lib/ui";
 
 export const size = { width: 1200, height: 630 };
 
-/** Bağlantı paylaşılınca görünen görselin ortak düzeni */
-function shareImage({ eyebrow, title, subtitle }: { eyebrow: string; title: string; subtitle: string }) {
+/** Paylaşım görsellerindeki EZS imzası (components/ui/Monogram ile aynı çizim, sabit renkler) */
+function Monogram({ size }: { size: number }) {
+  // Görsel üretici SVG içinde yazıyı desteklemiyor: harfler metin, kavis SVG çizgi.
+  return (
+    <div
+      style={{
+        position: "relative",
+        width: size,
+        height: size,
+        borderRadius: size * 0.22,
+        backgroundColor: "#f2f7fc",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
+      <svg width={size} height={size} viewBox="0 0 64 64" style={{ position: "absolute", top: 0, left: 0 }}>
+        <path d="M4 50 Q32 34 60 50" fill="none" stroke="#1d6aa8" strokeWidth="3" strokeLinecap="round" />
+      </svg>
+      <div style={{ fontSize: size * 0.34, fontWeight: 700, color: "#030812", marginTop: -size * 0.12 }}>EZS</div>
+    </div>
+  );
+}
+
+/** Bağlantı paylaşılınca görünen görselin ortak düzeni: imza, üst bilgi, başlık, alt metin, adres. */
+export function shareImage({ eyebrow, title, subtitle }: { eyebrow: string; title: string; subtitle: string }) {
   return new ImageResponse(
     (
       <div
@@ -19,17 +43,27 @@ function shareImage({ eyebrow, title, subtitle }: { eyebrow: string; title: stri
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: 80,
-          background: "linear-gradient(180deg, #030812 55%, #1d6aa8 100%)",
+          padding: "64px 80px",
           color: "#f2f7fc",
+          backgroundColor: "#030812",
+          // İnce ızgara ve alttan yükselen ışık (sitedeki giriş bölümünün izi)
+          backgroundImage:
+            "radial-gradient(ellipse 70% 55% at 50% 115%, rgba(29,106,168,0.85), transparent), linear-gradient(rgba(168,204,240,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(168,204,240,0.07) 1px, transparent 1px)",
+          backgroundSize: "100% 100%, 56px 56px, 56px 56px",
         }}
       >
-        <div style={{ fontSize: 28, color: "#a8ccf0" }}>{eyebrow}</div>
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: title.length > 40 ? 62 : 76, lineHeight: 1.1 }}>{title}</div>
-          <div style={{ fontSize: 30, marginTop: 24, color: "#9db0c7" }}>{subtitle}</div>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+            <Monogram size={64} />
+            <div style={{ fontSize: 28 }}>{profile.name}</div>
+          </div>
+          <div style={{ fontSize: 24, color: "#a8ccf0" }}>{eyebrow}</div>
         </div>
-        <div style={{ fontSize: 28 }}>{profile.name}</div>
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <div style={{ fontSize: title.length > 40 ? 60 : 74, lineHeight: 1.1, letterSpacing: -1 }}>{title}</div>
+          <div style={{ fontSize: 28, marginTop: 24, color: "#9db0c7", lineHeight: 1.4 }}>{subtitle}</div>
+        </div>
+        <div style={{ fontSize: 22, color: "#a8ccf0" }}>{profile.siteUrl.replace("https://", "")}</div>
       </div>
     ),
     size,
