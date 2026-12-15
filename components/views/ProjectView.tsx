@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ViewTransition } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ClosingContact } from "@/components/sections/ClosingContact";
 import { RepoUpdated } from "@/components/sections/OpenSource";
 import { BackToTop } from "@/components/ui/BackToTop";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -10,7 +11,7 @@ import { Toc } from "@/components/ui/Toc";
 import { postDate } from "@/components/views/postDate";
 import { paths, type Locale } from "@/lib/i18n";
 import { projectGraph } from "@/lib/jsonld";
-import { neighbours, postsForProject, servicesForProject } from "@/lib/related";
+import { neighbours, postsForProject, serviceForTags, servicesForProject } from "@/lib/related";
 import type { Project } from "@/lib/types";
 import { label, ui } from "@/lib/ui";
 
@@ -172,15 +173,7 @@ export function ProjectView({ locale, project, children }: { locale: Locale; pro
           ))}
         </nav>
 
-        <div className="mt-16 border-t border-line pt-8">
-          <p className="text-muted">{t.cta}</p>
-          <Link
-            href={paths[locale].section("iletisim")}
-            className="mt-4 inline-block rounded-full bg-fg px-6 py-3 text-sm font-medium text-bg hover:bg-accent"
-          >
-            {ui[locale].hero.contact}
-          </Link>
-        </div>
+        <ClosingContact locale={locale} text={t.cta} service={serviceForTags(locale, project.tags)} />
       </div>
       <BackToTop label={ui[locale].blog.top} />
       <aside className="pt-[10.5rem]">

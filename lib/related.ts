@@ -1,5 +1,5 @@
 import { servicesByLocale } from "./data/services";
-import type { Locale } from "./i18n";
+import { paths, type Locale } from "./i18n";
 import { getPosts } from "./posts";
 import { getProjects } from "./projects";
 import type { Project, Service } from "./types";
@@ -8,6 +8,17 @@ import type { Project, Service } from "./types";
 
 export const servicesForProject = (locale: Locale, project: Project) =>
   servicesByLocale[locale].filter((service) => project.tags.includes(service.tag));
+
+/** Hizmet sayfasındaki formun kimliği; Next gizlenen sayfaları belgede tuttuğu için hizmete özgüdür. */
+export const contactFormId = (service: Service) => `talep-${service.id}`;
+
+/** Hizmetin konusu seçili formu, hizmet yoksa ana sayfadaki iletişim bölümü */
+export const contactHref = (locale: Locale, service?: Service) =>
+  service ? `${paths[locale].service(service.slug)}#${contactFormId(service)}` : paths[locale].section("iletisim");
+
+/** Bir yazı ya da projenin ilk etiketine karşılık gelen hizmet */
+export const serviceForTags = (locale: Locale, tags: string[]) =>
+  tags.map((tag) => servicesByLocale[locale].find((s) => s.tag === tag)).find(Boolean);
 
 export const postsForProject = (locale: Locale, slug: string) => getPosts(locale).filter((post) => post.project === slug);
 

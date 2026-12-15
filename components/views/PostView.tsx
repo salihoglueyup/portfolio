@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ClosingContact } from "@/components/sections/ClosingContact";
 import { BackToTop } from "@/components/ui/BackToTop";
 import { Comments } from "@/components/ui/Comments";
 import { ShareBar } from "@/components/ui/ShareBar";
 import { profiles } from "@/lib/data/profile";
-import { postNeighbours } from "@/lib/related";
+import { postNeighbours, serviceForTags } from "@/lib/related";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Toc } from "@/components/ui/Toc";
@@ -84,6 +85,7 @@ export function PostView({ locale, post, children }: { locale: Locale; post: Pos
           )}
         </nav>
       )}
+      <ClosingContact locale={locale} text={t.cta} service={serviceForTags(locale, post.tags)} />
       <Comments locale={locale} title={t.comments} />
       <BackToTop label={t.top} />
       </div>

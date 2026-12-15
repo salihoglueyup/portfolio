@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { memoryGb, tierFor } from "./bellek";
-import { WORK_WEEKS, automationSavings } from "./otomasyon";
+import { WORK_WEEKS, automationSavings, savingsNote } from "./otomasyon";
 
 describe("bellek hesabı", () => {
   it("donanım yazısındaki tabloyla tutarlı", () => {
@@ -29,5 +29,19 @@ describe("otomasyon kazancı", () => {
 
   it("saatlik maliyet verilirse yıllık karşılığı ekler", () => {
     expect(automationSavings({ perWeek: 1, minutes: 60, people: 1, hourlyCost: 500 }).yearlyCost).toBe(WORK_WEEKS * 500);
+  });
+});
+
+describe("mesaja eklenen hesap", () => {
+  const input = { perWeek: 5, minutes: 20, people: 1, hourlyCost: 100 };
+
+  it("maliyeti yalnızca istenirse yazar", () => {
+    expect(savingsNote("tr", input, false)).toBe("Haftada 5 kez yaptığımız bir iş var. Her seferinde 20 dakika alıyor. Yılda yaklaşık 77 saatimiz (9,6 iş günü) buna gidiyor.");
+    expect(savingsNote("tr", input, true)).toContain("yaklaşık 7.667 ediyor");
+    expect(savingsNote("tr", { ...input, hourlyCost: undefined }, true)).not.toContain("maliyet");
+  });
+
+  it("İngilizcede tekil ve çoğulu ayırır", () => {
+    expect(savingsNote("en", { perWeek: 1, minutes: 1, people: 3 }, false)).toContain("we do 1 time a week. It takes 3 people 1 minute each every time.");
   });
 });

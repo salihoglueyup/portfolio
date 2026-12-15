@@ -157,3 +157,79 @@ test("içindekiler çok yüksek ekranda da son bölümü işaretler", async ({ p
   await toc.getByRole("link", { name: "Ölç", exact: true }).click();
   await expect(toc.locator("[aria-current=location]")).toHaveText("Ölç");
 });
+
+test("hizmet sayfasındaki form kendi konusuyla gelir, mesaj kopyalanır", async ({ page, context, browserName }) => {
+  test.skip(browserName !== "chromium");
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/hizmetler/guvenlik");
+  await page.waitForLoadState("networkidle");
+  const form = page.locator("#talep-security");
+  await expect(form.locator("select[name=service]")).toHaveValue("Güvenlik");
+  await expect(form.locator("[name=budget]")).toBeHidden();
+  await form.getByText("Kurum, zaman ya da bütçe ekle").click();
+  await form.locator("[name=company]").fill("Örnek Ltd");
+  await form.getByRole("button", { name: "Mesajı kopyala" }).click();
+  await expect(form.getByRole("alert")).toContainText("en az 20 karakter");
+  await form.locator("[name=message]").fill("Yetkileri gözden geçirmek istiyoruz.");
+  await form.getByRole("button", { name: "Mesajı kopyala" }).click();
+  await expect(form.getByRole("status")).toContainText("Mesaj kopyalandı");
+  const text = await page.evaluate(() => navigator.clipboard.readText());
+  expect(text).toContain("Konu: Güvenlik");
+  expect(text).toContain("Kurum: Örnek Ltd");
+});
+
+test("hesaplayıcı sonucu aynı sayfadaki mesaja eklenir, yazılanı silmez", async ({ page }) => {
+  await page.goto("/hizmetler/otomasyon");
+  await page.waitForLoadState("networkidle");
+  const message = page.locator("#talep-automation [name=message]");
+  await message.fill("Faturaları elle giriyoruz.");
+  const add = page.getByRole("link", { name: "Bu hesapla bana yaz" });
+  await add.click();
+  await expect(message).toHaveValue(/^Faturaları elle giriyoruz\.\n\nHaftada 5 kez[^]*77 saat/);
+  await expect(message).toBeFocused();
+  await expect(message).toBeInViewport();
+  await page.getByLabel("Kaç kişi yapıyor").fill("2");
+  await add.click();
+  await expect(message).toHaveValue(/2 kişinin kişi başı 20 dakikasını/);
+  expect((await message.inputValue()).match(/Haftada/g)).toHaveLength(1);
+});
+
+test("hesap başka sayfadan forma taşınır, maliyet yalnızca istenirse eklenir", async ({ page }) => {
+  await page.goto("/araclar");
+  await page.waitForLoadState("networkidle");
+  await page.getByLabel(/Saatlik maliyet/).fill("100");
+  await page.getByRole("link", { name: "Bu hesapla bana yaz" }).click();
+  await expect(page).toHaveURL(/\/hizmetler\/otomasyon#talep-automation$/);
+  const message = page.locator("#talep-automation [name=message]");
+  await expect(message).toHaveValue(/77 saat/);
+  await expect(message).not.toHaveValue(/maliyet/);
+  await expect(message).toBeInViewport();
+  await page.goBack();
+  await page.getByLabel("Maliyeti de ekle").check();
+  await page.getByRole("link", { name: "Bu hesapla bana yaz" }).click();
+  await expect(message).toHaveValue(/yaklaşık 7\.667/);
+  expect((await message.inputValue()).match(/Haftada/g)).toHaveLength(1);
+});
+
+test("proje ve yazı sonundaki davet konusu seçili forma götürür", async ({ page }) => {
+  for (const [from, to] of [
+    ["/projeler/cyberguard-ai", /\/hizmetler\/[a-z-]+#talep-/],
+    ["/yazilar/kucuk-isletmede-otomasyon", /\/hizmetler\/otomasyon#talep-automation$/],
+    ["/projeler", /\/#iletisim$/],
+  ] as const) {
+    await page.goto(from);
+    await page.waitForLoadState("networkidle");
+    await page.locator("main").getByRole("link", { name: "İletişime geç" }).click();
+    await expect(page).toHaveURL(to);
+  }
+});
+
+test("hesap bağlantısı yeni sekmede açılırsa bu sayfadaki form değişmez", async ({ page, isMobile }) => {
+  test.skip(isMobile);
+  await page.goto("/hizmetler/otomasyon");
+  await page.waitForLoadState("networkidle");
+  const popup = page.context().waitForEvent("page");
+  await page.getByRole("link", { name: "Bu hesapla bana yaz" }).click({ modifiers: ["ControlOrMeta"] });
+  await popup;
+  await expect(page.locator("#talep-automation [name=message]")).toHaveValue("");
+});

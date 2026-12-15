@@ -1,0 +1,44 @@
+// Hesaplayıcıdan forma geçen taslak. Yalnızca sayfanın belleğinde durur: adrese yazılmaz, tarayıcıda saklanmaz.
+
+export interface BriefDraft {
+  /** Notu alacak formun kimliği; başka sayfadaki form yanlışlıkla almasın */
+  target: string;
+  /** Formdaki konu seçeneği */
+  service: string;
+  /** Mesaja eklenecek cümle */
+  note: string;
+  /** Mesaj boşsa notun altına konur; ziyaretçi devamını yazar */
+  prompt: string;
+}
+
+let pending: BriefDraft | undefined;
+const listeners = new Set<() => void>();
+
+export function sendDraft(draft: BriefDraft) {
+  pending = draft;
+  listeners.forEach((listener) => listener());
+}
+
+/** Bekleyen taslağı yalnızca hedef forma ve bir kez verir. */
+export function takeDraft(formId?: string) {
+  if (pending?.target !== formId) return;
+  const draft = pending;
+  pending = undefined;
+  return draft;
+}
+
+export function onDraft(listener: () => void) {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+/**
+ * Notu mesaja ekler, ziyaretçinin yazdığını silmez. `previous` daha önce eklenen nottur:
+ * hesap değişip tekrar eklenirse eskisinin yerine yenisi geçer.
+ */
+export function mergeDraft(message: string, { note, prompt }: BriefDraft, previous?: string) {
+  if (previous && message.includes(previous)) return message.replace(previous, () => note);
+  return message.trim() ? `${message.trimEnd()}\n\n${note}` : `${note}\n\n${prompt} `;
+}

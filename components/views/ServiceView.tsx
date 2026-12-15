@@ -1,30 +1,38 @@
 import Link from "next/link";
-import { Check, Mail } from "lucide-react";
+import { Check } from "lucide-react";
 import { OtomasyonHesap } from "@/components/lab/OtomasyonHesap";
+import { ContactForm } from "@/components/sections/ContactForm";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { processByLocale } from "@/lib/data/process";
+import { profile } from "@/lib/data/profile";
 import { paths, type Locale } from "@/lib/i18n";
 import { faqGraph, serviceGraph } from "@/lib/jsonld";
 import { faqItems, serviceFaq } from "@/lib/serviceFaq";
 import { getProjects } from "@/lib/projects";
-import { postsForService } from "@/lib/related";
+import { contactFormId, postsForService } from "@/lib/related";
 import type { Service } from "@/lib/types";
 import { ui } from "@/lib/ui";
+
+function Checks({ items }: { items: string[] }) {
+  return (
+    <ul className="mt-4 space-y-3 leading-relaxed text-muted">
+      {items.map((item) => (
+        <li key={item} className="flex gap-3">
+          <Check className="mt-1 size-4 shrink-0 text-accent" />
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 function List({ title, items }: { title: string; items: string[] }) {
   return (
     <section className="mt-12">
       <h2 className="text-xl font-medium tracking-tight">{title}</h2>
-      <ul className="mt-4 space-y-3 leading-relaxed text-muted">
-        {items.map((item) => (
-          <li key={item} className="flex gap-3">
-            <Check className="mt-1 size-4 shrink-0 text-accent" />
-            {item}
-          </li>
-        ))}
-      </ul>
+      <Checks items={items} />
     </section>
   );
 }
@@ -51,7 +59,6 @@ export function ServiceView({ locale, service }: { locale: Locale; service: Serv
 
       <List title={faq.signs.question} items={faq.signs.items} />
       <List title={faq.scope.question} items={faq.scope.items} />
-      <List title={faq.needs.question} items={faq.needs.items} />
 
       <section className="mt-12">
         <h2 className="text-xl font-medium tracking-tight">{faq.process.question}</h2>
@@ -95,15 +102,30 @@ export function ServiceView({ locale, service }: { locale: Locale; service: Serv
         </section>
       )}
 
-      <div className="mt-16 border-t border-line pt-8">
-        <p className="text-muted">{t.cta}</p>
-        <Link
-          href={paths[locale].section("iletisim")}
-          className="mt-4 inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3 text-sm font-medium text-bg hover:bg-accent"
-        >
-          <Mail className="size-4" /> {ui[locale].hero.contact}
-        </Link>
-      </div>
+      {/* Ne gerektiği, yazmaya başlanan yerin hemen yanında durur. */}
+      <section className="mt-16 lg:-mx-24 rounded-3xl border border-accent/30 bg-surface/60 p-6 sm:p-8">
+        <h2 className="text-balance text-2xl font-medium tracking-tight">{t.cta}</h2>
+        <div className="mt-8 grid gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-8">
+          <div>
+            <h3 className="text-lg font-medium">{faq.needs.question}</h3>
+            <Checks items={faq.needs.items} />
+            <p className="mt-4 text-sm text-muted">{t.needsNote}</p>
+            <p className="mt-6 text-sm text-muted">
+              {t.direct}:
+              <a href={`mailto:${profile.email}`} className="mt-1 block w-fit wrap-anywhere text-accent underline underline-offset-4 hover:text-fg">
+                {profile.email}
+              </a>
+            </p>
+          </div>
+          <ContactForm
+            locale={locale}
+            id={contactFormId(service)}
+            title={ui[locale].brief.titleHere}
+            defaultService={service.title}
+            className="md:border-l md:border-line md:pl-8"
+          />
+        </div>
+      </section>
     </main>
   );
 }

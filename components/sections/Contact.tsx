@@ -1,10 +1,8 @@
 import { Mail } from "lucide-react";
-import { BriefForm } from "@/components/ui/BriefForm";
+import { ContactForm } from "@/components/sections/ContactForm";
 import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
 import { profile } from "@/lib/data/profile";
-import { servicesByLocale } from "@/lib/data/services";
-import { features } from "@/lib/server/env";
 import type { Locale } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
 
@@ -40,11 +38,9 @@ export function Contact({ locale }: { locale: Locale }) {
           </div>
         </div>
         {/* Sağ: teklif formu */}
-        <BriefForm
+        <ContactForm
           locale={locale}
-          email={profile.email}
-          services={servicesByLocale[locale].map((s) => s.title)}
-          siteKey={features.contact() ? process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY : undefined}
+          className="mx-auto mt-14 max-w-2xl border-t border-line pt-10 lg:mx-0 lg:mt-0 lg:max-w-none lg:border-l lg:border-t-0 lg:pl-14 lg:pt-0"
         />
       </div>
     </section>

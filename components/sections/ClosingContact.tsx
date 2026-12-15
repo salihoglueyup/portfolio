@@ -1,0 +1,26 @@
+import Link from "next/link";
+import { Mail } from "lucide-react";
+import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
+import { profile } from "@/lib/data/profile";
+import { contactHref } from "@/lib/related";
+import type { Locale } from "@/lib/i18n";
+import type { Service } from "@/lib/types";
+import { ui } from "@/lib/ui";
+
+/** Sayfa sonundaki kısa davet. Hizmet verilirse konusu seçili forma götürür, yoksa ana sayfadaki forma. */
+export function ClosingContact({ locale, text, service }: { locale: Locale; text: string; service?: Service }) {
+  return (
+    <section className="mt-16 border-t border-line pt-8">
+      <p className="text-lg">{text}</p>
+      <div className="mt-5 flex flex-wrap gap-3">
+        <Link
+          href={contactHref(locale, service)}
+          className="inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3 text-sm font-medium text-bg hover:bg-accent"
+        >
+          <Mail className="size-4" /> {ui[locale].hero.contact}
+        </Link>
+        <CopyEmailButton locale={locale} email={profile.email} />
+      </div>
+    </section>
+  );
+}
