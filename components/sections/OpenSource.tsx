@@ -61,7 +61,7 @@ export async function RepoUpdated({ locale, repoUrl }: { locale: Locale; repoUrl
   if (!repo) return null;
   return (
     <div>
-      <dt className="font-mono text-[11px] text-muted">{ui[locale].openSource.lastCode}</dt>
+      <dt className="text-xs text-muted">{ui[locale].openSource.lastCode}</dt>
       <dd className="mt-1 text-sm">{postDate(locale, repo.pushedAt)}</dd>
     </div>
   );

@@ -17,7 +17,7 @@ Hizmet, proje ve yazı bağlantıları elle yazılmaz: projelerin etiketlerinden
 
 ## İki dil
 
-Her proje iki dosyadır: `content/projeler/<ad>.mdx` ve `content/projects/<ad>.mdx`. Etiket, tür ve durum değerleri iki dosyada da Türkçe yazılır (ekranda çevrilir). İngilizce gövdede rol başlığı `## My role` olmalı. Karşılığı eksik proje testte hata verir. Şemaların İngilizce sürümü `akis.en.svg` adıyla durur.
+Her proje iki dosyadır: `content/projeler/<ad>.mdx` ve `content/projects/<ad>.mdx`. Etiket, tür ve durum değerleri iki dosyada da Türkçe yazılır (ekranda çevrilir). İngilizce gövdede rol başlığı `## My role` olmalı. Karşılığı eksik proje testte hata verir. Akış adımları iki dilde `lib/data/flows.ts` dosyasındadır.
 
 ## Yazılar
 
@@ -67,6 +67,10 @@ Kapak yoksa "Temsili çizim" etiketli bir çizim gösterilir. Ekran görüntüs�
 
 Tablolar ve üstü çizili metin için `remark-gfm` açık.
 
-## Şemalar ve açık tema
+## Proje akışları
 
-Proje şeması `public/projeler/<ad>/akis.svg` (ve `akis.en.svg`) koyu renklerle çizilir. Açık tema sürümü için `node scripts/sema-acik.mjs` çalıştırılır; `akis.acik.svg` dosyaları üretilir ve sayfa temaya göre doğru olanı gösterir. Unutulursa birim testi uyarır.
+Akış çizimi resim değil, yazıdır. Adımlar iki dilde `lib/data/flows.ts` dosyasına yazılır, proje metnine `<Akis proje="<ad>" locale="tr" />` satırı eklenir (İngilizce dosyada `locale="en"`). Aynı veri `.md` sürümlerinde ve `llms-full.txt` dosyasında düz yazı olarak çıkar. Birbirini izlemeyen parçalar için şeride `unordered: true` verilir; o zaman ok ve numara konmaz.
+
+## Sınırlar notu
+
+"Sınırlar" ve "Veri hakkında" başlıkları (İngilizcede "Limitations", "About the data") not olarak vurgulanır. Vurgu başlıktan sonraki ilk paragrafı kapsar, bu yüzden tek paragraf yaz.

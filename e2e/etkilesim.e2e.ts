@@ -233,3 +233,23 @@ test("hesap bağlantısı yeni sekmede açılırsa bu sayfadaki form değişmez"
   await popup;
   await expect(page.locator("#talep-automation [name=message]")).toHaveValue("");
 });
+
+test("proje akışı gerçek yazıdır: telefonda alt alta, geniş ekranda yan yana", async ({ page, isMobile }) => {
+  await page.goto("/projeler/univercity");
+  const steps = page.getByRole("figure", { name: /Veri parçalanıp/ }).getByRole("listitem");
+  await expect(steps).toHaveCount(8);
+  const [a, b] = [(await steps.nth(0).boundingBox())!, (await steps.nth(1).boundingBox())!];
+  if (isMobile) expect(b.y).toBeGreaterThan(a.y + a.height);
+  else expect(b.x).toBeGreaterThan(a.x + a.width);
+  const size = await steps.nth(0).evaluate((li) => Math.min(...[...li.querySelectorAll("span.block")].map((e) => parseFloat(getComputedStyle(e).fontSize))));
+  expect(size).toBeGreaterThanOrEqual(14);
+});
+
+test("kod bağlantısı özetin hemen altında, sınırlar notu ölçüm yazısına bağlı", async ({ page }) => {
+  await page.goto("/projeler/cyberguard-ai");
+  const code = (await page.getByRole("link", { name: "Kaynak kodu" }).boundingBox())!;
+  const problem = (await page.getByRole("heading", { name: "Problem" }).boundingBox())!;
+  expect(code.y).toBeLessThan(problem.y);
+  await page.locator("article").getByRole("link", { name: /neden güvenilir değildi/ }).click();
+  await expect(page).toHaveURL(/\/yazilar\/cyberguard-olcum-hatasi$/);
+});

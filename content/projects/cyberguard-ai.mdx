@@ -23,7 +23,7 @@ Rule-based systems can miss unusual attack patterns.
 
 ## How it works
 
-![Flow diagram: traffic records are scaled and cut into sequences of ten, pass through convolution and LSTM layers and are classified as normal or attack](/projeler/cyberguard-ai/akis.en.svg)
+<Akis proje="cyberguard-ai" locale="en" />
 
 The model was trained on traffic records from the public **CICIDS2017** data set and classifies each group of records as "normal" or "attack". It is not connected to live network traffic, and some screens in the interface use sample data.
 
@@ -35,4 +35,4 @@ The model was trained on traffic records from the public **CICIDS2017** data set
 
 ## Limitations
 
-The result files in the repository contain very high accuracy values; **I do not present them as an achievement here**. The data was cut into overlapping sequences and then split at random, so the training and test sets share records. A trustworthy result requires splitting before building the sequences and measuring the model again.
+The result files in the repository contain very high accuracy values; **I do not present them as an achievement here**. The data was cut into overlapping sequences and then split at random, so the training and test sets share records. A trustworthy result requires splitting before building the sequences and measuring the model again. I explain how the mistake happened and how to measure it properly in [Why my 99.96% accuracy could not be trusted](/en/blog/cyberguard-olcum-hatasi).

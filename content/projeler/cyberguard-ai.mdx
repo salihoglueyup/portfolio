@@ -23,7 +23,7 @@ Kural tabanlı sistemler alışılmadık saldırı örüntülerini kaçırabiliy
 
 ## Nasıl çalışıyor
 
-![Akış şeması: trafik kayıtları ölçeklenip 10 satırlık dizilere ayrılır, evrişim ve LSTM katmanlarından geçip normal veya saldırı olarak sınıflanır](/projeler/cyberguard-ai/akis.svg)
+<Akis proje="cyberguard-ai" locale="tr" />
 
 Model, herkese açık **CICIDS2017** veri setindeki trafik kayıtlarıyla eğitildi ve her kayıt grubunu "normal" veya "saldırı" olarak sınıflandırıyor. Canlı ağ trafiğine bağlı bir sistem değil; arayüzdeki bazı ekranlar örnek verilerle çalışıyor.
 
@@ -35,4 +35,4 @@ Model, herkese açık **CICIDS2017** veri setindeki trafik kayıtlarıyla eğiti
 
 ## Sınırlar
 
-Depodaki sonuç dosyalarında çok yüksek doğruluk değerleri var; **onları burada başarı olarak göstermiyorum**. Ölçümde veri, birbiriyle örtüşen dizilere ayrıldıktan sonra rastgele bölündüğü için eğitim ve test kümeleri aynı kayıtları paylaşıyor. Güvenilir bir sonuç için bölmenin dizilerden önce yapılması ve modelin yeniden ölçülmesi gerekiyor.
+Depodaki sonuç dosyalarında çok yüksek doğruluk değerleri var; **onları burada başarı olarak göstermiyorum**. Ölçümde veri, birbiriyle örtüşen dizilere ayrıldıktan sonra rastgele bölündüğü için eğitim ve test kümeleri aynı kayıtları paylaşıyor. Güvenilir bir sonuç için bölmenin dizilerden önce yapılması ve modelin yeniden ölçülmesi gerekiyor. Hatanın nasıl oluştuğunu ve doğru ölçümün nasıl yapılacağını [Yüzde 99,96 doğruluk neden güvenilir değildi](/yazilar/cyberguard-olcum-hatasi) yazısında anlattım.
