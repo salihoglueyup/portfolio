@@ -6,7 +6,6 @@ const repo = (name: string, extra: object = {}) => ({
   html_url: `https://github.com/salihoglueyup/${name}`,
   description: null,
   language: "Python",
-  stargazers_count: 2,
   pushed_at: "2026-11-02T10:00:00Z",
   fork: false,
   private: false,

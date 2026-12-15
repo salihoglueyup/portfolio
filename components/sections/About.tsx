@@ -1,56 +1,42 @@
 import Link from "next/link";
-import { ArrowRight, MapPin } from "lucide-react";
-import { Monogram } from "@/components/ui/Monogram";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ArrowRight, FileText, MapPin } from "lucide-react";
+import { Process } from "@/components/sections/Process";
 import { profiles } from "@/lib/data/profile";
 import { paths, type Locale } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
 
+/** Ben ve çalışma şeklim: solda kim olduğum, sağda işin adımları. */
 export function About({ locale }: { locale: Locale }) {
   const profile = profiles[locale];
   const t = ui[locale].about;
   return (
-    <section id="hakkimda" className="section-glow mx-auto max-w-6xl px-5 py-24">
-      <SectionHeading label={t.label} title={`${t.hello} ${profile.name.split(" ")[0]}.`} />
-      <div className="grid gap-4 lg:grid-cols-5">
-        <div className="reveal flex flex-col rounded-2xl border border-line bg-surface/60 p-7 lg:col-span-2">
-          <div className="flex items-center gap-4">
-            <Monogram className="size-14 shrink-0" />
-            <div>
-              <p className="font-medium">{profile.name}</p>
-              <p className="mt-1 flex items-center gap-1.5 text-sm text-muted">
-                <MapPin className="size-3.5" /> {profile.location}
-              </p>
-            </div>
-          </div>
-          <div className="mt-5 space-y-4 leading-relaxed text-muted">
-            {profile.about.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-          <Link
-            href={paths[locale].about}
-            className="mt-auto inline-flex items-center gap-2 self-start pt-6 text-sm text-accent hover:text-fg"
-          >
-            {t.more} <ArrowRight className="size-4" />
-          </Link>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:col-span-3">
-          {profile.skillGroups.map((group) => (
-            <div key={group.title} className="reveal glow-card rounded-2xl border border-line bg-surface/60 p-6">
-              <h3 className="font-mono text-xs uppercase tracking-[0.15em] text-accent">{group.title}</h3>
-              <ul className="mt-4 space-y-3">
-                {group.items.map((item) => (
-                  <li key={item} className="flex items-center gap-3">
-                    <span aria-hidden="true" className="size-1.5 rounded-full bg-accent/70" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
+    <section id="hakkimda" className="section-glow mx-auto grid max-w-6xl gap-16 px-5 py-24 lg:grid-cols-2 lg:gap-20">
+      <div className="lg:sticky lg:top-28 lg:self-start">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">{t.label}</p>
+        <h2 className="mt-3 text-3xl font-medium tracking-tight sm:text-4xl">
+          {t.hello} {profile.name.split(" ")[0]}.
+        </h2>
+        <p className="mt-3 flex items-center gap-1.5 text-sm text-muted">
+          <MapPin className="size-3.5" aria-hidden="true" /> {profile.location}
+        </p>
+        <div className="mt-7 space-y-4 text-lg leading-relaxed text-muted">
+          {profile.about.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
           ))}
         </div>
+        <p className="mt-6 leading-relaxed text-muted">
+          <span className="text-fg">{t.uses}</span> {profile.featuredSkills.join(", ")}
+        </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link href={paths[locale].about} className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm hover:border-accent">
+            {t.more} <ArrowRight className="size-4" />
+          </Link>
+          <Link href={paths[locale].resume} className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm hover:border-accent">
+            <FileText className="size-4" /> {ui[locale].resume.title}
+          </Link>
+        </div>
       </div>
+      <Process locale={locale} />
     </section>
   );
 }

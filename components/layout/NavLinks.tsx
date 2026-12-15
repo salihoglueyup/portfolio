@@ -8,9 +8,9 @@ import { ui } from "@/lib/ui";
 const links = (locale: Locale) => [
   { href: paths[locale].section("hizmetler"), label: ui[locale].nav.services },
   { href: paths[locale].projects, label: ui[locale].nav.projects },
-  { href: paths[locale].section("surec"), label: ui[locale].nav.process, wide: true },
   { href: paths[locale].blog, label: ui[locale].nav.blog },
   { href: paths[locale].about, label: ui[locale].nav.about },
+  { href: paths[locale].resume, label: ui[locale].command.resume },
 ];
 
 function List({ locale, pathname }: { locale: Locale; pathname: string }) {
@@ -22,8 +22,7 @@ function List({ locale, pathname }: { locale: Locale; pathname: string }) {
         key={link.href}
         href={link.href}
         aria-current={active ? "page" : undefined}
-        // Dar ekranda beş bağlantı sığmıyor; "wide" olanlar yalnızca altbilgide kalır.
-        className={`whitespace-nowrap py-1 underline-offset-8 hover:text-accent aria-[current=page]:text-accent aria-[current=page]:underline${link.wide ? " max-sm:hidden" : ""}`}
+        className="whitespace-nowrap py-1 underline-offset-8 hover:text-accent aria-[current=page]:text-accent aria-[current=page]:underline"
       >
         {link.label}
       </Link>

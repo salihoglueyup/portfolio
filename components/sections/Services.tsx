@@ -122,7 +122,8 @@ export function Services({ locale }: { locale: Locale }) {
               <p className="mt-3 leading-relaxed text-muted">
                 {service.description}
               </p>
-              <div className="pt-6" aria-hidden="true">
+              {/* Telefonda sayfayı uzatmasın diye yalnızca geniş ekranda */}
+              <div className="hidden pt-6 sm:block" aria-hidden="true">
                 <div className="flex min-h-32 items-center rounded-xl border border-line bg-bg/60 p-4">
                   <div className="w-full">{visual}</div>
                 </div>

@@ -18,6 +18,11 @@ describe("Markdown sürümleri", () => {
     expect(markdownFor("/yazilar/cyberguard-olcum-hatasi")).not.toContain("<LeakDemo");
   });
 
+  it("özgeçmiş kendi resmî tanıtımını kullanır, ziyaretçiye seslenmez", () => {
+    expect(markdownFor("/ozgecmis")).not.toContain("Seni neyin yorduğunu");
+    expect(markdownFor("/hakkimda")).toContain("Seni neyin yorduğunu");
+  });
+
   it("bilinmeyen adreste null döner; adres eşlemesi doğru", () => {
     expect(markdownFor("/yok")).toBeNull();
     expect(markdownPath("/")).toBe("/index.md");

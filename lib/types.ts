@@ -11,7 +11,9 @@ export interface Profile {
   github: string;
   linkedin: string;
   siteUrl: string;
-  /** Ayraç şeridinde görünen kısa liste */
+  /** Özgeçmişin resmî dilli tanıtımı; sitede samimi dilli `about` kullanılır */
+  resumeSummary: string[];
+  /** Ana sayfadaki "En çok kullandıklarım", soru-cevap ve yapılandırılmış verideki kısa liste */
   featuredSkills: string[];
   skillGroups: { title: string; items: string[] }[];
 }

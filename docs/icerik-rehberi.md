@@ -7,6 +7,8 @@
 3. Gövdede en az `## Problem` ve `## Benim rolüm` başlıkları olsun (adlarını değiştirme).
 4. `draft: false` yap, `npm run build` ile kontrol et.
 
+Öne çıkan projede `## Benim rolüm` altındaki ilk iki madde ana sayfada "Ne yaptım?" olarak görünür; en önemlilerini başa yaz.
+
 ## Güncellenme tarihi
 
 Proje veya yazı anlamlı biçimde değiştiğinde üst bilgiye `updated: "YYYY-AA-GG"` eklenir. Sayfada "Son güncelleme" olarak ve yapılandırılmış veride `dateModified` olarak görünür.
@@ -36,6 +38,8 @@ Etkileşimli demo gömmek için bileşeni `mdx-components.tsx` içine ekleyip ya
 
 Liste, RSS, site haritası ve llms dosyaları kendiliğinden güncellenir. En az bir yayınlanmış yazı kalmalı, yoksa build durur.
 
+Ana sayfadaki sabit yazı `lib/posts.ts` içindeki `PINNED_POST` ile seçilir. O yazının adını değiştirirsen veya taslağa alırsan burayı da güncelle.
+
 ## Görseller
 
 | Tür | Yer | Ölçü |
@@ -48,6 +52,7 @@ Kapak yoksa "Temsili çizim" etiketli bir çizim gösterilir. Ekran görüntüs�
 ## Diğer içerikler
 
 - Ad, unvan, başlık, iletişim: `lib/data/profile.ts`
+- Özgeçmişin resmî dilli tanıtımı: aynı dosyada `resumeSummary` (sitedeki samimi metin `about`)
 - Hizmetler ve hizmet sayfaları: `lib/data/services.ts`
 - Çalışma adımları: `lib/data/process.ts` (buradaki "Elinize geçen" satırları müşteriye verilmiş sözdür)
 - Deneyim, eğitim, sertifika: `lib/data/resume.ts`

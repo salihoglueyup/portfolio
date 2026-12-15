@@ -30,7 +30,7 @@ content/projeler/*.mdx ──┘
 
 ## Proje sistemi
 
-`lib/projects.ts` içindeki `getProjects()` her `.mdx` dosyasının üst bilgisini okur, doğrular ve sıralar. `_` ile başlayan dosyalar ve `draft: true` olanlar atlanır. Gövdedeki `## Problem` ve `## Benim rolüm` bölümleri ana sayfadaki vitrinde de kullanılır.
+`lib/projects.ts` içindeki `getProjects()` her `.mdx` dosyasının üst bilgisini okur, doğrular ve sıralar. `_` ile başlayan dosyalar ve `draft: true` olanlar atlanır. Gövdedeki `## Problem` bölümünün ilk paragrafı ve `## Benim rolüm` bölümünün ilk iki maddesi ana sayfadaki proje satırında (`ProjectRow`) görünür.
 
 Build şu durumlarda **bilerek** hata verir:
 
@@ -71,7 +71,7 @@ Renkler `app/globals.css` içindeki `@theme` bloğunda. Işık, ızgara ve anima
 - Seçim `localStorage` (`tema`) içinde tutulur, yoksa sistem ayarı izlenir (`lib/theme.ts`). Betik `<body>` başında çalışır; yanlış temanın bir an görünmesini önler.
 - Ctrl+K / ⌘K menüsü (`components/ui/CommandMenu.tsx`) öğelerini build sırasında `Header.tsx` içindeki `commandItems` üretir: sayfalar, hizmetler, projeler, yazılar, dil ve tema.
 
-- Sayfa geçişleri React `<ViewTransition>` ile: proje kartının görseli proje sayfasındaki görsele dönüşür (`proje-<ad>`). Ana sayfada aynı proje iki kez göründüğü için orada ad verilmez. Hareket azaltma ayarında animasyon kapanır.
+- Sayfa geçişleri React `<ViewTransition>` ile: proje kartının görseli proje sayfasındaki görsele dönüşür (`proje-<ad>`). Ana sayfada proje kartı olmadığı için (giriş yelpazesi ve yazı satırları) orada bu geçiş çalışmaz. Hareket azaltma ayarında animasyon kapanır.
 
 ## IndexNow
 

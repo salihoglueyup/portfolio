@@ -75,7 +75,7 @@ export function markdownFor(path: string): string | null {
       "",
       `> ${profile.title}, ${profile.location}`,
       "",
-      ...profile.about,
+      ...(path === p.resume ? profile.resumeSummary : profile.about),
       "",
       `## ${t.about.experience}`,
       ...entries(history.experience),

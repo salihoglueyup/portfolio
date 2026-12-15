@@ -11,8 +11,8 @@ const bare = (url: string) => url.replace(/^https?:\/\//, "");
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="mt-8 break-inside-avoid-page">
-      <h2 className="border-b border-line pb-1.5 font-mono text-xs uppercase tracking-[0.15em] text-accent">{title}</h2>
+    <section className="mt-8">
+      <h2 className="break-after-avoid border-b border-line pb-1.5 font-mono text-xs uppercase tracking-[0.15em] text-accent">{title}</h2>
       {children}
     </section>
   );
@@ -23,11 +23,11 @@ function Entries({ entries }: { entries: Entry[] }) {
     <ul className="mt-3 space-y-3">
       {entries.map((e) => (
         <li key={`${e.place}-${e.role}`} className="break-inside-avoid">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 sm:flex-nowrap print:flex-nowrap">
             <p className="font-medium">
               {e.role} <span className="font-normal text-muted">· {e.place}</span>
             </p>
-            <p className="font-mono text-xs text-muted">{e.period}</p>
+            <p className="shrink-0 font-mono text-xs text-muted">{e.period}</p>
           </div>
           {e.summary && <p className="mt-1 text-sm leading-relaxed text-muted">{e.summary}</p>}
         </li>
@@ -73,7 +73,7 @@ export function ResumeView({ locale }: { locale: Locale }) {
       </div>
 
       <div className="mt-6 space-y-2 leading-relaxed text-muted">
-        {profile.about.map((p) => (
+        {profile.resumeSummary.map((p) => (
           <p key={p}>{p}</p>
         ))}
       </div>

@@ -356,32 +356,7 @@ section[id] {
   }
 }
 
-/* Süreç rayı: bölüm ekrana girdikçe dolar. Desteklemeyen tarayıcıda ve hareket azaltmada dolu görünür. */
-.rail-fill {
-  transform-origin: top;
-}
-@media (min-width: 1024px) {
-  .rail-fill {
-    transform-origin: left;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .rail {
-      view-timeline-name: --rail;
-    }
-    .rail-fill {
-      animation: rail-y linear both;
-      animation-timeline: --rail;
-      animation-range: entry 40% cover 55%;
-    }
-    @media (min-width: 1024px) {
-      .rail-fill {
-        animation-name: rail-x;
-      }
-    }
-  }
-}
+/* Süreç çizgisi: kaydırdıkça dolar. Desteklemeyen tarayıcıda ve hareket azaltmada dolu görünür. */
 .segment-fill {
   transform-origin: top;
 }
@@ -397,11 +372,6 @@ section[id] {
 @keyframes rail-y {
   from {
     transform: scaleY(0);
-  }
-}
-@keyframes rail-x {
-  from {
-    transform: scaleX(0);
   }
 }
 

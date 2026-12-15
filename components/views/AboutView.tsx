@@ -10,9 +10,9 @@ import { paths, type Locale } from "@/lib/i18n";
 import { aboutGraph } from "@/lib/jsonld";
 import { ui } from "@/lib/ui";
 
-function Timeline({ title, icon: Icon, entries }: { title: string; icon: typeof Award; entries: Entry[] }) {
+function Timeline({ id, title, icon: Icon, entries }: { id: string; title: string; icon: typeof Award; entries: Entry[] }) {
   return (
-    <section className="mt-16">
+    <section id={id} className="mt-16">
       <h2 className="flex items-center gap-3 text-xl font-medium tracking-tight">
         <span className="rounded-lg border border-accent/30 bg-accent/10 p-2 text-accent">
           <Icon className="size-5" />
@@ -121,7 +121,7 @@ export function AboutView({ locale }: { locale: Locale }) {
     <main className="section-glow mx-auto max-w-6xl px-5 py-16">
       <JsonLd data={aboutGraph(locale)} />
       <Breadcrumbs locale={locale} items={[[t.title, paths[locale].about]]} />
-      {/* Telefonda sıra: tanıtım, kart, geçmiş. Geniş ekranda kart solda iki satır boyunca yapışkan. */}
+      {/* Telefonda sıra: tanıtım, geçmiş, kart. Geniş ekranda kart solda iki satır boyunca yapışkan. */}
       <div className="mt-8 grid gap-10 lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-x-14 lg:gap-y-0">
         <div className="min-w-0 lg:col-start-2 lg:row-start-1">
           <h1 className="text-4xl font-medium tracking-tight sm:text-5xl">{t.title}</h1>
@@ -130,18 +130,19 @@ export function AboutView({ locale }: { locale: Locale }) {
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
+          {/* Geniş ekranda bu bağlantı soldaki kartta */}
+          <Link href={paths[locale].resume} className="mt-6 inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm hover:border-accent lg:hidden">
+            <FileText className="size-4" /> {t.resume}
+          </Link>
         </div>
-        <div className="lg:col-start-1 lg:row-span-2 lg:row-start-1">
-          <ProfileCard locale={locale} />
-        </div>
-        <div className="min-w-0 lg:col-start-2">
-
-          <Timeline title={t.experience} icon={Briefcase} entries={history.experience} />
-          <Timeline title={t.education} icon={GraduationCap} entries={history.education} />
+        <div className="min-w-0 max-lg:-mt-10 lg:col-start-2 lg:row-start-2">
+          <Timeline id="deneyim" title={t.experience} icon={Briefcase} entries={history.experience} />
+          <Timeline id="egitim" title={t.education} icon={GraduationCap} entries={history.education} />
           <Certificates title={t.certificates} entries={history.certificates} />
-          <Timeline title={t.volunteering} icon={HeartHandshake} entries={history.volunteering} />
+          <Timeline id="gonulluluk" title={t.volunteering} icon={HeartHandshake} entries={history.volunteering} />
 
-          <div className="mt-16 border-t border-line pt-8">
+          {/* Dar ekranda hemen altındaki kartta aynı düğme var */}
+          <div className="mt-16 border-t border-line pt-8 max-lg:hidden">
             <p className="text-muted">{t.together}</p>
             <Link
               href={paths[locale].section("iletisim")}
@@ -150,6 +151,9 @@ export function AboutView({ locale }: { locale: Locale }) {
               <Mail className="size-4" /> {ui[locale].hero.contact}
             </Link>
           </div>
+        </div>
+        <div className="lg:col-start-1 lg:row-span-2 lg:row-start-1">
+          <ProfileCard locale={locale} />
         </div>
       </div>
     </main>

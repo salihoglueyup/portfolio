@@ -7,7 +7,6 @@ export interface Repo {
   url: string;
   description: string;
   language: string;
-  stars: number;
   /** Son kod gönderimi, YYYY-AA-GG */
   pushedAt: string;
 }
@@ -17,7 +16,6 @@ interface ApiRepo {
   html_url: string;
   description: string | null;
   language: string | null;
-  stargazers_count: number;
   pushed_at: string;
   fork: boolean;
   private: boolean;
@@ -44,7 +42,6 @@ export function parseRepos(data: unknown, allowed: Set<string>): Repo[] {
       url: r.html_url,
       description: r.description ?? "",
       language: r.language ?? "",
-      stars: r.stargazers_count ?? 0,
       pushedAt: String(r.pushed_at).slice(0, 10),
     }))
     .sort((a, b) => b.pushedAt.localeCompare(a.pushedAt));

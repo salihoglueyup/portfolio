@@ -12,6 +12,10 @@ const tr: Profile = {
     "Yönetim Bilişim Sistemleri mezunuyum. Yapay zekâ, veri, bilgi teknolojileri ve güvenlik tarafında stajlar yaptım. AFAD'da da gönüllü bir ekibe liderlik ediyorum.",
     "Bana bir iş anlatıldığında aklıma önce teknoloji gelmez. Seni neyin yorduğunu, zamanını neyin yediğini sorarım. Sonra o derdi çözecek kadarını kurarım, fazlasını değil.",
   ],
+  resumeSummary: [
+    "Yönetim Bilişim Sistemleri mezunuyum. Yapay zekâ, veri, bilgi teknolojileri ve güvenlik alanlarında staj yaptım; AFAD'da gönüllü bir ekibe liderlik ediyorum.",
+    "Bir işe teknolojiden değil, sorundan başlarım. Önce neyin zaman kaybettirdiğini belirler, sonra ihtiyacı karşılayacak kadar sistem kurarım.",
+  ],
   location: "İstanbul, Türkiye",
   email: "eyupzekisalihoglu@gmail.com",
   github: "https://github.com/salihoglueyup",
@@ -35,6 +39,10 @@ const en: Profile = {
   about: [
     "I have a degree in Management Information Systems and did internships in AI, data, IT and security. I also lead a volunteer team at AFAD, Türkiye's disaster and emergency authority.",
     "When someone describes a job to me, technology isn't the first thing I think of. I ask what slows you down and where your time goes. Then I build enough to fix that, and no more.",
+  ],
+  resumeSummary: [
+    "I hold a degree in Management Information Systems and have completed internships in AI, data, IT and security. I also lead a volunteer team at AFAD, Türkiye's disaster and emergency authority.",
+    "I start from the problem rather than the technology: first I find what wastes time, then I build just enough system to fix it.",
   ],
   location: "Istanbul, Türkiye",
   skillGroups: [

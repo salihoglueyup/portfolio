@@ -10,7 +10,7 @@ Yapay Zekâ Sistem Analisti ve Full-Stack Developer olarak yaptığım işleri a
 
 ## Sitede neler var
 
-- **Ana sayfa:** proje yelpazesi, hizmetler, öne çıkan projeler, çalışma adımları, iletişim
+- **Ana sayfa:** proje yelpazesi, kısa bilgiler, öne çıkan projeler, hizmetler, ben ve çalışma adımlarım, yazılar, sık sorulanlar, iletişim
 - **Projeler:** etikete göre filtrelenen liste ve her proje için ayrı sayfa
 - **Hakkımda:** deneyim, eğitim, sertifikalar, gönüllülük
 - **İki dil:** Türkçe (`/`) ve İngilizce (`/en`)

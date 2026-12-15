@@ -253,3 +253,34 @@ test("kod bağlantısı özetin hemen altında, sınırlar notu ölçüm yazıs�
   await page.locator("article").getByRole("link", { name: /neden güvenilir değildi/ }).click();
   await expect(page).toHaveURL(/\/yazilar\/cyberguard-olcum-hatasi$/);
 });
+
+test("ana sayfa sırası: bilgiler, projeler, hizmetler, ben, yazılar", async ({ page }) => {
+  await page.goto("/");
+  const ids = await page.locator("main > section[id]").evaluateAll((els) => els.map((e) => e.id));
+  expect(ids).toEqual(["projeler", "hizmetler", "hakkimda", "yazilar", "sorular", "iletisim"]);
+  await expect(page.locator("#yazilar")).toContainText("Yüzde 99,96 doğruluk");
+  // Eski bağlantılar çalışmaya devam eder
+  await page.goto("/#surec");
+  await expect(page.getByRole("heading", { name: "Sürpriz yok: dört adım." })).toBeInViewport();
+  // Bilgi satırı hakkımda sayfasındaki doğru bölüme götürür
+  await page.goto("/");
+  await page.getByRole("navigation", { name: "Kısaca ben" }).getByRole("link", { name: /stajları/ }).click();
+  await expect(page).toHaveURL(/\/hakkimda#deneyim$/);
+  await expect(page.getByRole("heading", { name: "Deneyim", exact: true })).toBeInViewport();
+});
+
+test("telefonda hakkımda: deneyim becerilerden önce gelir", async ({ page, isMobile }) => {
+  test.skip(!isMobile);
+  await page.goto("/hakkimda");
+  const y = async (name: string) => (await page.getByText(name, { exact: true }).last().boundingBox())!.y;
+  expect((await page.getByRole("heading", { name: "Deneyim" }).boundingBox())!.y).toBeLessThan(await y("LangChain / RAG"));
+});
+
+test("özgeçmiş geniş ekranda üst menüde", async ({ page, isMobile }) => {
+  test.skip(isMobile);
+  await page.goto("/");
+  await page.getByRole("banner").getByRole("link", { name: "Özgeçmiş" }).click();
+  await expect(page).toHaveURL(/\/ozgecmis$/);
+  // İşverene giden belgede ziyaretçiye seslenen cümle olmaz
+  await expect(page.locator("main:visible")).not.toContainText("Seni neyin yorduğunu");
+});
