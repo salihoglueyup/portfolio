@@ -1,12 +1,12 @@
 ---
-title: "Yapay zekâ modelini kendi bilgisayarınızda çalıştırmak: hangi donanım yeter?"
+title: "Yapay zekâ modelini kendi bilgisayarında çalıştırmak: hangi donanım yeter?"
 summary: "Yerel bir dil modeli için bellek ihtiyacını kabaca hesaplamak, ekran kartı ile işlemcinin farkı ve başlarken dikkat edilecekler."
 tags: ["AI"]
 date: "2026-12-14"
 project: "cyberguard-ai"
 ---
 
-Bir dil modelini bulut servisi yerine kendi bilgisayarınızda çalıştırmanın iki büyük nedeni var: veri dışarı çıkmıyor ve kullanım başına ücret ödemiyorsunuz. Ollama gibi araçlar bunu birkaç komuta indirdi. Asıl soru donanım: hangi model hangi bilgisayarda çalışır?
+Bir dil modelini bulut servisi yerine kendi bilgisayarında çalıştırmanın iki büyük nedeni var: veri dışarı çıkmıyor ve kullanım başına ücret ödemiyorsun. Ollama gibi araçlar bunu birkaç komuta indirdi. Asıl soru donanım: hangi model hangi bilgisayarda çalışır?
 
 ## Belirleyici olan bellek
 
@@ -31,9 +31,9 @@ Değerler yalnızca ağırlıklar ve küçük bir pay içindir; uzun metinlerle 
 - **Birleşik bellekli bilgisayarlar:** Apple Silicon gibi işlemci ve grafik biriminin aynı belleği paylaştığı sistemlerde büyük bir bellek, daha büyük modelleri çalıştırmayı mümkün kılar.
 - **Karma kullanım:** Model ekran kartına sığmazsa bir kısmı işlemciye bırakılabilir. Çalışır ama hız, sığmayan kısım arttıkça hızla düşer.
 
-## Kendi hesabınızı yapın
+## Kendi hesabını yap
 
-Model boyutunu ve hassasiyeti seçin; gereken belleği ve uygun donanımı görün.
+Model boyutunu ve hassasiyeti seç, gereken belleği ve uygun donanımı gör.
 
 <BellekHesap locale="tr" />
 
@@ -43,15 +43,15 @@ Model boyutunu ve hassasiyeti seçin; gereken belleği ve uygun donanımı gör�
 - **Orta modeller (14–32 milyar):** Daha tutarlı yazım, kod yardımı, daha karmaşık talimatlar.
 - **Büyük modeller (70 milyar ve üstü):** Bulut modellerine daha yakın kalite, ama ciddi donanım ister.
 
-İhtiyacınızı en küçük modelle denemeye başlamak iyi bir yöntem: işinizi görüyorsa daha büyüğüne geçmenin bir anlamı yok.
+Denemeye en küçük modelden başla: işini görüyorsa daha büyüğüne geçmenin bir anlamı yok.
 
 ## Başlarken
 
-1. Ollama'yı kurun ve küçük bir modelle başlayın (`ollama run` ve model adı).
-2. Görev yöneticisinden bellek kullanımını izleyin; modelin tamamı ekran kartına sığıyor mu bakın.
-3. Kendi işinizden on örnek soru hazırlayıp farklı modellerle deneyin. Genel karşılaştırma tabloları sizin işinizi ölçmez.
-4. Uygulamanıza bağlamak için Ollama'nın yerel API'sini kullanın. CyberGuard AI'daki sohbet asistanı da bulut sağlayıcılarının yanında bu yolla yerel modele bağlanabiliyor.
+1. Ollama'yı kur ve küçük bir modelle başla (`ollama run` ve model adı).
+2. Görev yöneticisinden bellek kullanımını izle, modelin tamamı ekran kartına sığıyor mu bak.
+3. Kendi işinden on örnek soru hazırlayıp farklı modellerle dene. Genel karşılaştırma tabloları senin işini ölçmez.
+4. Uygulamana bağlamak için Ollama'nın yerel API'sini kullan. CyberGuard AI'daki sohbet asistanı da bulut sağlayıcılarının yanında bu yolla yerel modele bağlanabiliyor.
 
 ## Ne zaman bulut daha mantıklı?
 
-En iyi kaliteye ihtiyacınız varsa, kullanım düzensizse ya da donanım almak ve bakmak istemiyorsanız bulut servisleri hâlâ daha pratik. Veri gizliliği ve sabit maliyet öndeyse yerel model güçlü bir seçenek. İkisini birlikte kullanmak da mümkün: hassas veriyi yerelde, geri kalanı bulutta işlemek.
+En iyi kaliteye ihtiyacın varsa, kullanım düzensizse ya da donanım alıp bakmak istemiyorsan bulut servisleri hâlâ daha pratik. Veri gizliliği ve sabit maliyet öndeyse yerel model güçlü bir seçenek. İkisini birlikte kullanmak da mümkün: hassas veriyi yerelde, geri kalanı bulutta işlemek.

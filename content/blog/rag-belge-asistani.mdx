@@ -28,7 +28,7 @@ Ask a general chat tool about your company's leave policy and one of two things 
 
 ## You do not always need RAG
 
-If the total amount of text is small, you may not need a search layer at all. Current models can read hundreds of thousands of words in one go. The "Ask" assistant on this site is built this way: the whole site is only a few thousand words, so all of it is given to the model and cached, with no separate vector database. Fewer parts means fewer things that can break.
+If the total amount of text is small, you may not need a search layer at all. Current models can read hundreds of thousands of words in one go. I built the "Ask" assistant for this site the same way, though it is not switched on yet: the whole site is only a few thousand words, so all of it goes to the model and is cached, with no separate vector database. Fewer parts means fewer things that can break.
 
 A rough rule: if the content is small enough to read in one go, try that first; move to RAG as the documents grow, change often, or need to be shown differently to different people.
 

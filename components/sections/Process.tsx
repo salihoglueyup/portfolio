@@ -39,10 +39,12 @@ export function Process({ locale }: { locale: Locale }) {
               </span>
               <h3 className="mt-1.5 text-lg font-medium">{step.title}</h3>
               <p className="mt-2 leading-relaxed text-muted">{step.description}</p>
-              <p className="mt-4 w-full rounded-xl border border-line bg-surface/60 px-4 py-3 text-left text-sm lg:mt-auto">
-                <span className="block font-mono text-[11px] text-muted">{t.output}</span>
-                {step.output}
-              </p>
+              <div className="mt-auto w-full pt-5">
+                <p className="rounded-xl border border-line bg-surface/60 px-4 py-3 text-left text-sm">
+                  <span className="block font-mono text-[11px] text-muted">{t.output}</span>
+                  {step.output}
+                </p>
+              </div>
             </li>
           );
         })}

@@ -16,7 +16,7 @@ import { ui } from "@/lib/ui";
 
 const chip = "rounded-lg border border-line bg-bg px-3 py-2 text-xs text-muted";
 
-type Extra = { icon: typeof Lock; span: string; visual: React.ReactNode };
+type Extra = { icon: typeof Lock; visual: React.ReactNode };
 
 /** Her hizmetin ne yaptığını gösteren küçük çizim. */
 const extrasFor = (
@@ -24,24 +24,25 @@ const extrasFor = (
 ): Record<string, Extra> => ({
   ai: {
     icon: BrainCircuit,
-    span: "md:col-span-4",
     visual: (
       <div className="flex flex-wrap items-center gap-2">
         <span className={`${chip} flex items-center gap-2`}>
           <FileText className="size-3.5 text-accent" /> {t.documents}
         </span>
-        <span className="text-accent">→</span>
-        <span className={chip}>{t.search}</span>
-        <span className="text-accent">→</span>
-        <span className="rounded-lg border border-accent/40 bg-accent/15 px-3 py-2 text-xs">
-          {t.answer}
+        {/* Ok, gösterdiği kutuyla birlikte alt satıra geçer */}
+        <span className="flex items-center gap-2">
+          <span className="text-accent">→</span>
+          <span className={chip}>{t.search}</span>
+        </span>
+        <span className="flex items-center gap-2">
+          <span className="text-accent">→</span>
+          <span className="rounded-lg border border-accent/40 bg-accent/15 px-3 py-2 text-xs">{t.answer}</span>
         </span>
       </div>
     ),
   },
   automation: {
     icon: Workflow,
-    span: "md:col-span-2",
     visual: (
       <ol className="ml-1 space-y-3 border-l border-dashed border-accent/40 pl-4 text-xs text-muted">
         {t.flow.map((step) => (
@@ -55,7 +56,6 @@ const extrasFor = (
   },
   web: {
     icon: AppWindow,
-    span: "md:col-span-2",
     visual: (
       <div className="space-y-2 rounded-lg border border-line bg-bg p-3">
         <div className="h-2 w-1/3 rounded-full bg-accent/70" />
@@ -71,7 +71,6 @@ const extrasFor = (
   },
   security: {
     icon: ShieldCheck,
-    span: "md:col-span-4",
     visual: (
       <ul className="grid gap-2 sm:grid-cols-3">
         {t.roles.map(([role, access]) => (
@@ -101,15 +100,15 @@ export function Services({ locale }: { locale: Locale }) {
         title={t.services.title}
         lead={t.services.lead}
       />
-      <div className="grid gap-4 md:grid-cols-6">
+      <div className="grid gap-4 md:grid-cols-2">
         {servicesByLocale[locale].map((service) => {
-          const { icon: Icon, span, visual } = extras[service.id];
-          // Kartı gerçek bir işe bağlar: bu hizmetin etiketini taşıyan ilk proje
-          const example = projects.find((p) => p.tags.includes(service.tag));
+          const { icon: Icon, visual } = extras[service.id];
+          // Kartı gerçek bir işe bağlar: hizmetin verisinde seçilen örnek proje
+          const example = projects.find((p) => p.slug === service.example);
           return (
             <article
               key={service.id}
-              className={`reveal glow-card flex flex-col rounded-2xl border border-line bg-surface/60 p-7 ${span}`}
+              className="reveal glow-card flex flex-col rounded-2xl border border-line bg-surface/60 p-7"
             >
               <p className="flex items-center gap-3 font-mono text-xs text-accent">
                 <span className="rounded-lg border border-accent/30 bg-accent/10 p-2">

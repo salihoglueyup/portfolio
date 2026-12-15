@@ -76,8 +76,8 @@ export function Header({ locale }: { locale: Locale }) {
           >
             {ui[locale].nav.contact}
           </Link>
-          <Suspense fallback={<MobileMenuFallback locale={locale} />}>
-            <MobileMenu locale={locale} />
+          <Suspense fallback={<MobileMenuFallback locale={locale} ask={features.assistant()} />}>
+            <MobileMenu locale={locale} ask={features.assistant()} />
           </Suspense>
         </div>
       </div>

@@ -11,12 +11,16 @@
   --color-fg: #f2f7fc;
   --color-muted: #9db0c7;
   --color-accent: #a8ccf0;
+  /* Form alanı çerçevesi: zeminle en az 3:1 kontrast */
+  --color-field: #5f7796;
   --font-sans: var(--font-geist-sans), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 :root {
   color-scheme: dark;
+  /* Monogramdaki kavis: karonun rengi temayla ters döndüğü için ayrı renk */
+  --mark: #1d6aa8;
 }
 
 :root[data-theme="light"] {
@@ -27,6 +31,8 @@
   --color-fg: #0b1220;
   --color-muted: #4a5a70;
   --color-accent: #1d5c96;
+  --color-field: #76869c;
+  --mark: #a8ccf0;
 }
 
 /* Işık efektleri açık zeminde daha hafif */
@@ -127,6 +133,22 @@ article h2 {
   }
 }
 
+/* Dokunma ve basma geri bildirimi. Bileşenin kendi geçişi (utilities) bunu ezer. */
+@layer base {
+  a,
+  button,
+  summary,
+  label {
+    transition: color 160ms, background-color 160ms, border-color 160ms;
+  }
+  :is(a, button)[class*="rounded-full"] {
+    transition: color 160ms, background-color 160ms, border-color 160ms, scale 160ms;
+  }
+  :is(a, button)[class*="rounded-full"]:active {
+    scale: 0.97;
+  }
+}
+
 section[id] {
   scroll-margin-top: 6rem;
 }
@@ -199,33 +221,6 @@ section[id] {
     linear-gradient(to bottom, rgb(from var(--color-accent) r g b / 0.08) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000, transparent 75%);
-}
-
-.marquee {
-  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
-}
-
-.marquee-track {
-  animation: marquee 60s linear infinite;
-}
-
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-@media (min-width: 768px) {
-  .marquee {
-    mask-image: none;
-  }
-  .marquee-track {
-    animation: none;
-  }
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
 }
 
 /* Bölüm başlarında yumuşak ışık */

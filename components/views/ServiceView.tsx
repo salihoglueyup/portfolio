@@ -31,9 +31,12 @@ function List({ title, items }: { title: string; items: string[] }) {
 
 export function ServiceView({ locale, service }: { locale: Locale; service: Service }) {
   const t = ui[locale].service;
-  const related = getProjects(locale)
-    .filter((project) => project.tags.includes(service.tag))
-    .slice(0, 2);
+  // Hizmeti en iyi gösteren proje başta, ardından aynı etiketi taşıyanlar
+  const projects = getProjects(locale);
+  const related = [
+    ...projects.filter((p) => p.slug === service.example),
+    ...projects.filter((p) => p.slug !== service.example && p.tags.includes(service.tag)),
+  ].slice(0, 2);
   const posts = postsForService(locale, service);
   const faq = serviceFaq(locale, service);
 

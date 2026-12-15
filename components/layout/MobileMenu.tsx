@@ -10,7 +10,7 @@ import { paths, switchPath, type Locale } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
 
 /** Geniş ekran altındaki tam ekran menü: sayfalar, iletişim, arama, tema ve dil. */
-function Panel({ locale, pathname }: { locale: Locale; pathname: string }) {
+function Panel({ locale, pathname, ask }: { locale: Locale; pathname: string; ask: boolean }) {
   const t = ui[locale];
   const p = paths[locale];
   const dialog = useRef<HTMLDialogElement>(null);
@@ -103,7 +103,7 @@ function Panel({ locale, pathname }: { locale: Locale; pathname: string }) {
                 }}
                 className="flex flex-1 items-center justify-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm hover:border-accent"
               >
-                <Search className="size-4" aria-hidden="true" /> {t.menu.search}
+                <Search className="size-4" aria-hidden="true" /> {ask ? t.menu.searchAsk : t.menu.search}
               </button>
               <ThemeToggle locale={locale} />
               {/* Diller ayrı kök düzenler olduğu için tam sayfa yüklenir. */}
@@ -123,10 +123,11 @@ function Panel({ locale, pathname }: { locale: Locale; pathname: string }) {
   );
 }
 
-export function MobileMenu({ locale }: { locale: Locale }) {
-  return <Panel locale={locale} pathname={usePathname()} />;
+/** `ask`: "Bana sor" asistanı açıksa arama düğmesi bunu da söyler. */
+export function MobileMenu({ locale, ask }: { locale: Locale; ask: boolean }) {
+  return <Panel locale={locale} pathname={usePathname()} ask={ask} />;
 }
 
-export function MobileMenuFallback({ locale }: { locale: Locale }) {
-  return <Panel locale={locale} pathname="" />;
+export function MobileMenuFallback({ locale, ask }: { locale: Locale; ask: boolean }) {
+  return <Panel locale={locale} pathname="" ask={ask} />;
 }

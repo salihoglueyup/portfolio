@@ -6,7 +6,7 @@ describe("hizmet SSS", () => {
   it("soruları hizmet adıyla kurar, cevapları sayfadaki maddelerden üretir", () => {
     const service = servicesByLocale.tr.find((s) => s.id === "automation")!;
     const faq = serviceFaq("tr", service);
-    expect(faq.signs.question).toBe("Otomasyon ne zaman işinize yarar?");
+    expect(faq.signs.question).toBe("Otomasyon ne zaman işine yarar?");
     const items = faqItems(faq);
     expect(items).toHaveLength(4);
     expect(items[0].answer).toBe(service.signs.join(" "));

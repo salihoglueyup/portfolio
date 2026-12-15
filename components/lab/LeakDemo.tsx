@@ -1,6 +1,8 @@
 "use client";
 
 import { useId, useMemo, useState } from "react";
+import { RadioPills } from "@/components/ui/RadioPills";
+import { SpokenResult } from "@/components/ui/SpokenResult";
 import type { Locale } from "@/lib/i18n";
 import { simulateLeak, type SplitMethod } from "@/lib/leak";
 
@@ -74,26 +76,18 @@ export function LeakDemo({ locale }: { locale: Locale }) {
       <figcaption className="font-mono text-xs uppercase tracking-[0.15em] text-accent">{t.title}</figcaption>
       <p className="mt-2 text-sm text-muted">{t.note}</p>
 
-      <div role="radiogroup" aria-label={t.title} className="mt-5 inline-flex flex-wrap gap-1 rounded-full border border-line p-1">
-        {(["windowsFirst", "splitFirst"] as const).map((m) => (
-          <button
-            key={m}
-            type="button"
-            role="radio"
-            aria-checked={method === m}
-            onClick={() => setMethod(m)}
-            className="rounded-full px-4 py-2 text-sm text-muted aria-checked:bg-fg aria-checked:text-bg"
-          >
-            {t[m]}
-          </button>
-        ))}
-      </div>
+      <RadioPills
+        label={t.title}
+        options={(["windowsFirst", "splitFirst"] as const).map((m) => ({ value: m, label: t[m] }))}
+        value={method}
+        onChange={setMethod}
+      />
 
       <div className="mt-5 grid gap-4 sm:grid-cols-3">
         {sliders.map((s) => (
           <label key={s.key} htmlFor={`${id}-${s.key}`} className="text-sm">
             <span className="flex justify-between">
-              {s.label} <output className="font-mono text-accent">{s.shown}</output>
+              {s.label} <span className="font-mono text-accent">{s.shown}</span>
             </span>
             <input
               id={`${id}-${s.key}`}
@@ -109,7 +103,8 @@ export function LeakDemo({ locale }: { locale: Locale }) {
         ))}
       </div>
 
-      <dl className="mt-6 grid gap-4 sm:grid-cols-3" aria-live="polite">
+      <SpokenResult text={stats.map((s) => `${percent(locale, s.value)} ${s.label}`).join(", ")} />
+      <dl className="mt-6 grid gap-4 sm:grid-cols-3">
         {stats.map((s) => (
           <div key={s.label} className="rounded-xl border border-line bg-bg p-4">
             <dt className="sr-only">{s.label}</dt>

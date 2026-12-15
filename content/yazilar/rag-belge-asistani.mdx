@@ -1,12 +1,12 @@
 ---
-title: "Kendi belgelerinizle çalışan bir asistan: RAG nasıl kurulur, nerede yanılır?"
+title: "Kendi belgelerinle çalışan bir asistan: RAG nasıl kurulur, nerede yanılır?"
 summary: "RAG'in dört adımı, en sık yapılan hatalar ve RAG'e hiç gerek olmayan durumlar. Kaynak gösteren bir belge asistanı için pratik bir rehber."
 tags: ["AI"]
 date: "2026-12-14"
 project: "univercity"
 ---
 
-Genel bir sohbet aracına şirketinizin izin yönetmeliğini sorarsanız iki şeyden biri olur: bilmediğini söyler ya da makul görünen ama yanlış bir cevap uydurur. RAG (Retrieval-Augmented Generation, getirme destekli üretim) bu sorunu, modelin cevap vermeden önce sizin belgelerinizden ilgili bölümleri okumasıyla çözer.
+Genel bir sohbet aracına şirketinin izin yönetmeliğini sorarsan iki şeyden biri olur: bilmediğini söyler ya da makul görünen ama yanlış bir cevap uydurur. RAG (Retrieval-Augmented Generation, getirme destekli üretim) bu sorunu, modelin cevap vermeden önce senin belgelerinden ilgili bölümleri okumasıyla çözer.
 
 ## Dört adım
 
@@ -28,9 +28,9 @@ Genel bir sohbet aracına şirketinizin izin yönetmeliğini sorarsanız iki şe
 
 ## Her zaman RAG gerekmez
 
-Toplam metin küçükse arama katmanına hiç gerek olmayabilir. Güncel modeller yüz binlerce kelimeyi tek seferde okuyabiliyor. Bu sitedeki "Bana sor" asistanı da böyle kurulu: sitenin bütün metni zaten birkaç bin kelime olduğu için hepsi modele veriliyor ve önbelleğe alınıyor, ayrı bir vektör veritabanı yok. Daha az parça, daha az bozulacak yer demek.
+Toplam metin küçükse arama katmanına hiç gerek olmayabilir. Güncel modeller yüz binlerce kelimeyi tek seferde okuyabiliyor. Bu site için yazdığım, henüz yayına açmadığım "Bana sor" asistanını da böyle kurdum: sitenin bütün metni zaten birkaç bin kelime, hepsi modele veriliyor ve önbelleğe alınıyor. Ayrı bir vektör veritabanı yok. Daha az parça, daha az bozulacak yer demek.
 
-Kabaca kural şu: içerik tek seferde okunabilecek kadar küçükse önce bunu deneyin; belgeler büyüdükçe, sık değiştikçe ya da farklı kişilere farklı belgeler gösterilmesi gerektikçe RAG'e geçin.
+Kabaca kural şu: içerik tek seferde okunabilecek kadar küçükse önce bunu dene; belgeler büyüdükçe, sık değiştikçe ya da farklı kişilere farklı belgeler gösterilmesi gerektikçe RAG'e geç.
 
 ## Başlamadan önce hazırlanacaklar
 

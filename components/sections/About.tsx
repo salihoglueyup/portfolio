@@ -1,14 +1,10 @@
 import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
+import { Monogram } from "@/components/ui/Monogram";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { profile as base, profiles } from "@/lib/data/profile";
+import { profiles } from "@/lib/data/profile";
 import { paths, type Locale } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
-
-const initials = base.name
-  .split(" ")
-  .map((part) => part[0])
-  .join("");
 
 export function About({ locale }: { locale: Locale }) {
   const profile = profiles[locale];
@@ -19,9 +15,7 @@ export function About({ locale }: { locale: Locale }) {
       <div className="grid gap-4 lg:grid-cols-5">
         <div className="reveal flex flex-col rounded-2xl border border-line bg-surface/60 p-7 lg:col-span-2">
           <div className="flex items-center gap-4">
-            <span className="flex size-16 shrink-0 items-center justify-center rounded-2xl border border-accent/40 bg-linear-to-br from-accent/30 to-transparent font-mono text-xl">
-              {initials}
-            </span>
+            <Monogram className="size-14 shrink-0" />
             <div>
               <p className="font-medium">{profile.name}</p>
               <p className="mt-1 flex items-center gap-1.5 text-sm text-muted">

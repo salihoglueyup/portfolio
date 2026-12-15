@@ -42,14 +42,14 @@ function build(locale: Locale) {
     {
       question: "RAG nedir, ne zaman işe yarar?",
       answer:
-        "RAG (retrieval-augmented generation), bir dil modelinin yanıt vermeden önce sizin belgelerinizde arama yapmasıdır. Yanıtın kurum içi bilgiye dayanması ve kaynağının gösterilmesi gerektiğinde işe yarar.",
+        "RAG (retrieval-augmented generation), bir dil modelinin yanıt vermeden önce senin belgelerinde arama yapmasıdır. Yanıtın kendi belgelerine dayanması ve kaynağını göstermesi gerektiğinde işe yarar.",
     },
     {
       question: "Bir proje nasıl ilerliyor?",
-      answer: `${steps.length} adımda: ${names(steps)}. Neyin yapılacağını ve yapılmayacağını işin başında yazılı olarak netleştiririz.`,
+      answer: `${steps.length} adımda: ${names(steps)}. Ne yapacağımızı ve ne yapmayacağımızı işin başında yazıya dökeriz.`,
     },
-    { question: "Hangi teknolojileri kullanıyorsun?", answer: `Ağırlıklı olarak ${stack}.` },
-    { question: "Sana nasıl ulaşabilirim?", answer: `${profile.email} adresine e-posta gönderebilir veya LinkedIn üzerinden yazabilirsiniz.` },
+    { question: "Hangi teknolojileri kullanıyorsun?", answer: `En çok şunları: ${stack}.` },
+    { question: "Sana nasıl ulaşabilirim?", answer: `${profile.email} adresine e-posta at ya da LinkedIn'den yaz.` },
   ];
 }
 

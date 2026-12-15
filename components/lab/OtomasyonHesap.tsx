@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { SpokenResult } from "@/components/ui/SpokenResult";
 import type { Locale } from "@/lib/i18n";
 import { WORK_WEEKS, automationSavings } from "@/lib/tools/otomasyon";
 
@@ -12,7 +13,7 @@ const text = {
     minutes: "Her seferinde kaç dakika",
     people: "Kaç kişi yapıyor",
     cost: "Saatlik maliyet",
-    costHint: "isteğe bağlı, kendi para biriminizle",
+    costHint: "isteğe bağlı, kendi para biriminle",
     weekly: "saat / hafta",
     yearly: "saat / yıl",
     days: "iş günü / yıl",
@@ -63,7 +64,7 @@ export function OtomasyonHesap({ locale }: { locale: Locale }) {
         {sliders.map((s) => (
           <label key={s.key} htmlFor={`${id}-${s.key}`} className="text-sm">
             <span className="flex justify-between gap-2">
-              {s.label} <output className="font-mono text-accent">{s.value}</output>
+              {s.label} <span className="font-mono text-accent">{s.value}</span>
             </span>
             <input
               id={`${id}-${s.key}`}
@@ -87,11 +88,17 @@ export function OtomasyonHesap({ locale }: { locale: Locale }) {
           min={0}
           value={cost}
           onChange={(e) => setCost(e.target.value)}
-          className="mt-1.5 w-full rounded-xl border border-line bg-bg px-3.5 py-2.5 text-sm focus:border-accent focus:outline-none"
+          className="mt-1.5 w-full rounded-xl border border-field bg-bg px-3.5 py-2.5 text-sm focus:border-accent"
         />
       </label>
 
-      <dl className="mt-6 grid gap-4 sm:grid-cols-3" aria-live="polite">
+      <SpokenResult
+        text={[
+          ...stats.map((s) => `${fmt.format(s.value)} ${s.label}`),
+          ...(r.yearlyCost === undefined ? [] : [`${t.money} ${fmt.format(r.yearlyCost)}`]),
+        ].join(", ")}
+      />
+      <dl className="mt-6 grid gap-4 sm:grid-cols-3">
         {stats.map((s) => (
           <div key={s.label} className="rounded-xl border border-line bg-bg p-4">
             <dt className="sr-only">{s.label}</dt>
@@ -103,7 +110,7 @@ export function OtomasyonHesap({ locale }: { locale: Locale }) {
         ))}
       </dl>
       {r.yearlyCost !== undefined && (
-        <p className="mt-4 text-sm" aria-live="polite">
+        <p className="mt-4 text-sm">
           {t.money}: <span className="font-medium">{fmt.format(r.yearlyCost)}</span>
         </p>
       )}

@@ -2,10 +2,10 @@ import type { Locale } from "../i18n";
 import type { ProcessStep } from "../types";
 
 const tr: ProcessStep[] = [
-  { title: "Tanışma", description: "Sorunu ve bugün nasıl çözdüğünüzü dinlerim.", output: "Sorun özeti" },
-  { title: "Kapsam", description: "Neyin yapılacağını, neyin yapılmayacağını yazılı netleştiririz.", output: "Yazılı kapsam" },
-  { title: "Geliştirme", description: "Küçük parçalar halinde ilerler, çalışan hâlini düzenli gösteririm.", output: "Çalışan ara sürümler" },
-  { title: "Teslim", description: "Yayına alır, nasıl kullanılacağını ve bakımını anlatırım.", output: "Yayında sistem ve kullanım notu" },
+  { title: "Tanışma", description: "Önce dinlerim: dert ne, bugün nasıl idare ediyorsun?", output: "Sorun özeti" },
+  { title: "Kapsam", description: "Ne yapacağımızı, ne yapmayacağımızı yazıya dökeriz.", output: "Yazılı kapsam" },
+  { title: "Geliştirme", description: "Küçük adımlarla ilerlerim, çalışan hâlini düzenli olarak gösteririm.", output: "Çalışan ara sürümler" },
+  { title: "Teslim", description: "Yayına alırım, nasıl kullanacağını ve bakımını nasıl yapacağını anlatırım.", output: "Yayında sistem ve kullanım notu" },
 ];
 
 const en: ProcessStep[] = [

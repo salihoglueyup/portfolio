@@ -8,7 +8,7 @@ import type { Locale } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
 
 const field =
-  "mt-1.5 w-full rounded-xl border border-line bg-bg px-3.5 py-2.5 text-sm text-fg placeholder:text-muted/60 focus:border-accent focus:outline-none";
+  "mt-1.5 w-full rounded-xl border border-field bg-bg px-3.5 py-2.5 text-sm text-fg placeholder:text-muted focus:border-accent";
 
 declare global {
   interface Window {
@@ -97,7 +97,7 @@ export function BriefForm({ locale, email, services, siteKey }: { locale: Locale
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <label className="text-sm sm:col-span-2">
           {t.service}
-          <select name="service" className={field} defaultValue={services[0]}>
+          <select name="service" className={field} defaultValue={t.other}>
             {[...services, t.other].map((s) => (
               <option key={s}>{s}</option>
             ))}

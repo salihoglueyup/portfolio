@@ -1,8 +1,10 @@
 "use client";
 
 import { useId, useState } from "react";
+import { RadioPills } from "@/components/ui/RadioPills";
+import { SpokenResult } from "@/components/ui/SpokenResult";
 import type { Locale } from "@/lib/i18n";
-import { PRECISIONS, memoryGb, tierFor, type Precision, type Tier } from "@/lib/tools/bellek";
+import { memoryGb, tierFor, type Precision, type Tier } from "@/lib/tools/bellek";
 
 const text = {
   tr: {
@@ -64,9 +66,9 @@ export function BellekHesap({ locale }: { locale: Locale }) {
       <label htmlFor={`${id}-size`} className="mt-5 block text-sm">
         <span className="flex justify-between">
           {t.size}
-          <output className="font-mono text-accent">
+          <span className="font-mono text-accent">
             {billions} {t.billion}
-          </output>
+          </span>
         </span>
         <input
           id={`${id}-size`}
@@ -80,22 +82,15 @@ export function BellekHesap({ locale }: { locale: Locale }) {
         />
       </label>
 
-      <div role="radiogroup" aria-label={t.precision} className="mt-5 flex flex-wrap gap-2">
-        {(Object.keys(PRECISIONS).map(Number) as Precision[]).sort((a, b) => b - a).map((b) => (
-          <button
-            key={b}
-            type="button"
-            role="radio"
-            aria-checked={bits === b}
-            onClick={() => setBits(b)}
-            className="rounded-full border border-line px-4 py-2 text-sm text-muted aria-checked:border-fg aria-checked:bg-fg aria-checked:text-bg"
-          >
-            {t.bits[b]}
-          </button>
-        ))}
-      </div>
+      <RadioPills
+        label={t.precision}
+        options={([16, 8, 4] as Precision[]).map((b) => ({ value: b, label: t.bits[b] }))}
+        value={bits}
+        onChange={setBits}
+      />
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-[auto_1fr] sm:items-center" aria-live="polite">
+      <SpokenResult text={`${fmt.format(gb)} GB ${t.need}. ${t.fits} ${t.tiers[tierFor(gb)]}`} />
+      <div className="mt-6 grid gap-4 sm:grid-cols-[auto_1fr] sm:items-center">
         <div className="rounded-xl border border-line bg-bg p-4">
           <span className="text-3xl font-medium">~{fmt.format(gb)} GB</span>
           <span className="mt-1 block text-xs text-muted">{t.need}</span>

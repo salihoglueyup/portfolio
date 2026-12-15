@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { SearchButton } from "@/components/ui/SearchButton";
 import { paths, type Locale } from "@/lib/i18n";
 import { getPosts } from "@/lib/posts";
+import { features } from "@/lib/server/env";
 import { ui } from "@/lib/ui";
 
 /** 404: arama, önerilen sayfalar ve son yazılar. `english` ortak 404'te İngilizce sitenin bağlantısını ekler. */
@@ -26,7 +27,7 @@ export function NotFoundView({ locale, english }: { locale: Locale; english?: bo
         <Link href={p.home} className="rounded-full bg-fg px-6 py-3 text-sm font-medium text-bg hover:bg-accent">
           {t.notFound.home}
         </Link>
-        <SearchButton label={t.menu.search} />
+        <SearchButton label={features.assistant() ? t.menu.searchAsk : t.menu.search} />
       </div>
 
       <div className="mt-14 grid gap-10 sm:grid-cols-2">

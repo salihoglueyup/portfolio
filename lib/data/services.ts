@@ -8,14 +8,15 @@ const tr: Service[] = [
     id: "ai",
     slug: "yapay-zeka-ve-rag",
     tag: "AI",
+    example: "univercity",
     title: "Yapay zekâ ve RAG",
-    question: "Dokümanlarınızda aradığınızı bulmak uzun mu sürüyor?",
+    question: "Aradığın bilgi belgelerin arasında kayboluyor mu?",
     description:
-      "Kendi belgelerinizden, kaynak göstererek yanıt veren asistanlar ve mevcut sisteminize LLM entegrasyonu.",
+      "Kendi belgelerine bakıp kaynağını göstererek yanıt veren asistanlar kuruyorum. İstersen elindeki sisteme de dil modeli bağlıyorum.",
     signs: [
       "Aynı sorular ekipte tekrar tekrar soruluyor.",
       "Bilgi farklı dosyalara ve kişilere dağılmış durumda.",
-      "Genel bir sohbet aracı kurumunuza özel bilgiyi bilmiyor ya da uyduruyor.",
+      "Genel bir sohbet aracı senin işine ait bilgiyi bilmiyor ya da uyduruyor.",
     ],
     scope: [
       "Belgeleri parçalara ayırıp aranabilir hâle getirme",
@@ -29,10 +30,11 @@ const tr: Service[] = [
     id: "automation",
     slug: "otomasyon",
     tag: "Otomasyon",
+    example: "axiar-one",
     title: "Otomasyon",
-    question: "Aynı işi her gün elle mi yapıyorsunuz?",
+    question: "Aynı işi her gün elle mi yapıyorsun?",
     description:
-      "Araçlarınızı birbirine bağlayan akışlar: veri taşıma, bildirim, raporlama ve tekrar eden adımlar.",
+      "Kullandığın araçları birbirine bağlıyorum: veri taşıma, bildirim, rapor ve her gün tekrarlanan adımlar kendiliğinden yürüyor.",
     signs: [
       "Bir yerden kopyalanan veri başka bir yere elle yapıştırılıyor.",
       "Takip edilmesi gereken işler unutuluyor.",
@@ -44,20 +46,21 @@ const tr: Service[] = [
       "Hata olduğunda haber veren, yeniden deneyen adımlar",
       "Akışın nasıl çalıştığını anlatan kısa bir belge",
     ],
-    needs: ["İşin bugün nasıl yapıldığının anlatımı", "Kullandığınız araçların listesi", "Örnek bir girdi ve beklenen çıktı"],
+    needs: ["İşin bugün nasıl yapıldığının anlatımı", "Kullandığın araçların listesi", "Örnek bir girdi ve beklenen çıktı"],
   },
   {
     id: "web",
     slug: "web-uygulamasi",
     tag: "Web",
+    example: "axiar-one",
     title: "Web uygulaması",
-    question: "İşiniz tablolara ve mesaj gruplarına mı sığmıyor?",
+    question: "İşin tablolara ve mesaj gruplarına sığmıyor mu?",
     description:
-      "İhtiyacınıza göre site, yönetim paneli veya uygulama; arayüzden veritabanına kadar tek elden.",
+      "Sana ne lazımsa onu yapıyorum: site, yönetim paneli ya da uygulama. Arayüzden veritabanına kadar hepsi bende.",
     signs: [
       "Ortak tabloda kimin neyi değiştirdiği belli olmuyor.",
       "Müşteri veya ekip için tek bir giriş noktası yok.",
-      "Hazır araçlar işinizin akışına uymuyor.",
+      "Hazır araçlar senin çalışma şekline uymuyor.",
     ],
     scope: [
       "İhtiyacı ekranlara ve veri modeline dönüştürme",
@@ -65,16 +68,17 @@ const tr: Service[] = [
       "Kullanıcı girişi ve rol bazlı yetkilendirme",
       "Yayına alma ve nasıl kullanılacağını anlatma",
     ],
-    needs: ["Kimin kullanacağı ve ne yapacağı", "Bugün kullandığınız tablo veya formlar", "Olmazsa olmaz üç özellik"],
+    needs: ["Kimin kullanacağı ve ne yapacağı", "Bugün kullandığın tablo veya formlar", "Olmazsa olmaz üç özellik"],
   },
   {
     id: "security",
     slug: "guvenlik",
     tag: "Güvenlik",
+    example: "universite-bilgi-sistemi",
     title: "Güvenlik",
-    question: "Kimin neye erişebildiğinden emin değil misiniz?",
+    question: "Kim neyi görebiliyor, emin misin?",
     description:
-      "Kimlik doğrulama, rol bazlı yetkilendirme ve yaygın web açıklarına karşı gözden geçirme.",
+      "Giriş ve yetki akışına, yaygın web açıklarına bakıyorum. Bulduklarımı önem sırasına koyup çözüm önerileriyle yazıyorum.",
     signs: [
       "Herkes aynı hesabı ya da aynı yetkiyi kullanıyor.",
       "Anahtarlar ve parolalar kodun içinde duruyor.",

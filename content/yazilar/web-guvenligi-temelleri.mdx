@@ -17,40 +17,40 @@ Listenin en üstündeki tür bu: kullanıcı, görmemesi gereken bir kaydı gör
 
 Kullanıcının girdiği metin, bir sorgunun ya da komutun parçası olarak çalıştırılırsa ortaya çıkar. SQL enjeksiyonu en bilineni.
 
-**Önlem:** Sorgularda parametre kullanın, metni birleştirerek sorgu kurmayın. Kullanıcıdan gelen her veriyi beklenen biçime göre doğrulayın: uzunluk, tür, izin verilen değerler.
+**Önlem:** Sorgularda parametre kullan, metni birleştirerek sorgu kurma. Kullanıcıdan gelen her veriyi beklenen biçime göre doğrula: uzunluk, tür, izin verilen değerler.
 
 ## Kimlik doğrulama zayıflıkları
 
 Sınırsız şifre denemesine izin veren giriş sayfaları, tahmin edilebilir şifre sıfırlama bağlantıları, hiç sona ermeyen oturumlar.
 
-**Önlem:** Giriş ve şifre sıfırlamada deneme sınırı koyun, oturumların süresi dolsun, mümkünse iki adımlı doğrulama sunun. Şifreleri kendiniz saklamak yerine yerleşik bir kimlik doğrulama çözümü kullanmak çoğu zaman daha güvenlidir.
+**Önlem:** Giriş ve şifre sıfırlamada deneme sınırı koy, oturumların süresi dolsun, mümkünse iki adımlı doğrulama sun. Şifreleri kendin saklamak yerine yerleşik bir kimlik doğrulama çözümü kullanmak çoğu zaman daha güvenlidir.
 
 ## Yanlış yapılandırma
 
 Açık bırakılmış yönetim panelleri, üretimde görünen ayrıntılı hata mesajları, varsayılan şifreler, eksik güvenlik başlıkları.
 
-**Önlem:** Üretim ayarlarını bir kontrol listesine bağlayın. Tarayıcı güvenlik başlıkları ucuz ama etkili bir katmandır: sitenin başka bir sitenin içine gömülmesini engelleyen başlık, formların yalnızca kendi sitenize gönderilmesini sağlayan kural ve gereksiz tarayıcı izinlerini kapatan politika birkaç satırla eklenir.
+**Önlem:** Üretim ayarlarını bir kontrol listesine bağla. Tarayıcı güvenlik başlıkları ucuz ama etkili bir katmandır: sitenin başka bir sitenin içine gömülmesini engelleyen başlık, formların yalnızca kendi sitene gönderilmesini sağlayan kural ve gereksiz tarayıcı izinlerini kapatan politika birkaç satırla eklenir.
 
 ## Güncellenmeyen bağımlılıklar
 
-Modern bir web uygulaması yüzlerce açık kaynak paket kullanır; bunlardan birinde çıkan açık sizin uygulamanızın da açığıdır.
+Modern bir web uygulaması yüzlerce açık kaynak paket kullanır; bunlardan birinde çıkan açık senin uygulamanın da açığıdır.
 
-**Önlem:** Bağımlılık güncellemelerini otomatik öneren bir araç (ör. GitHub Dependabot) açın ve önerileri bekletmeyin. Kullanmadığınız paketleri kaldırın.
+**Önlem:** Bağımlılık güncellemelerini otomatik öneren bir araç (ör. GitHub Dependabot) aç ve önerileri bekletme. Kullanmadığın paketleri kaldır.
 
 ## Sızan gizli bilgiler
 
 API anahtarlarının koda gömülmesi ya da yanlışlıkla herkese açık bir depoya gönderilmesi.
 
-**Önlem:** Anahtarları ortam değişkenlerinde tutun, `.env` dosyalarını sürüm kontrolüne eklemeyin, sızdığını fark ettiğiniz anahtarı silmekle yetinmeyip hemen yenileyin. Depoya gönderilmeden önce gizli bilgi tarayan araçlar bu hatayı baştan yakalar.
+**Önlem:** Anahtarları ortam değişkenlerinde tut, `.env` dosyalarını sürüm kontrolüne ekleme, sızdığını fark ettiğin anahtarı silmekle yetinme, hemen yenile. Depoya gönderilmeden önce gizli bilgi tarayan araçlar bu hatayı baştan yakalar.
 
 ## Nereden başlamalı?
 
 Hepsini bir anda yapmak gerekmiyor. Kısa bir sıralama:
 
-1. Yetki kontrollerinin sunucuda yapıldığından emin olun.
-2. Bağımlılık güncellemelerini otomatik hâle getirin.
-3. Gizli bilgileri koddan çıkarın.
-4. Giriş sayfasına deneme sınırı koyun.
-5. Güvenlik başlıklarını ekleyin.
+1. Yetki kontrollerinin sunucuda yapıldığından emin ol.
+2. Bağımlılık güncellemelerini otomatik hâle getir.
+3. Gizli bilgileri koddan çıkar.
+4. Giriş sayfasına deneme sınırı koy.
+5. Güvenlik başlıklarını ekle.
 
 Bu beş adım, en sık görülen açıkların önemli bir kısmını kapatır.

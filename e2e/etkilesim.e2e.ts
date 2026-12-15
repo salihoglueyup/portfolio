@@ -29,7 +29,7 @@ test.describe("telefon menüsü", () => {
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog", { name: "Ana menü" })).toBeHidden();
     await page.getByRole("button", { name: "Menüyü aç" }).click();
-    await page.getByRole("button", { name: "Ara veya sor" }).click();
+    await page.getByRole("button", { name: "Ara", exact: true }).click();
     await expect(page.getByRole("dialog").getByRole("combobox")).toBeVisible();
   });
 });
@@ -82,7 +82,7 @@ test("sızıntı demosu yönteme göre sonucu değiştirir", async ({ page }) =>
   await page.waitForLoadState("networkidle");
   const demo = page.locator("figure").filter({ hasText: "Kendin dene" });
   await expect(demo.locator("dd").first()).toContainText("%100");
-  await demo.getByRole("radio", { name: /Önce böl/ }).click();
+  await demo.getByRole("radio", { name: /Önce böl/ }).check();
   await expect(demo.locator("dd").first()).toContainText("%0");
 });
 
@@ -91,7 +91,7 @@ test("404 sayfası önerilerle açılır ve aramayı başlatır", async ({ page 
   expect(res?.status()).toBe(404);
   await page.waitForLoadState("networkidle");
   await expect(page.getByRole("navigation", { name: "Belki bunlardan biri" }).getByRole("link")).toHaveCount(5);
-  await page.locator("main").getByRole("button", { name: "Ara veya sor" }).click();
+  await page.locator("main").getByRole("button", { name: "Ara", exact: true }).click();
   await expect(page.getByRole("dialog").getByRole("combobox")).toBeVisible();
 });
 
@@ -99,8 +99,8 @@ test("araçlar sayfası hesaplar", async ({ page }) => {
   await page.goto("/araclar");
   await page.waitForLoadState("networkidle");
   const memory = page.locator("figure").filter({ hasText: "Hangi model" });
-  await memory.getByRole("radio", { name: /16 bit/ }).click();
-  await expect(memory.locator("[aria-live]")).toContainText("GB");
+  await memory.getByRole("radio", { name: /16 bit/ }).check();
+  await expect(memory.getByRole("status")).toContainText("GB");
   const auto = page.locator("figure").filter({ hasText: "otomatikleştirmek" });
   await auto.getByRole("spinbutton").fill("100");
   await expect(auto).toContainText("yıllık karşılık");
@@ -118,4 +118,42 @@ test.describe("klavye kısayolları", () => {
     await page.keyboard.press("Slash");
     await expect(page.getByRole("dialog").getByRole("combobox")).toBeFocused();
   });
+});
+
+test("içindekiler uzun bölümde ve yukarı kaydırınca doğru bölümü gösterir", async ({ page, isMobile }) => {
+  test.skip(isMobile, "içindekiler geniş ekranda");
+  await page.goto("/projeler/cyberguard-ai");
+  await page.waitForLoadState("networkidle");
+  const current = page.getByRole("navigation", { name: "Bu sayfada" }).locator("[aria-current=location]");
+  await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+  await expect(current).toHaveText("Sınırlar");
+  // "Nasıl çalışıyor" bölümünün ortası: ekranda başlık yok, yalnızca metin ve şema
+  await page.evaluate(() => {
+    const next = document.getElementById("teknik-tercihler")!.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: next - 400, behavior: "instant" });
+  });
+  await expect(current).toHaveText("Nasıl çalışıyor");
+});
+
+test("hesaplayıcı seçenekleri ok tuşuyla değişir", async ({ page }) => {
+  await page.goto("/araclar");
+  await page.waitForLoadState("networkidle");
+  await page.getByRole("radio", { name: /4 bit/ }).focus();
+  await page.keyboard.press("ArrowLeft");
+  await expect(page.getByRole("radio", { name: "8 bit" })).toBeChecked();
+});
+
+test("form konusu bağlam yokken yapay zekâ seçili gelmez", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#iletisim select[name=service]")).toHaveValue("Diğer / emin değilim");
+});
+
+test("içindekiler çok yüksek ekranda da son bölümü işaretler", async ({ page, isMobile }) => {
+  test.skip(isMobile, "içindekiler geniş ekranda");
+  await page.setViewportSize({ width: 1440, height: 1400 });
+  await page.goto("/yazilar/kucuk-isletmede-otomasyon");
+  await page.waitForLoadState("networkidle");
+  const toc = page.getByRole("navigation", { name: "Bu yazıda" });
+  await toc.getByRole("link", { name: "Ölç", exact: true }).click();
+  await expect(toc.locator("[aria-current=location]")).toHaveText("Ölç");
 });

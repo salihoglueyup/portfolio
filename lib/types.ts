@@ -22,6 +22,8 @@ export interface Service {
   slug: string;
   /** İlgili projeleri bulmak için proje etiketi */
   tag: "AI" | "Otomasyon" | "Web" | "Güvenlik";
+  /** Bu hizmeti en iyi gösteren projenin adı (content/projeler/<ad>.mdx) */
+  example: string;
   signs: string[];
   scope: string[];
   needs: string[];

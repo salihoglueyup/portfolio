@@ -2,22 +2,44 @@
 
 import { useEffect, useState } from "react";
 
+/** Okuma çizgisi: başlığı bu yüksekliğin üstüne çıkan son bölüm okunuyor sayılır (yapışkan üst menü + pay). */
+const READING_LINE = 140;
+
 /** Yapışkan içindekiler; ekranda okunan bölümü işaretler. */
 export function Toc({ title, items }: { title: string; items: { id: string; title: string }[] }) {
   const [active, setActive] = useState(items[0]?.id);
 
   useEffect(() => {
-    const targets = items.map((item) => document.getElementById(item.id)).filter((el) => el !== null);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]) setActive(visible[0].target.id);
-      },
-      // Ekranın üst üçte biri "okunan yer" sayılır.
-      { rootMargin: "-96px 0px -66% 0px" },
-    );
-    targets.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    if (!items.length) return;
+    let frame = 0;
+    function update() {
+      frame = 0;
+      // Uzun bir bölümün ortasında ya da yukarı kaydırırken de doğru kalsın diye konumdan hesaplanır.
+      const root = document.documentElement;
+      const topOf = (id: string) => document.getElementById(id)?.getBoundingClientRect().top ?? Infinity;
+      const line = Math.max(READING_LINE, 7 * parseFloat(getComputedStyle(root).fontSize));
+      let current = items[0].id;
+      for (const item of items) if (topOf(item.id) <= line) current = item.id;
+      // Sayfa sonundaki kısa bölümler çizgiye ulaşamaz: tıklanan bölüm, yoksa sonuncusu.
+      if (window.scrollY > 0 && window.innerHeight + window.scrollY >= root.scrollHeight - 2) {
+        const clicked = items.find((item) => `#${item.id}` === decodeURIComponent(location.hash) && topOf(item.id) > line);
+        current = (clicked ?? items[items.length - 1]).id;
+      }
+      setActive(current);
+    }
+    const schedule = () => {
+      frame ||= requestAnimationFrame(update);
+    };
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("hashchange", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("hashchange", schedule);
+    };
   }, [items]);
 
   if (items.length < 2) return null;
