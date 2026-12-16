@@ -47,7 +47,7 @@ Ana sayfadaki sabit yazı `lib/posts.ts` içindeki `PINNED_POST` ile seçilir. O
 | Kapak | `public/projeler/<ad>/kapak.webp` | 16:9, yaklaşık 1600×900 |
 | Yazı içi | `public/projeler/<ad>/` | genişlik en az 1200 |
 
-Kapak yoksa "Temsili çizim" etiketli bir çizim gösterilir. Ekran görüntüsünü örnek verilerle al.
+Kapak yoksa sistem çizimi, o da yoksa "Temsili çizim" etiketli taslak gösterilir. Ekran görüntüsünü örnek verilerle al.
 
 ## Diğer içerikler
 
@@ -75,6 +75,14 @@ Tablolar ve üstü çizili metin için `remark-gfm` açık.
 ## Proje akışları
 
 Akış çizimi resim değil, yazıdır. Adımlar iki dilde `lib/data/flows.ts` dosyasına yazılır, proje metnine `<Akis proje="<ad>" locale="tr" />` satırı eklenir (İngilizce dosyada `locale="en"`). Aynı veri `.md` sürümlerinde ve `llms-full.txt` dosyasında düz yazı olarak çıkar. Birbirini izlemeyen parçalar için şeride `unordered: true` verilir; o zaman ok ve numara konmaz.
+
+## Sistem çizimi
+
+1. Yalnızca `lib/data/flows.ts` içinde olan ve projenin kodundan doğrulanmış bir akışı çiz. Akış bilinmiyorsa çizme; temsili çizim kalır.
+2. `components/ui/drawings/<Ad>Drawing.tsx`: 640×360 alan, sınıflar ve `BASE` `style.ts` dosyasından, renkler yalnızca `var(--color-*)`.
+3. Proje adını `drawings/index.ts` listesine ekle.
+4. Paylaşım görselinde ortalanması için `drawings/shareSvg.ts` içindeki `LEFT` değerini ver ve görsele bak (`/projeler/<ad>/opengraph-image`).
+5. Akış değişince çizimi de güncelle. CarbonTrace çizimindeki yıl ve oran her yıl değişir.
 
 ## Sınırlar notu
 

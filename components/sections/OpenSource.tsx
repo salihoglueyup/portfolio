@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { GithubIcon } from "@/components/ui/Icons";
 import { postDate } from "@/components/views/postDate";
+import { extraRepos } from "@/lib/data/opensource";
 import { getRepos, repoNameFromUrl } from "@/lib/github";
 import { getProjects } from "@/lib/projects";
 import type { Locale } from "@/lib/i18n";
@@ -22,7 +23,8 @@ export async function OpenSource({ locale }: { locale: Locale }) {
       <p className="mt-2 max-w-xl text-muted">{t.lead}</p>
       <ul className="mt-6 divide-y divide-line border-y border-line">
         {repos.map((repo) => {
-          const summary = summaries.get(repo.name.toLowerCase()) ?? repo.description;
+          const key = repo.name.toLowerCase();
+          const summary = summaries.get(key) ?? extraRepos[key]?.[locale] ?? repo.description;
           return (
             <li key={repo.name}>
               <a

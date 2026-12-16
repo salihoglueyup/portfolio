@@ -25,7 +25,7 @@ export function Hero({ locale }: { locale: Locale }) {
 
   return (
     <section className="relative overflow-hidden px-5 pb-24 pt-12 text-center sm:pt-16">
-      <div className="grid-bg" aria-hidden="true" />
+      <div className="grid-bg grid-hero" aria-hidden="true" />
       <div className="light-arc" aria-hidden="true">
         <span />
       </div>
@@ -56,7 +56,7 @@ export function Hero({ locale }: { locale: Locale }) {
             <li key={project.slug} style={order(4 + i)} className={`enter ${slots[i]}`}>
               <Link
                 href={paths[locale].project(project.slug)}
-                className="block rounded-2xl border border-accent/25 bg-bg p-2 text-left shadow-[0_30px_70px_-20px_rgb(90_169_230/0.6)] transition-[translate] duration-300 hover:-translate-y-3"
+                className="block rounded-2xl border border-accent/25 bg-bg p-2 text-left shadow-[0_30px_70px_-20px_rgb(90_169_230/0.6)] light:border-line light:bg-surface light:shadow-[0_18px_36px_-20px_rgb(11_18_32/0.4),0_1px_2px_rgb(11_18_32/0.06)] transition-[translate] duration-300 hover:-translate-y-3"
               >
                 <ProjectVisual locale={locale} project={project} priority />
                 <span className={`block px-2 py-2 text-sm font-medium text-fg ${i === 2 ? "sm:text-right" : ""}`}>{project.title}</span>

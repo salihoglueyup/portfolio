@@ -96,17 +96,17 @@ export const flows: Record<string, Record<Locale, Flow>> = {
   },
   "universite-bilgi-sistemi": {
     tr: {
-      label: "React arayüzü Express API ile konuşur, veri MongoDB'de tutulur; önbellek, kuyruk, anlık mesaj ve arama ayrı servislerdedir.",
+      label: "React arayüzü Express API ile konuşur, anlık mesajlar aynı sunucudaki Socket.io bağlantısından gelir, veri MongoDB'de tutulur; önbellek, kuyruk ve arama ayrı servislerdedir.",
       lanes: [
-        { title: "İstek yolu", steps: [step("React arayüzü", "öğrenci, akademisyen, personel"), key("Express API", "kimlik ve yetki kontrolü"), step("MongoDB", "kalıcı veri")] },
-        { title: "Yardımcı servisler", unordered: true, steps: [step("Redis", "önbellek"), step("RabbitMQ ve Socket.io", "kuyruk ve anlık mesaj"), step("MeiliSearch", "arama")] },
+        { title: "İstek yolu", steps: [step("React arayüzü", "öğrenci, akademisyen, personel"), key("Express API", "kimlik ve yetki kontrolü, Socket.io"), step("MongoDB", "kalıcı veri")] },
+        { title: "Yardımcı servisler", unordered: true, steps: [step("Redis", "önbellek"), step("RabbitMQ", "kuyruk"), step("MeiliSearch", "arama")] },
       ],
     },
     en: {
-      label: "The React interface talks to the Express API, data lives in MongoDB; caching, queue, messaging and search are separate services.",
+      label: "The React interface talks to the Express API, live messages use a Socket.io connection on the same server, data lives in MongoDB; cache, queue and search are separate services.",
       lanes: [
-        { title: "Request path", steps: [step("React interface", "students, faculty, staff"), key("Express API", "sign-in and permission checks"), step("MongoDB", "persistent data")] },
-        { title: "Supporting services", unordered: true, steps: [step("Redis", "cache"), step("RabbitMQ and Socket.io", "queue and messaging"), step("MeiliSearch", "search")] },
+        { title: "Request path", steps: [step("React interface", "students, faculty, staff"), key("Express API", "sign-in and permission checks, Socket.io"), step("MongoDB", "persistent data")] },
+        { title: "Supporting services", unordered: true, steps: [step("Redis", "cache"), step("RabbitMQ", "queue"), step("MeiliSearch", "search")] },
       ],
     },
   },

@@ -35,7 +35,7 @@ content/projeler/*.mdx ──┘
 Build şu durumlarda **bilerek** hata verir:
 
 - `title` veya `summary` yoksa, `summary` 160 karakteri geçerse
-- etiket, tür, durum veya çizim türü listede yoksa
+- etiket, tür veya durum listede yoksa
 - kapak görseli tanımlı ama dosya veya `coverAlt` yoksa
 - üçten fazla proje `featured: true` ise
 
@@ -52,6 +52,8 @@ Build şu durumlarda **bilerek** hata verir:
 ## Görünüm
 
 Renkler `app/globals.css` içindeki `@theme` bloğunda. Işık, ızgara ve animasyonlar aynı dosyada saf CSS. `prefers-reduced-motion` açıkken hareket kapanır.
+
+- Proje görselleri `components/ui/drawings/` içindeki sistem çizimleridir (gerçek akıştan, temadan renk alır). Açık temada parıltı yoktur, zemin çizim kâğıdıdır (`.paper`, `.grid-bg`).
 
 ## Bilinmesi gerekenler
 

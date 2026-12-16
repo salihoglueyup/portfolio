@@ -45,7 +45,6 @@ export const PROJECT_TAGS = ["AI", "Otomasyon", "Web", "Güvenlik"] as const;
 export type ProjectTag = (typeof PROJECT_TAGS)[number];
 export const PROJECT_TYPES = ["kişisel", "freelance", "şirket", "hackathon", "eğitim"] as const;
 export const PROJECT_STATUSES = ["canlı", "geliştiriliyor", "tamamlandı", "arşiv"] as const;
-export const PROJECT_VISUALS = ["dashboard", "chat", "security", "report", "campus"] as const;
 
 /** content/projeler/<slug>.mdx dosyasının üst bilgisi */
 export interface Project {
@@ -56,7 +55,6 @@ export interface Project {
   stack: string[];
   order: number;
   featured: boolean;
-  visual: (typeof PROJECT_VISUALS)[number];
   start?: string;
   end?: string;
   role?: string;

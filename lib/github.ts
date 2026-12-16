@@ -29,7 +29,7 @@ export function allowedNames() {
   const fromProjects = getProjects("tr")
     .map((p) => p.repoUrl?.match(/github\.com\/[^/]+\/([^/?#]+)/i)?.[1])
     .filter((name): name is string => Boolean(name));
-  return new Set([...fromProjects, ...extraRepos].map((n) => n.toLowerCase()));
+  return new Set([...fromProjects, ...Object.keys(extraRepos)].map((n) => n.toLowerCase()));
 }
 
 /** API yanıtını süzer: yalnızca izinli, herkese açık, çatal olmayan depolar; en son güncellenen başta. */

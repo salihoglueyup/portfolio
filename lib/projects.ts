@@ -3,7 +3,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import { headings, updatedField } from "./headings";
 import type { Locale } from "./i18n";
-import { PROJECT_STATUSES, PROJECT_TAGS, PROJECT_TYPES, PROJECT_VISUALS, type Project } from "./types";
+import { PROJECT_STATUSES, PROJECT_TAGS, PROJECT_TYPES, type Project } from "./types";
 
 function oneOf<T extends string>(list: readonly T[], value: unknown, fail: (m: string) => never, field: string) {
   if (value === undefined || value === "") return undefined;
@@ -51,7 +51,6 @@ function read(root: string, locale: Locale, file: string): Project | null {
     stack: data.stack ?? [],
     order: data.order ?? 100,
     featured: data.featured === true,
-    visual: oneOf(PROJECT_VISUALS, data.visual, fail, "visual") ?? "dashboard",
     start: data.start || undefined,
     end: data.end || undefined,
     role: data.role || undefined,

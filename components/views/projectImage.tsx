@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { shareSvg } from "@/components/ui/drawings/shareSvg";
 import { postDate } from "@/components/views/postDate";
 import { profile } from "@/lib/data/profile";
 import type { Locale } from "@/lib/i18n";
@@ -33,7 +34,7 @@ function Monogram({ size }: { size: number }) {
 }
 
 /** Bağlantı paylaşılınca görünen görselin ortak düzeni: imza, üst bilgi, başlık, alt metin, adres. */
-export function shareImage({ eyebrow, title, subtitle }: { eyebrow: string; title: string; subtitle: string }) {
+export function shareImage({ eyebrow, title, subtitle, drawing }: { eyebrow: string; title: string; subtitle: string; drawing?: string }) {
   return new ImageResponse(
     (
       <div
@@ -59,9 +60,17 @@ export function shareImage({ eyebrow, title, subtitle }: { eyebrow: string; titl
           </div>
           <div style={{ fontSize: 24, color: "#a8ccf0" }}>{eyebrow}</div>
         </div>
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: title.length > 40 ? 60 : 74, lineHeight: 1.1, letterSpacing: -1 }}>{title}</div>
-          <div style={{ fontSize: 28, marginTop: 24, color: "#9db0c7", lineHeight: 1.4 }}>{subtitle}</div>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 56 }}>
+          <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
+            <div style={{ fontSize: drawing ? 64 : title.length > 40 ? 60 : 74, lineHeight: 1.1, letterSpacing: -1 }}>{title}</div>
+            <div style={{ fontSize: drawing ? 26 : 28, marginTop: 24, color: "#9db0c7", lineHeight: 1.4 }}>{subtitle}</div>
+          </div>
+          {drawing && (
+            <div style={{ display: "flex", borderRadius: 18, border: "1px solid #2b4163", backgroundColor: "#030812" }}>
+              {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text -- paylaşım görselinin içi */}
+              <img src={drawing} width={528} height={297} />
+            </div>
+          )}
         </div>
         <div style={{ fontSize: 22, color: "#a8ccf0" }}>{profile.siteUrl.replace("https://", "")}</div>
       </div>
@@ -70,12 +79,14 @@ export function shareImage({ eyebrow, title, subtitle }: { eyebrow: string; titl
   );
 }
 
-export function projectImage(locale: Locale, slug: string) {
+export async function projectImage(locale: Locale, slug: string) {
+  const svg = await shareSvg(locale, slug);
   const project = getProjects(locale).find((p) => p.slug === slug);
   return shareImage({
     eyebrow: project?.tags.map((t) => label(locale, t)).join(" · ") ?? "",
     title: project?.title ?? profile.name,
     subtitle: project?.summary ?? "",
+    drawing: svg && `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`,
   });
 }
 
