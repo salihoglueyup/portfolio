@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { allowedNames, parseRepos } from "./github";
+import { allowedNames, fallbackRepos, fetchRepos, parseRepos } from "./github";
 
 const repo = (name: string, extra: object = {}) => ({
   name,
@@ -11,6 +11,29 @@ const repo = (name: string, extra: object = {}) => ({
   private: false,
   archived: false,
   ...extra,
+});
+
+describe("GitHub'a ulaşılamayınca", () => {
+  it("istek sınırı, hata ve boş yanıtta null döner", async () => {
+    expect(await fetchRepos(async () => new Response("{}", { status: 403 }))).toBeNull();
+    expect(await fetchRepos(async () => { throw new Error("ağ yok"); })).toBeNull();
+    expect(await fetchRepos(async () => Response.json([]))).toBeNull();
+    expect(await fetchRepos(async () => Response.json([repo("portfolio")]))).toHaveLength(1);
+  });
+
+  it("yedek liste içerikteki depolardan kurulur, izin listesinin dışına çıkmaz", () => {
+    const list = fallbackRepos();
+    const names = list.map((r) => r.name.toLowerCase());
+    expect(names).toContain("portfolio");
+    expect(names).toContain("cyberguard_ai");
+    expect(new Set(names).size).toBe(names.length);
+    const allowed = allowedNames();
+    for (const r of list) {
+      expect(allowed.has(r.name.toLowerCase()), r.name).toBe(true);
+      expect(r.url).toMatch(/^https:\/\/github\.com\/salihoglueyup\//);
+      expect(r.pushedAt).toBe("");
+    }
+  });
 });
 
 describe("açık kaynak depoları", () => {

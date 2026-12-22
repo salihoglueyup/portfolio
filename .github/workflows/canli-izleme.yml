@@ -1,18 +1,25 @@
-# Canlı siteyi her gün yoklar: site haritasındaki tüm sayfalar, Markdown sürümleri,
-# makine dosyaları ve API'ler. Sorun varsa "canlı-izleme" etiketli bir issue açar
-# (GitHub bildirimi gelir); düzelince issue'yu kendisi kapatır.
+# Canlı siteyi yoklar. Sorun varsa işin kendi etiketiyle bir issue açar (GitHub bildirimi gelir);
+# aynı iş temiz geçince kendi issue'sunu kapatır (scripts/izleme/issue.sh).
+# - Her gün: site haritasındaki tüm sayfalar, Markdown sürümleri, makine dosyaları ve API'ler
+# - 4 saatte bir: ana sayfalar hızlı mı, güvenlik başlıkları yerinde mi, açık kaynak listesi görünüyor mu
+# - Haftada bir: dış bağlantılar (scripts/izleme/dis-baglantilar.mjs)
+# Not: GitHub, 60 gün boyunca hiç commit almayan depoda zamanlanmış işleri durdurur (docs/yayin.md).
 name: Canlı izleme
 
 on:
   schedule:
     - cron: "17 6 * * *" # her gün 09:17 (Türkiye)
+    - cron: "43 */4 * * *" # 4 saatte bir, hafif yoklama
+    - cron: "29 5 * * 1" # pazartesi 08:29, dış bağlantılar
   workflow_dispatch:
 
 permissions:
+  contents: read
   issues: write
 
 jobs:
   yokla:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 6 * * *'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -20,6 +27,8 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
+      # Önce: checkout çalışma klasörünü temizler, sonradan yazılan sorunlar.txt silinmesin
+      - uses: actions/checkout@v7
       - name: Sayfaları ve API'leri yokla
         id: yokla
         run: |
@@ -48,17 +57,59 @@ jobs:
           printf "%b" "$sorunlar" > sorunlar.txt
           if [ -s sorunlar.txt ]; then echo "Sorunlar:"; cat sorunlar.txt; echo "durum=sorun" >> "$GITHUB_OUTPUT"; else echo "durum=temiz" >> "$GITHUB_OUTPUT"; fi
 
-      - name: Issue aç veya güncelle
-        if: steps.yokla.outputs.durum == 'sorun'
-        run: |
-          gh label create "canlı-izleme" --color D93F0B --description "Canlı izleme iş akışı" 2>/dev/null || true
-          govde=$(printf "Canlı site yoklamasında sorun bulundu (%s):\n\n%s\n\nİş akışı: %s/%s/actions/runs/%s" "$(date -u +%F)" "$(cat sorunlar.txt)" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
-          acik=$(gh issue list --label "canlı-izleme" --state open --json number --jq '.[0].number')
-          if [ -n "$acik" ]; then gh issue comment "$acik" --body "$govde"; else gh issue create --title "Canlı sitede sorun" --label "canlı-izleme" --body "$govde"; fi
-          exit 1
+      - name: Issue aç, güncelle ya da düzeldiyse kapat
+        run: bash scripts/izleme/issue.sh "canlı-izleme" "Canlı site yoklamasında sorun bulundu" sorunlar.txt
 
-      - name: Düzeldiyse issue'yu kapat
-        if: steps.yokla.outputs.durum == 'temiz'
+  hafif:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '43 */4 * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SITE: https://salihoglueyup.vercel.app
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Hız, güvenlik başlıkları ve açık kaynak listesi
         run: |
-          acik=$(gh issue list --label "canlı-izleme" --state open --json number --jq '.[0].number' 2>/dev/null || true)
-          [ -n "$acik" ] && gh issue close "$acik" --comment "Son yoklamada sorun yok, kapatıldı." || true
+          set -uo pipefail
+          sorunlar=""
+          for yol in / /en; do
+            # Durum kodu ve süre birlikte: bağlantı hatası da sorun sayılır
+            read -r kod sure < <(curl -s -o /dev/null -w '%{http_code} %{time_total}\n' --max-time 20 "$SITE$yol" || true)
+            # Adım bash -e ile çalışır: koşullar if ile yazılır, başarısız bir sınama adımı bitirmesin
+            if [ "${kod:-000}" != 200 ]; then sorunlar+="- $yol ${kod:-000} döndü\n"; fi
+            if awk "BEGIN{exit !(${sure:-99} > 3)}"; then sorunlar+="- $yol ${sure:-?} sn sürdü (3 sn üstü)\n"; fi
+          done
+          # Sayfalar dosyaya alınıp öyle aranır: borudaki grep -q erken çıkınca curl hata verir
+          curl -sI --max-time 20 "$SITE/" | tr -d '\r' | tr 'A-Z' 'a-z' > basliklar.txt || true
+          if ! grep -q '^content-security-policy:' basliklar.txt; then sorunlar+="- Content-Security-Policy başlığı yok\n"; fi
+          if ! grep -q '^strict-transport-security:' basliklar.txt; then sorunlar+="- Strict-Transport-Security başlığı yok\n"; fi
+          curl -s --max-time 20 -o projeler.html "$SITE/projeler" || true
+          if ! grep -q 'id="acik-kaynak"' projeler.html; then sorunlar+="- /projeler sayfasında açık kaynak listesi yok\n"; fi
+          printf "%b" "$sorunlar" > sorunlar.txt
+          cat sorunlar.txt
+          bash scripts/izleme/issue.sh "canlı-izleme-hafif" "Hafif yoklamada sorun bulundu" sorunlar.txt
+
+  baglantilar:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '29 5 * * 1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SITE: https://salihoglueyup.vercel.app
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Dış bağlantıları tara
+        run: |
+          # Adım bash -e ile çalışır; taramanın çıkış kodu yakalanmazsa issue adımına gelinmez
+          kod=0
+          node scripts/izleme/dis-baglantilar.mjs "$SITE" > cikti.txt || kod=$?
+          cat cikti.txt
+          : > sorunlar.txt
+          if [ "$kod" != 0 ]; then grep '^- ' cikti.txt > sorunlar.txt || echo "- bağlantı taraması tamamlanamadı (çıkış kodu $kod)" > sorunlar.txt; fi
+          bash scripts/izleme/issue.sh "canlı-izleme-bağlantı" "Haftalık taramada kırık dış bağlantı bulundu" sorunlar.txt

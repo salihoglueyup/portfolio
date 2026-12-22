@@ -21,6 +21,10 @@ Site Vercel üzerinde yayında: https://salihoglueyup.vercel.app. `main` dalına
 3. `lib/data/profile.ts` içindeki `siteUrl` değerini yeni adresle değiştir. Sitemap, robots, `llms.txt` ve paylaşım görseli bunu kullanır.
 4. GitHub deposunun About bölümündeki web adresini doldur.
 
+## Canlı izleme
+
+`.github/workflows/canli-izleme.yml` her gün bütün sayfaları, 4 saatte bir hızı ve güvenlik başlıklarını, haftada bir dış bağlantıları yoklar; sorun bulunca "canlı-izleme" etiketli issue açar. GitHub, 60 gün boyunca hiç commit almayan depoda zamanlanmış işleri durdurur ve e-postayla haber verir. O e-posta gelirse Actions sekmesinden işi yeniden etkinleştir.
+
 ## Sonra
 
 - [ ] `/sitemap.xml`, `/robots.txt`, `/llms.txt` yeni adresi gösteriyor

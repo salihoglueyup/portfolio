@@ -7,7 +7,7 @@ import { getProjects } from "@/lib/projects";
 import type { Locale } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
 
-/** GitHub'daki izinli depolar (lib/github.ts). Veri gelmezse bölüm hiç görünmez. */
+/** GitHub'daki izinli depolar (lib/github.ts). GitHub'a ulaşılamazsa dil ve tarih olmadan yedek liste görünür. */
 export async function OpenSource({ locale }: { locale: Locale }) {
   const t = ui[locale].openSource;
   const repos = await getRepos();
@@ -39,8 +39,9 @@ export async function OpenSource({ locale }: { locale: Locale }) {
                 </span>
                 <span className="text-sm leading-relaxed text-muted">{summary}</span>
                 <span className="text-xs text-muted md:text-right">
-                  {repo.language && <span className="text-accent">{repo.language} · </span>}
-                  {t.updated} {postDate(locale, repo.pushedAt)}
+                  {repo.language && <span className="text-accent">{repo.language}</span>}
+                  {repo.language && repo.pushedAt && " · "}
+                  {repo.pushedAt && `${t.updated} ${postDate(locale, repo.pushedAt)}`}
                 </span>
               </a>
             </li>
@@ -56,7 +57,7 @@ export async function RepoUpdated({ locale, repoUrl }: { locale: Locale; repoUrl
   const name = repoNameFromUrl(repoUrl);
   if (!name) return null;
   const repo = (await getRepos()).find((r) => r.name.toLowerCase() === name);
-  if (!repo) return null;
+  if (!repo?.pushedAt) return null;
   return (
     <div>
       <dt className="text-xs text-muted">{ui[locale].openSource.lastCode}</dt>
