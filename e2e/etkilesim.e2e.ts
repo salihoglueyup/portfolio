@@ -95,8 +95,10 @@ test("teklif formu kısa açıklamayı kabul etmez", async ({ page }) => {
   const message = form.locator("textarea[name=message]");
   await expect(message).toHaveAttribute("aria-invalid", "true");
   await expect(message).toHaveAttribute("aria-describedby", (await alert.getAttribute("id"))!);
-  const [box, text] = [await message.boundingBox(), await alert.boundingBox()];
-  expect(text!.y - (box!.y + box!.height)).toBeLessThan(16);
+  // İkisi aynı anda ölçülür: sayfa bölüme yumuşak kaydırmayla inerken konumlar değişiyor.
+  const gap = await message.evaluate((box, id) => document.getElementById(id!)!.getBoundingClientRect().top - box.getBoundingClientRect().bottom, await alert.getAttribute("id"));
+  expect(gap).toBeGreaterThanOrEqual(0);
+  expect(gap).toBeLessThan(16);
 });
 
 test("hazır cümle konuyu seçer ve mesaja eklenir", async ({ page }) => {
