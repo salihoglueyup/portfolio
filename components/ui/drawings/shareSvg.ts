@@ -9,7 +9,7 @@ import { drawings } from "./index";
 export const DARK: Record<string, string> = { bg: "#030812", line: "#1b2a41", fg: "#f2f7fc", accent: "#a8ccf0", field: "#5f7796", muted: "#9db0c7" };
 
 /** Yazılar çıkınca çizimin kalanı ortalansın diye görünen alanın sol kenarı (genişlik 608) */
-export const LEFT: Record<string, number> = { "universite-bilgi-sistemi": -67, "cyberguard-ai": -34, univercity: 12, carbontrace: 14 };
+export const LEFT: Record<string, number> = { "universite-bilgi-sistemi": -67, "cyberguard-ai": -34, univercity: 12, carbontrace: 14, portfolyo: 16 };
 
 export async function shareSvg(locale: Locale, slug: string) {
   const Drawing = drawings[slug];

@@ -110,6 +110,34 @@ export const flows: Record<string, Record<Locale, Flow>> = {
       ],
     },
   },
+  portfolyo: {
+    tr: {
+      label: "Projeler ve yazılar iki dilde dosya olarak yazılır, her gönderimde testler, erişilebilirlik ve hız denetimi çalışır ve site Vercel'de yayına çıkar; canlı site düzenli olarak yoklanır.",
+      lanes: [
+        {
+          steps: [
+            step("İçerik", "MDX dosyaları, iki dil"),
+            key("Kontroller", "test, erişilebilirlik, hız"),
+            step("Yayın", "Vercel"),
+            step("Canlı izleme", "günlük, 4 saatte bir, haftalık"),
+          ],
+        },
+      ],
+    },
+    en: {
+      label: "Projects and posts are written as files in two languages; every push runs tests, accessibility and speed checks and the site goes live on Vercel; the live site is checked regularly.",
+      lanes: [
+        {
+          steps: [
+            step("Content", "MDX files, two languages"),
+            key("Checks", "tests, accessibility, speed"),
+            step("Live", "Vercel"),
+            step("Monitoring", "daily, every 4 hours, weekly"),
+          ],
+        },
+      ],
+    },
+  },
   // Yazılardaki akışlar: anahtar yazının dosya adıdır.
   "rag-belge-asistani": {
     tr: {

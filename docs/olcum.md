@@ -16,7 +16,7 @@ Değer yalnızca harf, rakam ve tireden oluşabilir (en çok 30 karakter). Oturu
 
 ## 2. Vercel Analytics, ayda bir
 
-Vercel panelinde projeyi aç → **Analytics**:
+Ölçüm şu an kapalı. Açmak için Vercel'de projede **Analytics → Enable** de, ortam değişkenlerine `NEXT_PUBLIC_ANALYTICS=1` ekle ve yeniden yayınla (ayrıntı `docs/backend.md`). Açıldıktan sonra Vercel panelinde projeyi aç → **Analytics**:
 
 - **Pages:** en çok ziyaret alan sayfalar. Yazılar mı, hizmet sayfaları mı, projeler mi?
 - **Referrers:** ziyaretçiler nereden geliyor (Google, LinkedIn, GitHub)?

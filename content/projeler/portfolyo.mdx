@@ -1,0 +1,40 @@
+---
+title: "Bu site"
+summary: "Bu portfolyonun kendisi: iki dilli, testli ve kendini izleyen bir Next.js sitesi. Kodu açık, her şeyi kendin kontrol edebilirsin."
+tags: ["Web"]
+stack: ["Next.js","React","TypeScript","Tailwind CSS","MDX","Playwright","Vercel"]
+type: "kişisel"
+status: "canlı"
+liveUrl: "https://salihoglueyup.vercel.app"
+repoUrl: "https://github.com/salihoglueyup/portfolio"
+featured: false
+order: 70
+draft: false
+---
+
+## Problem
+
+İşe başvururken de serbest iş ararken de projelerimi tek yerde, iki dilde ve kanıtıyla göstermem gerekiyordu. Hazır bir şablon sayfayı kurardı, ama içeriği yönetmek, hızı ve erişilebilirliği zamanla korumak yine bana kalırdı.
+
+## Benim rolüm
+
+- Sitenin neyi anlatacağına, hangi içeriğin girip hangisinin girmeyeceğine ben karar verdim.
+- Tasarım, akış ve metinlerde her adımı ekran görüntüsüyle inceleyip onayladım.
+- Kodun büyük kısmını bir yapay zekâ kodlama asistanıyla (Claude Code) birlikte yazdım. Her değişiklik yayına gönderilmeden önce testlerden geçti.
+
+## Nasıl çalışıyor
+
+<Akis proje="portfolyo" locale="tr" />
+
+## Teknik tercihler
+
+- **İki kök düzen:** Türkçe ve İngilizce ayrı kök düzende kuruludur. Her sayfa doğru `lang` değeriyle, build sırasında üretilir. İngilizce yazıların kendi İngilizce adresi vardır.
+- **İçerik dosyada:** projeler ve yazılar MDX dosyasıdır. Yazılar istenirse Notion'dan aktarılır.
+- **Hesapsız iletişim:** anahtar yoksa form e-posta uygulamasını hazır açar ve hiçbir şey kaydetmez. Anahtar girilince mesaj sunucudan gönderilir.
+- **Çerezsiz ölçüme hazır:** Vercel Analytics kurulu; açıldığında ziyaretleri çerez kullanmadan sayar.
+- **Otomatik kontroller:** her gönderimde lint, birim testleri, uçtan uca testler, iki temada erişilebilirlik denetimi (axe) ve hız bütçesi (Lighthouse) çalışır. Biri kırılırsa hemen görürüm.
+- **Kendini izleme:** canlı site her gün, 4 saatte bir ve haftada bir farklı derinlikte yoklanır. Sorun çıkınca GitHub'da kayıt açılır.
+
+## Sınırlar
+
+Formun sunucudan gönderimi, siteye soru sorulan yapay zekâ asistanı, okunma sayacı, yorumlar ve ziyaret ölçümü anahtar ya da ayar istediği için şu an kapalı. Site onlar olmadan da eksiksiz çalışıyor.

@@ -14,6 +14,7 @@ export const EN_POST_SLUGS: Record<string, string> = {
 
 export const EN_PROJECT_SLUGS: Record<string, string> = {
   "universite-bilgi-sistemi": "university-information-system",
+  portfolyo: "portfolio",
 };
 
 const reverse = (map: Record<string, string>) => Object.fromEntries(Object.entries(map).map(([id, en]) => [en, id]));

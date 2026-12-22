@@ -1,0 +1,40 @@
+---
+title: "This site"
+summary: "This portfolio itself: a bilingual, tested Next.js site that monitors itself. The code is public, so you can check everything yourself."
+tags: ["Web"]
+stack: ["Next.js","React","TypeScript","Tailwind CSS","MDX","Playwright","Vercel"]
+type: "kişisel"
+status: "canlı"
+liveUrl: "https://salihoglueyup.vercel.app"
+repoUrl: "https://github.com/salihoglueyup/portfolio"
+featured: false
+order: 70
+draft: false
+---
+
+## Problem
+
+Whether applying for jobs or looking for freelance work, I needed to show my projects in one place, in two languages and with evidence. A ready-made template would set up the pages, but managing the content and keeping speed and accessibility up over time would still be on me.
+
+## My role
+
+- I decided what the site should say and which content goes in and which stays out.
+- I reviewed and approved every step of the design, flow and copy from screenshots.
+- I wrote most of the code together with an AI coding assistant (Claude Code). Every change passed the tests before it was pushed live.
+
+## How it works
+
+<Akis proje="portfolyo" locale="en" />
+
+## Technical choices
+
+- **Two root layouts:** Turkish and English live in separate root layouts. Every page is generated at build time with the right `lang`. English posts have their own English addresses.
+- **Content in files:** projects and posts are MDX files. Posts can be imported from Notion.
+- **Contact without an account:** without keys, the form opens your email app with the message ready and saves nothing. With keys, the message is sent from the server.
+- **Ready for cookie-free analytics:** Vercel Analytics is set up; once switched on, it counts visits without cookies.
+- **Automatic checks:** every push runs lint, unit tests, end-to-end tests, an accessibility audit in both themes (axe) and a speed budget (Lighthouse). If one breaks, I see it right away.
+- **Self-monitoring:** the live site is checked daily, every 4 hours and weekly at different depths. When something breaks, an issue is opened on GitHub.
+
+## Limitations
+
+Sending the form from the server, the AI assistant that answers questions about the site, the view counter, comments and visit analytics need keys or settings, so they are off for now. The site works fully without them.
