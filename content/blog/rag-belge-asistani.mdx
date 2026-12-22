@@ -10,6 +10,8 @@ Ask a general chat tool about your company's leave policy and one of two things 
 
 ## Four steps
 
+<Akis proje="rag-belge-asistani" locale="en" />
+
 **1. Split the documents into chunks.** PDFs, Word files and wiki pages are cut into pieces a few paragraphs long. Each chunk keeps a note of which document and section it came from; you will need that later to cite sources.
 
 **2. Make the chunks searchable.** Each chunk is turned into a list of numbers that represents its meaning (an embedding) and stored in a vector database. That way the question "how many days of annual leave" can find a paragraph about "leave entitlement" even when the words do not match exactly. Combining meaning-based search with classic keyword search often works better than either on its own.

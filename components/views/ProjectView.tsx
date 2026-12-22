@@ -77,7 +77,7 @@ export function ProjectView({ locale, project, children }: { locale: Locale; pro
 
         <div className="mt-10">
           <ViewTransition name={`proje-${project.slug}`} share="morph" default="none">
-            <ProjectVisual locale={locale} project={project} priority />
+            <ProjectVisual locale={locale} project={project} priority tell />
           </ViewTransition>
         </div>
 

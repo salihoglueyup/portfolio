@@ -27,7 +27,8 @@ const sketch = (
   </div>
 );
 
-export function ProjectVisual({ locale, project, priority }: { locale: Locale; project: Project; priority?: boolean }) {
+/** `tell`: çizim açılışta parçalarını akıştaki sırayla bir kez kurar (yalnızca proje sayfasında). */
+export function ProjectVisual({ locale, project, priority, tell }: { locale: Locale; project: Project; priority?: boolean; tell?: boolean }) {
   const t = ui[locale].projects;
   const Drawing = drawings[project.slug];
   return (
@@ -50,7 +51,7 @@ export function ProjectVisual({ locale, project, priority }: { locale: Locale; p
             className="object-cover object-top"
           />
         ) : (
-          <div className={`paper absolute inset-0 overflow-hidden ${Drawing ? "" : "p-4"}`} aria-hidden="true">
+          <div className={`paper absolute inset-0 overflow-hidden ${Drawing ? "" : "p-4"} ${tell ? "anlat" : ""}`} aria-hidden="true">
             {Drawing ? <Drawing locale={locale} /> : sketch}
           </div>
         )}

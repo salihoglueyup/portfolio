@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProjectView } from "@/components/views/ProjectView";
+import { enProjectSlug, projectIdFromEn } from "@/lib/data/adresler";
 import { paths } from "@/lib/i18n";
 import { getProjects } from "@/lib/projects";
 import { pageMetadata } from "@/lib/seo";
@@ -10,10 +11,11 @@ export const instant = false;
 
 type Props = { params: Promise<{ slug: string }> };
 
-const findProject = (slug: string) => getProjects("en").find((project) => project.slug === slug);
+// Adres İngilizce addır; içerik dosyası ve kimlik Türkçe addır (lib/data/adresler.ts).
+const findProject = (slug: string) => getProjects("en").find((project) => project.slug === projectIdFromEn(slug));
 
 export function generateStaticParams() {
-  return getProjects("en").map(({ slug }) => ({ slug }));
+  return getProjects("en").map(({ slug }) => ({ slug: enProjectSlug(slug) }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

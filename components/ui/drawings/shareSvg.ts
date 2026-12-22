@@ -17,6 +17,7 @@ export async function shareSvg(locale: Locale, slug: string) {
   const { renderToStaticMarkup } = await import("react-dom/server");
   return renderToStaticMarkup(createElement(Drawing, { locale }))
     .replace(/<text[\s\S]*?<\/text>/g, "")
+    .replace(/ data-adim="" style="--adim:\d+"/g, "")
     .replace(/class="([^"]*)"/g, (_, names: string) => (names.includes("stroke-width:3.5") ? 'stroke-width="4"' : names.includes("stroke-width:2.5") ? 'stroke-width="3"' : ""))
     .replace(/var\(--color-(\w+)\)/g, (_, key: string) => DARK[key])
     .replace('viewBox="0 0 640 360"', `viewBox="${LEFT[slug]} -5 608 342"`)

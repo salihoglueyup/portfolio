@@ -1,3 +1,8 @@
+import { enPostSlug, enProjectSlug, postIdFromEn, projectIdFromEn } from "./data/adresler";
+import known from "./generated/yollar.json";
+
+const knownPaths = new Set<string>(known);
+
 export type Locale = "tr" | "en";
 
 export const LOCALES: Locale[] = ["tr", "en"];
@@ -34,14 +39,15 @@ export const paths = {
     tools: "/en/tools",
     services: "/en/services",
     rss: "/en/rss.xml",
-    post: (slug: string) => `/en/blog/${slug}`,
-    project: (slug: string) => `/en/projects/${slug}`,
+    // Yazı ve projeler kimlikle (Türkçe dosya adı) çağrılır; adres İngilizce adıdır (lib/data/adresler.ts).
+    post: (id: string) => `/en/blog/${enPostSlug(id)}`,
+    project: (id: string) => `/en/projects/${enProjectSlug(id)}`,
     service: (slug: string) => `/en/services/${slug}`,
     section: (id: string) => `/en#${id}`,
   },
 };
 
-/** Bulunulan adresin diğer dildeki karşılığı. Proje ve yazı adları iki dilde aynıdır. */
+/** Bulunulan adresin diğer dildeki karşılığı. Proje ve yazıların İngilizce adları lib/data/adresler.ts'te. */
 export function switchPath(pathname: string, to: Locale) {
   const from: Locale = pathname === "/en" || pathname.startsWith("/en/") ? "en" : "tr";
   if (from === to) return pathname;
@@ -54,14 +60,22 @@ export function switchPath(pathname: string, to: Locale) {
   if (pathname === paths[from].tools) return paths[to].tools;
   if (pathname === paths[from].services) return paths[to].services;
   const post = pathname.startsWith(paths[from].post("")) && pathname.slice(paths[from].post("").length);
-  if (post) return paths[to].post(post);
+  // Bilinmeyen yazı ya da projede (404 sayfası) karşı dildeki liste açılır.
+  if (post) {
+    const target = paths[to].post(from === "en" ? postIdFromEn(post) : post);
+    return knownPaths.has(target) ? target : paths[to].blog;
+  }
 
   const project = pathname.startsWith(paths[from].project("")) && pathname.slice(paths[from].project("").length);
-  if (project) return paths[to].project(project);
+  if (project) {
+    const target = paths[to].project(from === "en" ? projectIdFromEn(project) : project);
+    return knownPaths.has(target) ? target : paths[to].projects;
+  }
 
   const service = pathname.startsWith(paths[from].service("")) && pathname.slice(paths[from].service("").length);
   const match = service && Object.values(SERVICE_SLUGS).find((slugs) => slugs[from] === service);
   if (match) return paths[to].service(match[to]);
+  if (service) return paths[to].services;
 
   return paths[to].home;
 }

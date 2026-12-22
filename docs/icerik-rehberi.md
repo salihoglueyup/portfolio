@@ -21,6 +21,8 @@ Hizmet, proje ve yazı bağlantıları elle yazılmaz: projelerin etiketlerinden
 
 Her proje iki dosyadır: `content/projeler/<ad>.mdx` ve `content/projects/<ad>.mdx`. Etiket, tür ve durum değerleri iki dosyada da Türkçe yazılır (ekranda çevrilir). İngilizce gövdede rol başlığı `## My role` olmalı. Karşılığı eksik proje testte hata verir. Akış adımları iki dilde `lib/data/flows.ts` dosyasındadır.
 
+Yeni bir yazı ya da projenin İngilizce adresini `lib/data/adresler.ts` dosyasına ekle (ör. `"yeni-yazi": "new-post"`), sonra `npm run yollar` çalıştır. Eklemezsen İngilizce tarafta da Türkçe adıyla açılır. Yayındaki bir adı sonradan değiştirirsen eski adres yeni adrese kendiliğinden yönlenir.
+
 ## Yazılar
 
 Her yazı iki dosyadır: `content/yazilar/<ad>.mdx` ve `content/blog/<ad>.mdx` (ad aynı olmalı). Üst bilgi:

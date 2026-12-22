@@ -1,5 +1,5 @@
 import type { Locale } from "@/lib/i18n";
-import { BASE, bold, label, name, svg } from "./style";
+import { BASE, bold, label, name, step, svg } from "./style";
 
 const text = {
   tr: { question: "soru", records: "kayıtlar", closest: "en yakın 5", answer: "kaynaklı yanıt" },
@@ -31,6 +31,7 @@ export function UniverCityDrawing({ locale }: { locale: Locale }) {
   const t = text[locale];
   return (
     <svg {...svg}>
+      <g {...step(0)}>
       {/* Kayıtlar */}
       <g stroke="var(--color-field)" fill="var(--color-bg)">
         {[2, 1, 0].map((i) => (
@@ -42,6 +43,8 @@ export function UniverCityDrawing({ locale }: { locale: Locale }) {
           <path key={i} d={`M60 ${132 + i * 16}h${[46, 34, 42, 28, 38][i]}`} />
         ))}
       </g>
+      </g>
+      <g {...step(1)}>
       <path d="M152 164h32M178 158l7 6-7 6" stroke="var(--color-accent)" />
       {/* Vektör uzayı */}
       <g fill="var(--color-field)">
@@ -49,6 +52,8 @@ export function UniverCityDrawing({ locale }: { locale: Locale }) {
           <circle key={`${p.x}-${p.y}`} cx={p.x} cy={p.y} r="3.5" />
         ))}
       </g>
+      </g>
+      <g {...step(2)}>
       <g stroke="var(--color-accent)">
         {closest.map((p) => (
           <path key={`${p.x}-${p.y}`} d={`M${QUESTION.x} ${QUESTION.y}L${p.x} ${p.y}`} />
@@ -65,6 +70,8 @@ export function UniverCityDrawing({ locale }: { locale: Locale }) {
       <text x={QUESTION.x} y="44" textAnchor="middle" className={name}>
         {t.question}
       </text>
+      </g>
+      <g {...step(3)}>
       <path d="M414 164h32M440 158l7 6-7 6" stroke="var(--color-accent)" />
       {/* Yanıt ve altındaki beş kaynak */}
       <rect x="462" y="92" width="124" height="144" rx="6" stroke="var(--color-accent)" fill="var(--color-bg)" />
@@ -78,6 +85,7 @@ export function UniverCityDrawing({ locale }: { locale: Locale }) {
         {[0, 1, 2, 3, 4].map((i) => (
           <circle key={i} cx={482 + i * 21} cy="214" r="6" />
         ))}
+      </g>
       </g>
       <g textAnchor="middle" className={label}>
         <text x="96" y={BASE}>{t.records}</text>

@@ -1,4 +1,4 @@
-import { BASE, bold, label, svg } from "./style";
+import { BASE, bold, label, step, svg } from "./style";
 
 const services = ["MongoDB", "Redis", "RabbitMQ", "MeiliSearch"];
 const y = (i: number) => 64 + i * 68;
@@ -13,12 +13,15 @@ const MID = 166;
 export function UniversiteDrawing() {
   return (
     <svg {...svg}>
+      <g {...step(0)}>
       {/* Arayüz */}
       <rect x="40" y={MID - 54} width="124" height="108" rx="7" stroke="var(--color-accent)" fill="var(--color-bg)" />
       <path d={`M40 ${MID - 32}h124`} stroke="var(--color-accent)" />
       <g stroke="var(--color-field)" className={bold}>
         <path d={`M56 ${MID - 12}h44M56 ${MID + 8}h92M56 ${MID + 28}h70`} />
       </g>
+      </g>
+      <g {...step(1)}>
       {/* İstek ve anlık bağlantı */}
       <path d={`M164 ${MID - 14}h86M243 ${MID - 20}l7 6-7 6`} stroke="var(--color-accent)" />
       <path d={`M172 ${MID + 18}h70`} stroke="var(--color-field)" strokeDasharray="4 5" />
@@ -30,6 +33,8 @@ export function UniversiteDrawing() {
       <rect x="254" y="46" width="92" height="240" rx="7" stroke="var(--color-accent)" fill="var(--color-accent)" fillOpacity="0.12" className={bold} />
       <path d={`M288 ${MID - 4}v-10a12 12 0 0 1 24 0v10`} stroke="var(--color-fg)" className={bold} />
       <rect x="280" y={MID - 4} width="40" height="30" rx="5" stroke="var(--color-fg)" className={bold} />
+      </g>
+      <g {...step(2)}>
       {/* Servisler API'ye ayrı ayrı bağlanır */}
       {services.map((service, i) => (
         <g key={service}>
@@ -50,6 +55,7 @@ export function UniversiteDrawing() {
           </text>
         </g>
       ))}
+      </g>
       <g textAnchor="middle" className={label}>
         <text x="102" y={BASE}>React</text>
         <text x="300" y={BASE}>Express API</text>

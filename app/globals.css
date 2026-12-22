@@ -163,6 +163,29 @@ code[data-theme*=" "] span {
   color: var(--shiki-light);
 }
 
+/* Kod bloğunun başlığı (```python title="..."): bloğun üstüne yapışık bir etiket */
+figure[data-rehype-pretty-code-figure]:has(> figcaption) {
+  margin-top: 1.5rem;
+}
+figcaption[data-rehype-pretty-code-title] {
+  display: inline-block;
+  margin-bottom: -1px;
+  border: 1px solid var(--color-line);
+  border-bottom: 0;
+  border-radius: 0.75rem 0.75rem 0 0;
+  background: var(--color-surface);
+  padding: 0.375rem 0.875rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-accent);
+}
+figcaption[data-rehype-pretty-code-title] + div {
+  margin-top: 0;
+}
+figcaption[data-rehype-pretty-code-title] + div > pre {
+  border-top-left-radius: 0;
+}
+
 /* Başlık bağlantıları: başlık gibi görünür, üzerine gelince # işareti */
 .heading-link {
   color: inherit;
@@ -527,6 +550,21 @@ html:active-view-transition-type(tema)::view-transition-new(root) {
   }
   to {
     clip-path: inset(0);
+  }
+}
+
+/* Proje sayfasındaki çizim açılışta parçalarını akış sırasıyla bir kez kurar (components/ui/drawings/style.ts).
+   Hareket azaltmada ve çıktıda çizim baştan tamdır. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .anlat [data-adim] {
+    animation: parca var(--sure-uzun) var(--yavaslayan) both;
+    animation-delay: calc(200ms + var(--adim) * 180ms);
+  }
+}
+@keyframes parca {
+  from {
+    opacity: 0;
+    translate: -8px 0;
   }
 }
 

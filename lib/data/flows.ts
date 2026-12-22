@@ -110,6 +110,51 @@ export const flows: Record<string, Record<Locale, Flow>> = {
       ],
     },
   },
+  // Yazılardaki akışlar: anahtar yazının dosya adıdır.
+  "rag-belge-asistani": {
+    tr: {
+      label: "Belgeler parçalara ayrılır ve anlamına göre aranabilir hâle getirilir; soru gelince en yakın parçalar bulunur, yanıt yalnızca onlardan ve kaynağıyla yazılır.",
+      lanes: [
+        {
+          steps: [
+            step("Parçala", "belge ve bölüm bilgisiyle"),
+            step("Aranabilir yap", "anlam vektörü"),
+            step("En yakınları getir", "soruya göre"),
+            key("Kaynakla yanıtla", "bilgi yoksa söyler"),
+          ],
+        },
+      ],
+    },
+    en: {
+      label: "Documents are split into chunks and made searchable by meaning; when a question comes in, the closest chunks are found and the answer is written only from them, with sources.",
+      lanes: [
+        {
+          steps: [
+            step("Split", "with document and section"),
+            step("Make searchable", "embedding"),
+            step("Fetch the closest", "for the question"),
+            key("Answer with sources", "says when it does not know"),
+          ],
+        },
+      ],
+    },
+  },
+  "kucuk-isletmede-otomasyon": {
+    tr: {
+      label: "Bir tetikleyiciyle başlar, adımlar bilgiyi alıp düzenler ve başka araca yazar, sonuç bir kayıt ya da mesajdır; sessizce bozulmasın diye hata olunca haber verir, geçici hatada yeniden dener ve her çalışmanın kaydını tutar.",
+      lanes: [
+        { title: "Akış", steps: [step("Tetikleyici", "form, saat, e-posta"), key("Adımlar", "al, düzenle, yaz"), step("Sonuç", "yeni satır, ekibe mesaj")] },
+        { title: "Sessizce bozulmasın", unordered: true, steps: [step("Haber verir", "hata olunca"), step("Yeniden dener", "geçici hatalarda"), step("Kayıt tutar", "her çalışmada")] },
+      ],
+    },
+    en: {
+      label: "It starts with a trigger, the steps take the information, tidy it and write it to another tool, and the result is a record or a message; so it does not fail silently, it notifies on errors, retries temporary ones and logs every run.",
+      lanes: [
+        { title: "Workflow", steps: [step("Trigger", "form, time, email"), key("Steps", "take, tidy, write"), step("Result", "new row, team message")] },
+        { title: "So it does not fail silently", unordered: true, steps: [step("Notifies", "on errors"), step("Retries", "on temporary errors"), step("Keeps a log", "every run")] },
+      ],
+    },
+  },
 };
 
 /** Akış tanımlı değilse build durur; boş çizim yayınlanmaz. */

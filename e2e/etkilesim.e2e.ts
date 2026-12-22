@@ -162,6 +162,31 @@ test.describe("hareket", () => {
   });
 });
 
+test("yazıdaki kod bloğu kopyalanır", async ({ page, context, browserName }) => {
+  test.skip(browserName !== "chromium");
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/yazilar/cyberguard-olcum-hatasi");
+  await page.waitForLoadState("networkidle");
+  const main = page.locator("main:visible");
+  await expect(main.locator("figcaption").first()).toHaveText("Önceki hâli: hatalı sıra");
+  await main.getByRole("button", { name: "Kopyala" }).first().click();
+  await expect(main.getByRole("status").filter({ hasText: "Kod kopyalandı." })).toHaveCount(1);
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("train_test_split(X_seq, y_seq, test_size=0.2)");
+  // Kod sayfayı yana taşırmaz
+  const wide = await main.locator("pre").evaluateAll((pres) => pres.filter((p) => p.getBoundingClientRect().right > innerWidth).length);
+  expect(wide).toBe(0);
+});
+
+test("rehber yazılarda akış çizimi var", async ({ page }) => {
+  for (const [path, steps] of [
+    ["/yazilar/rag-belge-asistani", 4],
+    ["/en/blog/small-business-automation", 6],
+  ] as const) {
+    await page.goto(path);
+    await expect(page.locator("main:visible figure li"), path).toHaveCount(steps);
+  }
+});
+
 test("404 sayfası önerilerle açılır ve aramayı başlatır", async ({ page }) => {
   const res = await page.goto("/projeler/olmayan-proje");
   expect(res?.status()).toBe(404);

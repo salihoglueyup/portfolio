@@ -11,6 +11,12 @@ Web uygulamalarındaki açıkların büyük kısmı karmaşık saldırılardan d
 
 Listenin en üstündeki tür bu: kullanıcı, görmemesi gereken bir kaydı görebiliyor ya da yapmaması gereken bir işlemi yapabiliyor. Klasik örnek, adresteki numarayı değiştirerek başkasının faturasını açabilmek (`/fatura/1042` yerine `/fatura/1043`).
 
+| İstek | Kim | Kontrolsüz | Kontrollü |
+|---|---|---|---|
+| `/fatura/1042` | sahibi | açılır | açılır |
+| `/fatura/1043` | başka kullanıcı | **açılır** | reddedilir |
+| `/fatura/1043` | giriş yapmamış | **açılır** | reddedilir |
+
 **Önlem:** Yetki kontrolü her istekte sunucuda yapılmalı. Düğmeyi arayüzde gizlemek koruma değildir. "Bu kullanıcı bu kayda erişebilir mi?" sorusu veri katmanına en yakın yerde, tek bir fonksiyonla sorulursa unutulması zorlaşır.
 
 ## Enjeksiyon

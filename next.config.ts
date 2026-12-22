@@ -1,5 +1,6 @@
 import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
+import { enRedirects } from "./lib/data/adresler";
 
 // Tarayıcıya verilen temel güvenlik kuralları
 const securityHeaders = [
@@ -25,6 +26,8 @@ const nextConfig: NextConfig = {
   // İki dilin ayrı kök düzeni olduğu için eşleşmeyen adreslere ortak 404 gerekir.
   experimental: { globalNotFound: true },
   headers: async () => [{ source: "/:path*", headers: securityHeaders }],
+  // İngilizce yazı ve projelerin eski (Türkçe adlı) adresleri
+  redirects: async () => enRedirects(),
   // Sayfaların Markdown sürümü: /projeler/x.md → app/md/[...path]
   rewrites: async () => [
     { source: "/:a.md", destination: "/md/:a" },

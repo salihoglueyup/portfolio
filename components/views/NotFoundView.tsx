@@ -13,7 +13,7 @@ export function NotFoundView({ locale, english }: { locale: Locale; english?: bo
   const suggestions = [
     { href: p.projects, label: t.nav.projects },
     { href: p.blog, label: t.nav.blog },
-    { href: p.section("hizmetler"), label: t.nav.services },
+    { href: p.services, label: t.nav.services },
     { href: p.about, label: t.nav.about },
     { href: p.section("iletisim"), label: t.nav.contact },
   ];

@@ -12,10 +12,13 @@ In CyberGuard AI I built a model that labels network traffic records as "normal"
 
 The model does not look at a single record but at 10 consecutive ones. So the data is cut into windows that slide forward one record at a time. The order was this:
 
-```python
-X = scaler.fit_transform(X)              # 1. scale using all data
-X_seq = [X[i:i + 10] for i in range(len(X) - 9)]  # 2. overlapping windows
-train_test_split(X_seq, y_seq, test_size=0.2)     # 3. split windows randomly
+```python title="Before: wrong order"
+# 1. scale using all data
+X = scaler.fit_transform(X)
+# 2. overlapping windows
+X_seq = [X[i:i + 10] for i in range(len(X) - 9)]
+# 3. split windows randomly
+train_test_split(X_seq, y_seq, test_size=0.2)
 ```
 
 ## Where it goes wrong
@@ -34,15 +37,18 @@ Compare the two methods below. Change the settings and the numbers are recalcula
 
 Split the data first, then build windows inside each part. The scaler learns from the training part only:
 
-```python
+```python title="Fixed"
+# 1. split first
 cut = int(len(X) * 0.8)
-X_train, X_test = X[:cut], X[cut:]       # 1. split first
+X_train, X_test = X[:cut], X[cut:]
 
-scaler.fit(X_train)                      # 2. learn from training only
+# 2. learn from training only
+scaler.fit(X_train)
 X_train = scaler.transform(X_train)
 X_test = scaler.transform(X_test)
 
-train_seq = windows(X_train)             # 3. windows last
+# 3. windows last
+train_seq = windows(X_train)
 test_seq = windows(X_test)
 ```
 

@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import { enPostSlug } from "../../lib/data/adresler.ts";
 import { SITE, gerekli, notion, oku, sorgula, yaz } from "./ortak.mjs";
 
 gerekli("NOTION_TOKEN", "NOTION_YAZILAR_ID");
@@ -19,6 +20,8 @@ for (const [dil, [klasor, onEk]] of Object.entries(KLASOR)) {
     const { data, content } = matter(fs.readFileSync(path.join(dizin, dosya), "utf8"));
     if (data.draft === true) continue;
     const slug = dosya.replace(/\.mdx$/, "");
+    // İngilizce yazıların adresi İngilizce adıdır (lib/data/adresler.ts); Slug sütunu dosya adı kalır.
+    const adres = `${SITE}${onEk}${dil === "en" ? enPostSlug(slug) : slug}`;
     const ozellikler = {
       Başlık: yaz.baslik(data.title),
       Durum: yaz.secim("Yayında"),
@@ -28,11 +31,11 @@ for (const [dil, [klasor, onEk]] of Object.entries(KLASOR)) {
       Etiketler: yaz.coklu(data.tags),
       Tarih: yaz.tarih(data.date),
       Proje: yaz.metin(data.project ?? ""),
-      Bağlantı: yaz.url(`${SITE}${onEk}${slug}`),
+      Bağlantı: yaz.url(adres),
     };
     const satir = bul(slug, dil);
     if (satir) {
-      if (oku(satir, "Durum") !== "Yayında" || oku(satir, "Bağlantı") !== `${SITE}${onEk}${slug}`) {
+      if (oku(satir, "Durum") !== "Yayında" || oku(satir, "Bağlantı") !== adres) {
         await notion("PATCH", `/pages/${satir.id}`, { properties: ozellikler });
         guncel++;
       }

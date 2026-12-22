@@ -11,6 +11,12 @@ Most vulnerabilities in web applications do not come from sophisticated attacks 
 
 This is the type at the top of the list: a user can see a record they should not see, or perform an action they should not perform. The classic example is opening someone else's invoice by changing the number in the URL (`/invoice/1043` instead of `/invoice/1042`).
 
+| Request | Who | No check | With check |
+|---|---|---|---|
+| `/invoice/1042` | owner | opens | opens |
+| `/invoice/1043` | another user | **opens** | refused |
+| `/invoice/1043` | not signed in | **opens** | refused |
+
 **Measure:** Authorisation must be checked on the server for every request. Hiding a button in the interface is not protection. If the question "may this user access this record?" is asked in one function, as close to the data layer as possible, it becomes hard to forget.
 
 ## Injection

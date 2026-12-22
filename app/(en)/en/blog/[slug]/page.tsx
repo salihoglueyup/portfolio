@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PostView } from "@/components/views/PostView";
+import { enPostSlug, postIdFromEn } from "@/lib/data/adresler";
 import { paths } from "@/lib/i18n";
 import { getPosts } from "@/lib/posts";
 import { pageMetadata } from "@/lib/seo";
@@ -10,10 +11,11 @@ export const instant = false;
 
 type Props = { params: Promise<{ slug: string }> };
 
-const findPost = (slug: string) => getPosts("en").find((post) => post.slug === slug);
+// Adres İngilizce addır; içerik dosyası ve kimlik Türkçe addır (lib/data/adresler.ts).
+const findPost = (slug: string) => getPosts("en").find((post) => post.slug === postIdFromEn(slug));
 
 export function generateStaticParams() {
-  return getPosts("en").map(({ slug }) => ({ slug }));
+  return getPosts("en").map(({ slug }) => ({ slug: enPostSlug(slug) }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

@@ -1,5 +1,5 @@
 import type { Locale } from "@/lib/i18n";
-import { BASE, bold, label, name, svg } from "./style";
+import { BASE, bold, label, name, step, svg } from "./style";
 
 const text = {
   tr: { emissions: "emisyon", price: "fiyat", rate: "2026 oranı", percent: "%2,5", report: "maliyet raporu", reportShort: "rapor" },
@@ -20,7 +20,7 @@ export function CarbonTraceDrawing({ locale }: { locale: Locale }) {
   return (
     <svg {...svg}>
       {/* Emisyon kalemleri */}
-      <g stroke="var(--color-accent)">
+      <g stroke="var(--color-accent)" {...step(0)}>
         {Array.from({ length: 16 }, (_, i) => (
           <rect
             key={i}
@@ -34,14 +34,15 @@ export function CarbonTraceDrawing({ locale }: { locale: Locale }) {
           />
         ))}
       </g>
-      {/* Çarpı işaretleri ve sonuç oku */}
-      <g stroke="var(--color-field)" className={bold}>
-        <path d={`M162 ${MID - 7}l14 14m0-14l-14 14M297 ${MID - 7}l14 14m0-14l-14 14`} />
-      </g>
-      {/* Karbon fiyatı */}
+      <g {...step(1)}>
+      {/* Çarpı ve karbon fiyatı */}
+      <path d={`M162 ${MID - 7}l14 14m0-14l-14 14`} stroke="var(--color-field)" className={bold} />
       <circle cx="236" cy={MID} r="46" stroke="var(--color-accent)" fill="var(--color-bg)" />
       <path d={`M251 ${MID - 14}a20 20 0 1 0 0 28M211 ${MID - 5}h28M211 ${MID + 5}h24`} stroke="var(--color-fg)" className={bold} />
-      {/* O yılın oranı */}
+      </g>
+      <g {...step(2)}>
+      {/* Çarpı ve o yılın oranı */}
+      <path d={`M297 ${MID - 7}l14 14m0-14l-14 14`} stroke="var(--color-field)" className={bold} />
       <circle cx="376" cy={MID} r="46" stroke="var(--color-field)" strokeOpacity="0.45" style={{ strokeWidth: 10 }} />
       <circle
         cx="376"
@@ -56,6 +57,8 @@ export function CarbonTraceDrawing({ locale }: { locale: Locale }) {
       <text x="376" y={MID - 68} textAnchor="middle" className={name}>
         {t.percent}
       </text>
+      </g>
+      <g {...step(3)}>
       <path d={`M440 ${MID}h32M466 ${MID - 6}l7 6-7 6`} stroke="var(--color-accent)" />
       {/* PDF rapor */}
       <path d={`M488 ${MID - 78}h82l30 30v126h-112z`} stroke="var(--color-accent)" fill="var(--color-bg)" />
@@ -64,6 +67,7 @@ export function CarbonTraceDrawing({ locale }: { locale: Locale }) {
         {[0, 1, 2, 3].map((i) => (
           <path key={i} d={`M506 ${MID - 28 + i * 21}h${[74, 60, 70, 42][i]}`} />
         ))}
+      </g>
       </g>
       <g textAnchor="middle" className={label}>
         <text x="91" y={BASE}>{t.emissions}</text>

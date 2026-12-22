@@ -12,10 +12,13 @@ CyberGuard AI'da ağ trafiği kayıtlarını "normal" veya "saldırı" olarak ay
 
 Model tek bir kayda değil, art arda gelen 10 kayda birlikte bakıyor. Bu yüzden veri, birer kayarak ilerleyen pencerelere ayrılıyor. Sıra şöyleydi:
 
-```python
-X = scaler.fit_transform(X)              # 1. tüm veriyle ölçekle
-X_seq = [X[i:i + 10] for i in range(len(X) - 9)]  # 2. örtüşen pencereler
-train_test_split(X_seq, y_seq, test_size=0.2)     # 3. pencereleri rastgele böl
+```python title="Önceki hâli: hatalı sıra"
+# 1. tüm veriyle ölçekle
+X = scaler.fit_transform(X)
+# 2. örtüşen pencereler
+X_seq = [X[i:i + 10] for i in range(len(X) - 9)]
+# 3. pencereleri rastgele böl
+train_test_split(X_seq, y_seq, test_size=0.2)
 ```
 
 ## Sorun nerede
@@ -34,15 +37,18 @@ Aşağıda iki yöntemi karşılaştırabilirsin. Ayarları değiştirince oranl
 
 Önce veri bölünür, sonra her parça kendi içinde pencerelenir. Ölçekleyici yalnızca eğitim parçasından öğrenir:
 
-```python
+```python title="Düzeltilmiş hâli"
+# 1. önce böl
 cut = int(len(X) * 0.8)
-X_train, X_test = X[:cut], X[cut:]       # 1. önce böl
+X_train, X_test = X[:cut], X[cut:]
 
-scaler.fit(X_train)                      # 2. yalnızca eğitimden öğren
+# 2. yalnızca eğitimden öğren
+scaler.fit(X_train)
 X_train = scaler.transform(X_train)
 X_test = scaler.transform(X_test)
 
-train_seq = windows(X_train)             # 3. pencereler en son
+# 3. pencereler en son
+train_seq = windows(X_train)
 test_seq = windows(X_test)
 ```
 

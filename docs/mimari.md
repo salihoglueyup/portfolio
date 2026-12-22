@@ -19,14 +19,15 @@ content/projeler/*.mdx ──┘
 | `/` | `/en` |
 | `/projeler`, `/projeler/<ad>` | `/en/projects`, `/en/projects/<ad>` |
 | `/hakkimda` | `/en/about` |
-| `/hizmetler/<ad>` | `/en/services/<ad>` |
+| `/hizmetler`, `/hizmetler/<ad>` | `/en/services`, `/en/services/<ad>` |
 | `/yazilar`, `/yazilar/<ad>`, `/rss.xml` | `/en/blog`, `/en/blog/<ad>`, `/en/rss.xml` |
 | `/ozgecmis` (yazdırılabilir) | `/en/resume` |
 | `/llms.txt`, `/llms-full.txt` | `/en/llms.txt`, `/en/llms-full.txt` |
 
 - Arayüz yazıları `lib/ui.ts`, içerik `lib/data/` içinde dile göre tutulur.
 - Dil eşleştirme ve adresler `lib/i18n.ts` içindedir.
-- Eşleşmeyen adresler için `app/global-not-found.tsx` kullanılır.
+- Eşleşmeyen adresler için `app/global-not-found.tsx` kullanılır. İngilizce sitedeki bilinmeyen adresleri `proxy.ts` yakalar ve `app/(en)/en/sayfa-yok` sayfasını 404 durum koduyla döndürür.
+- Yazı ve proje dosyalarının adı Türkçedir ve sitenin içinde kimlik olarak kullanılır. İngilizce adresleri `lib/data/adresler.ts` dosyasında tutulur. Eski İngilizce adresler `next.config.ts` içinde kalıcı olarak (308) yönlendirilir. `<ad>` İngilizce tarafta bu eşlemedeki addır.
 
 ## Proje sistemi
 
