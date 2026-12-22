@@ -50,6 +50,17 @@ export function Hero({ locale }: { locale: Locale }) {
             {t.hero.contact}
           </Link>
         </div>
+        {/* İşe alımcıya kısa yol: özgeçmiş ve kod */}
+        <p style={order(3)} className="enter mt-4 text-sm text-muted">
+          {t.hero.hiring}{" "}
+          <Link href={paths[locale].resume} className="text-fg underline decoration-line underline-offset-4 hover:text-accent hover:decoration-accent">
+            {t.resume.title}
+          </Link>
+          {" · "}
+          <a href={profile.github} target="_blank" rel="noopener noreferrer" className="text-fg underline decoration-line underline-offset-4 hover:text-accent hover:decoration-accent">
+            GitHub
+          </a>
+        </p>
 
         <ul className="mx-auto mt-10 flex max-w-5xl items-start justify-center">
           {featured.map((project, i) => (

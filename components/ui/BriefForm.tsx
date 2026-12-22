@@ -3,7 +3,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import Script from "next/script";
 import { Check, ChevronDown, Copy, Send } from "lucide-react";
-import { BRIEF_LIMITS, briefBody, briefMailto, validateBrief, type Brief } from "@/lib/brief";
+import { BRIEF_LIMITS, REF_KEY, briefBody, briefMailto, validateBrief, type Brief } from "@/lib/brief";
 import { mergeDraft, onDraft, takeDraft } from "@/lib/briefDraft";
 import type { Locale } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
@@ -113,6 +113,13 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
   /** Alanları okur; eksik varsa hatayı gösterip ilgili alana götürür. */
   function read(form: HTMLFormElement, requireEmail: boolean) {
     const data = Object.fromEntries(new FormData(form)) as unknown as Brief & { website?: string };
+    // Mesaja formun bulunduğu sayfa ve siteye gelinen kaynak eklenir (formun altındaki not bunu söyler).
+    let ref = "";
+    try {
+      ref = sessionStorage.getItem(REF_KEY) ?? "";
+    } catch {}
+    // Yalnızca gönderenin metni gördüğü yollarda (e-posta uygulaması, kopyala); sunucudan gönderimde eklenmez.
+    if (!server) data.source = ref ? `${window.location.pathname} (${ref})` : window.location.pathname;
     const { brief, errors } = validateBrief(data, requireEmail);
     if (errors.length) {
       setError(errors.includes("message") ? t.tooShort : errors.includes("email") ? t.badEmail : t.tooLong);
@@ -340,6 +347,7 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
           </button>
         )}
       </div>
+      {!server && <p className="mt-3 text-xs text-muted">{t.sourceNote}</p>}
       <p role="status" className="mt-3 min-h-5 text-sm text-muted">
         {(copy === "copied" ? t.copied : copy === "failed" ? t.copyFailed : status === "sent" ? (server ? t.sent : t.opened) : "").replace("{email}", email)}
       </p>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { briefMailto, validateBrief } from "./brief";
+import { briefBody, briefMailto, cleanRef, cleanSource, validateBrief } from "./brief";
 
 const brief = { service: "Otomasyon", name: "Ayşe", email: "", company: "", message: "Faturaları elle giriyoruz & çok sürüyor.", timeline: "", budget: "" };
 
@@ -34,5 +34,28 @@ describe("form doğrulama", () => {
     expect(errors).toEqual([]);
     expect(b.email).toBe("a@b.co");
     expect(b.budget).toBe("");
+  });
+});
+
+describe("geldiğim sayfa", () => {
+  const brief = { service: "Otomasyon", message: "Faturaları her ay elle giriyoruz, otomatikleşsin istiyoruz." };
+
+  it("mesajın sonuna sayfa ve kaynak eklenir", () => {
+    const { brief: b } = validateBrief({ ...brief, source: "/yazilar/kucuk-isletmede-otomasyon (linkedin)" }, false);
+    expect(briefBody("tr", b).endsWith("Yazdığım sayfa: /yazilar/kucuk-isletmede-otomasyon (linkedin)")).toBe(true);
+    expect(briefBody("en", { ...b, source: "/en/services/automation" })).toContain("Sent from: /en/services/automation");
+  });
+
+  it("sayfa bilgisi yoksa satır da yok", () => {
+    expect(briefBody("tr", validateBrief(brief, false).brief)).not.toContain("Yazdığım sayfa");
+  });
+
+  it("site dışı ya da bozuk değerler atılır, hata vermez", () => {
+    for (const bad of ["https://kotu.example/x", "javascript:alert(1)", "/x\nKonu: sahte", "/" + "a".repeat(200), 42])
+      expect(cleanSource(bad), String(bad)).toBe("");
+    expect(cleanSource("/hizmetler/otomasyon (LinkedIn)")).toBe("/hizmetler/otomasyon (linkedin)");
+    expect(cleanRef("github")).toBe("github");
+    expect(cleanRef("<script>")).toBe("");
+    expect(validateBrief({ ...brief, source: "https://kotu.example" }, false).errors).toEqual([]);
   });
 });

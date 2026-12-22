@@ -201,7 +201,10 @@ article h2 {
 
 /* Yazdırma (özgeçmiş PDF'i): beyaz kâğıt, yalnızca içerik. */
 @media print {
-  :root {
+  /* Açık tema seçiliyken de kâğıt beyaz olsun: tema seçicisinden daha özgül */
+  :root,
+  :root[data-theme="light"] {
+    color-scheme: light;
     --color-bg: #fff;
     --color-surface: #fff;
     --color-line: #d4d9e0;
@@ -215,7 +218,15 @@ article h2 {
     display: none !important;
   }
   @page {
-    margin: 14mm;
+    margin: 12mm;
+  }
+  /* Özgeçmişteki küçük yazılar kâğıtta da gövdeye oranla küçük kalsın (tek sayfa) */
+  main .text-sm {
+    font-size: 9pt;
+    line-height: 1.35;
+  }
+  main .text-xs {
+    font-size: 8pt;
   }
 }
 

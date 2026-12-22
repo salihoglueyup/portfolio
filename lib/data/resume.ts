@@ -2,6 +2,9 @@
 
 import type { Locale } from "../i18n";
 
+/** Özgeçmişin son güncellendiği ay (YYYY-AA). Bilgiler değişince güncelle. */
+export const RESUME_UPDATED = "2026-12";
+
 export interface Entry {
   place: string;
   role: string;

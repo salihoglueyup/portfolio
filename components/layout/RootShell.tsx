@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { RefCapture } from "@/components/ui/RefCapture";
 import { Spotlight } from "@/components/ui/Spotlight";
 import type { Locale } from "@/lib/i18n";
 import { siteGraph } from "@/lib/jsonld";
@@ -40,6 +41,7 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
         </div>
         <Footer locale={locale} />
         <Spotlight />
+        <RefCapture />
         {/* Çerezsiz ziyaret ölçümü; Vercel panelinde açılıp NEXT_PUBLIC_ANALYTICS=1 verilince çalışır. */}
         {process.env.NEXT_PUBLIC_ANALYTICS === "1" && <Analytics />}
       </body>

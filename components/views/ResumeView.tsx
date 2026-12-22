@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { PrintButton } from "@/components/ui/PrintButton";
 import { profiles } from "@/lib/data/profile";
-import { resume, type Entry } from "@/lib/data/resume";
+import { RESUME_UPDATED, resume, type Entry } from "@/lib/data/resume";
 import { paths, type Locale } from "@/lib/i18n";
 import { getProjects } from "@/lib/projects";
 import { ui } from "@/lib/ui";
@@ -11,8 +11,8 @@ const bare = (url: string) => url.replace(/^https?:\/\//, "");
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="mt-8">
-      <h2 className="break-after-avoid border-b border-line pb-1.5 font-mono text-xs uppercase tracking-[0.15em] text-accent">{title}</h2>
+    <section className="mt-8 print:mt-3.5">
+      <h2 className="break-after-avoid border-b border-line pb-1.5 print:pb-1 font-mono text-xs uppercase tracking-[0.15em] text-accent">{title}</h2>
       {children}
     </section>
   );
@@ -20,7 +20,7 @@ function Block({ title, children }: { title: string; children: React.ReactNode }
 
 function Entries({ entries }: { entries: Entry[] }) {
   return (
-    <ul className="mt-3 space-y-3">
+    <ul className="mt-3 space-y-3 print:mt-1.5 print:space-y-1.5">
       {entries.map((e) => (
         <li key={`${e.place}-${e.role}`} className="break-inside-avoid">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 sm:flex-nowrap print:flex-nowrap">
@@ -29,14 +29,14 @@ function Entries({ entries }: { entries: Entry[] }) {
             </p>
             <p className="shrink-0 font-mono text-xs text-muted">{e.period}</p>
           </div>
-          {e.summary && <p className="mt-1 text-sm leading-relaxed text-muted">{e.summary}</p>}
+          {e.summary && <p className="mt-1 text-sm leading-relaxed text-muted print:mt-0 print:leading-snug">{e.summary}</p>}
         </li>
       ))}
     </ul>
   );
 }
 
-/** Sitedeki bilgilerden üretilen, yazdırılabilir özgeçmiş. Telefon numarası bilerek yok. */
+/** Sitedeki bilgilerden üretilen, yazdırılabilir özgeçmiş. Telefon numarası bilerek yok. Yazdırınca A4 tek sayfaya sığar (e2e/sayfalar.e2e.ts denetler). */
 export function ResumeView({ locale }: { locale: Locale }) {
   const profile = profiles[locale];
   const history = resume[locale];
@@ -50,7 +50,7 @@ export function ResumeView({ locale }: { locale: Locale }) {
   ];
 
   return (
-    <main className="mx-auto max-w-3xl px-5 py-12 print:max-w-none print:p-0 print:text-[11pt]">
+    <main className="mx-auto max-w-3xl px-5 py-12 print:max-w-none print:p-0 print:text-[9.5pt] print:leading-snug">
       <Breadcrumbs locale={locale} items={[[t.resume.title, paths[locale].resume]]} />
       <div className="no-print mb-10 mt-6 flex flex-wrap items-center gap-4 rounded-2xl border border-line bg-surface p-4">
         <PrintButton label={t.resume.print} />
@@ -60,6 +60,9 @@ export function ResumeView({ locale }: { locale: Locale }) {
       <div>
         <h1 className="text-3xl font-medium tracking-tight">{profile.name}</h1>
         <p className="mt-1 text-accent">{profile.title}</p>
+        <p className="mt-1 text-xs text-muted">
+          {t.resume.updated}: {t.months[Number(RESUME_UPDATED.slice(5)) - 1]} {RESUME_UPDATED.slice(0, 4)}
+        </p>
         <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
           <li>{profile.location}</li>
           {contacts.map((c) => (
@@ -72,14 +75,14 @@ export function ResumeView({ locale }: { locale: Locale }) {
         </ul>
       </div>
 
-      <div className="mt-6 space-y-2 leading-relaxed text-muted">
+      <div className="mt-6 space-y-2 leading-relaxed text-muted print:mt-2.5 print:space-y-1 print:leading-snug">
         {profile.resumeSummary.map((p) => (
           <p key={p}>{p}</p>
         ))}
       </div>
 
       <Block title={t.resume.skills}>
-        <dl className="mt-3 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
+        <dl className="mt-3 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2 print:mt-1.5 print:grid-cols-2 print:gap-y-0.5">
           {profile.skillGroups.map((g) => (
             <div key={g.title} className="flex gap-2">
               <dt className="font-medium">{g.title}:</dt>
@@ -94,7 +97,7 @@ export function ResumeView({ locale }: { locale: Locale }) {
       </Block>
 
       <Block title={t.resume.projects}>
-        <ul className="mt-3 space-y-3">
+        <ul className="mt-3 space-y-3 print:mt-1.5 print:space-y-1.5">
           {projects.map((p) => (
             <li key={p.slug} className="break-inside-avoid">
               <p className="font-medium">
@@ -103,7 +106,7 @@ export function ResumeView({ locale }: { locale: Locale }) {
                 </Link>{" "}
                 <span className="font-normal text-muted">· {p.stack.slice(0, 4).join(", ")}</span>
               </p>
-              <p className="mt-1 text-sm leading-relaxed text-muted">{p.summary}</p>
+              <p className="mt-1 text-sm leading-relaxed text-muted print:mt-0 print:leading-snug">{p.summary}</p>
             </li>
           ))}
         </ul>
@@ -112,12 +115,15 @@ export function ResumeView({ locale }: { locale: Locale }) {
       <Block title={t.about.education}>
         <Entries entries={history.education} />
       </Block>
-      <Block title={t.about.certificates}>
-        <Entries entries={history.certificates} />
-      </Block>
-      <Block title={t.about.volunteering}>
-        <Entries entries={history.volunteering} />
-      </Block>
+      {/* Kâğıtta yan yana: özgeçmiş tek sayfaya sığsın */}
+      <div className="print:grid print:grid-cols-2 print:gap-x-6">
+        <Block title={t.about.certificates}>
+          <Entries entries={history.certificates} />
+        </Block>
+        <Block title={t.about.volunteering}>
+          <Entries entries={history.volunteering} />
+        </Block>
+      </div>
     </main>
   );
 }

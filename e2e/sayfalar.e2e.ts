@@ -40,6 +40,24 @@ test("her sayfa türünün kendi paylaşım görseli var", async ({ page, reques
   expect(seen.size).toBe(pages.length);
 });
 
+test("özgeçmiş A4'te tek sayfa, güncelleme tarihli", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "PDF yalnızca Chromium'da");
+  for (const path of ["/ozgecmis", "/en/resume"]) {
+    await page.goto(path);
+    await expect(page.locator("main:visible")).toContainText(path === "/ozgecmis" ? "Son güncelleme:" : "Last updated:");
+    await page.emulateMedia({ media: "print" });
+    const pdf = (await page.pdf({ format: "A4", printBackground: true })).toString("latin1");
+    expect(pdf.match(/\/Type\s*\/Page[^s]/g)?.length, path).toBe(1);
+  }
+});
+
+test("girişte işe alım için özgeçmiş ve GitHub bağlantısı", async ({ page }) => {
+  await page.goto("/");
+  const line = page.locator("main:visible section").first().getByText("İşe alım için:");
+  await expect(line.getByRole("link", { name: "Özgeçmiş" })).toHaveAttribute("href", "/ozgecmis");
+  await expect(line.getByRole("link", { name: "GitHub" })).toHaveAttribute("href", /github\.com\/salihoglueyup/);
+});
+
 test("bilinmeyen adres 404 döner", async ({ page }) => {
   expect((await page.goto("/olmayan-sayfa"))?.status()).toBe(404);
   expect((await page.goto("/en/projects/olmayan"))?.status()).toBe(404);
