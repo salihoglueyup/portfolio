@@ -115,7 +115,7 @@ export function CommandMenu({
         ref={dialog}
         aria-label={t.open}
         onClick={(event) => event.target === dialog.current && dialog.current?.close()}
-        className="m-auto mt-[12vh] w-[min(36rem,calc(100vw-2rem))] rounded-2xl border border-line bg-surface p-0 text-fg shadow-2xl backdrop:bg-bg/70 backdrop:backdrop-blur-sm"
+        className="acilir-pencere m-auto mt-[12vh] w-[min(36rem,calc(100vw-2rem))] rounded-2xl border border-line bg-surface p-0 text-fg shadow-2xl backdrop:bg-bg/70 backdrop:backdrop-blur-sm"
       >
         {question && ask ? (
           <>
@@ -131,7 +131,8 @@ export function CommandMenu({
           </>
         ) : (
           <>
-        <div className="flex items-center gap-3 border-b border-line px-4">
+        {/* Odak, kutunun altındaki çizginin kalınlaşıp renklenmesiyle gösterilir */}
+        <div className="flex items-center gap-3 border-b border-line px-4 focus-within:shadow-[inset_0_-2px_0_var(--color-accent)]">
           <Search className="size-4 shrink-0 text-muted" aria-hidden="true" />
           <input
             autoFocus
@@ -148,7 +149,7 @@ export function CommandMenu({
             aria-controls={listId}
             aria-activedescendant={results[active] ? `${listId}-${active}` : undefined}
             aria-autocomplete="list"
-            className="w-full bg-transparent py-4 text-sm placeholder:text-muted focus:outline-none focus-visible:outline-none"
+            className="w-full bg-transparent py-4 text-sm placeholder:text-muted outline-none"
           />
         </div>
         {help ? (

@@ -9,7 +9,7 @@ import type { Locale } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
 
 const field =
-  "mt-1.5 w-full rounded-xl border border-field bg-bg px-3.5 py-2.5 text-sm text-fg placeholder:text-muted focus:border-accent";
+  "mt-1.5 w-full rounded-xl border border-field bg-bg px-3.5 py-2.5 text-sm text-fg placeholder:text-muted focus:border-accent aria-invalid:border-red-400 light:aria-invalid:border-red-700";
 
 declare global {
   interface Window {
@@ -27,6 +27,8 @@ export interface BriefFormProps {
   /** Önceden seçili konu (hizmet adı); yoksa "emin değilim" seçilidir */
   defaultService?: string;
   title?: string;
+  /** Mesaj kutusunun üstündeki hazır cümleler; basınca konu seçilir, cümle kutuya eklenir */
+  examples?: { service: string; text: string }[];
   /** Sayfaya özgü kimlik. Next gizlenen sayfaları belgede tuttuğu için her sayfada farklı olmalı. */
   id?: string;
   className?: string;
@@ -36,7 +38,7 @@ export interface BriefFormProps {
  * Teklif formu. `siteKey` varsa (Turnstile ve Resend anahtarları tanımlıysa) sunucudan e-posta
  * gönderir; yoksa bilgileri hazır bir e-postaya dönüştürür (mailto) ve hiçbir yere veri göndermez.
  */
-export function BriefForm({ locale, email, services, siteKey, defaultService, title, id, className = "" }: BriefFormProps) {
+export function BriefForm({ locale, email, services, siteKey, defaultService, title, examples = [], id, className = "" }: BriefFormProps) {
   const t = ui[locale].brief;
   const server = Boolean(siteKey);
   const [error, setError] = useState("");
@@ -174,12 +176,37 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
     window.turnstile?.reset(widgetId.current);
   }
 
+  /** Hazır cümle: konu seçilir, cümle mesajın sonuna eklenir, yazmaya kalınan yerden devam edilir. */
+  function applyExample(example: { service: string; text: string }) {
+    const form = formRef.current;
+    if (!form) return;
+    const message = form.elements.namedItem("message") as HTMLTextAreaElement;
+    (form.elements.namedItem("service") as HTMLSelectElement).value = example.service;
+    if (!message.value.includes(example.text)) message.value = message.value.trim() ? `${message.value.trimEnd()}\n${example.text} ` : `${example.text} `;
+    message.focus();
+    message.setSelectionRange(message.value.length, message.value.length);
+    setError("");
+    setCopy("idle");
+    if (status === "sent") setStatus("idle");
+  }
+
   // Diğer alanları tarayıcı sınırlar; "çok uzun" hatası hep mesajdandır (hesap notu eklenince aşılabilir).
   const messageError = error === t.tooShort || error === t.tooLong;
+  const emailError = error === t.badEmail;
+  // Alana ait hata alanın hemen altında, gönderimle ilgili olan düğmelerin üstünde çıkar.
+  const fieldError = (show: boolean) =>
+    show && (
+      <span id={errorId} role="alert" className="belir mt-1.5 block text-sm text-red-300 light:text-red-700">
+        {error}
+      </span>
+    );
   const optional = <span className="text-muted"> ({t.optional})</span>;
 
   return (
-    <form ref={formRef} id={id} onSubmit={submit} onInput={() => setCopy("idle")} noValidate className={`@container scroll-mt-24 text-left ${className}`}>
+    <form ref={formRef} id={id} onSubmit={submit} onInput={() => {
+        setCopy("idle");
+        if (status === "sent") setStatus("idle");
+      }} noValidate className={`@container scroll-mt-24 text-left ${className}`}>
       {server && near && (
         <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="lazyOnload" onLoad={renderWidget} onReady={renderWidget} />
       )}
@@ -195,6 +222,25 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
             ))}
           </select>
         </label>
+        {examples.length > 0 && (
+          <div role="group" aria-labelledby={`${errorId}-ornek`} className="@md:col-span-2">
+            <p id={`${errorId}-ornek`} className="text-sm text-muted">
+              {t.examples}
+            </p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {examples.map((example) => (
+                <button
+                  key={example.text}
+                  type="button"
+                  onClick={() => applyExample(example)}
+                  className="rounded-full border border-line px-3 py-1.5 text-left text-xs text-fg/90 hover:border-accent hover:text-fg"
+                >
+                  {example.text}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
         <label className="text-sm @md:col-span-2">
           {t.message}
           <textarea
@@ -207,6 +253,7 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
             aria-describedby={messageError ? errorId : undefined}
             className={`${field} field-sizing-content min-h-32`}
           />
+          {fieldError(messageError)}
         </label>
         <label className="text-sm">
           {t.name}
@@ -222,14 +269,15 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
             autoComplete="email"
             required={server}
             maxLength={BRIEF_LIMITS.email}
-            aria-invalid={error === t.badEmail ? true : undefined}
-            aria-describedby={error === t.badEmail ? errorId : undefined}
+            aria-invalid={emailError || undefined}
+            aria-describedby={emailError ? errorId : undefined}
             className={field}
           />
+          {fieldError(emailError)}
         </label>
-        <details className="group @md:col-span-2">
+        <details className="acilir group @md:col-span-2">
           <summary className="inline-flex cursor-pointer list-none items-center gap-2 py-1 text-sm text-accent hover:text-fg [&::-webkit-details-marker]:hidden">
-            <ChevronDown className="size-4 group-open:rotate-180" /> {t.details}
+            <ChevronDown className="size-4 transition-transform group-open:rotate-180" /> {t.details}
           </summary>
           <div className="mt-3 grid gap-4 @md:grid-cols-2">
             <label className="text-sm @md:col-span-2">
@@ -255,8 +303,8 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
 
       {server && <div ref={widget} className="mt-5 min-h-[65px]" />}
 
-      {error && (
-        <p id={errorId} role="alert" className="mt-3 text-sm text-red-300 light:text-red-700">
+      {error && !messageError && !emailError && (
+        <p id={errorId} role="alert" className="belir mt-3 text-sm text-red-300 light:text-red-700">
           {error}
           {error === t.failed && mailto && (
             <a href={mailto} className="ml-2 underline">
@@ -271,7 +319,15 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
           disabled={status === "sending" || (server && !token)}
           className="inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3 text-sm font-medium text-bg hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60"
         >
-          <Send className="size-4" /> {server ? (status === "sending" ? t.sending : t.send) : t.submit}
+          {server && status === "sent" ? (
+            <>
+              <Check className="belir size-4" /> {t.sentShort}
+            </>
+          ) : (
+            <>
+              <Send className="size-4" /> {server ? (status === "sending" ? t.sending : t.send) : t.submit}
+            </>
+          )}
         </button>
         {/* E-posta uygulaması olmayanlar için; sunucudan gönderimde gerek kalmaz. */}
         {!server && (

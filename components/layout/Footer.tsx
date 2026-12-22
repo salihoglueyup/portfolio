@@ -14,7 +14,7 @@ export function Footer({ locale }: { locale: Locale }) {
   const t = ui[locale];
   const p = paths[locale];
   const sections = [
-    { href: p.section("hizmetler"), label: t.nav.services },
+    { href: p.services, label: t.nav.services },
     { href: p.projects, label: t.nav.projects },
     { href: p.section("surec"), label: t.nav.process },
     { href: p.blog, label: t.nav.blog },

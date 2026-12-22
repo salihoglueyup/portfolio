@@ -232,9 +232,96 @@ section[id] {
   scroll-margin-top: 6rem;
 }
 
-:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
+/* Katmanda durur: bileşen kendi odak görünümünü verirse (ör. arama kutusu) o geçerli olur. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+/* Açılan pencereler (arama, telefon menüsü) ve arkalarındaki perde yerine kayarak gelir.
+   Desteklemeyen tarayıcıda bugünkü gibi anında açılır; hareket azaltmada geçiş yoktur. */
+.acilir-pencere {
+  transition:
+    opacity var(--sure-kisa) ease-out,
+    translate var(--sure-orta) var(--yavaslayan),
+    overlay var(--sure-orta) allow-discrete,
+    display var(--sure-orta) allow-discrete;
+}
+.acilir-pencere:not([open]) {
+  opacity: 0;
+  translate: var(--gelis, 0 8px);
+}
+.acilir-pencere::backdrop {
+  transition:
+    opacity var(--sure-orta),
+    overlay var(--sure-orta) allow-discrete,
+    display var(--sure-orta) allow-discrete;
+}
+.acilir-pencere:not([open])::backdrop {
+  opacity: 0;
+}
+@starting-style {
+  .acilir-pencere[open] {
+    opacity: 0;
+    translate: var(--gelis, 0 8px);
+  }
+  .acilir-pencere[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* Açılır kapanır bölümler (SSS, formdaki ek alanlar) yükseklik değiştirerek açılır. */
+:root {
+  interpolate-size: allow-keywords;
+}
+.acilir::details-content {
+  block-size: 0;
+  overflow-y: clip;
+  transition:
+    block-size var(--sure-orta) var(--yavaslayan),
+    content-visibility var(--sure-orta) allow-discrete;
+}
+.acilir[open]::details-content {
+  block-size: auto;
+}
+
+/* Hata ve onay yazıları yerinde belirir, sarsılmaz. */
+@media (prefers-reduced-motion: no-preference) {
+  .belir {
+    animation: belir var(--sure-kisa) ease-out both;
+  }
+}
+@keyframes belir {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+
+/* Tema değişimi: renk geçişleri kapanır, tema tek karede değişir (lib/theme.ts).
+   Fareli ekranda yeni tema, tema düğmesinden açılan bir daireyle gelir. */
+[data-tema-degisiyor],
+[data-tema-degisiyor] *,
+[data-tema-degisiyor] *::before,
+[data-tema-degisiyor] *::after {
+  transition: none !important;
+}
+html:active-view-transition-type(tema)::view-transition-old(root) {
+  animation: none;
+}
+html:active-view-transition-type(tema)::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: tema-daire var(--sure-uzun) cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes tema-daire {
+  from {
+    clip-path: circle(0 at var(--tema-x, 100%) var(--tema-y, 0));
+  }
+  to {
+    clip-path: circle(var(--tema-r, 150vmax) at var(--tema-x, 100%) var(--tema-y, 0));
+  }
 }
 
 /* Girişteki ışık kavisi: iki büyük elips, saf CSS. Açılışta bir kez belirir, sonra durur:
@@ -328,7 +415,9 @@ section[id] {
   }
   *,
   *::before,
-  *::after {
+  *::after,
+  ::details-content,
+  ::backdrop {
     animation: none !important;
     transition: none !important;
   }

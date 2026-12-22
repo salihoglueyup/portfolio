@@ -54,6 +54,15 @@ export function markdownFor(path: string): string | null {
       ...getPosts(locale).map((post) => link(locale, post.title, p.post(post.slug), `${post.date} · ${post.summary}`)),
     ]);
 
+  if (path === p.services)
+    return page(locale, path, [
+      `# ${t.servicesPage.heading}`,
+      "",
+      t.servicesPage.lead,
+      "",
+      ...servicesByLocale[locale].map((s) => link(locale, s.title, p.service(s.slug), `${s.question} ${s.description}`)),
+    ]);
+
   if (path === p.tools)
     return page(locale, path, [
       `# ${t.tools.title}`,

@@ -86,20 +86,12 @@ const extrasFor = (
   },
 });
 
-export function Services({ locale }: { locale: Locale }) {
+/** Dört hizmet kartı; ana sayfada ve hizmetler sayfasında aynısı kullanılır. */
+export function ServiceCards({ locale, heading: Heading = "h3" }: { locale: Locale; heading?: "h2" | "h3" }) {
   const t = ui[locale];
   const extras = extrasFor(t.services);
   const projects = getProjects(locale);
   return (
-    <section
-      id="hizmetler"
-      className="section-glow mx-auto max-w-6xl px-5 py-24"
-    >
-      <SectionHeading
-        label={t.nav.services}
-        title={t.services.title}
-        lead={t.services.lead}
-      />
       <div className="grid gap-4 md:grid-cols-2">
         {servicesByLocale[locale].map((service) => {
           const { icon: Icon, visual } = extras[service.id];
@@ -116,9 +108,9 @@ export function Services({ locale }: { locale: Locale }) {
                 </span>
                 {service.title}
               </p>
-              <h3 className="mt-5 text-xl font-medium tracking-tight">
+              <Heading className="mt-5 text-xl font-medium tracking-tight">
                 {service.question}
-              </h3>
+              </Heading>
               <p className="mt-3 leading-relaxed text-muted">
                 {service.description}
               </p>
@@ -154,6 +146,15 @@ export function Services({ locale }: { locale: Locale }) {
           );
         })}
       </div>
+  );
+}
+
+export function Services({ locale }: { locale: Locale }) {
+  const t = ui[locale];
+  return (
+    <section id="hizmetler" className="section-glow mx-auto max-w-6xl px-5 py-24">
+      <SectionHeading label={t.nav.services} title={t.services.title} lead={t.services.lead} />
+      <ServiceCards locale={locale} />
     </section>
   );
 }

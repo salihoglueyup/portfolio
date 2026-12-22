@@ -8,6 +8,7 @@ export function allPages(): Record<Locale, string>[] {
     { tr: paths.tr.home, en: paths.en.home },
     { tr: paths.tr.projects, en: paths.en.projects },
     { tr: paths.tr.about, en: paths.en.about },
+    { tr: paths.tr.services, en: paths.en.services },
     ...Object.values(SERVICE_SLUGS).map((s) => ({ tr: paths.tr.service(s.tr), en: paths.en.service(s.en) })),
     { tr: paths.tr.resume, en: paths.en.resume },
     { tr: paths.tr.tools, en: paths.en.tools },

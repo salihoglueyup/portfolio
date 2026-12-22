@@ -25,6 +25,7 @@ function commandItems(locale: Locale): CommandItem[] {
     { group: c.pages, label: t.blog.title, href: p.blog },
     { group: c.pages, label: t.nav.about, href: p.about },
     { group: c.pages, label: c.resume, href: p.resume },
+    { group: c.pages, label: t.servicesPage.title, href: p.services },
     { group: c.pages, label: t.tools.title, href: p.tools, hint: "hesaplayıcı calculator bellek memory otomasyon automation" },
     { group: c.pages, label: t.nav.process, href: p.section("surec") },
     { group: c.pages, label: t.nav.contact, href: p.section("iletisim") },

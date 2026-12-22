@@ -6,7 +6,7 @@ import { paths, switchPath, type Locale } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
 
 const links = (locale: Locale) => [
-  { href: paths[locale].section("hizmetler"), label: ui[locale].nav.services },
+  { href: paths[locale].services, label: ui[locale].nav.services },
   { href: paths[locale].projects, label: ui[locale].nav.projects },
   { href: paths[locale].blog, label: ui[locale].nav.blog },
   { href: paths[locale].about, label: ui[locale].nav.about },

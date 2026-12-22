@@ -19,7 +19,7 @@ function Panel({ locale, pathname, ask }: { locale: Locale; pathname: string; as
 
   const links = [
     { href: p.home, label: t.command.home },
-    { href: p.section("hizmetler"), label: t.nav.services },
+    { href: p.services, label: t.nav.services },
     { href: p.projects, label: t.nav.projects },
     { href: p.section("surec"), label: t.nav.process },
     { href: p.blog, label: t.nav.blog },
@@ -43,7 +43,7 @@ function Panel({ locale, pathname, ask }: { locale: Locale; pathname: string; as
         ref={dialog}
         aria-label={t.nav.label}
         onClick={(event) => event.target === dialog.current && close()}
-        className="m-0 ml-auto h-dvh max-h-none w-[min(22rem,100vw)] max-w-none border-l border-line bg-bg p-0 text-fg backdrop:bg-bg/60 backdrop:backdrop-blur-sm"
+        className="acilir-pencere m-0 ml-auto h-dvh [--gelis:100%_0] max-h-none w-[min(22rem,100vw)] max-w-none border-l border-line bg-bg p-0 text-fg backdrop:bg-bg/60 backdrop:backdrop-blur-sm"
       >
         <div className="flex h-full flex-col p-5">
           <div className="flex items-center justify-between">

@@ -143,5 +143,19 @@ export const serviceGraph = (locale: Locale, service: Service) =>
       provider: { "@id": personId },
       areaServed: { "@type": "Country", name: "Türkiye" },
     },
-    breadcrumbs(locale, [[service.title, paths[locale].service(service.slug)]]),
+    breadcrumbs(locale, [
+      [ui[locale].servicesPage.title, paths[locale].services],
+      [service.title, paths[locale].service(service.slug)],
+    ]),
+  );
+
+export const servicesPageGraph = (locale: Locale) =>
+  graph(
+    {
+      "@type": "CollectionPage",
+      name: ui[locale].servicesPage.title,
+      url: url(paths[locale].services),
+      hasPart: servicesByLocale[locale].map((s) => ({ "@type": "Service", name: s.title, url: url(paths[locale].service(s.slug)) })),
+    },
+    breadcrumbs(locale, [[ui[locale].servicesPage.title, paths[locale].services]]),
   );

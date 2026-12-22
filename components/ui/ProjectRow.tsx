@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { ArrowRight, ArrowUpRight, FileText } from "lucide-react";
 import { GithubIcon } from "@/components/ui/Icons";
+import { ProjectVisual } from "@/components/ui/ProjectVisual";
 import { paths, type Locale } from "@/lib/i18n";
 import { getPosts, PINNED_POST } from "@/lib/posts";
 import type { Project } from "@/lib/types";
@@ -8,7 +10,10 @@ import { label, ui } from "@/lib/ui";
 
 const link = "inline-flex items-center gap-2 py-1 text-sm text-muted hover:text-accent";
 
-/** Ana sayfadaki proje satırı: solda ad, sağda sorun, yapılan iş ve kanıt bağlantıları. */
+/**
+ * Ana sayfadaki proje satırı: solda ad ve sistem çizimi, sağda sorun, yapılan iş ve kanıt bağlantıları.
+ * Çizim proje sayfasındaki çizime dönüşerek açılır (ViewTransition). Telefonda sayfayı uzatmasın diye yok.
+ */
 export function ProjectRow({ locale, project }: { locale: Locale; project: Project }) {
   const t = ui[locale].projects;
   const p = paths[locale];
@@ -28,6 +33,12 @@ export function ProjectRow({ locale, project }: { locale: Locale; project: Proje
           <span className="sr-only">{t.technologies}: </span>
           {project.stack.join(", ")}
         </p>
+        {/* Aynı bağlantı başlıkta var; çizim yalnızca görsel, klavye ve ekran okuyucu atlar. */}
+        <Link href={p.project(project.slug)} tabIndex={-1} aria-hidden="true" className="mt-6 hidden max-w-md sm:block lg:max-w-sm">
+          <ViewTransition name={`proje-${project.slug}`} share="morph" default="none">
+            <ProjectVisual locale={locale} project={project} />
+          </ViewTransition>
+        </Link>
       </div>
       <div className="lg:col-span-7">
         <dl className="space-y-4 leading-relaxed">

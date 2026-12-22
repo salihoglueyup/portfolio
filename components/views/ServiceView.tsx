@@ -4,8 +4,10 @@ import { OtomasyonHesap } from "@/components/lab/OtomasyonHesap";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { ArrowRight } from "lucide-react";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { processByLocale } from "@/lib/data/process";
+import { servicesByLocale } from "@/lib/data/services";
 import { profile } from "@/lib/data/profile";
 import { paths, type Locale } from "@/lib/i18n";
 import { faqGraph, serviceGraph } from "@/lib/jsonld";
@@ -52,7 +54,10 @@ export function ServiceView({ locale, service }: { locale: Locale; service: Serv
     <main className="section-glow mx-auto max-w-3xl px-5 py-16">
       <JsonLd data={serviceGraph(locale, service)} />
       <JsonLd data={faqGraph(faqItems(faq))} />
-      <Breadcrumbs locale={locale} items={[[service.title, paths[locale].service(service.slug)]]} />
+      <Breadcrumbs locale={locale} items={[
+          [ui[locale].servicesPage.title, paths[locale].services],
+          [service.title, paths[locale].service(service.slug)],
+        ]} />
       <p className="mt-10 font-mono text-xs uppercase tracking-[0.2em] text-accent">{service.title}</p>
       <h1 className="mt-3 text-balance text-4xl font-medium tracking-tight sm:text-5xl">{service.question}</h1>
       <p className="mt-5 text-lg leading-relaxed text-muted">{service.description}</p>
@@ -126,6 +131,31 @@ export function ServiceView({ locale, service }: { locale: Locale; service: Serv
           />
         </div>
       </section>
+
+      {/* Yanlış konuya düşen ziyaretçi öbür hizmetlere buradan geçer. */}
+      <nav aria-labelledby={`diger-${service.id}`} className="mt-16">
+        <h2 id={`diger-${service.id}`} className="text-xl font-medium tracking-tight">
+          {t.others}
+        </h2>
+        <ul className="mt-4 divide-y divide-line border-y border-line">
+          {servicesByLocale[locale]
+            .filter((s) => s.id !== service.id)
+            .map((s) => (
+              <li key={s.id}>
+                <Link
+                  href={paths[locale].service(s.slug)}
+                  className="group flex items-center justify-between gap-4 py-4 hover:text-accent"
+                >
+                  <span>
+                    <span className="block font-mono text-xs text-accent">{s.title}</span>
+                    <span className="mt-1 block">{s.question}</span>
+                  </span>
+                  <ArrowRight className="size-4 shrink-0 text-muted transition-transform group-hover:translate-x-1 group-hover:text-accent" />
+                </Link>
+              </li>
+            ))}
+        </ul>
+      </nav>
     </main>
   );
 }

@@ -18,6 +18,7 @@ export const paths = {
     blog: "/yazilar",
     resume: "/ozgecmis",
     tools: "/araclar",
+    services: "/hizmetler",
     rss: "/rss.xml",
     post: (slug: string) => `/yazilar/${slug}`,
     project: (slug: string) => `/projeler/${slug}`,
@@ -31,6 +32,7 @@ export const paths = {
     blog: "/en/blog",
     resume: "/en/resume",
     tools: "/en/tools",
+    services: "/en/services",
     rss: "/en/rss.xml",
     post: (slug: string) => `/en/blog/${slug}`,
     project: (slug: string) => `/en/projects/${slug}`,
@@ -50,6 +52,7 @@ export function switchPath(pathname: string, to: Locale) {
   if (pathname === paths[from].blog) return paths[to].blog;
   if (pathname === paths[from].resume) return paths[to].resume;
   if (pathname === paths[from].tools) return paths[to].tools;
+  if (pathname === paths[from].services) return paths[to].services;
   const post = pathname.startsWith(paths[from].post("")) && pathname.slice(paths[from].post("").length);
   if (post) return paths[to].post(post);
 

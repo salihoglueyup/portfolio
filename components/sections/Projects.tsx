@@ -6,7 +6,7 @@ import { paths, type Locale } from "@/lib/i18n";
 import { getProjects } from "@/lib/projects";
 import { ui } from "@/lib/ui";
 
-/** Öne çıkan projeler. Çizimleri girişte zaten göründüğü için burada yalnızca yazı var. */
+/** Öne çıkan projeler: her satırda adı, çizimi ve kanıt bağlantıları. */
 export function Projects({ locale }: { locale: Locale }) {
   const t = ui[locale].projects;
   const projects = getProjects(locale);

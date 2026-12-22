@@ -61,10 +61,25 @@ test.describe("yalnızca masaüstü", () => {
     await page.waitForLoadState("networkidle");
     const before = await page.locator("html").getAttribute("data-theme");
     await page.getByRole("button", { name: /temaya geç/ }).click();
-    const after = await page.locator("html").getAttribute("data-theme");
-    expect(after).not.toBe(before);
+    // Fareli ekranda tema bir görünüm geçişiyle değişir; değer bir sonraki karede gelir.
+    const after = before === "light" ? "dark" : "light";
+    await expect(page.locator("html")).toHaveAttribute("data-theme", after);
+    await expect(page.locator("html")).not.toHaveAttribute("data-tema-degisiyor");
     await page.goto("/projeler");
     await expect(page.locator("html")).toHaveAttribute("data-theme", after!);
+  });
+
+  test("tema düğmesine art arda iki tıklama temayı geri getirir", async ({ page }) => {
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    const before = await page.locator("html").getAttribute("data-theme");
+    const button = page.getByRole("button", { name: /temaya geç/ });
+    const box = (await button.boundingBox())!;
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await page.waitForTimeout(120);
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", before!);
+    await expect(page.locator("html")).not.toHaveAttribute("data-tema-degisiyor");
   });
 });
 
@@ -74,7 +89,38 @@ test("teklif formu kısa açıklamayı kabul etmez", async ({ page }) => {
   const form = page.locator("#iletisim form");
   await form.locator("textarea[name=message]").fill("kısa");
   await form.getByRole("button", { name: "E-postayı hazırla" }).click();
-  await expect(form.getByRole("alert")).toContainText("en az 20 karakter");
+  const alert = form.getByRole("alert");
+  await expect(alert).toContainText("en az 20 karakter");
+  // Uyarı mesaj kutusunun hemen altında, kutu hatalı olarak işaretli
+  const message = form.locator("textarea[name=message]");
+  await expect(message).toHaveAttribute("aria-invalid", "true");
+  await expect(message).toHaveAttribute("aria-describedby", (await alert.getAttribute("id"))!);
+  const [box, text] = [await message.boundingBox(), await alert.boundingBox()];
+  expect(text!.y - (box!.y + box!.height)).toBeLessThan(16);
+});
+
+test("hazır cümle konuyu seçer ve mesaja eklenir", async ({ page }) => {
+  await page.goto("/hizmetler/guvenlik");
+  await page.waitForLoadState("networkidle");
+  const form = page.locator("main:visible form");
+  const chip = form.getByRole("group", { name: "Şunlardan biri gibi mi?" }).getByRole("button").first();
+  const text = (await chip.textContent())!;
+  await chip.click();
+  await expect(form.locator("textarea[name=message]")).toBeFocused();
+  await expect(form.locator("textarea[name=message]")).toHaveValue(`${text} `);
+  await expect(form.locator("select[name=service]")).toHaveValue("Güvenlik");
+});
+
+test("hizmetler sayfası dört hizmete, hizmet sayfası öbür üçüne götürür", async ({ page }) => {
+  await page.goto("/hizmetler");
+  const main = page.locator("main:visible");
+  await expect(main.getByRole("heading", { level: 1 })).toHaveText("Derdin hangisine benziyor?");
+  await expect(main.locator("a[href^='/hizmetler/']")).toHaveCount(4);
+  await main.locator("a[href='/hizmetler/otomasyon']").first().click();
+  await expect(page).toHaveURL(/\/hizmetler\/otomasyon$/);
+  const others = page.getByRole("navigation", { name: "Diğer konular" });
+  await expect(others.getByRole("link")).toHaveCount(3);
+  await expect(page.getByRole("navigation", { name: "Sayfa yolu" }).getByRole("link", { name: "Hizmetler" })).toHaveAttribute("href", "/hizmetler");
 });
 
 test("sızıntı demosu yönteme göre sonucu değiştirir", async ({ page }) => {

@@ -11,7 +11,7 @@ export function ThemeToggle({ locale, className = "" }: { locale: Locale; classN
   return (
     <button
       type="button"
-      onClick={toggleTheme}
+      onClick={(event) => toggleTheme(event.currentTarget)}
       className={`rounded-full border border-line p-2 text-fg hover:border-accent ${className}`}
     >
       <Sun className="size-4 light:hidden" aria-hidden="true" />
