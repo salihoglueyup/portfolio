@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { memoryGb, tierFor } from "./bellek";
+import { memoryGb, PRECISIONS, SIZES, TIER_GB, tierFor, type Precision } from "./bellek";
 import { WORK_WEEKS, automationSavings, savingsNote } from "./otomasyon";
 
 describe("bellek hesabı", () => {
@@ -15,6 +15,17 @@ describe("bellek hesabı", () => {
     expect(tierFor(memoryGb(32, 4))).toBe("gpu24");
     expect(tierFor(memoryGb(70, 4))).toBe("gpu48");
     expect(tierFor(memoryGb(70, 8))).toBe("server");
+  });
+});
+
+describe("bellek çubuğu", () => {
+  it("dolan kısmın geçmediği ilk işaret, önerilen kartla hep aynı", () => {
+    for (const size of SIZES)
+      for (const bits of Object.keys(PRECISIONS).map(Number) as Precision[]) {
+        const gb = memoryGb(size, bits);
+        const mark = Object.entries(TIER_GB).find(([, capacity]) => gb <= capacity)?.[0] ?? "server";
+        expect(mark, `${size} milyar, ${bits} bit`).toBe(tierFor(gb));
+      }
   });
 });
 

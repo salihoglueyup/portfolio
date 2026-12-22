@@ -21,7 +21,7 @@ function Timeline({ id, title, icon: Icon, entries }: { id: string; title: strin
       </h2>
       <ol className="mt-6 border-l border-line">
         {entries.map((entry) => (
-          <li key={`${entry.place}-${entry.role}`} className="reveal relative pb-8 pl-6 last:pb-0">
+          <li key={`${entry.place}-${entry.role}`} className="relative pb-8 pl-6 last:pb-0">
             <span aria-hidden="true" className="absolute -left-[5px] top-1.5 size-2.5 rounded-full bg-accent" />
             <p className="font-mono text-xs text-muted">{entry.period}</p>
             <h3 className="mt-1.5 font-medium">{entry.role}</h3>
@@ -45,7 +45,7 @@ function Certificates({ title, entries }: { title: string; entries: Entry[] }) {
       </h2>
       <ul className="mt-6 grid gap-3 sm:grid-cols-2">
         {entries.map((entry) => (
-          <li key={`${entry.place}-${entry.role}`} className="reveal rounded-xl border border-line bg-surface/60 p-4">
+          <li key={`${entry.place}-${entry.role}`} className="rounded-xl border border-line bg-surface/60 p-4">
             <p className="font-mono text-[11px] text-muted">{entry.period}</p>
             <p className="mt-1.5 font-medium leading-snug">{entry.role}</p>
             <p className="mt-1 text-sm text-accent">{entry.place}</p>

@@ -15,10 +15,16 @@
   --color-field: #5f7796;
   --font-sans: var(--font-geist-sans), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --default-transition-duration: var(--sure-kisa);
 }
 
 :root {
   color-scheme: dark;
+  /* Hareket süreleri tek yerde. Kısa: dokunma ve renk. Orta: yer değiştirme. Uzun: açılış ve sayfa geçişi. */
+  --sure-kisa: 160ms;
+  --sure-orta: 240ms;
+  --sure-uzun: 400ms;
+  --yavaslayan: cubic-bezier(0.16, 1, 0.3, 1);
   /* Monogramdaki kavis: karonun rengi temayla ters döndüğü için ayrı renk */
   --mark: #1d6aa8;
 }
@@ -66,13 +72,22 @@
 }
 /* Windows yüksek karşıtlık: SVG çizgileri sistem renklerine kendiliğinden dönmez */
 @media (forced-colors: active) {
-  .paper {
+  .paper,
+  .grafik {
     --color-bg: Canvas;
     --color-fg: CanvasText;
     --color-accent: CanvasText;
     --color-field: CanvasText;
     --color-line: GrayText;
+  }
+  .paper {
     background-image: none;
+  }
+  /* Renkleri anlam taşıyan küçük grafikler (components/lab): kendi renkleri kalır ama sistem paletinden gelir */
+  .grafik {
+    forced-color-adjust: none;
+    --color-muted: CanvasText;
+    --color-accent: Highlight;
   }
 }
 .paper,
@@ -102,8 +117,8 @@ body {
 
 /* Sayfa geçişleri (React <ViewTransition>) */
 ::view-transition-group(.morph) {
-  animation-duration: 380ms;
-  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-duration: var(--sure-uzun);
+  animation-timing-function: var(--yavaslayan);
 }
 ::view-transition-image-pair(.morph) {
   animation-name: via-blur;
@@ -114,10 +129,10 @@ body {
   }
 }
 ::view-transition-old(.sayfa) {
-  animation: 140ms ease-out both page-out;
+  animation: var(--sure-kisa) ease-out both page-out;
 }
 ::view-transition-new(.sayfa) {
-  animation: 220ms ease-out 80ms both page-in;
+  animation: var(--sure-orta) ease-out 80ms both page-in;
 }
 @keyframes page-out {
   to {
@@ -187,10 +202,10 @@ article h2 {
   button,
   summary,
   label {
-    transition: color 160ms, background-color 160ms, border-color 160ms;
+    transition: color var(--sure-kisa), background-color var(--sure-kisa), border-color var(--sure-kisa);
   }
   :is(a, button)[class*="rounded-full"] {
-    transition: color 160ms, background-color 160ms, border-color 160ms, scale 160ms;
+    transition: color var(--sure-kisa), background-color var(--sure-kisa), border-color var(--sure-kisa), scale var(--sure-kisa);
   }
   :is(a, button)[class*="rounded-full"]:active {
     scale: 0.97;
@@ -222,7 +237,8 @@ section[id] {
   outline-offset: 3px;
 }
 
-/* Girişteki ışık kavisi: iki büyük elips, saf CSS. */
+/* Girişteki ışık kavisi: iki büyük elips, saf CSS. Açılışta bir kez belirir, sonra durur:
+   bulanık katmanı sürekli oynatmak sayfa boştayken bile işlemciyi meşgul ediyordu. */
 .light-arc {
   position: absolute;
   inset: auto 0 0 0;
@@ -241,8 +257,7 @@ section[id] {
   height: 100%;
   border-radius: 50%;
   filter: blur(34px);
-  opacity: 0.85;
-  animation: breathe 9s ease-in-out infinite;
+  opacity: 0.75;
 }
 
 .light-arc::before {
@@ -266,12 +281,6 @@ section[id] {
 @media (min-width: 640px) {
   .light-arc {
     height: 360px;
-  }
-}
-
-@keyframes breathe {
-  50% {
-    opacity: 0.65;
   }
 }
 
@@ -304,31 +313,13 @@ section[id] {
 }
 
 .glow-card {
-  transition: border-color 0.25s, box-shadow 0.25s, background-color 0.25s;
+  transition: border-color var(--sure-orta), box-shadow var(--sure-orta), background-color var(--sure-orta);
 }
 
 .glow-card:hover {
   border-color: rgb(from var(--color-accent) r g b / 0.55);
   background-color: var(--color-surface);
   box-shadow: 0 0 50px -12px rgb(90 169 230 / 0.45);
-}
-
-/* Kaydırdıkça beliren içerik. Desteklemeyen tarayıcıda içerik olduğu gibi görünür. */
-@supports (animation-timeline: view()) {
-  .reveal {
-    animation-name: rise;
-    animation-timing-function: linear;
-    animation-fill-mode: both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 40%;
-  }
-}
-
-@keyframes rise {
-  from {
-    opacity: 0.15;
-    transform: translateY(32px);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -357,12 +348,12 @@ section[id] {
 @media (prefers-reduced-motion: no-preference) {
   /* Açılış sırası: --i küçük olan önce yerine oturur */
   .enter {
-    animation: enter 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-    animation-delay: calc(var(--i) * 90ms);
+    animation: enter var(--sure-uzun) var(--yavaslayan) both;
+    animation-delay: calc(var(--i) * 60ms);
   }
 
-  .light-arc > span {
-    animation: drift 14s ease-in-out infinite alternate;
+  .light-arc {
+    animation: isik calc(var(--sure-uzun) * 2) ease-out both;
   }
 }
 
@@ -373,12 +364,9 @@ section[id] {
   }
 }
 
-@keyframes drift {
+@keyframes isik {
   from {
-    transform: translateX(-9%);
-  }
-  to {
-    transform: translateX(9%);
+    opacity: 0.4;
   }
 }
 
@@ -395,7 +383,7 @@ section[id] {
     border-radius: inherit;
     pointer-events: none;
     opacity: 0;
-    transition: opacity 0.25s;
+    transition: opacity var(--sure-orta);
     background: radial-gradient(280px circle at var(--x, 50%) var(--y, 50%), rgb(from var(--color-accent) r g b / 0.14), transparent 70%);
   }
 
@@ -408,7 +396,7 @@ section[id] {
 .segment-fill {
   transform-origin: top;
 }
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .segment-fill {
       animation: rail-y linear both;
@@ -420,6 +408,36 @@ section[id] {
 @keyframes rail-y {
   from {
     transform: scaleY(0);
+  }
+}
+
+/* Proje akışı (components/ui/Akis.tsx): oklar okudukça sırayla dolar.
+   Desteklemeyen tarayıcıda, hareket azaltmada ve çıktıda hepsi dolu görünür. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .akis-serit {
+      view-timeline: --akis block;
+    }
+    .akis-ok {
+      animation: akis-ok linear both;
+      animation-timeline: view();
+      animation-range: cover 28% cover 42%;
+    }
+    /* Yan yana dizilince adımlar aynı yüksekliktedir: sırayı --i verir */
+    @container (width >= 42rem) {
+      .akis-ok {
+        animation-timeline: --akis;
+        animation-range: cover calc(18% + var(--i) * 6%) cover calc(24% + var(--i) * 6%);
+      }
+    }
+  }
+}
+@keyframes akis-ok {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
   }
 }
 
@@ -445,6 +463,11 @@ section[id] {
   from {
     transform: scaleX(0);
   }
+}
+
+/* İki kümede de bulunan kayıt (components/lab/LeakDemo.tsx): renk dışında çizgisiyle de ayrılır */
+.iki-kume {
+  background: repeating-linear-gradient(135deg, var(--color-fg) 0 2px, rgb(from var(--color-accent) r g b / 0.35) 2px 5px);
 }
 
 /* Açık temada kartların üzerine gelince ışık değil, kâğıt gölgesi */

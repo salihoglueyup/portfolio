@@ -108,7 +108,7 @@ export function Services({ locale }: { locale: Locale }) {
           return (
             <article
               key={service.id}
-              className="reveal glow-card flex flex-col rounded-2xl border border-line bg-surface/60 p-7"
+              className="glow-card flex flex-col rounded-2xl border border-line bg-surface/60 p-7"
             >
               <p className="flex items-center gap-3 font-mono text-xs text-accent">
                 <span className="rounded-lg border border-accent/30 bg-accent/10 p-2">

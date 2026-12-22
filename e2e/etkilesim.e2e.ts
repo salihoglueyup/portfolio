@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 test("dil bağlantısı bulunulan sayfanın karşılığına gider ve geri döner", async ({ page }) => {
   await page.goto("/projeler/cyberguard-ai");
@@ -84,6 +84,36 @@ test("sızıntı demosu yönteme göre sonucu değiştirir", async ({ page }) =>
   await expect(demo.locator("dd").first()).toContainText("%100");
   await demo.getByRole("radio", { name: /Önce böl/ }).check();
   await expect(demo.locator("dd").first()).toContainText("%0");
+  await expect(demo).toContainText("kümeler sınırda ayrılıyor");
+});
+
+test.describe("hareket", () => {
+  const clip = (page: Page) =>
+    page.locator("main:visible .akis-ok").evaluateAll((arrows) => arrows.map((a) => getComputedStyle(a).clipPath));
+
+  test("akış okları kaydırdıkça dolar", async ({ page }) => {
+    await page.goto("/projeler/carbontrace");
+    const flow = page.locator("main:visible .akis-serit").first();
+    // Akış ekranın altından yeni girerken boş, ekranın üstüne yaklaşınca dolu
+    await flow.evaluate((e) => scrollTo({ top: e.getBoundingClientRect().top + scrollY - innerHeight + 20, behavior: "instant" }));
+    await expect.poll(async () => (await clip(page))[0]).toContain("100%");
+    await flow.evaluate((e) => scrollTo({ top: e.getBoundingClientRect().bottom + scrollY - 120, behavior: "instant" }));
+    await expect.poll(async () => (await clip(page))[0]).toBe("inset(0px 0% 0px 0px)");
+  });
+
+  test("hareket azaltılınca oklar baştan dolu", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/projeler/carbontrace");
+    expect(new Set(await clip(page))).toEqual(new Set(["none"]));
+  });
+
+  test("ana sayfada durmadan çalışan animasyon yok", async ({ page }) => {
+    await page.goto("/");
+    const endless = await page.evaluate(() =>
+      document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations === Infinity).map((a) => (a as CSSAnimation).animationName),
+    );
+    expect(endless).toEqual([]);
+  });
 });
 
 test("404 sayfası önerilerle açılır ve aramayı başlatır", async ({ page }) => {

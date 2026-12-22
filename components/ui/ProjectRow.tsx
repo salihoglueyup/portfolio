@@ -15,7 +15,7 @@ export function ProjectRow({ locale, project }: { locale: Locale; project: Proje
   const post = getPosts(locale).find((x) => x.slug === PINNED_POST && x.project === project.slug);
 
   return (
-    <article className="reveal grid gap-5 py-10 lg:grid-cols-12 lg:gap-12">
+    <article className="grid gap-5 py-10 lg:grid-cols-12 lg:gap-12">
       <div className="lg:col-span-5">
         <p className="font-mono text-xs text-accent">{project.tags.map((tag) => label(locale, tag)).join(" · ")}</p>
         <h3 className="mt-2 text-3xl font-medium tracking-tight">

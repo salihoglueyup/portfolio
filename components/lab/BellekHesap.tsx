@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import { RadioPills } from "@/components/ui/RadioPills";
 import { SpokenResult } from "@/components/ui/SpokenResult";
 import type { Locale } from "@/lib/i18n";
-import { memoryGb, tierFor, type Precision, type Tier } from "@/lib/tools/bellek";
+import { memoryGb, SIZES, TIER_GB, tierFor, type Precision, type Tier } from "@/lib/tools/bellek";
 
 const text = {
   tr: {
@@ -16,6 +16,7 @@ const text = {
     bits: { 16: "16 bit (tam)", 8: "8 bit", 4: "4 bit (sıkıştırılmış)" },
     need: "gereken yaklaşık bellek",
     fits: "Bu modelin tamamı şuraya sığar:",
+    over: "48 GB'ı aşıyor",
     cpu: "Ekran kartı yoksa: en az bu kadar boş sistem belleğiyle işlemcide çalışır ama belirgin şekilde yavaştır.",
     tiers: {
       gpu8: "8 GB belleği olan bir ekran kartı",
@@ -35,6 +36,7 @@ const text = {
     bits: { 16: "16-bit (full)", 8: "8-bit", 4: "4-bit (quantized)" },
     need: "approximate memory needed",
     fits: "The whole model fits on:",
+    over: "more than 48 GB",
     cpu: "Without a GPU: it runs on the CPU with at least this much free system memory, but noticeably slower.",
     tiers: {
       gpu8: "A graphics card with 8 GB of memory",
@@ -47,7 +49,9 @@ const text = {
   },
 };
 
-const SIZES = [1, 3, 7, 8, 14, 32, 70];
+// Çubuğun sağ ucu; son işaretin (48) ötesinde biraz yer kalır
+const BAR_GB = 52;
+const marks = Object.entries(TIER_GB) as [Tier, number][];
 
 export function BellekHesap({ locale }: { locale: Locale }) {
   const t = text[locale];
@@ -56,6 +60,8 @@ export function BellekHesap({ locale }: { locale: Locale }) {
   const [bits, setBits] = useState<Precision>(4);
   const billions = SIZES[index];
   const gb = memoryGb(billions, bits);
+  const tier = tierFor(gb);
+  const over = tier === "server";
   const fmt = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
 
   return (
@@ -89,7 +95,7 @@ export function BellekHesap({ locale }: { locale: Locale }) {
         onChange={setBits}
       />
 
-      <SpokenResult text={`${fmt.format(gb)} GB ${t.need}. ${t.fits} ${t.tiers[tierFor(gb)]}`} />
+      <SpokenResult text={`${fmt.format(gb)} GB ${t.need}. ${t.fits} ${t.tiers[tier]}`} />
       <div className="mt-6 grid gap-4 sm:grid-cols-[auto_1fr] sm:items-center">
         <div className="rounded-xl border border-line bg-bg p-4">
           <span className="text-3xl font-medium">~{fmt.format(gb)} GB</span>
@@ -97,9 +103,32 @@ export function BellekHesap({ locale }: { locale: Locale }) {
         </div>
         <div>
           <p className="text-sm text-muted">{t.fits}</p>
-          <p className="mt-1 font-medium">{t.tiers[tierFor(gb)]}</p>
+          <p className="mt-1 font-medium">{t.tiers[tier]}</p>
           <p className="mt-2 text-xs text-muted">{t.cpu}</p>
         </div>
+      </div>
+
+      {/* Aynı sonuç çubukta: dolan kısım gereken bellek, işaretler kartlar. Metni yukarıda. */}
+      <div aria-hidden="true" className="grafik @container mt-6">
+        <div className="relative h-4 overflow-hidden rounded-md border border-line bg-bg">
+          <div
+            className={`absolute inset-y-0 left-0 w-full origin-left transition-transform duration-(--sure-uzun) ease-(--yavaslayan) ${over ? "iki-kume" : "bg-accent"}`}
+            style={{ transform: `scaleX(${Math.min(gb / BAR_GB, 1)})` }}
+          />
+        </div>
+        <div className="relative mt-1 h-9 font-mono text-xs">
+          {marks.map(([name, size]) => (
+            <span
+              key={name}
+              className={`absolute flex -translate-x-1/2 whitespace-nowrap flex-col items-center gap-0.5 transition-colors ${name === tier ? "font-medium text-fg" : "text-muted"}`}
+              style={{ left: `${(size / BAR_GB) * 100}%` }}
+            >
+              <span className={`h-2 w-px ${name === tier ? "bg-fg" : "bg-field"}`} />
+              <span className={size === 12 || size === 16 ? "@max-[12rem]:invisible" : ""}>{size === 48 ? "48 GB" : size}</span>
+            </span>
+          ))}
+        </div>
+        {over && <p className="text-right text-xs">{t.over}</p>}
       </div>
     </figure>
   );

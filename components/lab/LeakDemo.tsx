@@ -4,7 +4,7 @@ import { useId, useMemo, useState } from "react";
 import { RadioPills } from "@/components/ui/RadioPills";
 import { SpokenResult } from "@/components/ui/SpokenResult";
 import type { Locale } from "@/lib/i18n";
-import { simulateLeak, type SplitMethod } from "@/lib/leak";
+import { overlapSample, simulateLeak, type RecordSide, type SplitMethod } from "@/lib/leak";
 
 const text = {
   tr: {
@@ -21,6 +21,13 @@ const text = {
     strip: "Pencerelerin sırayla hangi kümeye düştüğü (örnek)",
     train: "eğitim",
     testLabel: "test",
+    both: "iki kümede de",
+    overlap: "Yakından bak: art arda gelen birkaç pencere ve altında kayıtları",
+    overlapResult: (n: number, window: number) =>
+      n > 0
+        ? `İlk test penceresindeki ${window} kaydın ${n} tanesi eğitimde de var.`
+        : "Test pencerelerindeki hiçbir kayıt eğitimde yok; kümeler sınırda ayrılıyor.",
+    noTest: "Bu ayarda test için ayrılan kayıt bir pencereden az, hiç test penceresi çıkmıyor.",
   },
   en: {
     title: "Try it yourself",
@@ -36,8 +43,17 @@ const text = {
     strip: "Which set each window lands in, in order (sample)",
     train: "training",
     testLabel: "test",
+    both: "in both sets",
+    overlap: "A closer look: a few windows in a row, with their records below",
+    overlapResult: (n: number, window: number) =>
+      n > 0
+        ? `${n} of the ${window} records in the first test window are also in training.`
+        : "None of the records in the test windows are in training; the sets part at the boundary.",
+    noTest: "With these settings fewer records are set aside for testing than one window needs, so there are no test windows.",
   },
 };
+
+const sideClass: Record<RecordSide, string> = { train: "bg-accent/35", test: "bg-fg", both: "iki-kume" };
 
 const percent = (locale: Locale, value: number) =>
   new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: value > 0 && value < 0.995 ? 1 : 0 }).format(value);
@@ -51,10 +67,11 @@ export function LeakDemo({ locale }: { locale: Locale }) {
   const [window, setWindow] = useState(10);
   const [testShare, setTestShare] = useState(20);
 
-  const result = useMemo(
-    () => simulateLeak({ records, window, testRatio: testShare / 100, method }),
-    [records, window, testShare, method],
-  );
+  const { result, overlap } = useMemo(() => {
+    const input = { records, window, testRatio: testShare / 100, method };
+    const result = simulateLeak(input);
+    return { result, overlap: overlapSample(input, result) };
+  }, [records, window, testShare, method]);
   const sample = useMemo(() => {
     const n = result.isTest.length;
     return Array.from({ length: Math.min(80, n) }, (_, i) => result.isTest[Math.floor((i * n) / Math.min(80, n))]);
@@ -117,18 +134,42 @@ export function LeakDemo({ locale }: { locale: Locale }) {
       </dl>
 
       <div className="mt-6">
+        <p className="text-xs text-muted">{t.overlap}</p>
+        {/* Yöntem değişince pencereler yeni yerine kayar: sızıntının nereden geldiği hareketten okunur */}
+        <div aria-hidden="true" className="mt-2 space-y-1 grafik">
+          {overlap.windows.map((w, i) => (
+            <div key={i} className="relative h-3">
+              <span
+                className={`absolute inset-y-0 rounded-sm transition-[left,width,background-color] duration-(--sure-uzun) ${w.test ? "bg-fg" : "bg-accent/35"}`}
+                style={{ left: `${(w.start / overlap.records.length) * 100}%`, width: `${(window / overlap.records.length) * 100}%` }}
+              />
+            </div>
+          ))}
+          <div className="flex h-6 gap-px pt-1">
+            {overlap.records.map((side, i) => (
+              <span key={i} className={`flex-1 rounded-[2px] ${sideClass[side]}`} />
+            ))}
+          </div>
+        </div>
+        <p className="mt-2 text-sm">{overlap.shared === null ? t.noTest : t.overlapResult(overlap.shared, window)}</p>
+      </div>
+
+      <div className="mt-6">
         <p className="text-xs text-muted">{t.strip}</p>
-        <div aria-hidden="true" className="mt-2 flex h-6 gap-px overflow-hidden rounded-md">
+        <div aria-hidden="true" className="mt-2 flex h-6 gap-px overflow-hidden rounded-md grafik">
           {sample.map((test, i) => (
             <span key={i} className={`flex-1 ${test ? "bg-fg" : "bg-accent/35"}`} />
           ))}
         </div>
-        <p className="mt-2 flex gap-4 text-xs text-muted">
+        <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
           <span className="inline-flex items-center gap-1.5">
-            <span className="size-2.5 rounded-sm bg-accent/35" /> {t.train}
+            <span className="size-2.5 rounded-sm bg-accent/35 grafik" /> {t.train}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="size-2.5 rounded-sm bg-fg" /> {t.testLabel}
+            <span className="size-2.5 rounded-sm bg-fg grafik" /> {t.testLabel}
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="iki-kume size-2.5 rounded-sm grafik" /> {t.both}
           </span>
         </p>
       </div>

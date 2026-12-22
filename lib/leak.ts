@@ -94,3 +94,53 @@ export function simulateLeak({ records, window, testRatio, method, seed = 42 }: 
     trainNeighbour: tests ? neighbour / tests : 0,
   };
 }
+
+export type RecordSide = "train" | "test" | "both";
+
+export interface OverlapSample {
+  /** Art arda birkaç pencere; start, örnekteki ilk kayda göredir */
+  windows: { start: number; test: boolean }[];
+  /** Örnekteki her kayıt hangi kümede */
+  records: RecordSide[];
+  /** Örnekteki ilk test penceresinin eğitimde de bulunan kayıt sayısı; test penceresi çıkmadıysa null */
+  shared: number | null;
+}
+
+/** Pencerelerin nasıl üst üste bindiğini göstermek için test penceresinin çevresinden küçük bir kesit. */
+export function overlapSample({ records, window, testRatio, method }: LeakInput, { isTest }: LeakResult): OverlapSample {
+  const cut = Math.round(records * (1 - testRatio));
+  const train = Math.max(0, cut - window + 1);
+  // Önce bölününce sınırı aşan pencere olmaz: test pencereleri doğrudan sınırdan başlar
+  const startOf = (i: number) => (method === "splitFirst" && i >= train ? cut + i - train : i);
+
+  let from: number;
+  if (method === "splitFirst") {
+    from = Math.max(0, train - 2);
+  } else {
+    // İki yanı eğitimde olan ilk test penceresi; yoksa ilk test penceresi
+    const alone = isTest.findIndex((test, i) => test && i > 0 && i < isTest.length - 2 && !isTest[i - 1] && !isTest[i + 1]);
+    from = Math.max(0, Math.min((alone < 0 ? isTest.indexOf(true) : alone) - 1, isTest.length - 4));
+  }
+  const picked = isTest.slice(from, from + 4).map((test, i) => ({ start: startOf(from + i), test }));
+  const first = picked[0].start;
+  const last = picked[picked.length - 1].start + window;
+
+  // Kesitin dışındaki pencereler de sayılır: kayıt gerçekte hangi kümelerdeyse o yazılır
+  const inTrain = new Set<number>();
+  const inTest = new Set<number>();
+  isTest.forEach((test, i) => {
+    const start = startOf(i);
+    for (let r = Math.max(start, first); r < Math.min(start + window, last); r++) (test ? inTest : inTrain).add(r);
+  });
+  const sides = Array.from({ length: last - first }, (_, i): RecordSide => {
+    const r = first + i;
+    return inTrain.has(r) && inTest.has(r) ? "both" : inTest.has(r) ? "test" : "train";
+  });
+  const test = picked.find((w) => w.test);
+
+  return {
+    windows: picked.map((w) => ({ ...w, start: w.start - first })),
+    records: sides,
+    shared: test ? sides.slice(test.start - first, test.start - first + window).filter((s) => s === "both").length : null,
+  };
+}

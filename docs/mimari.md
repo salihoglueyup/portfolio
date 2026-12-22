@@ -51,7 +51,9 @@ Build şu durumlarda **bilerek** hata verir:
 
 ## Görünüm
 
-Renkler `app/globals.css` içindeki `@theme` bloğunda. Işık, ızgara ve animasyonlar aynı dosyada saf CSS. `prefers-reduced-motion` açıkken hareket kapanır.
+Renkler `app/globals.css` içindeki `@theme` bloğunda. Işık, ızgara ve animasyonlar aynı dosyada saf CSS. Hareket süreleri üç değişkendedir: `--sure-kisa` (dokunma, renk), `--sure-orta` (yer değiştirme), `--sure-uzun` (açılış, sayfa geçişi); bileşende `duration-(--sure-orta)` gibi kullanılır. `prefers-reduced-motion` açıkken hareket kapanır.
+
+Hareket bir şey anlatıyorsa vardır: süreç çizgisi ve proje akışındaki oklar okudukça dolar (`.segment-fill`, `.akis-ok`), sızıntı demosunda pencereler yer değiştirir, bellek çubuğu dolar. Sürekli çalışan animasyon eklenmez; girişteki bulanık ışık eskiden sürekli oynadığı için sayfa boştayken bile işlemci harcıyordu. Bunu `e2e/etkilesim.e2e.ts` denetler.
 
 - Proje görselleri `components/ui/drawings/` içindeki sistem çizimleridir (gerçek akıştan, temadan renk alır). Açık temada parıltı yoktur, zemin çizim kâğıdıdır (`.paper`, `.grid-bg`).
 
