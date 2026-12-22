@@ -8,6 +8,7 @@ export const metadata = pageMetadata({
   locale: "en",
   title: ui.en.servicesPage.title,
   description: `${profiles.en.name}: ${ui.en.servicesPage.description}`,
+  ownImage: true,
   urls: { tr: paths.tr.services, en: paths.en.services },
 });
 

@@ -25,6 +25,21 @@ for (const { path, lang } of pages) {
   });
 }
 
+test("her sayfa türünün kendi paylaşım görseli var", async ({ page, request }) => {
+  const pages = ["/hizmetler", "/hizmetler/otomasyon", "/hakkimda", "/ozgecmis", "/araclar", "/projeler", "/yazilar", "/en", "/en/services/automation", "/en/tools"];
+  const seen = new Set<string>();
+  for (const path of pages) {
+    await page.goto(path);
+    const image = (await page.locator('meta[property="og:image"]').getAttribute("content"))!;
+    expect(new URL(image).pathname, path).not.toBe("/opengraph-image");
+    const res = await request.get(new URL(image).pathname + new URL(image).search);
+    expect(res.status(), image).toBe(200);
+    expect(res.headers()["content-type"]).toBe("image/png");
+    seen.add(new URL(image).pathname);
+  }
+  expect(seen.size).toBe(pages.length);
+});
+
 test("bilinmeyen adres 404 döner", async ({ page }) => {
   expect((await page.goto("/olmayan-sayfa"))?.status()).toBe(404);
   expect((await page.goto("/en/projects/olmayan"))?.status()).toBe(404);

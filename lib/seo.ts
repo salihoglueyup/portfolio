@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { profiles } from "./data/profile";
+import type { SearchText } from "./data/seo";
 import { paths, type Locale } from "./i18n";
 import { markdownPath } from "./pages";
 
@@ -33,12 +34,17 @@ export function pageMetadata(options: {
   ownImage?: boolean;
   /** Yazı sayfası: paylaşımda "makale" olarak ve tarihiyle görünür. */
   publishedTime?: string;
+  /**
+   * Arama sonucundaki başlık ve açıklama (lib/data/seo.ts). Sayfadaki başlık ve paylaşım kartı değişmez.
+   * `alone`: başlığın sonuna site adı eklenmez (uzun yazı başlıkları için).
+   */
+  search?: SearchText & { alone?: boolean };
 }): Metadata {
-  const { locale, title, description, urls, ownImage, publishedTime } = options;
+  const { locale, title, description, urls, ownImage, publishedTime, search } = options;
   const name = profiles[locale].name;
   return {
-    title,
-    description,
+    title: search ? (search.alone ? { absolute: search.title } : search.title) : title,
+    description: search?.description ?? description,
     alternates: languageAlternates(locale, urls),
     openGraph: {
       title: `${title} | ${name}`,
@@ -67,7 +73,8 @@ export function rootMetadata(locale: Locale): Metadata {
       description: profile.intro,
       type: "website",
       locale: OG_LOCALE[locale],
-      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: title }],
+      // İngilizce kökün kendi görsel dosyası var (app/(en)/en/opengraph-image.tsx); açıkça yazılırsa onu ezer.
+      ...(locale === "tr" && { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: title }] }),
     },
   };
 }

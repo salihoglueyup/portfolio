@@ -8,6 +8,7 @@ export const metadata = pageMetadata({
   locale: "tr",
   title: ui.tr.tools.title,
   description: `${profiles.tr.name}: ${ui.tr.tools.description}`,
+  ownImage: true,
   urls: { tr: paths.tr.tools, en: paths.en.tools },
 });
 

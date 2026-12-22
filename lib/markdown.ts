@@ -8,6 +8,7 @@ import { POSTS_DIR, getPosts } from "./posts";
 import { CONTENT, getProjects } from "./projects";
 import { postsForService } from "./related";
 import { serviceFaq } from "./serviceFaq";
+import { TOOL_LINES } from "./tools/metin";
 import { label, ui } from "./ui";
 
 // Sayfaların yapay zekâ araçları için düz Markdown sürümü (/<adres>.md).
@@ -69,12 +70,7 @@ export function markdownFor(path: string): string | null {
       "",
       t.tools.lead,
       "",
-      locale === "tr"
-        ? "- Bellek hesaplayıcı: model boyutu (milyar parametre) × ağırlık başına bayt (16 bit: 2, 8 bit: 1, 4 bit: 0,5) + %15 pay; sonuca göre uygun donanım sınıfı."
-        : "- Memory calculator: model size (billion parameters) × bytes per weight (16-bit: 2, 8-bit: 1, 4-bit: 0.5) + 15% headroom; the hardware class that fits.",
-      locale === "tr"
-        ? "- Otomasyon hesaplayıcı: haftalık tekrar × dakika × kişi → haftalık ve yıllık saat (yılda 46 çalışma haftası); isteğe bağlı saatlik maliyetle yıllık karşılık."
-        : "- Automation calculator: times per week × minutes × people → weekly and yearly hours (46 working weeks a year); optional hourly cost for a yearly equivalent.",
+      ...TOOL_LINES[locale],
     ]);
 
   if (path === p.about || path === p.resume) {

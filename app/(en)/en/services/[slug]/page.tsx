@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ServiceView } from "@/components/views/ServiceView";
 import { servicesByLocale } from "@/lib/data/services";
 import { SERVICE_SLUGS, paths } from "@/lib/i18n";
+import { SERVICE_SEARCH } from "@/lib/data/seo";
 import { pageMetadata } from "@/lib/seo";
 
 export const instant = false;
@@ -23,7 +24,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     locale: "en",
     title: service.title,
     description: service.description,
+    search: SERVICE_SEARCH[service.id]?.en,
     urls: { tr: paths.tr.service(slugs.tr), en: paths.en.service(slugs.en) },
+    ownImage: true,
   });
 }
 

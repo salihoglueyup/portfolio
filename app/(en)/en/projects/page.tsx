@@ -7,6 +7,7 @@ export const metadata = pageMetadata({
   locale: "en",
   title: ui.en.projects.pageTitle,
   description: ui.en.projects.pageDescription,
+  ownImage: true,
   urls: { tr: paths.tr.projects, en: paths.en.projects },
 });
 

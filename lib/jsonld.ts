@@ -110,6 +110,7 @@ export const postGraph = (locale: Locale, post: Post) =>
       headline: post.title,
       description: post.summary,
       url: url(paths[locale].post(post.slug)),
+      mainEntityOfPage: url(paths[locale].post(post.slug)),
       datePublished: post.date,
       dateModified: post.updated ?? post.date,
       ...(post.project && { about: { "@type": "CreativeWork", url: url(paths[locale].project(post.project)) } }),

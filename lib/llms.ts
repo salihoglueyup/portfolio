@@ -8,6 +8,7 @@ import { resume, type Entry } from "./data/resume";
 import { servicesByLocale } from "./data/services";
 import { paths, type Locale } from "./i18n";
 import { POSTS_DIR, getPosts } from "./posts";
+import { TOOL_LINES } from "./tools/metin";
 import { markdownPath } from "./pages";
 import { CONTENT, getProjects } from "./projects";
 import { ui } from "./ui";
@@ -51,6 +52,13 @@ export function llmsText(locale: Locale, full: boolean) {
     "",
     `## ${t.nav.services}`,
     ...servicesByLocale[locale].map((s) => `- [${s.title}](${base}${markdownPath(paths[locale].service(s.slug))}): ${s.description}`),
+    "",
+    `## ${t.command.pages}`,
+    `- [${t.servicesPage.title}](${base}${markdownPath(paths[locale].services)}): ${t.servicesPage.description}`,
+    `- [${t.about.title}](${base}${markdownPath(paths[locale].about)}): ${t.about.description}`,
+    `- [${t.resume.title}](${base}${markdownPath(paths[locale].resume)}): ${t.resume.description}`,
+    `- [${t.tools.title}](${base}${markdownPath(paths[locale].tools)}): ${t.tools.description}`,
+    ...TOOL_LINES[locale].map((line) => `  ${line}`),
     "",
     `## ${t.nav.projects}`,
     ...getProjects(locale).flatMap((p) => {

@@ -25,7 +25,7 @@ export async function proxy(request: NextRequest) {
   if (
     paths.has(pathname) ||
     pathname.endsWith(".md") ||
-    pathname.includes("/opengraph-image") ||
+    /\/opengraph-image-[a-z0-9]+$/.test(pathname) ||
     pathname === EN_404 ||
     process.env.SHOW_DRAFTS === "1"
   )

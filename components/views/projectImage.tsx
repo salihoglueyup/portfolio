@@ -1,7 +1,9 @@
 import { ImageResponse } from "next/og";
+import { notFound } from "next/navigation";
 import { shareSvg } from "@/components/ui/drawings/shareSvg";
 import { postDate } from "@/components/views/postDate";
-import { profile } from "@/lib/data/profile";
+import { profile, profiles } from "@/lib/data/profile";
+import { servicesByLocale } from "@/lib/data/services";
 import type { Locale } from "@/lib/i18n";
 import { getPosts } from "@/lib/posts";
 import { getProjects } from "@/lib/projects";
@@ -96,5 +98,36 @@ export function postImage(locale: Locale, slug: string) {
     eyebrow: post ? `${ui[locale].blog.title} · ${postDate(locale, post.date)}` : ui[locale].blog.title,
     title: post?.title ?? profile.name,
     subtitle: post?.summary ?? "",
+  });
+}
+
+const capital = (text: string) => text.charAt(0).toLocaleUpperCase() + text.slice(1);
+const sentencesOf = (text: string) => text.match(/[^.!?]+[.!?]/g)?.map((s) => s.trim()) ?? [text];
+
+/** Sabit sayfaların paylaşım görselleri: sayfanın kendi başlığı ve tek cümlesi (hepsi sayfada yazanlardan) */
+export type SharedPage = "home" | "services" | "about" | "resume" | "tools" | "projects" | "blog";
+
+export function pageImage(locale: Locale, page: SharedPage) {
+  const t = ui[locale];
+  const person = profiles[locale];
+  const texts: Record<SharedPage, { eyebrow: string; title: string; subtitle: string }> = {
+    home: { eyebrow: person.title, title: person.headline, subtitle: person.tagline },
+    services: { eyebrow: t.servicesPage.title, title: t.servicesPage.heading, subtitle: t.servicesPage.lead },
+    about: { eyebrow: t.about.title, title: `${t.about.hello} ${person.name}`, subtitle: `${person.title} · ${person.location}` },
+    resume: { eyebrow: person.title, title: t.resume.title, subtitle: capital(t.resume.description) },
+    tools: { eyebrow: t.tools.title, title: sentencesOf(t.tools.lead)[0], subtitle: sentencesOf(t.tools.lead).slice(1).join(" ") },
+    projects: { eyebrow: t.projects.pageTitle, title: t.projects.title, subtitle: t.projects.pageDescription },
+    blog: { eyebrow: t.blog.title, title: t.blog.lead, subtitle: "" },
+  };
+  return shareImage(texts[page]);
+}
+
+export function serviceImage(locale: Locale, slug: string) {
+  const service = servicesByLocale[locale].find((s) => s.slug === slug);
+  if (!service) notFound();
+  return shareImage({
+    eyebrow: `${ui[locale].servicesPage.title} · ${service?.title ?? ""}`,
+    title: service?.question ?? profiles[locale].name,
+    subtitle: service?.description ?? "",
   });
 }

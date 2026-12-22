@@ -7,7 +7,8 @@ import { servicesByLocale } from "./services";
 // Yanıtlar tek başına okununca anlaşılmalı; fiyat veya süre sözü yazma.
 function build(locale: Locale) {
   const profile = profiles[locale];
-  const names = (list: { title: string }[]) => list.map((i) => i.title.toLocaleLowerCase(locale)).join(", ");
+  // Cümle içinde küçük harfle başlar; RAG gibi kısaltmalar olduğu gibi kalır.
+  const names = (list: { title: string }[]) => list.map((i) => i.title.replace(/^\p{Lu}(?=\p{Ll})/u, (c) => c.toLocaleLowerCase(locale))).join(", ");
   const services = servicesByLocale[locale];
   const steps = processByLocale[locale];
   const stack = profile.featuredSkills.join(", ");
@@ -18,7 +19,7 @@ function build(locale: Locale) {
         question: `Who is ${profile.name}?`,
         answer: `${profile.name} is an AI systems analyst and full-stack developer based in Istanbul, with a degree in Management Information Systems from Istanbul Aydın University.`,
       },
-      { question: "What do you work on?", answer: `Four areas: ${services.map((s) => s.title).join(", ")}.` },
+      { question: "What do you work on?", answer: `Four areas: ${names(services)}.` },
       {
         question: "What is RAG and when is it useful?",
         answer:

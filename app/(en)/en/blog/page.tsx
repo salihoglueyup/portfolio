@@ -8,6 +8,7 @@ export const metadata: Metadata = pageMetadata({
   locale: "en",
   title: ui.en.blog.title,
   description: ui.en.blog.lead,
+  ownImage: true,
   urls: { tr: paths.tr.blog, en: paths.en.blog },
 });
 
