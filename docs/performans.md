@@ -62,3 +62,5 @@ Girişteki film (geniş 411 KB, dar 238 KB) sayfa yüklendikten sonra iner. Ana 
 | Hakkımda | 100 | 0,95 sn | 91 ms | 189 KB | 62 KB |
 
 Site artık herkese koyu açılıyor, yani ana sayfadaki film açık temalı bilgisayarlara da iniyor (dar ekranda 233 KB, sayfa yüklendikten sonra). Ana sayfada sekiz ölçüm: performans yedisinde 97–100, birinde 89 (TBT 450 ms, tekrarlanmadı); LCP 1,44–2,18 sn.
+
+Yayından sonra CI'da İngilizce ana sayfanın LCP'si 3,2 sn çıktı: akşam görseli CSS'ten çağrıldığı için geç fark ediliyordu. `BogazFilmi` artık onu `preload` ile önceden istiyor; iki ana sayfada altı ölçümün hepsinde LCP 1,28–1,29 sn. TBT yerelde 47–544 ms arasında oynadı.

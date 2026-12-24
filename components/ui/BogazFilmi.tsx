@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { preload } from "react-dom";
 import type { Locale } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
 
@@ -33,6 +34,13 @@ export function BogazFilmi({ locale, children }: { locale: Locale; children: Rea
   const t = ui[locale].hero;
   const ref = useRef<HTMLVideoElement>(null);
   const [durum, setDurum] = useState<Durum>(() => (izlendi ? "hazir" : "bekliyor"));
+
+  // İlk kare globals.css'ten çağrılır, tarayıcı onu geç fark eder; önceden istenmezse yazıdan sonra belirir
+  if (durum === "bekliyor") {
+    for (const [ad, ekran] of [["aksam-ilk-dar", DAR], ["aksam-ilk", "(min-width: 48rem)"]]) {
+      preload(`/sahne/v1/${ad}.webp`, { as: "image", fetchPriority: "high", media: `${ekran} and (prefers-reduced-motion: no-preference)` });
+    }
+  }
 
   function oynat() {
     const video = ref.current;

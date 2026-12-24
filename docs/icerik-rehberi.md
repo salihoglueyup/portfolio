@@ -89,7 +89,7 @@ Her projenin ve her hizmetin bir feneri vardır: `public/sahne/v1/fener-<proje a
 1. Yalnızca `lib/data/flows.ts` içinde olan ve projenin kodundan doğrulanmış bir akışı çiz. Akış bilinmiyorsa çizme.
 2. `components/ui/drawings/<Ad>Drawing.tsx`: 640×360 alan, çizgi kalınlıkları `style.ts` dosyasından, renkler yalnızca `var(--color-*)`. Yazı eklenmez.
 3. Proje adını `drawings/index.ts` listesine ekle.
-4. Paylaşım görselinde ortalanması için `drawings/shareSvg.ts` içindeki `LEFT` değerini ver ve görsele bak (`/projeler/<ad>/opengraph-image`).
+4. Paylaşım görselinde ortalanması için `drawings/shareSvg.ts` içindeki `LEFT` değerini ver ve görsele bak (adresi sayfanın `og:image` etiketinde).
 5. Akış değişince çizimi de güncelle. CarbonTrace çizimindeki oran (`ARC`) her yıl değişir.
 
 ## Sınırlar notu

@@ -17,6 +17,14 @@ test("koyu temada film bir kez oynar, durdurulur ve yeniden oynatılır", async 
   await expect(dugme).toHaveText("Durdur");
 });
 
+test("ilk kare önceden istenir, ekrana uymayan görsel inmez", async ({ page, isMobile }) => {
+  const inen: string[] = [];
+  page.on("request", (request) => /aksam-ilk.*\.webp/.test(request.url()) && inen.push(new URL(request.url()).pathname));
+  await page.goto("/", { waitUntil: "load" });
+  await expect(page.locator('head link[rel="preload"][href*="aksam-ilk"]')).toHaveCount(2);
+  expect(inen).toEqual([`/sahne/v1/aksam-ilk${isMobile ? "-dar" : ""}.webp`]);
+});
+
 test("açık temada film inmez, koyuya geçince ışıklar yanar", async ({ page, isMobile }) => {
   test.skip(isMobile, "tema düğmesi telefonda menünün içinde");
   const inen: string[] = [];
