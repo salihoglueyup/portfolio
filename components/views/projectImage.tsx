@@ -21,16 +21,16 @@ function Monogram({ size }: { size: number }) {
         width: size,
         height: size,
         borderRadius: size * 0.22,
-        backgroundColor: "#f2f7fc",
+        backgroundColor: "#ffcf82",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
       }}
     >
       <svg width={size} height={size} viewBox="0 0 64 64" style={{ position: "absolute", top: 0, left: 0 }}>
-        <path d="M4 50 Q32 34 60 50" fill="none" stroke="#1d6aa8" strokeWidth="3" strokeLinecap="round" />
+        <path d="M8 49c8-6 16-6 24 0s16 6 24 0" fill="none" stroke="#0e1a44" strokeWidth="4" strokeLinecap="round" />
       </svg>
-      <div style={{ fontSize: size * 0.34, fontWeight: 700, color: "#030812", marginTop: -size * 0.12 }}>EZS</div>
+      <div style={{ fontSize: size * 0.34, fontWeight: 700, color: "#0e1a44", marginTop: -size * 0.12 }}>EZS</div>
     </div>
   );
 }
@@ -47,12 +47,10 @@ export function shareImage({ eyebrow, title, subtitle, drawing }: { eyebrow: str
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 80px",
-          color: "#f2f7fc",
-          backgroundColor: "#030812",
-          // İnce ızgara ve alttan yükselen ışık (sitedeki giriş bölümünün izi)
-          backgroundImage:
-            "radial-gradient(ellipse 70% 55% at 50% 115%, rgba(29,106,168,0.85), transparent), linear-gradient(rgba(168,204,240,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(168,204,240,0.07) 1px, transparent 1px)",
-          backgroundSize: "100% 100%, 56px 56px, 56px 56px",
+          color: "#f7f9ff",
+          // Girişteki akşam göğü
+          backgroundColor: "#0e1a44",
+          backgroundImage: "linear-gradient(#0e1a44 45%, #2a3f9a)",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
@@ -60,21 +58,21 @@ export function shareImage({ eyebrow, title, subtitle, drawing }: { eyebrow: str
             <Monogram size={64} />
             <div style={{ fontSize: 28 }}>{profile.name}</div>
           </div>
-          <div style={{ fontSize: 24, color: "#a8ccf0" }}>{eyebrow}</div>
+          <div style={{ fontSize: 24, color: "#ffcf82" }}>{eyebrow}</div>
         </div>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 56 }}>
           <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
             <div style={{ fontSize: drawing ? 64 : title.length > 40 ? 60 : 74, lineHeight: 1.1, letterSpacing: -1 }}>{title}</div>
-            <div style={{ fontSize: drawing ? 26 : 28, marginTop: 24, color: "#9db0c7", lineHeight: 1.4 }}>{subtitle}</div>
+            <div style={{ fontSize: drawing ? 26 : 28, marginTop: 24, color: "#c0cbf1", lineHeight: 1.4 }}>{subtitle}</div>
           </div>
           {drawing && (
-            <div style={{ display: "flex", borderRadius: 18, border: "1px solid #2b4163", backgroundColor: "#030812" }}>
+            <div style={{ display: "flex", borderRadius: 18, border: "1px solid #31427f", backgroundColor: "#0e1a44" }}>
               {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text -- paylaşım görselinin içi */}
               <img src={drawing} width={528} height={297} />
             </div>
           )}
         </div>
-        <div style={{ fontSize: 22, color: "#a8ccf0" }}>{profile.siteUrl.replace("https://", "")}</div>
+        <div style={{ fontSize: 22, color: "#ffcf82" }}>{profile.siteUrl.replace("https://", "")}</div>
       </div>
     ),
     size,
@@ -82,7 +80,7 @@ export function shareImage({ eyebrow, title, subtitle, drawing }: { eyebrow: str
 }
 
 export async function projectImage(locale: Locale, slug: string) {
-  const svg = await shareSvg(locale, slug);
+  const svg = await shareSvg(slug);
   const project = getProjects(locale).find((p) => p.slug === slug);
   return shareImage({
     eyebrow: project?.tags.map((t) => label(locale, t)).join(" · ") ?? "",

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { BellekHesap } from "@/components/lab/BellekHesap";
 import { OtomasyonHesap } from "@/components/lab/OtomasyonHesap";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { PageHead } from "@/components/ui/PageHead";
 import { paths, type Locale } from "@/lib/i18n";
 import { getPosts } from "@/lib/posts";
 import { ui } from "@/lib/ui";
@@ -18,26 +18,26 @@ export function ToolsView({ locale }: { locale: Locale }) {
   const posts = getPosts(locale);
 
   return (
-    <main className="section-glow mx-auto max-w-3xl px-5 py-16">
-      <Breadcrumbs locale={locale} items={[[t.title, paths[locale].tools]]} />
-      <h1 className="mt-8 text-4xl font-medium tracking-tight sm:text-5xl">{t.title}</h1>
-      <p className="mt-4 text-lg text-muted">{t.lead}</p>
+    <main className="sayfa pb-24 pt-12">
+      <PageHead locale={locale} crumbs={[[t.title, paths[locale].tools]]} title={t.title} lead={t.lead} />
+      <div className="mt-12 grid grid-cols-1 items-start gap-x-8 gap-y-14 xl:grid-cols-2">
       {TOOLS.map(({ id, post: slug, Tool }) => {
         const post = posts.find((p) => p.slug === slug);
         return (
-          <section key={id} id={id} className="mt-14">
+          <section key={id} id={id} className="min-w-0">
             <Tool locale={locale} />
             {post && (
               <Link
                 href={paths[locale].post(post.slug)}
-                className="mt-4 inline-flex items-center gap-2 text-sm text-accent hover:text-fg"
+                className="mt-4 inline-block py-1 text-accent underline underline-offset-4 hover:text-fg"
               >
-                {t.related}: {post.title} <ArrowRight className="size-4" />
+                {t.related}: {post.title} <ArrowRight className="inline size-4" />
               </Link>
             )}
           </section>
         );
       })}
+      </div>
     </main>
   );
 }

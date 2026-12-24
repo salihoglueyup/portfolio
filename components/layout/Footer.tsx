@@ -7,7 +7,7 @@ import { paths, type Locale } from "@/lib/i18n";
 import { getPosts } from "@/lib/posts";
 import { ui } from "@/lib/ui";
 
-const heading = "font-mono text-xs uppercase tracking-[0.15em] text-accent";
+const heading = "text-sm text-accent";
 
 export function Footer({ locale }: { locale: Locale }) {
   const profile = profiles[locale];
@@ -34,8 +34,8 @@ export function Footer({ locale }: { locale: Locale }) {
   ];
 
   return (
-    <footer className="border-t border-line bg-surface/40">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.4fr_1fr]">
+    <footer className="dalga mt-8 bg-surface">
+      <div className="sayfa grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.4fr_1fr]">
         <div>
           <Link href={p.home} className="flex items-center gap-3">
             <Monogram className="size-10 shrink-0" />
@@ -81,7 +81,7 @@ export function Footer({ locale }: { locale: Locale }) {
               </li>
             ))}
           </ul>
-          <ul className="mt-6 flex gap-4 font-mono text-xs text-muted">
+          <ul className="mt-6 flex gap-4 text-sm text-muted">
             {feeds.map((link) => (
               <li key={link.label}>
                 <a href={link.href} className="underline underline-offset-4 hover:text-fg">
@@ -93,7 +93,7 @@ export function Footer({ locale }: { locale: Locale }) {
         </div>
       </div>
       <div className="border-t border-line">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-5 text-xs text-muted">
+        <div className="sayfa flex flex-wrap items-center justify-between gap-3 py-5 text-xs text-muted">
           <p>© {profile.name}</p>
           <div className="flex items-center gap-3">
             <span>{t.footer.language}</span>

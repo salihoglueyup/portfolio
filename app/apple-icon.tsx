@@ -13,8 +13,8 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(180deg, #030812 60%, #1d6aa8 100%)",
-          color: "#f2f7fc",
+          background: "#0e1a44",
+          color: "#ffcf82",
           fontSize: 62,
         }}
       >

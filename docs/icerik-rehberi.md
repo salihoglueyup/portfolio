@@ -49,7 +49,7 @@ Ana sayfadaki sabit yazı `lib/posts.ts` içindeki `PINNED_POST` ile seçilir. O
 | Kapak | `public/projeler/<ad>/kapak.webp` | 16:9, yaklaşık 1600×900 |
 | Yazı içi | `public/projeler/<ad>/` | genişlik en az 1200 |
 
-Kapak yoksa sistem çizimi, o da yoksa "Temsili çizim" etiketli taslak gösterilir. Ekran görüntüsünü örnek verilerle al.
+Kapak proje metninin üstünde görünür; yoksa sayfa yalnızca fenerle açılır. Ekran görüntüsünü örnek verilerle al.
 
 ## Diğer içerikler
 
@@ -78,13 +78,19 @@ Tablolar ve üstü çizili metin için `remark-gfm` açık.
 
 Akış çizimi resim değil, yazıdır. Adımlar iki dilde `lib/data/flows.ts` dosyasına yazılır, proje metnine `<Akis proje="<ad>" locale="tr" />` satırı eklenir (İngilizce dosyada `locale="en"`). Aynı veri `.md` sürümlerinde ve `llms-full.txt` dosyasında düz yazı olarak çıkar. Birbirini izlemeyen parçalar için şeride `unordered: true` verilir; o zaman ok ve numara konmaz.
 
+## Kâğıt fener
+
+Her projenin ve her hizmetin bir feneri vardır: `public/sahne/v1/fener-<proje adı>.webp`, hizmetlerde `fener-hizmet-<id>.webp` (900×1125). Yeni proje eklerken fenerini de ekle; `lib/fenerler.test.ts` eksik olanı söyler.
+
 ## Sistem çizimi
 
-1. Yalnızca `lib/data/flows.ts` içinde olan ve projenin kodundan doğrulanmış bir akışı çiz. Akış bilinmiyorsa çizme; temsili çizim kalır.
-2. `components/ui/drawings/<Ad>Drawing.tsx`: 640×360 alan, sınıflar ve `BASE` `style.ts` dosyasından, renkler yalnızca `var(--color-*)`.
+Çizimler yalnızca paylaşım görselinde görünür. Sayfada aynı akış yazı olarak durur (yukarıda).
+
+1. Yalnızca `lib/data/flows.ts` içinde olan ve projenin kodundan doğrulanmış bir akışı çiz. Akış bilinmiyorsa çizme.
+2. `components/ui/drawings/<Ad>Drawing.tsx`: 640×360 alan, çizgi kalınlıkları `style.ts` dosyasından, renkler yalnızca `var(--color-*)`. Yazı eklenmez.
 3. Proje adını `drawings/index.ts` listesine ekle.
 4. Paylaşım görselinde ortalanması için `drawings/shareSvg.ts` içindeki `LEFT` değerini ver ve görsele bak (`/projeler/<ad>/opengraph-image`).
-5. Akış değişince çizimi de güncelle. CarbonTrace çizimindeki yıl ve oran her yıl değişir.
+5. Akış değişince çizimi de güncelle. CarbonTrace çizimindeki oran (`ARC`) her yıl değişir.
 
 ## Sınırlar notu
 

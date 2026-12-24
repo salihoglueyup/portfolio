@@ -11,17 +11,8 @@ function oneOf<T extends string>(list: readonly T[], value: unknown, fail: (m: s
   return value as T;
 }
 
-/** Gövdeden bir "## Başlık" bölümünü yorumlar ve markdown işaretleri olmadan döndürür. */
-function section(body: string, heading: string) {
-  const clean = body.replace(/\r/g, "").replace(/\{\/\*[\s\S]*?\*\/\}/g, "");
-  const part = clean.split(/^## /m).find((chunk) => chunk.split("\n")[0].trim() === heading);
-  return (part?.split("\n").slice(1).join("\n").trim() ?? "")
-    .replace(/\*\*(.+?)\*\*/g, "$1")
-    .replace(/\[(.+?)\]\(.+?\)/g, "$1");
-}
-
-// Her dilin kendi klasörü ve rol başlığı vardır.
-export const CONTENT = { tr: { dir: "projeler", role: "Benim rolüm" }, en: { dir: "projects", role: "My role" } };
+// Her dilin kendi klasörü vardır.
+export const CONTENT = { tr: { dir: "projeler" }, en: { dir: "projects" } };
 
 function read(root: string, locale: Locale, file: string): Project | null {
   const dir = path.join(root, "content", CONTENT[locale].dir);
@@ -60,11 +51,6 @@ function read(root: string, locale: Locale, file: string): Project | null {
     // Şirket projesinde depo linki hiçbir zaman gösterilmez.
     repoUrl: type === "şirket" ? undefined : data.repoUrl || undefined,
     cover: data.cover ? { src: data.cover, alt: data.coverAlt } : undefined,
-    problem: section(content, "Problem").split("\n\n")[0] || undefined,
-    highlights: section(content, CONTENT[locale].role)
-      .split("\n")
-      .filter((line) => line.startsWith("- "))
-      .map((line) => line.slice(2)),
     toc: headings(content),
     updated: updatedField(data.updated, fail),
   };

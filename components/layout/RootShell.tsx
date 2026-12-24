@@ -1,19 +1,18 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Figtree, Young_Serif } from "next/font/google";
 import { ViewTransition } from "react";
 import { Analytics } from "@vercel/analytics/next";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { RefCapture } from "@/components/ui/RefCapture";
-import { Spotlight } from "@/components/ui/Spotlight";
 import type { Locale } from "@/lib/i18n";
 import { siteGraph } from "@/lib/jsonld";
 import { themeScript } from "@/lib/theme";
 import { ui } from "@/lib/ui";
 import "@/app/globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin", "latin-ext"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin", "latin-ext"] });
+const figtree = Figtree({ variable: "--font-figtree", subsets: ["latin", "latin-ext"] });
+const youngSerif = Young_Serif({ variable: "--font-young-serif", weight: "400", subsets: ["latin", "latin-ext"] });
 
 /** İki dilin kök düzeni: <html lang> doğru olsun diye her dil kendi kökünü kurar. */
 export function RootShell({ locale, children }: { locale: Locale; children: React.ReactNode }) {
@@ -23,7 +22,7 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
       lang={locale}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable}`}
+      className={`${figtree.variable} ${youngSerif.variable}`}
     >
       <body className="bg-bg font-sans antialiased">
         {/* İçerik boyanmadan önce çalışır, yanlış temanın bir an görünmesini önler. */}
@@ -40,7 +39,6 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
           <ViewTransition default="sayfa">{children}</ViewTransition>
         </div>
         <Footer locale={locale} />
-        <Spotlight />
         <RefCapture />
         {/* Çerezsiz ziyaret ölçümü; Vercel panelinde açılıp NEXT_PUBLIC_ANALYTICS=1 verilince çalışır. */}
         {process.env.NEXT_PUBLIC_ANALYTICS === "1" && <Analytics />}

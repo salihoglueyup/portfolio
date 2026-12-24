@@ -46,7 +46,7 @@ function Switch({ locale, pathname }: { locale: Locale; pathname: string }) {
     <a
       href={pathname ? switchPath(pathname, other) : paths[other].home}
       hrefLang={other}
-      className="rounded-full border border-line px-3 py-2 font-mono text-xs hover:border-accent"
+      className="rounded-full border border-line px-3 py-2 text-sm hover:border-accent"
     >
       {/* Görünen yazı erişilebilir adın parçası olsun diye etiket aria-label yerine gizli metin */}
       <span className="sr-only">{ui[locale].language.label} </span>

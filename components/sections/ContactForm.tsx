@@ -8,7 +8,7 @@ import { features } from "@/lib/server/env";
  * Hazır cümleler hizmetlerin "ne zaman işine yarar" maddelerinden gelir: konu seçiliyse onunkiler,
  * değilse her hizmetten ilki.
  */
-export function ContactForm(props: Pick<BriefFormProps, "locale" | "defaultService" | "title" | "id" | "className">) {
+export function ContactForm(props: Pick<BriefFormProps, "locale" | "defaultService" | "title" | "id">) {
   const services = servicesByLocale[props.locale];
   const chosen = services.find((s) => s.title === props.defaultService);
   const examples = chosen

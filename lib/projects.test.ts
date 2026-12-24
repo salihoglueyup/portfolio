@@ -44,13 +44,6 @@ describe("getProjects", () => {
     expect(getProjects("tr", root)[0].repoUrl).toBeUndefined();
   });
 
-  it("gövdeden sorunu ve rol maddelerini okur, yorumları atar", () => {
-    const body = "\n## Problem\n\n{/* not */}\n\nVeri **dağınık**.\n\n## Benim rolüm\n\n- Tasarladım\n- Geliştirdim\n";
-    const [project] = getProjects("tr", site({ "a.mdx": mdx({}, body) }));
-    expect(project.problem).toBe("Veri dağınık.");
-    expect(project.highlights).toEqual(["Tasarladım", "Geliştirdim"]);
-  });
-
   it.each([
     ["uzun özet", { summary: "a".repeat(161) }, /160 karakteri/],
     ["bilinmeyen etiket", { tags: ["Oyun"] }, /tags şunlardan biri/],

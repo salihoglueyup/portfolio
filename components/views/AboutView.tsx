@@ -1,114 +1,32 @@
 import Link from "next/link";
-import { Award, Briefcase, GraduationCap, FileText, HeartHandshake, Mail, MapPin } from "lucide-react";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { FileText, Mail } from "lucide-react";
+import { ClosingContact } from "@/components/sections/ClosingContact";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { Monogram } from "@/components/ui/Monogram";
+import { Bogaz, PageHead } from "@/components/ui/PageHead";
+import { RuledSection } from "@/components/ui/RuledSection";
 import { profiles } from "@/lib/data/profile";
 import { resume, type Entry } from "@/lib/data/resume";
 import { paths, type Locale } from "@/lib/i18n";
 import { aboutGraph } from "@/lib/jsonld";
 import { ui } from "@/lib/ui";
 
-function Timeline({ id, title, icon: Icon, entries }: { id: string; title: string; icon: typeof Award; entries: Entry[] }) {
-  return (
-    <section id={id} className="mt-16">
-      <h2 className="flex items-center gap-3 text-xl font-medium tracking-tight">
-        <span className="rounded-lg border border-accent/30 bg-accent/10 p-2 text-accent">
-          <Icon className="size-5" />
-        </span>
-        {title}
-      </h2>
-      <ol className="mt-6 border-l border-line">
-        {entries.map((entry) => (
-          <li key={`${entry.place}-${entry.role}`} className="relative pb-8 pl-6 last:pb-0">
-            <span aria-hidden="true" className="absolute -left-[5px] top-1.5 size-2.5 rounded-full bg-accent" />
-            <p className="font-mono text-xs text-muted">{entry.period}</p>
-            <h3 className="mt-1.5 font-medium">{entry.role}</h3>
-            <p className="text-sm text-accent">{entry.place}</p>
-            {entry.summary && <p className="mt-2 leading-relaxed text-muted">{entry.summary}</p>}
-          </li>
-        ))}
-      </ol>
-    </section>
-  );
-}
+const link = "inline-flex items-center gap-2 py-2 underline underline-offset-4 hover:text-accent";
 
-function Certificates({ title, entries }: { title: string; entries: Entry[] }) {
+function Entries({ entries }: { entries: Entry[] }) {
   return (
-    <section className="mt-16">
-      <h2 className="flex items-center gap-3 text-xl font-medium tracking-tight">
-        <span className="rounded-lg border border-accent/30 bg-accent/10 p-2 text-accent">
-          <Award className="size-5" />
-        </span>
-        {title}
-      </h2>
-      <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-        {entries.map((entry) => (
-          <li key={`${entry.place}-${entry.role}`} className="rounded-xl border border-line bg-surface/60 p-4">
-            <p className="font-mono text-[11px] text-muted">{entry.period}</p>
-            <p className="mt-1.5 font-medium leading-snug">{entry.role}</p>
-            <p className="mt-1 text-sm text-accent">{entry.place}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
-/** Geniş ekranda solda yapışkan kalan profil kartı */
-function ProfileCard({ locale }: { locale: Locale }) {
-  const profile = profiles[locale];
-  const t = ui[locale].about;
-  const pill = "inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm hover:border-accent";
-  return (
-    <aside className="rounded-3xl border border-line bg-surface/60 p-6 lg:sticky lg:top-24">
-      <div className="flex items-center gap-4">
-        <Monogram className="size-14 shrink-0" />
-        <div>
-          <p className="font-medium">{profile.name}</p>
-          <p className="mt-0.5 flex items-center gap-1.5 text-sm text-muted">
-            <MapPin className="size-3.5" /> {profile.location}
-          </p>
-        </div>
-      </div>
-      <p className="mt-5 text-sm leading-relaxed text-accent">{profile.title}</p>
-
-      <dl className="mt-6 space-y-4 border-t border-line pt-5">
-        {profile.skillGroups.map((group) => (
-          <div key={group.title}>
-            <dt className="font-mono text-[11px] uppercase tracking-[0.15em] text-muted">{group.title}</dt>
-            <dd className="mt-2 flex flex-wrap gap-1.5">
-              {group.items.map((item) => (
-                <span key={item} className="rounded-full border border-line px-2.5 py-1 text-xs">
-                  {item}
-                </span>
-              ))}
-            </dd>
+    <ol className="space-y-7">
+      {entries.map((entry) => (
+        <li key={`${entry.place}-${entry.role}`} className="grid gap-x-10 sm:grid-cols-[minmax(0,1fr)_auto]">
+          <div>
+            <h3 className="text-lg font-semibold">{entry.role}</h3>
+            <p className="text-accent">{entry.place}</p>
           </div>
-        ))}
-      </dl>
-
-      <div className="mt-6 flex flex-col gap-2 border-t border-line pt-5">
-        <Link
-          href={paths[locale].section("iletisim")}
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-fg px-4 py-2.5 text-sm font-medium text-bg hover:bg-accent"
-        >
-          <Mail className="size-4" /> {ui[locale].hero.contact}
-        </Link>
-        <Link href={paths[locale].resume} className={`${pill} justify-center`}>
-          <FileText className="size-4" /> {t.resume}
-        </Link>
-        <div className="grid grid-cols-2 gap-2">
-          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className={`${pill} justify-center`}>
-            <LinkedinIcon className="size-4" /> LinkedIn
-          </a>
-          <a href={profile.github} target="_blank" rel="noopener noreferrer" className={`${pill} justify-center`}>
-            <GithubIcon className="size-4" /> GitHub
-          </a>
-        </div>
-      </div>
-    </aside>
+          <p className="text-muted">{entry.period}</p>
+          {entry.summary && <p className="mt-1.5 max-w-[44em] text-muted">{entry.summary}</p>}
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -118,44 +36,72 @@ export function AboutView({ locale }: { locale: Locale }) {
   const history = resume[locale];
 
   return (
-    <main className="section-glow mx-auto max-w-6xl px-5 py-16">
+    <main className="sayfa pb-24 pt-12">
       <JsonLd data={aboutGraph(locale)} />
-      <Breadcrumbs locale={locale} items={[[t.title, paths[locale].about]]} />
-      {/* Telefonda sıra: tanıtım, geçmiş, kart. Geniş ekranda kart solda iki satır boyunca yapışkan. */}
-      <div className="mt-8 grid gap-10 lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-x-14 lg:gap-y-0">
-        <div className="min-w-0 lg:col-start-2 lg:row-start-1">
-          <h1 className="text-4xl font-medium tracking-tight sm:text-5xl">{t.title}</h1>
-          <div className="mt-6 space-y-4 text-lg leading-relaxed text-muted">
-            {profile.about.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-          {/* Geniş ekranda bu bağlantı soldaki kartta */}
-          <Link href={paths[locale].resume} className="mt-6 inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm hover:border-accent lg:hidden">
+      <PageHead
+        locale={locale}
+        crumbs={[[t.title, paths[locale].about]]}
+        kicker={`${profile.title}, ${profile.location}`}
+        title={t.title}
+        picture={<Bogaz />}
+      >
+        <div className="mt-6 max-w-[38em] space-y-4 text-lg text-muted">
+          {profile.about.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+        <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+          <Link
+            href={paths[locale].section("iletisim")}
+            className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-semibold text-bg hover:bg-fg"
+          >
+            <Mail className="size-4" /> {ui[locale].hero.contact}
+          </Link>
+          <Link href={paths[locale].resume} className={link}>
             <FileText className="size-4" /> {t.resume}
           </Link>
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className={link}>
+            <LinkedinIcon className="size-4" /> LinkedIn
+          </a>
+          <a href={profile.github} target="_blank" rel="noopener noreferrer" className={link}>
+            <GithubIcon className="size-4" /> GitHub
+          </a>
         </div>
-        <div className="min-w-0 max-lg:-mt-10 lg:col-start-2 lg:row-start-2">
-          <Timeline id="deneyim" title={t.experience} icon={Briefcase} entries={history.experience} />
-          <Timeline id="egitim" title={t.education} icon={GraduationCap} entries={history.education} />
-          <Certificates title={t.certificates} entries={history.certificates} />
-          <Timeline id="gonulluluk" title={t.volunteering} icon={HeartHandshake} entries={history.volunteering} />
+      </PageHead>
 
-          {/* Dar ekranda hemen altındaki kartta aynı düğme var */}
-          <div className="mt-16 border-t border-line pt-8 max-lg:hidden">
-            <p className="text-muted">{t.together}</p>
-            <Link
-              href={paths[locale].section("iletisim")}
-              className="mt-4 inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3 text-sm font-medium text-bg hover:bg-accent"
-            >
-              <Mail className="size-4" /> {ui[locale].hero.contact}
-            </Link>
-          </div>
-        </div>
-        <div className="lg:col-start-1 lg:row-span-2 lg:row-start-1">
-          <ProfileCard locale={locale} />
-        </div>
+      <div className="mt-14">
+        <RuledSection id="deneyim" title={t.experience}>
+          <Entries entries={history.experience} />
+        </RuledSection>
+        <RuledSection id="beceriler" title={ui[locale].resume.skills}>
+          <dl className="grid gap-x-10 gap-y-5 sm:grid-cols-2">
+            {profile.skillGroups.map((group) => (
+              <div key={group.title}>
+                <dt className="font-semibold">{group.title}</dt>
+                <dd className="mt-1 text-muted">{group.items.join(", ")}</dd>
+              </div>
+            ))}
+          </dl>
+        </RuledSection>
+        <RuledSection id="egitim" title={t.education}>
+          <Entries entries={history.education} />
+        </RuledSection>
+        <RuledSection title={t.certificates}>
+          <ul className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+            {history.certificates.map((entry) => (
+              <li key={`${entry.place}-${entry.role}`}>
+                <h3 className="text-lg font-semibold">{entry.role}</h3>
+                <p className="text-accent">{entry.place}</p>
+                <p className="text-muted">{entry.period}</p>
+              </li>
+            ))}
+          </ul>
+        </RuledSection>
+        <RuledSection id="gonulluluk" title={t.volunteering}>
+          <Entries entries={history.volunteering} />
+        </RuledSection>
       </div>
+      <ClosingContact locale={locale} text={t.together} />
     </main>
   );
 }

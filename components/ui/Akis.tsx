@@ -27,15 +27,15 @@ function Connector({ className }: { className: string }) {
 export function Akis({ proje, locale }: { proje: string; locale: Locale }) {
   const { label, lanes, continues } = getFlow(proje, locale);
   return (
-    <figure aria-label={label} className="@container mb-8 mt-6">
+    <figure aria-label={label} className="@container my-8 max-w-4xl">
       {/* akis-serit: okların dolma sırasını belirleyen alan. Devam eden şeritler tek sıradır, bağımsız şeritler ayrı ayrı dolar. */}
-      <div className={`space-y-7 rounded-2xl border border-line bg-surface/50 p-5 sm:p-6 ${continues ? "akis-serit" : ""}`}>
+      <div className={`space-y-8 ${continues ? "akis-serit" : ""}`}>
         {lanes.map((lane, laneIndex) => {
           const before = continues ? lanes.slice(0, laneIndex).flatMap((l) => l.steps).length : 0;
           const List = lane.unordered ? "ul" : "ol";
           return (
             <div key={lane.title ?? laneIndex}>
-              {lane.title && <p className="mb-3 text-sm text-accent">{lane.title}</p>}
+              {lane.title && <p className="mb-3 font-semibold">{lane.title}</p>}
               {/* Madde işareti kapalı olduğu için liste rolü ve numaralar açıkça yazılır */}
               <List
                 role="list"
@@ -46,7 +46,7 @@ export function Akis({ proje, locale }: { proje: string; locale: Locale }) {
                   <li
                     key={step.name}
                     style={{ "--i": before + i } as CSSProperties}
-                    className={`relative flex flex-1 gap-3 @2xl:flex-col @2xl:gap-1 rounded-xl border px-4 py-3 ${step.key ? "border-accent/60 bg-accent/10" : "border-line bg-bg"}`}
+                    className={`relative flex flex-1 gap-3 @2xl:flex-col @2xl:gap-1 rounded-xl border px-4 py-3 ${step.key ? "border-accent bg-surface" : "border-transparent bg-surface print:border-line"}`}
                   >
                     {!lane.unordered && (i > 0 || (before > 0 && !lane.title)) && (
                       <Connector
@@ -54,7 +54,7 @@ export function Akis({ proje, locale }: { proje: string; locale: Locale }) {
                       />
                     )}
                     {!lane.unordered && (
-                      <span className="font-mono text-xs leading-6 text-accent">
+                      <span className="text-sm leading-6 text-accent">
                         {before + i + 1}
                       </span>
                     )}

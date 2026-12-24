@@ -63,10 +63,6 @@ export interface Project {
   liveUrl?: string;
   repoUrl?: string;
   cover?: { src: string; alt: string };
-  /** Gövdedeki "## Problem" bölümünün ilk paragrafı */
-  problem?: string;
-  /** Gövdedeki "## Benim rolüm" maddeleri */
-  highlights: string[];
   /** Gövdedeki "##" başlıkları (içindekiler) */
   toc: { id: string; title: string }[];
   /** Son anlamlı güncelleme, YYYY-AA-GG */
