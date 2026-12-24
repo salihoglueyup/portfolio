@@ -108,7 +108,7 @@ export function CommandMenu({
       >
         <Search className="size-4" aria-hidden="true" />
         <span className="sr-only">{t.open}</span>
-        <kbd className="hidden font-mono text-[11px] text-muted lg:inline">Ctrl K</kbd>
+        <kbd className="hidden font-mono text-[11px] text-fg/85 lg:inline">Ctrl K</kbd>
       </button>
 
       <dialog
@@ -154,7 +154,7 @@ export function CommandMenu({
         </div>
         {help ? (
           <div className="p-4">
-            <p className="font-mono text-xs uppercase tracking-[0.15em] text-accent">{t.shortcuts}</p>
+            <p className="text-sm text-accent">{t.shortcuts}</p>
             <dl className="mt-3 space-y-2 text-sm">
               {t.keys.map(([keys, description]) => (
                 <div key={keys} className="flex items-center justify-between gap-4">

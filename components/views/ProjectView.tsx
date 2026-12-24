@@ -36,14 +36,14 @@ export function ProjectView({ locale, project, children }: { locale: Locale; pro
   ].filter((fact): fact is [string, string] => Boolean(fact[1]));
 
   const links = [
-    { href: project.liveUrl, label: t.live, icon: <ArrowUpRight className="size-4" />, className: "bg-fg font-medium text-bg hover:bg-accent" },
+    { href: project.liveUrl, label: t.live, icon: <ArrowUpRight className="size-4" />, className: "bg-accent font-medium text-bg hover:bg-fg" },
     { href: project.repoUrl, label: t.code, icon: <GithubIcon className="size-4" />, className: "border border-line hover:border-accent" },
   ].filter((link) => link.href);
 
   const onlyStack = facts.length === 0 && !project.repoUrl;
 
   return (
-    <main className="mx-auto max-w-6xl px-5 py-16 lg:grid lg:grid-cols-[minmax(0,48rem)_14rem] lg:justify-between lg:gap-12">
+    <main className="sayfa py-16 lg:grid lg:grid-cols-[minmax(0,48rem)_14rem] lg:justify-between lg:gap-12">
       <JsonLd data={projectGraph(locale, project, services)} />
       <div className="min-w-0">
         <Breadcrumbs
@@ -53,10 +53,10 @@ export function ProjectView({ locale, project, children }: { locale: Locale; pro
             [project.title, paths[locale].project(project.slug)],
           ]}
         />
-        <p className="mt-10 font-mono text-xs uppercase tracking-[0.2em] text-accent">
+        <p className="mt-10 text-sm text-accent">
           {project.tags.map((tag) => label(locale, tag)).join(" · ")}
         </p>
-        <h1 className="mt-3 text-4xl font-medium tracking-tight sm:text-5xl">{project.title}</h1>
+        <h1 className="mt-3 text-4xl sm:text-5xl">{project.title}</h1>
         <p className="mt-5 text-lg leading-relaxed text-muted">{project.summary}</p>
 
         {links.length > 0 && (
@@ -83,7 +83,7 @@ export function ProjectView({ locale, project, children }: { locale: Locale; pro
 
         {/* Problem ve yapılanlar hemen aşağıdaki metinde; burada yalnızca orada olmayan bilgiler var. */}
         <section aria-labelledby="kisaca" className="mt-8 rounded-2xl border border-line bg-surface/60 p-5 sm:p-6">
-          <h2 id="kisaca" className="text-sm font-medium">
+          <h2 id="kisaca" className="text-sm">
             {onlyStack ? t.technologies : t.glance}
           </h2>
           <dl className="mt-4 grid gap-x-8 gap-y-4 sm:grid-cols-3">
@@ -110,7 +110,7 @@ export function ProjectView({ locale, project, children }: { locale: Locale; pro
         <article>{children}</article>
 
         {project.updated && (
-          <p className="mt-10 font-mono text-xs text-muted">
+          <p className="mt-10 text-sm text-muted">
             {t.updated}: <time dateTime={project.updated}>{postDate(locale, project.updated)}</time>
           </p>
         )}
@@ -119,7 +119,7 @@ export function ProjectView({ locale, project, children }: { locale: Locale; pro
           <div className="mt-14 grid gap-8 border-t border-line pt-8 sm:grid-cols-2">
             {services.length > 0 && (
               <section>
-                <h2 className="text-sm font-medium">{t.services}</h2>
+                <h2 className="text-sm">{t.services}</h2>
                 <ul className="mt-3 space-y-2 text-sm">
                   {services.map((s) => (
                     <li key={s.slug}>
@@ -133,7 +133,7 @@ export function ProjectView({ locale, project, children }: { locale: Locale; pro
             )}
             {posts.length > 0 && (
               <section>
-                <h2 className="text-sm font-medium">{t.posts}</h2>
+                <h2 className="text-sm">{t.posts}</h2>
                 <ul className="mt-3 space-y-2 text-sm">
                   {posts.map((post) => (
                     <li key={post.slug}>
@@ -157,12 +157,12 @@ export function ProjectView({ locale, project, children }: { locale: Locale; pro
               key={name}
               href={paths[locale].project(p.slug)}
               rel={name === t.next ? "next" : "prev"}
-              className={`glow-card rounded-2xl border border-line p-5 ${align}`}
+              className={`hover:border-accent rounded-2xl border border-line p-5 ${align}`}
             >
-              <span className={`flex items-center gap-2 font-mono text-xs text-muted ${align && "sm:justify-end"}`}>
+              <span className={`flex items-center gap-2 text-sm text-muted ${align && "sm:justify-end"}`}>
                 {name === t.prev && icon} {name} {name === t.next && icon}
               </span>
-              <span className="mt-2 block text-lg font-medium tracking-tight">{p.title}</span>
+              <span className="mt-2 block text-lg font-medium">{p.title}</span>
             </Link>
           ))}
         </nav>

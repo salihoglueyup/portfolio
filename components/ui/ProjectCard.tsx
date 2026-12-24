@@ -10,18 +10,18 @@ export function ProjectCard({ locale, project }: { locale: Locale; project: Proj
   return (
     <Link
       href={paths[locale].project(project.slug)}
-      className="glow-card group flex flex-col rounded-2xl border border-line bg-surface/60 p-4"
+      className="hover:border-accent group flex flex-col rounded-2xl border border-line bg-surface/60 p-4"
     >
       {/* Proje sayfasındaki görsele dönüşür (ProjectView ile aynı ad) */}
       <ViewTransition name={`proje-${project.slug}`} share="morph" default="none">
         <ProjectVisual locale={locale} project={project} />
       </ViewTransition>
       <div className="flex flex-1 flex-col px-2 pb-2">
-        <span className="mt-5 flex items-center justify-between font-mono text-xs text-accent">
+        <span className="mt-5 flex items-center justify-between text-sm text-accent">
           {project.tags.map((tag) => label(locale, tag)).join(" · ")}
           <ArrowRight className="size-4 text-muted transition-transform group-hover:translate-x-1 group-hover:text-accent" />
         </span>
-        <h3 className="mt-3 text-2xl font-medium tracking-tight">{project.title}</h3>
+        <h3 className="mt-3 text-2xl font-medium">{project.title}</h3>
         <p className="mt-2 leading-relaxed text-muted">{project.summary}</p>
         <ul className="mt-auto flex flex-wrap gap-2 pt-5">
           {project.stack.map((item) => (

@@ -35,7 +35,7 @@ export function ProjectVisual({ locale, project, priority, tell }: { locale: Loc
     <div className="@container overflow-hidden rounded-xl border border-line bg-bg">
       {/* Yelpazede kartın bir yanı örtülür; ad solda, etiket sağda olunca biri hep görünür. */}
       <div className="flex items-center justify-between gap-3 border-b border-line px-3 py-2 text-[10px] leading-[15px] text-muted">
-        <span aria-hidden="true" className="truncate font-mono">
+        <span aria-hidden="true" className="truncate">
           {project.slug}
         </span>
         {!project.cover && <span className="shrink-0">{Drawing ? t.drawing : t.sketch}</span>}

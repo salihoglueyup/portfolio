@@ -13,10 +13,10 @@ export function ProjectsView({ locale }: { locale: Locale }) {
   const projects = getProjects(locale);
 
   return (
-    <main className="section-glow mx-auto max-w-6xl px-5 py-16">
+    <main className="sayfa py-16">
       <JsonLd data={projectListGraph(locale, projects)} />
       <Breadcrumbs locale={locale} items={[[t.pageTitle, paths[locale].projects]]} />
-      <h1 className="mt-8 text-4xl font-medium tracking-tight sm:text-5xl">{t.pageTitle}</h1>
+      <h1 className="mt-8 text-4xl sm:text-5xl">{t.pageTitle}</h1>
       <p className="mb-8 mt-4 max-w-xl text-lg text-muted">{t.pageLead}</p>
       <ProjectList locale={locale} projects={projects} />
       <OpenSource locale={locale} />

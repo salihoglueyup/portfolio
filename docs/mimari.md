@@ -31,7 +31,7 @@ content/projeler/*.mdx ──┘
 
 ## Proje sistemi
 
-`lib/projects.ts` içindeki `getProjects()` her `.mdx` dosyasının üst bilgisini okur, doğrular ve sıralar. `_` ile başlayan dosyalar ve `draft: true` olanlar atlanır. Gövdedeki `## Problem` bölümünün ilk paragrafı ve `## Benim rolüm` bölümünün ilk iki maddesi ana sayfadaki proje satırında (`ProjectRow`) görünür.
+`lib/projects.ts` içindeki `getProjects()` her `.mdx` dosyasının üst bilgisini okur, doğrular ve sıralar. `_` ile başlayan dosyalar ve `draft: true` olanlar atlanır. `featured: true` olan projeler ana sayfada kâğıt feneriyle (`ProjectLantern`, görseli `public/sahne/v1/fener-<ad>.webp`), kalanlar altındaki "Diğer işler" listesinde görünür. Öne çıkan projenin feneri yoksa `lib/fenerler.test.ts` hata verir.
 
 Build şu durumlarda **bilerek** hata verir:
 
@@ -48,15 +48,15 @@ Build şu durumlarda **bilerek** hata verir:
 - `components/sections/`: ana sayfa bölümleri
 - `components/ui/`: kartlar, proje görseli, küçük parçalar
 
-İstemci tarafında çalışan yalnızca üç şey vardır: proje filtresi (`ProjectList`), e-posta kopyalama (`CopyEmailButton`) ve imleç ışığı (`Spotlight`).
+Ana sayfanın girişi `BogazFilmi` bileşenidir: koyu temada ışıkların yandığı 5 saniyelik film bir kez oynar, açık temada aynı yerin gündüz görseli durur. Film sayfa yüklendikten sonra iner; hareket azaltmada, veri tasarrufunda ve açık temada hiç inmez.
 
 ## Görünüm
 
-Renkler `app/globals.css` içindeki `@theme` bloğunda. Işık, ızgara ve animasyonlar aynı dosyada saf CSS. Hareket süreleri üç değişkendedir: `--sure-kisa` (dokunma, renk), `--sure-orta` (yer değiştirme), `--sure-uzun` (açılış, sayfa geçişi); bileşende `duration-(--sure-orta)` gibi kullanılır. `prefers-reduced-motion` açıkken hareket kapanır.
+Tasarımın adı kâğıt fener: arkadan ışıklı, kâğıttan kesilmiş Boğaz. Koyu tema akşam (lacivert, pencere sarısı), açık tema gündüz. Renkler `app/globals.css` içindeki `@theme` bloğunda, girişteki sahne ve animasyonlar aynı dosyada saf CSS. Başlıklar Young Serif, gövde Figtree, kod bilgisayarda bulunan sabit genişlikli yazı tipidir. Sahne dosyaları tarayıcıda bir yıl saklanır; değişirse yeni klasöre (`public/sahne/v2`) konur. Hareket süreleri üç değişkendedir: `--sure-kisa` (dokunma, renk), `--sure-orta` (yer değiştirme), `--sure-uzun` (açılış, sayfa geçişi); bileşende `duration-(--sure-orta)` gibi kullanılır. `prefers-reduced-motion` açıkken hareket kapanır.
 
-Hareket bir şey anlatıyorsa vardır: süreç çizgisi ve proje akışındaki oklar okudukça dolar (`.segment-fill`, `.akis-ok`), sızıntı demosunda pencereler yer değiştirir, bellek çubuğu dolar. Sürekli çalışan animasyon eklenmez; girişteki bulanık ışık eskiden sürekli oynadığı için sayfa boştayken bile işlemci harcıyordu. Bunu `e2e/etkilesim.e2e.ts` denetler.
+Hareket bir şey anlatıyorsa vardır: girişte akşam olur ve ışıklar yanar, proje akışındaki oklar okudukça dolar (`.akis-ok`), sızıntı demosunda pencereler yer değiştirir, bellek çubuğu dolar. Sürekli çalışan animasyon eklenmez. Bunu `e2e/etkilesim.e2e.ts` denetler.
 
-- Proje görselleri `components/ui/drawings/` içindeki sistem çizimleridir (gerçek akıştan, temadan renk alır). Açık temada parıltı yoktur, zemin çizim kâğıdıdır (`.paper`, `.grid-bg`).
+- Proje görselleri `components/ui/drawings/` içindeki sistem çizimleridir (gerçek akıştan, temadan renk alır). 
 
 ## Bilinmesi gerekenler
 
@@ -76,7 +76,7 @@ Hareket bir şey anlatıyorsa vardır: süreç çizgisi ve proje akışındaki o
 - Seçim `localStorage` (`tema`) içinde tutulur, yoksa sistem ayarı izlenir (`lib/theme.ts`). Betik `<body>` başında çalışır; yanlış temanın bir an görünmesini önler.
 - Ctrl+K / ⌘K menüsü (`components/ui/CommandMenu.tsx`) öğelerini build sırasında `Header.tsx` içindeki `commandItems` üretir: sayfalar, hizmetler, projeler, yazılar, dil ve tema.
 
-- Sayfa geçişleri React `<ViewTransition>` ile: proje kartının görseli proje sayfasındaki görsele dönüşür (`proje-<ad>`). Ana sayfada proje kartı olmadığı için (giriş yelpazesi ve yazı satırları) orada bu geçiş çalışmaz. Hareket azaltma ayarında animasyon kapanır.
+- Sayfa geçişleri React `<ViewTransition>` ile: proje kartının görseli proje sayfasındaki görsele dönüşür (`proje-<ad>`). Ana sayfadaki fenerler (`ProjectLantern`) ortak bir geçiş adı taşımadığı için orada bu geçiş çalışmaz. Hareket azaltma ayarında animasyon kapanır.
 
 ## IndexNow
 

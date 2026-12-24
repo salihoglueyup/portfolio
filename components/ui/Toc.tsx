@@ -45,7 +45,7 @@ export function Toc({ title, items }: { title: string; items: { id: string; titl
   if (items.length < 2) return null;
   return (
     <nav aria-label={title} className="sticky top-28 hidden lg:block">
-      <p className="font-mono text-xs uppercase tracking-[0.15em] text-accent">{title}</p>
+      <p className="text-sm text-accent">{title}</p>
       <ol className="mt-4 space-y-2 border-l border-line text-sm">
         {items.map((item) => (
           <li key={item.id}>

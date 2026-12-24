@@ -12,12 +12,12 @@ export function ErrorView({ locale, error, retry }: { locale: Locale; error: unk
 
   return (
     <main className="mx-auto flex min-h-[60svh] max-w-xl flex-col items-center justify-center px-5 text-center">
-      <h1 className="text-3xl font-medium tracking-tight">{t.title}</h1>
+      <h1 className="text-3xl">{t.title}</h1>
       <p className="mt-3 text-muted">{t.text}</p>
       <button
         type="button"
         onClick={() => retry()}
-        className="mt-6 rounded-full bg-fg px-6 py-3 text-sm font-medium text-bg hover:bg-accent"
+        className="mt-6 rounded-full bg-accent px-6 py-3 text-sm font-medium text-bg hover:bg-fg"
       >
         {t.retry}
       </button>

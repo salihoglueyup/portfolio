@@ -100,15 +100,15 @@ export function ServiceCards({ locale, heading: Heading = "h3" }: { locale: Loca
           return (
             <article
               key={service.id}
-              className="glow-card flex flex-col rounded-2xl border border-line bg-surface/60 p-7"
+              className="hover:border-accent flex flex-col rounded-2xl border border-line bg-surface/60 p-7"
             >
-              <p className="flex items-center gap-3 font-mono text-xs text-accent">
+              <p className="flex items-center gap-3 text-sm text-accent">
                 <span className="rounded-lg border border-accent/30 bg-accent/10 p-2">
                   <Icon className="size-5" />
                 </span>
                 {service.title}
               </p>
-              <Heading className="mt-5 text-xl font-medium tracking-tight">
+              <Heading className="mt-5 text-xl font-medium">
                 {service.question}
               </Heading>
               <p className="mt-3 leading-relaxed text-muted">
@@ -134,7 +134,7 @@ export function ServiceCards({ locale, heading: Heading = "h3" }: { locale: Loca
                       href={paths[locale].project(example.slug)}
                       className="text-muted hover:text-fg"
                     >
-                      <span className="font-mono text-[11px]">
+                      <span className="text-sm">
                         {t.services.example}:
                       </span>{" "}
                       {example.title}
@@ -149,12 +149,25 @@ export function ServiceCards({ locale, heading: Heading = "h3" }: { locale: Loca
   );
 }
 
+/** Ana sayfada dört hizmet kısa liste hâlinde; ayrıntısı kendi sayfasında. */
 export function Services({ locale }: { locale: Locale }) {
   const t = ui[locale];
   return (
-    <section id="hizmetler" className="section-glow mx-auto max-w-6xl px-5 py-24">
-      <SectionHeading label={t.nav.services} title={t.services.title} lead={t.services.lead} />
-      <ServiceCards locale={locale} />
+    <section id="hizmetler" className="sayfa py-14 md:py-16">
+      <SectionHeading title={t.services.title} lead={t.services.lead} />
+      <ul className="grid gap-x-14 md:grid-cols-2">
+        {servicesByLocale[locale].map((service) => (
+          <li key={service.id} className="border-t border-line">
+            <Link href={paths[locale].service(service.slug)} className="group flex items-start justify-between gap-6 py-6">
+              <span>
+                <span className="block text-lg font-semibold group-hover:text-accent">{service.title}</span>
+                <span className="mt-1 block text-muted">{service.question}</span>
+              </span>
+              <ArrowRight className="mt-1.5 size-5 shrink-0 text-accent transition-transform group-hover:translate-x-1" />
+            </Link>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

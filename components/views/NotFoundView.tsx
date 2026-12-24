@@ -19,12 +19,12 @@ export function NotFoundView({ locale, english }: { locale: Locale; english?: bo
   ];
 
   return (
-    <main className="section-glow mx-auto max-w-3xl px-5 py-24">
-      <p className="font-mono text-sm text-accent">404</p>
-      <h1 className="mt-3 text-4xl font-medium tracking-tight sm:text-5xl">{t.notFound.title}</h1>
+    <main className="mx-auto max-w-3xl px-5 py-24">
+      <p className="text-sm text-accent">404</p>
+      <h1 className="mt-3 text-4xl sm:text-5xl">{t.notFound.title}</h1>
       <p className="mt-4 max-w-xl text-lg text-muted">{t.notFound.lead}</p>
       <div className="mt-8 flex flex-wrap gap-3">
-        <Link href={p.home} className="rounded-full bg-fg px-6 py-3 text-sm font-medium text-bg hover:bg-accent">
+        <Link href={p.home} className="rounded-full bg-accent px-6 py-3 text-sm font-medium text-bg hover:bg-fg">
           {t.notFound.home}
         </Link>
         <SearchButton label={features.assistant() ? t.menu.searchAsk : t.menu.search} />
@@ -32,7 +32,7 @@ export function NotFoundView({ locale, english }: { locale: Locale; english?: bo
 
       <div className="mt-14 grid gap-10 sm:grid-cols-2">
         <nav aria-label={t.notFound.suggested}>
-          <p className="font-mono text-xs uppercase tracking-[0.15em] text-accent">{t.notFound.suggested}</p>
+          <p className="text-sm text-accent">{t.notFound.suggested}</p>
           <ul className="mt-4 space-y-1">
             {suggestions.map((link) => (
               <li key={link.href}>
@@ -45,7 +45,7 @@ export function NotFoundView({ locale, english }: { locale: Locale; english?: bo
           </ul>
         </nav>
         <div>
-          <p className="font-mono text-xs uppercase tracking-[0.15em] text-accent">{t.blog.homeTitle.replace(".", "")}</p>
+          <p className="text-sm text-accent">{t.blog.homeTitle.replace(".", "")}</p>
           <ul className="mt-4 space-y-4">
             {getPosts(locale)
               .slice(0, 2)

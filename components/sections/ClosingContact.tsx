@@ -15,7 +15,7 @@ export function ClosingContact({ locale, text, service }: { locale: Locale; text
       <div className="mt-5 flex flex-wrap gap-3">
         <Link
           href={contactHref(locale, service)}
-          className="inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3 text-sm font-medium text-bg hover:bg-accent"
+          className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-bg hover:bg-fg"
         >
           <Mail className="size-4" /> {ui[locale].hero.contact}
         </Link>

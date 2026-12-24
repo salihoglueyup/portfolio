@@ -47,7 +47,7 @@ function Panel({ locale, pathname, ask }: { locale: Locale; pathname: string; as
       >
         <div className="flex h-full flex-col p-5">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-xs uppercase tracking-[0.2em] text-accent">{t.menu.title}</span>
+            <span className="text-sm text-accent">{t.menu.title}</span>
             <button
               type="button"
               autoFocus
@@ -69,7 +69,7 @@ function Panel({ locale, pathname, ask }: { locale: Locale; pathname: string; as
                       href={link.href}
                       onClick={close}
                       aria-current={active ? "page" : undefined}
-                      className="block rounded-xl px-3 py-3 text-xl tracking-tight hover:bg-surface aria-[current=page]:text-accent"
+                      className="block rounded-xl px-3 py-3 text-xl hover:bg-surface aria-[current=page]:text-accent"
                     >
                       {link.label}
                     </Link>
@@ -83,7 +83,7 @@ function Panel({ locale, pathname, ask }: { locale: Locale; pathname: string; as
             <Link
               href={p.section("iletisim")}
               onClick={close}
-              className="block rounded-full bg-fg px-5 py-3 text-center text-sm font-medium text-bg hover:bg-accent"
+              className="block rounded-full bg-accent px-5 py-3 text-center text-sm font-medium text-bg hover:bg-fg"
             >
               {t.nav.contact}
             </Link>
@@ -110,7 +110,7 @@ function Panel({ locale, pathname, ask }: { locale: Locale; pathname: string; as
               <a
                 href={pathname ? switchPath(pathname, other) : paths[other].home}
                 hrefLang={other}
-                className="rounded-full border border-line px-3 py-2 font-mono text-xs hover:border-accent"
+                className="rounded-full border border-line px-3 py-2 text-sm hover:border-accent"
               >
                 <span className="sr-only">{t.language.label} </span>
                 {t.language.short}

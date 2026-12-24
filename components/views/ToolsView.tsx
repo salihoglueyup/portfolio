@@ -18,9 +18,9 @@ export function ToolsView({ locale }: { locale: Locale }) {
   const posts = getPosts(locale);
 
   return (
-    <main className="section-glow mx-auto max-w-3xl px-5 py-16">
+    <main className="mx-auto max-w-3xl px-5 py-16">
       <Breadcrumbs locale={locale} items={[[t.title, paths[locale].tools]]} />
-      <h1 className="mt-8 text-4xl font-medium tracking-tight sm:text-5xl">{t.title}</h1>
+      <h1 className="mt-8 text-4xl sm:text-5xl">{t.title}</h1>
       <p className="mt-4 text-lg text-muted">{t.lead}</p>
       {TOOLS.map(({ id, post: slug, Tool }) => {
         const post = posts.find((p) => p.slug === slug);

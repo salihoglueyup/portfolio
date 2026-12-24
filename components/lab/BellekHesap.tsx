@@ -66,7 +66,7 @@ export function BellekHesap({ locale }: { locale: Locale }) {
 
   return (
     <figure className="not-prose mt-8 rounded-2xl border border-line bg-surface p-5 sm:p-6">
-      <figcaption className="font-mono text-xs uppercase tracking-[0.15em] text-accent">{t.title}</figcaption>
+      <figcaption className="text-sm text-accent">{t.title}</figcaption>
       <p className="mt-2 text-sm text-muted">{t.note}</p>
 
       <label htmlFor={`${id}-size`} className="mt-5 block text-sm">

@@ -73,7 +73,7 @@ export function Comments({ locale, title }: { locale: Locale; title: string }) {
   if (!commentsEnabled) return null;
   return (
     <section aria-label={title} className="mt-14 border-t border-line pt-8">
-      <h2 className="text-lg font-medium">{title}</h2>
+      <h2 className="text-lg">{title}</h2>
       <div ref={box} className="mt-6 min-h-24" />
     </section>
   );

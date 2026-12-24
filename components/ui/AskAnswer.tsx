@@ -73,7 +73,7 @@ export function AskAnswer({ locale, question, site, email }: { locale: Locale; q
           {email}
         </a>
       )}
-      <p className="mt-4 font-mono text-[11px] text-muted">{t.askNote}</p>
+      <p className="mt-4 text-sm text-muted">{t.askNote}</p>
     </div>
   );
 }

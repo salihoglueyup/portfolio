@@ -54,7 +54,7 @@ export function Akis({ proje, locale }: { proje: string; locale: Locale }) {
                       />
                     )}
                     {!lane.unordered && (
-                      <span className="font-mono text-xs leading-6 text-accent">
+                      <span className="text-sm leading-6 text-accent">
                         {before + i + 1}
                       </span>
                     )}

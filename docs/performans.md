@@ -34,3 +34,19 @@ Aynı profil, her sayfada üç ölçüm. Bu tarihten sonra bütçe CI'da zorunlu
 | Hizmetler | 100 | 0,91–0,95 sn | 56–89 ms | 214 KB | 87 KB |
 
 Denenip bırakılan: kod yazı tipini (Geist Mono) önceden yüklememek. Girişteki proje kartlarının üst şeridi bu yazı tipiyle yazıldığı için ilk ekranda yine indiriliyor; kazanç olmuyor.
+
+## 24 Aralık 2026 (kâğıt fener tasarımı, `yeni-kimlik` dalı)
+
+Aynı profil, her sayfada üç ölçüm, orta değerler:
+
+| Sayfa | Performans | LCP | TBT | JS | Yazı tipi |
+|---|---|---|---|---|---|
+| Ana sayfa | 94 | 1,45 sn | 240 ms | 181 KB | 64 KB |
+| İngilizce ana sayfa | 93 | 1,46 sn | 324 ms | 181 KB | 64 KB |
+| Proje (CyberGuard AI) | 96 | 0,95 sn | 219 ms | 206 KB | 64 KB |
+| Yazı (CyberGuard ölçüm hatası) | 92 | 0,94 sn | 363 ms | 193 KB | 64 KB |
+| Araçlar | 93 | 0,92 sn | 315 ms | 196 KB | 64 KB |
+| Hizmetler | 95 | 0,95 sn | 270 ms | 215 KB | 64 KB |
+
+O gün bilgisayar yüklüydü, TBT bu yüzden yüksek. Aynı yazı sayfası canlıdaki eski tasarımla sırayla dörder kez ölçülünce orta TBT eskide 280, yenide 284 ms çıktı.
+Girişteki film (geniş 411 KB, dar 238 KB) sayfa yüklendikten sonra iner. Ana sayfa telefonda 11.033 pikselden 9.272'ye, bilgisayarda 7.872'den 5.754'e kısaldı.

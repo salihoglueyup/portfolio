@@ -13,7 +13,7 @@ import { ui } from "@/lib/ui";
 function Timeline({ id, title, icon: Icon, entries }: { id: string; title: string; icon: typeof Award; entries: Entry[] }) {
   return (
     <section id={id} className="mt-16">
-      <h2 className="flex items-center gap-3 text-xl font-medium tracking-tight">
+      <h2 className="flex items-center gap-3 text-xl">
         <span className="rounded-lg border border-accent/30 bg-accent/10 p-2 text-accent">
           <Icon className="size-5" />
         </span>
@@ -23,7 +23,7 @@ function Timeline({ id, title, icon: Icon, entries }: { id: string; title: strin
         {entries.map((entry) => (
           <li key={`${entry.place}-${entry.role}`} className="relative pb-8 pl-6 last:pb-0">
             <span aria-hidden="true" className="absolute -left-[5px] top-1.5 size-2.5 rounded-full bg-accent" />
-            <p className="font-mono text-xs text-muted">{entry.period}</p>
+            <p className="text-sm text-muted">{entry.period}</p>
             <h3 className="mt-1.5 font-medium">{entry.role}</h3>
             <p className="text-sm text-accent">{entry.place}</p>
             {entry.summary && <p className="mt-2 leading-relaxed text-muted">{entry.summary}</p>}
@@ -37,7 +37,7 @@ function Timeline({ id, title, icon: Icon, entries }: { id: string; title: strin
 function Certificates({ title, entries }: { title: string; entries: Entry[] }) {
   return (
     <section className="mt-16">
-      <h2 className="flex items-center gap-3 text-xl font-medium tracking-tight">
+      <h2 className="flex items-center gap-3 text-xl">
         <span className="rounded-lg border border-accent/30 bg-accent/10 p-2 text-accent">
           <Award className="size-5" />
         </span>
@@ -46,7 +46,7 @@ function Certificates({ title, entries }: { title: string; entries: Entry[] }) {
       <ul className="mt-6 grid gap-3 sm:grid-cols-2">
         {entries.map((entry) => (
           <li key={`${entry.place}-${entry.role}`} className="rounded-xl border border-line bg-surface/60 p-4">
-            <p className="font-mono text-[11px] text-muted">{entry.period}</p>
+            <p className="text-sm text-muted">{entry.period}</p>
             <p className="mt-1.5 font-medium leading-snug">{entry.role}</p>
             <p className="mt-1 text-sm text-accent">{entry.place}</p>
           </li>
@@ -77,7 +77,7 @@ function ProfileCard({ locale }: { locale: Locale }) {
       <dl className="mt-6 space-y-4 border-t border-line pt-5">
         {profile.skillGroups.map((group) => (
           <div key={group.title}>
-            <dt className="font-mono text-[11px] uppercase tracking-[0.15em] text-muted">{group.title}</dt>
+            <dt className="text-sm text-muted">{group.title}</dt>
             <dd className="mt-2 flex flex-wrap gap-1.5">
               {group.items.map((item) => (
                 <span key={item} className="rounded-full border border-line px-2.5 py-1 text-xs">
@@ -92,7 +92,7 @@ function ProfileCard({ locale }: { locale: Locale }) {
       <div className="mt-6 flex flex-col gap-2 border-t border-line pt-5">
         <Link
           href={paths[locale].section("iletisim")}
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-fg px-4 py-2.5 text-sm font-medium text-bg hover:bg-accent"
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-4 py-2.5 text-sm font-medium text-bg hover:bg-fg"
         >
           <Mail className="size-4" /> {ui[locale].hero.contact}
         </Link>
@@ -118,13 +118,13 @@ export function AboutView({ locale }: { locale: Locale }) {
   const history = resume[locale];
 
   return (
-    <main className="section-glow mx-auto max-w-6xl px-5 py-16">
+    <main className="sayfa py-16">
       <JsonLd data={aboutGraph(locale)} />
       <Breadcrumbs locale={locale} items={[[t.title, paths[locale].about]]} />
       {/* Telefonda sıra: tanıtım, geçmiş, kart. Geniş ekranda kart solda iki satır boyunca yapışkan. */}
       <div className="mt-8 grid gap-10 lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-x-14 lg:gap-y-0">
         <div className="min-w-0 lg:col-start-2 lg:row-start-1">
-          <h1 className="text-4xl font-medium tracking-tight sm:text-5xl">{t.title}</h1>
+          <h1 className="text-4xl sm:text-5xl">{t.title}</h1>
           <div className="mt-6 space-y-4 text-lg leading-relaxed text-muted">
             {profile.about.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
@@ -146,7 +146,7 @@ export function AboutView({ locale }: { locale: Locale }) {
             <p className="text-muted">{t.together}</p>
             <Link
               href={paths[locale].section("iletisim")}
-              className="mt-4 inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3 text-sm font-medium text-bg hover:bg-accent"
+              className="mt-4 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-bg hover:bg-fg"
             >
               <Mail className="size-4" /> {ui[locale].hero.contact}
             </Link>

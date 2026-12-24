@@ -6,11 +6,11 @@
 
 Yapay Zekâ Sistem Analisti ve Full-Stack Developer olarak yaptığım işleri anlatan kişisel sitem. Müşterinin benimle konuşmadan önce kim olduğumu, ne yaptığımı ve bana nasıl ulaşacağını görmesi için tasarlandı.
 
-![Ana sayfa: başlık ve öne çıkan üç projenin yelpazesi](docs/gorseller/ana-sayfa.webp)
+![Ana sayfa: akşam ışıkları yanmış, kâğıttan kesilmiş Boğaz](docs/gorseller/ana-sayfa.webp)
 
 ## Sitede neler var
 
-- **Ana sayfa:** proje yelpazesi, kısa bilgiler, öne çıkan projeler, hizmetler, ben ve çalışma adımlarım, yazılar, sık sorulanlar, iletişim
+- **Ana sayfa:** kâğıttan Boğaz sahnesi (koyu temada akşam, açık temada gündüz), projeler, hizmetler, ben ve çalışma adımlarım, yazılar, sık sorulanlar, iletişim
 - **Projeler:** etikete göre filtrelenen liste ve her proje için ayrı sayfa
 - **Hakkımda:** deneyim, eğitim, sertifikalar, gönüllülük
 - **İki dil:** Türkçe (`/`) ve İngilizce (`/en`)

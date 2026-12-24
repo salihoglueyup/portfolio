@@ -213,7 +213,7 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
     <form ref={formRef} id={id} onSubmit={submit} onInput={() => {
         setCopy("idle");
         if (status === "sent") setStatus("idle");
-      }} noValidate className={`@container scroll-mt-24 text-left ${className}`}>
+      }} noValidate className={`@container scroll-mt-4 text-left ${className}`}>
       {server && near && (
         <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="lazyOnload" onLoad={renderWidget} onReady={renderWidget} />
       )}
@@ -324,7 +324,7 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
         <button
           type="submit"
           disabled={status === "sending" || (server && !token)}
-          className="inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3 text-sm font-medium text-bg hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-bg hover:bg-fg disabled:cursor-not-allowed disabled:opacity-60"
         >
           {server && status === "sent" ? (
             <>

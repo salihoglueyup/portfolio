@@ -6,7 +6,7 @@ import { drawings } from "./index";
 // hepsi burada düz SVG özelliğine çevrilir. lib/cizimler.test.ts bu çeviriyi ve paleti denetler.
 
 /** app/globals.css'teki koyu palet */
-export const DARK: Record<string, string> = { bg: "#030812", line: "#1b2a41", fg: "#f2f7fc", accent: "#a8ccf0", field: "#5f7796", muted: "#9db0c7" };
+export const DARK: Record<string, string> = { bg: "#0e1a44", line: "#31427f", fg: "#f7f9ff", accent: "#ffcf82", field: "#7f92d6", muted: "#c0cbf1" };
 
 /** Yazılar çıkınca çizimin kalanı ortalansın diye görünen alanın sol kenarı (genişlik 608) */
 export const LEFT: Record<string, number> = { "universite-bilgi-sistemi": -67, "cyberguard-ai": -34, univercity: 12, carbontrace: 14, portfolyo: 16 };

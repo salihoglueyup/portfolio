@@ -44,11 +44,11 @@ function commandItems(locale: Locale): CommandItem[] {
 
 export function Header({ locale }: { locale: Locale }) {
   return (
-    <header className="sticky top-0 z-50 border-b border-line/60 bg-bg/80 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-x-6 px-5 py-3">
-        <Link href={paths[locale].home} className="flex items-center gap-2.5 text-sm font-medium tracking-tight">
+    <header className="ust-menu sticky top-0 z-50">
+      <div className="sayfa flex h-16 items-center justify-between gap-x-6">
+        <Link href={paths[locale].home} className="flex min-w-0 items-center gap-2.5 text-sm font-medium">
           <Monogram className="size-7 shrink-0" />
-          {profiles[locale].name}
+          <span className="truncate">{profiles[locale].name}</span>
         </Link>
         <nav
           aria-label={ui[locale].nav.label}
@@ -58,7 +58,7 @@ export function Header({ locale }: { locale: Locale }) {
             <NavLinks locale={locale} />
           </Suspense>
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <CommandMenu
             locale={locale}
             items={commandItems(locale)}
@@ -73,7 +73,7 @@ export function Header({ locale }: { locale: Locale }) {
           </span>
           <Link
             href={paths[locale].section("iletisim")}
-            className="rounded-full bg-fg px-4 py-2 text-sm font-medium text-bg hover:bg-accent max-lg:hidden"
+            className="rounded-full bg-accent px-4 py-2 text-sm font-medium text-bg hover:bg-fg max-lg:hidden"
           >
             {ui[locale].nav.contact}
           </Link>
@@ -82,7 +82,6 @@ export function Header({ locale }: { locale: Locale }) {
           </Suspense>
         </div>
       </div>
-      <span aria-hidden="true" className="scroll-progress absolute inset-x-0 -bottom-px h-px bg-accent" />
     </header>
   );
 }

@@ -12,7 +12,7 @@ const bare = (url: string) => url.replace(/^https?:\/\//, "");
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="mt-8 print:mt-3.5">
-      <h2 className="break-after-avoid border-b border-line pb-1.5 print:pb-1 font-mono text-xs uppercase tracking-[0.15em] text-accent">{title}</h2>
+      <h2 className="break-after-avoid border-b border-line pb-1.5 print:pb-1 text-sm text-accent">{title}</h2>
       {children}
     </section>
   );
@@ -27,7 +27,7 @@ function Entries({ entries }: { entries: Entry[] }) {
             <p className="font-medium">
               {e.role} <span className="font-normal text-muted">· {e.place}</span>
             </p>
-            <p className="shrink-0 font-mono text-xs text-muted">{e.period}</p>
+            <p className="shrink-0 text-sm text-muted">{e.period}</p>
           </div>
           {e.summary && <p className="mt-1 text-sm leading-relaxed text-muted print:mt-0 print:leading-snug">{e.summary}</p>}
         </li>
@@ -58,7 +58,7 @@ export function ResumeView({ locale }: { locale: Locale }) {
       </div>
 
       <div>
-        <h1 className="text-3xl font-medium tracking-tight">{profile.name}</h1>
+        <h1 className="text-3xl">{profile.name}</h1>
         <p className="mt-1 text-accent">{profile.title}</p>
         <p className="mt-1 text-xs text-muted">
           {t.resume.updated}: {t.months[Number(RESUME_UPDATED.slice(5)) - 1]} {RESUME_UPDATED.slice(0, 4)}

@@ -12,7 +12,7 @@ import { label, ui } from "@/lib/ui";
 function Meta({ locale, post }: { locale: Locale; post: Post }) {
   const t = ui[locale].blog;
   return (
-    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-muted">
+    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
       <span className="text-accent">{post.tags.map((tag) => label(locale, tag)).join(" · ")}</span>
       <span>
         <time dateTime={post.date}>{postDate(locale, post.date)}</time> · {post.minutes} {t.minutes}
@@ -52,10 +52,10 @@ export function PostList({ locale, posts }: { locale: Locale; posts: Post[] }) {
       {featured && (
         <Link
           href={paths[locale].post(featured.slug)}
-          className="glow-card group mt-8 block rounded-3xl border border-accent/30 bg-linear-to-br from-surface to-bg p-7 sm:p-10"
+          className="hover:border-accent group mt-8 block rounded-3xl border border-accent/30 bg-linear-to-br from-surface to-bg p-7 sm:p-10"
         >
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">{t.latest}</p>
-          <h2 className="mt-4 max-w-3xl text-2xl font-medium leading-tight tracking-tight group-hover:text-accent sm:text-3xl">
+          <p className="text-sm text-accent">{t.latest}</p>
+          <h2 className="mt-4 max-w-3xl text-2xl leading-tight group-hover:text-accent sm:text-3xl">
             {featured.title}
           </h2>
           <p className="mt-4 max-w-2xl leading-relaxed text-muted">{featured.summary}</p>
@@ -73,10 +73,10 @@ export function PostList({ locale, posts }: { locale: Locale; posts: Post[] }) {
           <li key={post.slug}>
             <Link
               href={paths[locale].post(post.slug)}
-              className="glow-card group flex h-full flex-col rounded-2xl border border-line bg-surface/60 p-6"
+              className="hover:border-accent group flex h-full flex-col rounded-2xl border border-line bg-surface/60 p-6"
             >
               <Meta locale={locale} post={post} />
-              <h2 className="mt-3 text-lg font-medium leading-snug tracking-tight group-hover:text-accent">{post.title}</h2>
+              <h2 className="mt-3 text-lg leading-snug group-hover:text-accent">{post.title}</h2>
               <p className="mt-3 text-sm leading-relaxed text-muted">{post.summary}</p>
               <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm text-accent">
                 {t.read} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
