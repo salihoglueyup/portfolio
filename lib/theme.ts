@@ -1,8 +1,8 @@
-// Tema seçimi tarayıcıda saklanır; seçim yoksa işletim sistemi ayarı izlenir.
+// Site koyu açılır (fenerler ve akşam sahnesi koyuda parlar). Düğmeyle seçilen tema tarayıcıda saklanır.
 export const THEME_KEY = "tema";
 
 /** <head> içinde, sayfa boyanmadan önce çalışır: yanlış temanın bir an görünmesini önler. */
-export const themeScript = `try{var t=localStorage.getItem("${THEME_KEY}")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t}catch(e){}`;
+export const themeScript = `try{document.documentElement.dataset.theme=localStorage.getItem("${THEME_KEY}")||"dark"}catch(e){}`;
 
 /**
  * Temayı değiştirir. Renk geçişleri bu sırada kapatılır: yoksa her öğe kendi hızında döner ve sayfa bir an

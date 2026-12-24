@@ -56,17 +56,18 @@ test.describe("yalnızca masaüstü", () => {
     await expect(page).toHaveURL(/\/projeler\/cyberguard-ai$/);
   });
 
-  test("tema seçimi sayfa değişince korunur", async ({ page }) => {
+  test("site koyu açılır, seçilen tema sayfa değişince korunur", async ({ page }) => {
+    // Bilgisayarı açık temada olan ziyaretçi de koyu görür
+    await page.emulateMedia({ colorScheme: "light" });
     await page.goto("/");
     await page.waitForLoadState("networkidle");
-    const before = await page.locator("html").getAttribute("data-theme");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await page.getByRole("button", { name: /temaya geç/ }).click();
     // Fareli ekranda tema bir görünüm geçişiyle değişir; değer bir sonraki karede gelir.
-    const after = before === "light" ? "dark" : "light";
-    await expect(page.locator("html")).toHaveAttribute("data-theme", after);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     await expect(page.locator("html")).not.toHaveAttribute("data-tema-degisiyor");
     await page.goto("/projeler");
-    await expect(page.locator("html")).toHaveAttribute("data-theme", after!);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   });
 
   test("tema düğmesine art arda iki tıklama temayı geri getirir", async ({ page }) => {

@@ -60,3 +60,5 @@ Girişteki film (geniş 411 KB, dar 238 KB) sayfa yüklendikten sonra iner. Ana 
 | Hizmetler | 100 | 0,95 sn | 78 ms | 220 KB | 62 KB |
 | Yazı (CyberGuard ölçüm hatası) | 100 | 0,96 sn | 78 ms | 204 KB | 62 KB |
 | Hakkımda | 100 | 0,95 sn | 91 ms | 189 KB | 62 KB |
+
+Site artık herkese koyu açılıyor, yani ana sayfadaki film açık temalı bilgisayarlara da iniyor (dar ekranda 233 KB, sayfa yüklendikten sonra). Ana sayfada sekiz ölçüm: performans yedisinde 97–100, birinde 89 (TBT 450 ms, tekrarlanmadı); LCP 1,44–2,18 sn.

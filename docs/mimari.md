@@ -74,7 +74,7 @@ Hareket bir şey anlatıyorsa vardır: girişte akşam olur ve ışıklar yanar,
 ## Tema ve hızlı geçiş
 
 - Renkler `app/globals.css` içinde; açık tema `:root[data-theme="light"]` ile değişkenleri ezer. Tailwind'de `light:` öneki açık temaya özel stil verir.
-- Seçim `localStorage` (`tema`) içinde tutulur, yoksa sistem ayarı izlenir (`lib/theme.ts`). Betik `<body>` başında çalışır; yanlış temanın bir an görünmesini önler.
+- Seçim `localStorage` (`tema`) içinde tutulur. Seçim yoksa site koyu açılır, sistem ayarına bakılmaz (`lib/theme.ts`). Betik `<body>` başında çalışır; yanlış temanın bir an görünmesini önler.
 - Ctrl+K / ⌘K menüsü (`components/ui/CommandMenu.tsx`) öğelerini build sırasında `Header.tsx` içindeki `commandItems` üretir: sayfalar, hizmetler, projeler, yazılar, dil ve tema.
 
 - Sayfa geçişleri React `<ViewTransition>` ile: karttaki fener, gidilen proje ya da hizmet sayfasının başındaki fenere dönüşür (`proje-<ad>`, `hizmet-<id>`). Hareket azaltma ayarında animasyon kapanır.

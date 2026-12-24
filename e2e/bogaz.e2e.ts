@@ -5,7 +5,6 @@ const film = (page: import("@playwright/test").Page) =>
   page.locator(".bogaz video").evaluate((video: HTMLVideoElement) => ({ src: video.getAttribute("src"), loop: video.loop, muted: video.muted }));
 
 test("koyu temada film bir kez oynar, durdurulur ve yeniden oynatılır", async ({ page, isMobile }) => {
-  await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/");
   const dugme = page.locator(".bogaz-dugme");
   await expect(dugme).toHaveText("Durdur");
@@ -22,7 +21,7 @@ test("açık temada film inmez, koyuya geçince ışıklar yanar", async ({ page
   test.skip(isMobile, "tema düğmesi telefonda menünün içinde");
   const inen: string[] = [];
   page.on("request", (request) => request.url().endsWith(".mp4") && inen.push(request.url()));
-  await page.emulateMedia({ colorScheme: "light" });
+  await page.addInitScript(() => localStorage.setItem("tema", "light"));
   await page.goto("/", { waitUntil: "load" });
   await expect(page.locator(".bogaz-gorsel")).toHaveCSS("background-image", /gunduz\.webp/);
   await page.waitForTimeout(500);
@@ -32,7 +31,7 @@ test("açık temada film inmez, koyuya geçince ışıklar yanar", async ({ page
 });
 
 test("hareket azaltmada film ve düğme yok, ışıkları yanmış kare durur", async ({ page }) => {
-  await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/", { waitUntil: "load" });
   await expect(page.locator(".bogaz-gorsel")).toHaveCSS("background-image", /aksam-son/);
   expect((await film(page)).src).toBeNull();
@@ -40,7 +39,6 @@ test("hareket azaltmada film ve düğme yok, ışıkları yanmış kare durur", 
 });
 
 test("film açılamazsa son kare görünür", async ({ page }) => {
-  await page.emulateMedia({ colorScheme: "dark" });
   await page.route("**/*.mp4", (route) => route.abort());
   await page.goto("/");
   await expect(page.locator(".bogaz")).toHaveAttribute("data-kare", "son");
@@ -50,14 +48,12 @@ test("film açılamazsa son kare görünür", async ({ page }) => {
 test("kısa ekranda da film başlar", async ({ page, isMobile }) => {
   test.skip(isMobile, "ekran boyu elle veriliyor");
   await page.setViewportSize({ width: 740, height: 360 });
-  await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/");
   await expect(page.locator(".bogaz-dugme")).toHaveText("Durdur");
 });
 
 test("film yarıdayken çıkıp dönünce yarım kare değil son kare durur", async ({ page, isMobile }) => {
   test.skip(isMobile, "menü bağlantıları telefonda pencerenin içinde");
-  await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/");
   await expect(page.locator(".bogaz-dugme")).toHaveText("Durdur");
   await page.locator("header").getByRole("link", { name: "Projeler" }).click();
@@ -68,9 +64,9 @@ test("film yarıdayken çıkıp dönünce yarım kare değil son kare durur", as
 });
 
 test("hareket azaltma kapatılınca film başlar", async ({ page }) => {
-  await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/", { waitUntil: "load" });
   await expect(page.locator(".bogaz-dugme")).toHaveCount(0);
-  await page.emulateMedia({ colorScheme: "dark", reducedMotion: "no-preference" });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await expect(page.locator(".bogaz-dugme")).toHaveText("Durdur");
 });
