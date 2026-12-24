@@ -1,0 +1,35 @@
+import type { Locale } from "@/lib/i18n";
+import { PROJECT_TAGS, type ProjectTag } from "@/lib/types";
+import { label, ui } from "@/lib/ui";
+
+/** Konu süzgeci. `items` içinde hiç geçmeyen konu gösterilmez; boş değer hepsi demektir. */
+export function TagFilter({
+  locale,
+  title,
+  items,
+  active,
+  onChange,
+}: {
+  locale: Locale;
+  title: string;
+  items: { tags: ProjectTag[] }[];
+  active: ProjectTag | "";
+  onChange: (tag: ProjectTag | "") => void;
+}) {
+  const filters = ["" as const, ...PROJECT_TAGS.filter((tag) => items.some((item) => item.tags.includes(tag)))];
+  return (
+    <div className="flex flex-wrap gap-2" role="group" aria-label={title}>
+      {filters.map((filter) => (
+        <button
+          key={filter}
+          type="button"
+          aria-pressed={active === filter}
+          onClick={() => onChange(filter)}
+          className="rounded-full border border-line px-4 py-2 text-sm text-muted hover:border-accent aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-bg"
+        >
+          {filter ? label(locale, filter) : ui[locale].projects.everything}
+        </button>
+      ))}
+    </div>
+  );
+}

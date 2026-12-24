@@ -31,14 +31,13 @@ export interface BriefFormProps {
   examples?: { service: string; text: string }[];
   /** Sayfaya özgü kimlik. Next gizlenen sayfaları belgede tuttuğu için her sayfada farklı olmalı. */
   id?: string;
-  className?: string;
 }
 
 /**
  * Teklif formu. `siteKey` varsa (Turnstile ve Resend anahtarları tanımlıysa) sunucudan e-posta
  * gönderir; yoksa bilgileri hazır bir e-postaya dönüştürür (mailto) ve hiçbir yere veri göndermez.
  */
-export function BriefForm({ locale, email, services, siteKey, defaultService, title, examples = [], id, className = "" }: BriefFormProps) {
+export function BriefForm({ locale, email, services, siteKey, defaultService, title, examples = [], id }: BriefFormProps) {
   const t = ui[locale].brief;
   const server = Boolean(siteKey);
   const [error, setError] = useState("");
@@ -213,7 +212,7 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
     <form ref={formRef} id={id} onSubmit={submit} onInput={() => {
         setCopy("idle");
         if (status === "sent") setStatus("idle");
-      }} noValidate className={`@container scroll-mt-4 text-left ${className}`}>
+      }} noValidate className="@container scroll-mt-4 text-left">
       {server && near && (
         <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="lazyOnload" onLoad={renderWidget} onReady={renderWidget} />
       )}

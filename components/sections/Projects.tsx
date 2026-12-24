@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { ProjectLantern } from "@/components/ui/ProjectLantern";
+import { ProjectCard } from "@/components/ui/ProjectCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { paths, type Locale } from "@/lib/i18n";
 import { getProjects } from "@/lib/projects";
@@ -20,7 +20,7 @@ export function Projects({ locale }: { locale: Locale }) {
           .filter((project) => project.featured)
           .map((project) => (
             <li key={project.slug}>
-              <ProjectLantern locale={locale} project={project} />
+              <ProjectCard locale={locale} project={project} code />
             </li>
           ))}
       </ul>

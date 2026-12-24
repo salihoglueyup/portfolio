@@ -2,88 +2,49 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { TagFilter } from "@/components/ui/TagFilter";
 import { postDate } from "@/components/views/postDate";
 import { paths, type Locale } from "@/lib/i18n";
 import type { Post } from "@/lib/posts";
-import { PROJECT_TAGS } from "@/lib/types";
+import type { ProjectTag } from "@/lib/types";
 import { label, ui } from "@/lib/ui";
 
-function Meta({ locale, post }: { locale: Locale; post: Post }) {
-  const t = ui[locale].blog;
-  return (
-    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
-      <span className="text-accent">{post.tags.map((tag) => label(locale, tag)).join(" · ")}</span>
-      <span>
-        <time dateTime={post.date}>{postDate(locale, post.date)}</time> · {post.minutes} {t.minutes}
-      </span>
-    </p>
-  );
-}
-
-/** Yazı listesi: en yeni yazı geniş kartta, diğerleri ızgarada; konu etiketine göre süzülür. */
+/** Yazı listesi: solda tarih ve konu, sağda başlık ve özet. Süzgeç yokken en yeni yazının başlığı büyüktür. */
 export function PostList({ locale, posts }: { locale: Locale; posts: Post[] }) {
   const t = ui[locale].blog;
-  const [active, setActive] = useState("");
-  const filters = ["", ...PROJECT_TAGS.filter((tag) => posts.some((p) => p.tags.includes(tag)))];
-  const shown = active ? posts.filter((p) => (p.tags as string[]).includes(active)) : posts;
-  // Süzgeç yokken en yeni yazı öne çıkar.
-  const [featured, rest] = active ? [undefined, shown] : [shown[0], shown.slice(1)];
+  const [active, setActive] = useState<ProjectTag | "">("");
+  const shown = active ? posts.filter((p) => p.tags.includes(active)) : posts;
 
   return (
     <>
-      <div className="flex flex-wrap gap-2" role="group" aria-label={t.filter}>
-        {filters.map((filter) => (
-          <button
-            key={filter}
-            type="button"
-            aria-pressed={active === filter}
-            onClick={() => setActive(filter)}
-            className="rounded-full border border-line px-4 py-2 text-sm text-muted hover:border-accent aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-bg"
-          >
-            {filter ? label(locale, filter) : ui[locale].projects.everything}
-          </button>
-        ))}
-      </div>
+      <TagFilter locale={locale} title={t.filter} items={posts} active={active} onChange={setActive} />
       <p className="sr-only" aria-live="polite">
         {shown.length} {t.shown}
       </p>
-
-      {featured && (
-        <Link
-          href={paths[locale].post(featured.slug)}
-          className="hover:border-accent group mt-8 block rounded-3xl border border-accent/30 bg-linear-to-br from-surface to-bg p-7 sm:p-10"
-        >
-          <p className="text-sm text-accent">{t.latest}</p>
-          <h2 className="mt-4 max-w-3xl text-2xl leading-tight group-hover:text-accent sm:text-3xl">
-            {featured.title}
-          </h2>
-          <p className="mt-4 max-w-2xl leading-relaxed text-muted">{featured.summary}</p>
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-            <Meta locale={locale} post={featured} />
-            <span className="inline-flex items-center gap-2 text-sm text-accent">
-              {t.read} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-            </span>
-          </div>
-        </Link>
-      )}
-
-      <ul className="mt-5 grid gap-5 md:grid-cols-2">
-        {rest.map((post) => (
-          <li key={post.slug}>
-            <Link
-              href={paths[locale].post(post.slug)}
-              className="hover:border-accent group flex h-full flex-col rounded-2xl border border-line bg-surface/60 p-6"
-            >
-              <Meta locale={locale} post={post} />
-              <h2 className="mt-3 text-lg leading-snug group-hover:text-accent">{post.title}</h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted">{post.summary}</p>
-              <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm text-accent">
-                {t.read} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-              </span>
-            </Link>
-          </li>
-        ))}
+      <ul className="mt-10 border-b border-line">
+        {shown.map((post, i) => {
+          const newest = i === 0 && !active;
+          return (
+            <li key={post.slug} className="border-t border-line">
+              <Link
+                href={paths[locale].post(post.slug)}
+                className={`group grid grid-cols-1 gap-x-16 gap-y-3 lg:grid-cols-[15rem_minmax(0,1fr)] ${newest ? "py-10" : "py-7"}`}
+              >
+                <div className="flex flex-wrap gap-x-3 text-sm text-muted lg:block lg:space-y-1 lg:pt-1.5">
+                  {newest && <span className="block text-fg">{t.latest}</span>}
+                  <span className="block">
+                    <time dateTime={post.date}>{postDate(locale, post.date)}</time> · {post.minutes} {t.minutes}
+                  </span>
+                  <span className="block text-accent">{post.tags.map((tag) => label(locale, tag)).join(" · ")}</span>
+                </div>
+                <div className="min-w-0">
+                  <h2 className={`max-w-[26em] leading-tight group-hover:text-accent ${newest ? "text-[min(1.875rem,7.5vw)] sm:text-4xl" : "text-xl sm:text-2xl"}`}>{post.title}</h2>
+                  <p className={`mt-3 max-w-[44em] text-muted ${newest ? "text-lg" : ""}`}>{post.summary}</p>
+                </div>
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </>
   );

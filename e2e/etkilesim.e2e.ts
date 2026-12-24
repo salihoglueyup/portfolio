@@ -128,7 +128,7 @@ test("hizmetler sayfası dört hizmete, hizmet sayfası öbür üçüne götür�
 test("sızıntı demosu yönteme göre sonucu değiştirir", async ({ page }) => {
   await page.goto("/yazilar/cyberguard-olcum-hatasi");
   await page.waitForLoadState("networkidle");
-  const demo = page.locator("figure").filter({ hasText: "Kendin dene" });
+  const demo = page.locator("figure").filter({ hasText: "Kaç kayıt iki kümeye birden düşüyor?" });
   await expect(demo.locator("dd").first()).toContainText("%100");
   await demo.getByRole("radio", { name: /Önce böl/ }).check();
   await expect(demo.locator("dd").first()).toContainText("%0");
@@ -372,11 +372,10 @@ test("ana sayfa sırası: bilgiler, projeler, hizmetler, ben, yazılar", async (
   await expect(page.getByRole("heading", { name: "Deneyim", exact: true })).toBeInViewport();
 });
 
-test("telefonda hakkımda: deneyim becerilerden önce gelir", async ({ page, isMobile }) => {
-  test.skip(!isMobile);
+test("hakkımda: deneyim becerilerden önce gelir", async ({ page }) => {
   await page.goto("/hakkimda");
-  const y = async (name: string) => (await page.getByText(name, { exact: true }).last().boundingBox())!.y;
-  expect((await page.getByRole("heading", { name: "Deneyim" }).boundingBox())!.y).toBeLessThan(await y("LangChain / RAG"));
+  const y = async (name: string) => (await page.getByRole("heading", { name, exact: true }).boundingBox())!.y;
+  expect(await y("Deneyim")).toBeLessThan(await y("Beceriler"));
 });
 
 test("özgeçmiş geniş ekranda üst menüde", async ({ page, isMobile }) => {

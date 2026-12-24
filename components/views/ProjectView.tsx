@@ -1,15 +1,16 @@
-import Link from "next/link";
-import { ViewTransition } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import { ClosingContact } from "@/components/sections/ClosingContact";
 import { RepoUpdated } from "@/components/sections/OpenSource";
 import { BackToTop } from "@/components/ui/BackToTop";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { GithubIcon } from "@/components/ui/Icons";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { ProjectVisual } from "@/components/ui/ProjectVisual";
+import { Lantern, PageHead } from "@/components/ui/PageHead";
+import { PrevNext } from "@/components/ui/PrevNext";
+import { RelatedLinks } from "@/components/ui/RelatedLinks";
 import { Toc } from "@/components/ui/Toc";
 import { postDate } from "@/components/views/postDate";
+import { fener } from "@/lib/data/fenerler";
 import { paths, type Locale } from "@/lib/i18n";
 import { projectGraph } from "@/lib/jsonld";
 import { neighbours, postsForProject, serviceForTags, servicesForProject } from "@/lib/related";
@@ -36,143 +37,98 @@ export function ProjectView({ locale, project, children }: { locale: Locale; pro
   ].filter((fact): fact is [string, string] => Boolean(fact[1]));
 
   const links = [
-    { href: project.liveUrl, label: t.live, icon: <ArrowUpRight className="size-4" />, className: "bg-accent font-medium text-bg hover:bg-fg" },
-    { href: project.repoUrl, label: t.code, icon: <GithubIcon className="size-4" />, className: "border border-line hover:border-accent" },
+    { href: project.liveUrl, label: t.live, icon: <ArrowUpRight className="size-4" />, className: "bg-accent text-bg hover:bg-fg" },
+    { href: project.repoUrl, label: t.code, icon: <GithubIcon className="size-4" />, className: "border border-field hover:border-accent hover:text-accent" },
   ].filter((link) => link.href);
 
-  const onlyStack = facts.length === 0 && !project.repoUrl;
-
   return (
-    <main className="sayfa py-16 lg:grid lg:grid-cols-[minmax(0,48rem)_14rem] lg:justify-between lg:gap-12">
+    <main className="sayfa pb-24 pt-12">
       <JsonLd data={projectGraph(locale, project, services)} />
-      <div className="min-w-0">
-        <Breadcrumbs
-          locale={locale}
-          items={[
-            [t.pageTitle, paths[locale].projects],
-            [project.title, paths[locale].project(project.slug)],
-          ]}
-        />
-        <p className="mt-10 text-sm text-accent">
-          {project.tags.map((tag) => label(locale, tag)).join(" · ")}
-        </p>
-        <h1 className="mt-3 text-4xl sm:text-5xl">{project.title}</h1>
-        <p className="mt-5 text-lg leading-relaxed text-muted">{project.summary}</p>
-
+      <PageHead
+        locale={locale}
+        crumbs={[
+          [t.pageTitle, paths[locale].projects],
+          [project.title, paths[locale].project(project.slug)],
+        ]}
+        kicker={project.tags.map((tag) => label(locale, tag)).join(" · ")}
+        title={project.title}
+        lead={project.summary}
+        picture={<Lantern src={fener(project.slug)} transition={`proje-${project.slug}`} />}
+      >
         {links.length > 0 && (
-          <div className="mt-7 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap gap-3">
             {links.map(({ href, label: name, icon, className }) => (
               <a
                 key={name}
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm ${className}`}
+                className={`inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold ${className}`}
               >
                 {icon} {name}
               </a>
             ))}
           </div>
         )}
+      </PageHead>
 
-        <div className="mt-10">
-          <ViewTransition name={`proje-${project.slug}`} share="morph" default="none">
-            <ProjectVisual locale={locale} project={project} priority tell />
-          </ViewTransition>
-        </div>
-
-        {/* Problem ve yapılanlar hemen aşağıdaki metinde; burada yalnızca orada olmayan bilgiler var. */}
-        <section aria-labelledby="kisaca" className="mt-8 rounded-2xl border border-line bg-surface/60 p-5 sm:p-6">
-          <h2 id="kisaca" className="text-sm">
-            {onlyStack ? t.technologies : t.glance}
-          </h2>
-          <dl className="mt-4 grid gap-x-8 gap-y-4 sm:grid-cols-3">
-            {facts.map(([name, value]) => (
-              <div key={name}>
-                <dt className="text-xs text-muted">{name}</dt>
-                <dd className="mt-1 text-sm first-letter:uppercase">{value}</dd>
-              </div>
-            ))}
-            <RepoUpdated locale={locale} repoUrl={project.repoUrl} />
-            <div className="sm:col-span-3">
-              <dt className={onlyStack ? "sr-only" : "text-xs text-muted"}>{t.technologies}</dt>
-              <dd className={`flex flex-wrap gap-2 ${onlyStack ? "" : "mt-2"}`}>
-                {project.stack.map((item) => (
-                  <span key={item} className="rounded-full border border-line px-3 py-1 text-sm text-muted">
-                    {item}
-                  </span>
-                ))}
-              </dd>
+      {/* Problem ve yapılanlar hemen aşağıdaki metinde; burada yalnızca orada olmayan bilgiler var. */}
+      <section aria-labelledby="kisaca" className="mt-12 border-y border-line py-6">
+        <h2 id="kisaca" className="sr-only">
+          {t.glance}
+        </h2>
+        <dl className="flex flex-wrap gap-x-14 gap-y-5">
+          {facts.map(([name, value]) => (
+            <div key={name}>
+              <dt className="text-sm text-muted">{name}</dt>
+              <dd className="mt-1 first-letter:uppercase">{value}</dd>
             </div>
-          </dl>
-        </section>
-
-        <article>{children}</article>
-
-        {project.updated && (
-          <p className="mt-10 text-sm text-muted">
-            {t.updated}: <time dateTime={project.updated}>{postDate(locale, project.updated)}</time>
-          </p>
-        )}
-
-        {(services.length > 0 || posts.length > 0) && (
-          <div className="mt-14 grid gap-8 border-t border-line pt-8 sm:grid-cols-2">
-            {services.length > 0 && (
-              <section>
-                <h2 className="text-sm">{t.services}</h2>
-                <ul className="mt-3 space-y-2 text-sm">
-                  {services.map((s) => (
-                    <li key={s.slug}>
-                      <Link href={paths[locale].service(s.slug)} className="text-muted hover:text-accent">
-                        {s.title} →
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
-            {posts.length > 0 && (
-              <section>
-                <h2 className="text-sm">{t.posts}</h2>
-                <ul className="mt-3 space-y-2 text-sm">
-                  {posts.map((post) => (
-                    <li key={post.slug}>
-                      <Link href={paths[locale].post(post.slug)} className="text-muted hover:text-accent">
-                        {post.title} →
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
-          </div>
-        )}
-
-        <nav aria-label={t.all} className="mt-14 grid gap-3 sm:grid-cols-2">
-          {[
-            { project: prev, label: t.prev, icon: <ArrowLeft className="size-4" />, align: "" },
-            { project: next, label: t.next, icon: <ArrowRight className="size-4" />, align: "sm:text-right" },
-          ].map(({ project: p, label: name, icon, align }) => (
-            <Link
-              key={name}
-              href={paths[locale].project(p.slug)}
-              rel={name === t.next ? "next" : "prev"}
-              className={`hover:border-accent rounded-2xl border border-line p-5 ${align}`}
-            >
-              <span className={`flex items-center gap-2 text-sm text-muted ${align && "sm:justify-end"}`}>
-                {name === t.prev && icon} {name} {name === t.next && icon}
-              </span>
-              <span className="mt-2 block text-lg font-medium">{p.title}</span>
-            </Link>
           ))}
-        </nav>
+          <RepoUpdated locale={locale} repoUrl={project.repoUrl} />
+          <div>
+            <dt className="text-sm text-muted">{t.technologies}</dt>
+            <dd className="mt-1">{project.stack.join(", ")}</dd>
+          </div>
+        </dl>
+      </section>
 
-        <ClosingContact locale={locale} text={t.cta} service={serviceForTags(locale, project.tags)} />
+      <div className="mt-14 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-x-16">
+        <aside>
+          <Toc title={t.toc} items={project.toc} />
+        </aside>
+        <div className="min-w-0">
+          {project.cover && (
+            <Image
+              src={project.cover.src}
+              alt={project.cover.alt}
+              width={1600}
+              height={900}
+              sizes="(min-width: 64rem) 56rem, 90vw"
+              className="mb-14 mt-0 aspect-video w-full max-w-4xl rounded-xl object-cover object-top"
+            />
+          )}
+          <article className="yazi">{children}</article>
+          {project.updated && (
+            <p className="mt-10 text-sm text-muted">
+              {t.updated}: <time dateTime={project.updated}>{postDate(locale, project.updated)}</time>
+            </p>
+          )}
+        </div>
       </div>
+
+      {(services.length > 0 || posts.length > 0) && (
+        <div className="mt-16 grid gap-x-16 gap-y-10 border-t border-line pt-10 sm:grid-cols-2">
+          <RelatedLinks title={t.services} links={services.map((s) => ({ href: paths[locale].service(s.slug), text: s.title }))} />
+          <RelatedLinks title={t.posts} links={posts.map((post) => ({ href: paths[locale].post(post.slug), text: post.title }))} />
+        </div>
+      )}
+      <PrevNext
+        label={t.all}
+        prev={{ href: paths[locale].project(prev.slug), title: prev.title, label: t.prev }}
+        next={{ href: paths[locale].project(next.slug), title: next.title, label: t.next }}
+      />
+      <ClosingContact locale={locale} text={t.cta} service={serviceForTags(locale, project.tags)} />
       <BackToTop label={ui[locale].blog.top} />
-      <aside className="pt-[10.5rem]">
-        <Toc title={t.toc} items={project.toc} />
-      </aside>
     </main>
   );
 }

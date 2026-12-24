@@ -11,13 +11,13 @@ export function ErrorView({ locale, error, retry }: { locale: Locale; error: unk
   }, [error]);
 
   return (
-    <main className="mx-auto flex min-h-[60svh] max-w-xl flex-col items-center justify-center px-5 text-center">
-      <h1 className="text-3xl">{t.title}</h1>
-      <p className="mt-3 text-muted">{t.text}</p>
+    <main className="sayfa flex min-h-[60svh] flex-col items-start justify-center">
+      <h1 className="text-4xl sm:text-6xl">{t.title}</h1>
+      <p className="mt-5 text-lg text-muted">{t.text}</p>
       <button
         type="button"
         onClick={() => retry()}
-        className="mt-6 rounded-full bg-accent px-6 py-3 text-sm font-medium text-bg hover:bg-fg"
+        className="mt-8 rounded-full bg-accent px-6 py-3 font-semibold text-bg hover:bg-fg"
       >
         {t.retry}
       </button>

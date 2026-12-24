@@ -1,11 +1,13 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
-import { fener } from "./data/fenerler";
+import { fener, hizmetFeneri } from "./data/fenerler";
+import { servicesByLocale } from "./data/services";
 import { getProjects } from "./projects";
 
 describe("kâğıt fenerler", () => {
-  it.each(["tr", "en"] as const)("%s: öne çıkan her projenin feneri var", (locale) => {
-    for (const project of getProjects(locale).filter((p) => p.featured)) expect(fs.existsSync(`public${fener(project.slug)}`), project.slug).toBe(true);
+  it.each(["tr", "en"] as const)("%s: her projenin ve her hizmetin feneri var", (locale) => {
+    for (const project of getProjects(locale)) expect(fs.existsSync(`public${fener(project.slug)}`), project.slug).toBe(true);
+    for (const { id } of servicesByLocale[locale]) expect(fs.existsSync(`public${hizmetFeneri(id)}`), id).toBe(true);
   });
 
   it("sahnenin kullandığı her dosya yerinde", () => {

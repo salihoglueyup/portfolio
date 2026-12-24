@@ -8,7 +8,7 @@ import { overlapSample, simulateLeak, type RecordSide, type SplitMethod } from "
 
 const text = {
   tr: {
-    title: "Kendin dene",
+    title: "Kaç kayıt iki kümeye birden düşüyor?",
     note: "Model eğitilmiyor; yalnızca hangi kayıtların iki kümede birden bulunduğu sayılıyor.",
     windowsFirst: "Pencerele → rastgele böl",
     splitFirst: "Önce böl → pencerele",
@@ -30,7 +30,7 @@ const text = {
     noTest: "Bu ayarda test için ayrılan kayıt bir pencereden az, hiç test penceresi çıkmıyor.",
   },
   en: {
-    title: "Try it yourself",
+    title: "How many records land in both sets?",
     note: "No model is trained; it only counts which records end up in both sets.",
     windowsFirst: "Window → split randomly",
     splitFirst: "Split first → window",
@@ -89,8 +89,8 @@ export function LeakDemo({ locale }: { locale: Locale }) {
   ];
 
   return (
-    <figure className="not-prose mt-8 rounded-2xl border border-line bg-surface p-5 sm:p-6">
-      <figcaption className="text-sm text-accent">{t.title}</figcaption>
+    <figure className="not-prose rounded-2xl bg-surface p-5 sm:p-8 print:border print:border-line">
+      <figcaption className="font-baslik text-2xl leading-tight">{t.title}</figcaption>
       <p className="mt-2 text-sm text-muted">{t.note}</p>
 
       <RadioPills
@@ -102,9 +102,9 @@ export function LeakDemo({ locale }: { locale: Locale }) {
 
       <div className="mt-5 grid gap-4 sm:grid-cols-3">
         {sliders.map((s) => (
-          <label key={s.key} htmlFor={`${id}-${s.key}`} className="text-sm">
+          <label key={s.key} htmlFor={`${id}-${s.key}`} className="flex flex-col justify-between text-sm">
             <span className="flex justify-between">
-              {s.label} <span className="font-mono text-accent">{s.shown}</span>
+              {s.label} <span className="tabular-nums text-accent">{s.shown}</span>
             </span>
             <input
               id={`${id}-${s.key}`}
@@ -123,10 +123,10 @@ export function LeakDemo({ locale }: { locale: Locale }) {
       <SpokenResult text={stats.map((s) => `${percent(locale, s.value)} ${s.label}`).join(", ")} />
       <dl className="mt-6 grid gap-4 sm:grid-cols-3">
         {stats.map((s) => (
-          <div key={s.label} className="rounded-xl border border-line bg-bg p-4">
+          <div key={s.label} className="border-t border-line pt-3">
             <dt className="sr-only">{s.label}</dt>
             <dd>
-              <span className={`text-2xl font-medium ${s.value > 0 ? "text-fg" : "text-accent"}`}>{percent(locale, s.value)}</span>
+              <span className={`font-baslik text-3xl ${s.value > 0 ? "text-fg" : "text-accent"}`}>{percent(locale, s.value)}</span>
               <span className="mt-1 block text-xs leading-snug text-muted">{s.label}</span>
             </dd>
           </div>

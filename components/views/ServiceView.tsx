@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { OtomasyonHesap } from "@/components/lab/OtomasyonHesap";
 import { ContactForm } from "@/components/sections/ContactForm";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { ArrowRight } from "lucide-react";
+import { Lantern, PageHead } from "@/components/ui/PageHead";
 import { ProjectCard } from "@/components/ui/ProjectCard";
+import { RelatedLinks } from "@/components/ui/RelatedLinks";
+import { hizmetFeneri } from "@/lib/data/fenerler";
 import { processByLocale } from "@/lib/data/process";
 import { servicesByLocale } from "@/lib/data/services";
 import { profile } from "@/lib/data/profile";
@@ -30,15 +31,6 @@ function Checks({ items }: { items: string[] }) {
   );
 }
 
-function List({ title, items }: { title: string; items: string[] }) {
-  return (
-    <section className="mt-12">
-      <h2 className="text-xl">{title}</h2>
-      <Checks items={items} />
-    </section>
-  );
-}
-
 export function ServiceView({ locale, service }: { locale: Locale; service: Service }) {
   const t = ui[locale].service;
   // Hizmeti en iyi gösteren proje başta, ardından aynı etiketi taşıyanlar
@@ -51,106 +43,102 @@ export function ServiceView({ locale, service }: { locale: Locale; service: Serv
   const faq = serviceFaq(locale, service);
 
   return (
-    <main className="mx-auto max-w-3xl px-5 py-16">
+    <main className="sayfa pb-24 pt-12">
       <JsonLd data={serviceGraph(locale, service)} />
       <JsonLd data={faqGraph(faqItems(faq))} />
-      <Breadcrumbs locale={locale} items={[
+      <PageHead
+        locale={locale}
+        crumbs={[
           [ui[locale].servicesPage.title, paths[locale].services],
           [service.title, paths[locale].service(service.slug)],
-        ]} />
-      <p className="mt-10 text-sm text-accent">{service.title}</p>
-      <h1 className="mt-3 text-balance text-4xl sm:text-5xl">{service.question}</h1>
-      <p className="mt-5 text-lg leading-relaxed text-muted">{service.description}</p>
+        ]}
+        kicker={service.title}
+        title={service.question}
+        lead={service.description}
+        picture={<Lantern src={hizmetFeneri(service.id)} transition={`hizmet-${service.id}`} />}
+      />
 
-      <List title={faq.signs.question} items={faq.signs.items} />
-      <List title={faq.scope.question} items={faq.scope.items} />
+      <div className="mt-14 grid gap-x-16 gap-y-12 border-t border-line pt-12 md:grid-cols-2">
+        {[faq.signs, faq.scope].map(({ question, items }) => (
+          <section key={question}>
+            <h2 className="text-2xl sm:text-3xl">{question}</h2>
+            <Checks items={items} />
+          </section>
+        ))}
+      </div>
 
-      <section className="mt-12">
-        <h2 className="text-xl">{faq.process.question}</h2>
-        <ol className="mt-4 space-y-3">
+      <section className="mt-14 border-t border-line pt-12">
+        <h2 className="text-2xl sm:text-3xl">{faq.process.question}</h2>
+        <ol className="mt-7 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
           {processByLocale[locale].map((step, i) => (
-            <li key={step.title} className="flex gap-4 leading-relaxed text-muted">
-              <span className="text-sm text-accent">0{i + 1}</span>
-              <span>
-                <span className="font-medium text-fg">{step.title}.</span> {step.description}
+            <li key={step.title} className="flex gap-5 sm:block">
+              <span aria-hidden="true" className="w-6 shrink-0 font-baslik text-3xl leading-8 text-accent">
+                {i + 1}
               </span>
+              <div className="sm:mt-2">
+                <h3 className="font-semibold">{step.title}</h3>
+                <p className="mt-1 text-muted">{step.description}</p>
+              </div>
             </li>
           ))}
         </ol>
       </section>
 
-      {service.id === "automation" && <OtomasyonHesap locale={locale} />}
-
-      {related.length > 0 && (
-        <section className="mt-16">
-          <h2 className="text-xl">{t.related}</h2>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2">
-            {related.map((project) => (
-              <ProjectCard key={project.slug} locale={locale} project={project} />
-            ))}
-          </div>
-        </section>
+      {service.id === "automation" && (
+        <div className="mt-14">
+          <OtomasyonHesap locale={locale} />
+        </div>
       )}
 
-      {posts.length > 0 && (
-        <section className="mt-12">
-          <h2 className="text-xl">{t.posts}</h2>
-          <ul className="mt-4 space-y-2">
-            {posts.map((post) => (
-              <li key={post.slug}>
-                <Link href={paths[locale].post(post.slug)} className="text-muted hover:text-accent">
-                  {post.title} →
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <div className="mt-14 grid gap-x-16 gap-y-12 border-t border-line pt-12 empty:hidden md:grid-cols-2">
+        {related.length > 0 && (
+          <section>
+            <h2 className="text-2xl">{t.related}</h2>
+            <ul className="mt-6 space-y-8">
+              {related.map((project) => (
+                <li key={project.slug}>
+                  <ProjectCard locale={locale} project={project} layout="row" />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        <RelatedLinks title={t.posts} links={posts.map((post) => ({ href: paths[locale].post(post.slug), text: post.title }))} />
+      </div>
 
       {/* Ne gerektiği, yazmaya başlanan yerin hemen yanında durur. */}
-      <section className="mt-16 lg:-mx-24 rounded-3xl border border-accent/30 bg-surface/60 p-6 sm:p-8">
-        <h2 className="text-balance text-2xl">{t.cta}</h2>
-        <div className="mt-8 grid gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-8">
-          <div>
-            <h3 className="text-lg font-medium">{faq.needs.question}</h3>
-            <Checks items={faq.needs.items} />
-            <p className="mt-4 text-sm text-muted">{t.needsNote}</p>
-            <p className="mt-6 text-sm text-muted">
-              {t.direct}:
-              <a href={`mailto:${profile.email}`} className="mt-1 block w-fit wrap-anywhere text-accent underline underline-offset-4 hover:text-fg">
-                {profile.email}
-              </a>
-            </p>
-          </div>
-          <ContactForm
-            locale={locale}
-            id={contactFormId(service)}
-            title={ui[locale].brief.titleHere}
-            defaultService={service.title}
-            className="md:border-l md:border-line md:pl-8"
-          />
+      <section className="mt-14 grid grid-cols-1 gap-12 border-t border-line pt-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
+        <div>
+          <h2 className="max-w-[14em] text-3xl sm:text-4xl">{t.cta}</h2>
+          <h3 className="mt-8 font-semibold">{faq.needs.question}</h3>
+          <Checks items={faq.needs.items} />
+          <p className="mt-4 text-sm text-muted">{t.needsNote}</p>
+          <p className="mt-6 text-muted">
+            {t.direct}:
+            <a href={`mailto:${profile.email}`} className="mt-1 block w-fit wrap-anywhere text-accent underline underline-offset-4 hover:text-fg">
+              {profile.email}
+            </a>
+          </p>
         </div>
+        <ContactForm locale={locale} id={contactFormId(service)} title={ui[locale].brief.titleHere} defaultService={service.title} />
       </section>
 
       {/* Yanlış konuya düşen ziyaretçi öbür hizmetlere buradan geçer. */}
-      <nav aria-labelledby={`diger-${service.id}`} className="mt-16">
-        <h2 id={`diger-${service.id}`} className="text-xl">
+      <nav aria-labelledby={`diger-${service.id}`} className="mt-16 border-t border-line pt-12">
+        <h2 id={`diger-${service.id}`} className="text-2xl">
           {t.others}
         </h2>
-        <ul className="mt-4 divide-y divide-line border-y border-line">
+        <ul className="mt-4 grid gap-x-10 lg:grid-cols-3">
           {servicesByLocale[locale]
             .filter((s) => s.id !== service.id)
             .map((s) => (
               <li key={s.id}>
-                <Link
-                  href={paths[locale].service(s.slug)}
-                  className="group flex items-center justify-between gap-4 py-4 hover:text-accent"
-                >
+                <Link href={paths[locale].service(s.slug)} className="group flex items-start justify-between gap-4 py-4">
                   <span>
-                    <span className="block text-sm text-accent">{s.title}</span>
-                    <span className="mt-1 block">{s.question}</span>
+                    <span className="block text-lg font-semibold group-hover:text-accent">{s.title}</span>
+                    <span className="mt-1 block text-muted">{s.question}</span>
                   </span>
-                  <ArrowRight className="size-4 shrink-0 text-muted transition-transform group-hover:translate-x-1 group-hover:text-accent" />
+                  <ArrowRight className="mt-1.5 size-5 shrink-0 text-accent transition-transform group-hover:translate-x-1" />
                 </Link>
               </li>
             ))}

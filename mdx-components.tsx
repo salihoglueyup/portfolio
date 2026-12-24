@@ -12,7 +12,7 @@ const components: MDXComponents = {
   OtomasyonHesap,
   // Proje akışı (lib/data/flows.ts)
   Akis,
-  h2: (props) => <h2 className="mt-12 text-xl font-medium tracking-tight" {...props} />,
+  h2: (props) => <h2 className="mt-12 text-2xl sm:text-3xl" {...props} />,
   p: (props) => <p className="mt-4 leading-relaxed text-muted" {...props} />,
   ul: (props) => <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted" {...props} />,
   // Kod blokları kendi içinde yana kayar, sayfayı genişletmez; kopyala düğmesi vardır.

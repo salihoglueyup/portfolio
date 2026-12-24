@@ -50,3 +50,13 @@ Aynı profil, her sayfada üç ölçüm, orta değerler:
 
 O gün bilgisayar yüklüydü, TBT bu yüzden yüksek. Aynı yazı sayfası canlıdaki eski tasarımla sırayla dörder kez ölçülünce orta TBT eskide 280, yenide 284 ms çıktı.
 Girişteki film (geniş 411 KB, dar 238 KB) sayfa yüklendikten sonra iner. Ana sayfa telefonda 11.033 pikselden 9.272'ye, bilgisayarda 7.872'den 5.754'e kısaldı.
+
+İç sayfalar aynı gün yenilendi, son sürümde her sayfada tek ölçüm (bilgisayar boştayken):
+
+| Sayfa | Performans | LCP | TBT | JS | Yazı tipi |
+|---|---|---|---|---|---|
+| Projeler | 100 | 1,36 sn | 56 ms | 203 KB | 62 KB |
+| Proje (CyberGuard AI) | 100 | 1,44 sn | 53 ms | 203 KB | 62 KB |
+| Hizmetler | 100 | 0,95 sn | 78 ms | 220 KB | 62 KB |
+| Yazı (CyberGuard ölçüm hatası) | 100 | 0,96 sn | 78 ms | 204 KB | 62 KB |
+| Hakkımda | 100 | 0,95 sn | 91 ms | 189 KB | 62 KB |

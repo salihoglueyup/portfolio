@@ -80,7 +80,7 @@ export function shareImage({ eyebrow, title, subtitle, drawing }: { eyebrow: str
 }
 
 export async function projectImage(locale: Locale, slug: string) {
-  const svg = await shareSvg(locale, slug);
+  const svg = await shareSvg(slug);
   const project = getProjects(locale).find((p) => p.slug === slug);
   return shareImage({
     eyebrow: project?.tags.map((t) => label(locale, t)).join(" · ") ?? "",

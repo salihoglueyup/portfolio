@@ -31,7 +31,7 @@ content/projeler/*.mdx ──┘
 
 ## Proje sistemi
 
-`lib/projects.ts` içindeki `getProjects()` her `.mdx` dosyasının üst bilgisini okur, doğrular ve sıralar. `_` ile başlayan dosyalar ve `draft: true` olanlar atlanır. `featured: true` olan projeler ana sayfada kâğıt feneriyle (`ProjectLantern`, görseli `public/sahne/v1/fener-<ad>.webp`), kalanlar altındaki "Diğer işler" listesinde görünür. Öne çıkan projenin feneri yoksa `lib/fenerler.test.ts` hata verir.
+`lib/projects.ts` içindeki `getProjects()` her `.mdx` dosyasının üst bilgisini okur, doğrular ve sıralar. `_` ile başlayan dosyalar ve `draft: true` olanlar atlanır. Her projenin bir kâğıt feneri olmalı (`public/sahne/v1/fener-<ad>.webp`), yoksa `lib/fenerler.test.ts` hata verir. `featured: true` olan projeler ana sayfada feneriyle, kalanlar altındaki "Diğer işler" listesinde görünür; proje listesinde de önce onlar gelir.
 
 Build şu durumlarda **bilerek** hata verir:
 
@@ -56,7 +56,8 @@ Tasarımın adı kâğıt fener: arkadan ışıklı, kâğıttan kesilmiş Boğa
 
 Hareket bir şey anlatıyorsa vardır: girişte akşam olur ve ışıklar yanar, proje akışındaki oklar okudukça dolar (`.akis-ok`), sızıntı demosunda pencereler yer değiştirir, bellek çubuğu dolar. Sürekli çalışan animasyon eklenmez. Bunu `e2e/etkilesim.e2e.ts` denetler.
 
-- Proje görselleri `components/ui/drawings/` içindeki sistem çizimleridir (gerçek akıştan, temadan renk alır). 
+- Her projenin ve hizmetin kâğıt feneri vardır (`lib/data/fenerler.ts`, `public/sahne/v1`). Kartlar `LanternCard`, sayfa başları `PageHead` ile kurulur. İç sayfalarda kutu yerine çizgiyle ayrılmış bölümler kullanılır.
+- `components/ui/drawings/` içindeki sistem çizimleri paylaşım görsellerinde kullanılır (gerçek akıştan).
 
 ## Bilinmesi gerekenler
 
@@ -76,7 +77,7 @@ Hareket bir şey anlatıyorsa vardır: girişte akşam olur ve ışıklar yanar,
 - Seçim `localStorage` (`tema`) içinde tutulur, yoksa sistem ayarı izlenir (`lib/theme.ts`). Betik `<body>` başında çalışır; yanlış temanın bir an görünmesini önler.
 - Ctrl+K / ⌘K menüsü (`components/ui/CommandMenu.tsx`) öğelerini build sırasında `Header.tsx` içindeki `commandItems` üretir: sayfalar, hizmetler, projeler, yazılar, dil ve tema.
 
-- Sayfa geçişleri React `<ViewTransition>` ile: proje kartının görseli proje sayfasındaki görsele dönüşür (`proje-<ad>`). Ana sayfadaki fenerler (`ProjectLantern`) ortak bir geçiş adı taşımadığı için orada bu geçiş çalışmaz. Hareket azaltma ayarında animasyon kapanır.
+- Sayfa geçişleri React `<ViewTransition>` ile: karttaki fener, gidilen proje ya da hizmet sayfasının başındaki fenere dönüşür (`proje-<ad>`, `hizmet-<id>`). Hareket azaltma ayarında animasyon kapanır.
 
 ## IndexNow
 

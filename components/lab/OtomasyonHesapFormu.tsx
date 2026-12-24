@@ -67,15 +67,15 @@ export function OtomasyonHesapFormu({ locale, service, contactHref }: { locale: 
   ];
 
   return (
-    <figure className="not-prose mt-8 rounded-2xl border border-line bg-surface p-5 sm:p-6">
-      <figcaption className="text-sm text-accent">{t.title}</figcaption>
+    <figure className="not-prose rounded-2xl bg-surface p-5 sm:p-8 print:border print:border-line">
+      <figcaption className="font-baslik text-2xl leading-tight">{t.title}</figcaption>
       <p className="mt-2 text-sm text-muted">{t.note}</p>
 
       <div className="mt-5 grid gap-4 sm:grid-cols-3">
         {sliders.map((s) => (
-          <label key={s.key} htmlFor={`${id}-${s.key}`} className="text-sm">
+          <label key={s.key} htmlFor={`${id}-${s.key}`} className="flex flex-col justify-between text-sm">
             <span className="flex justify-between gap-2">
-              {s.label} <span className="font-mono text-accent">{s.value}</span>
+              {s.label} <span className="tabular-nums text-accent">{s.value}</span>
             </span>
             <input
               id={`${id}-${s.key}`}
@@ -109,12 +109,12 @@ export function OtomasyonHesapFormu({ locale, service, contactHref }: { locale: 
           ...(r.yearlyCost === undefined ? [] : [`${t.money} ${fmt.format(r.yearlyCost)}`]),
         ].join(", ")}
       />
-      <dl className="mt-6 grid gap-4 sm:grid-cols-3">
+      <dl className="mt-6 grid grid-cols-[repeat(auto-fit,minmax(min(5rem,100%),1fr))] gap-4">
         {stats.map((s) => (
-          <div key={s.label} className="rounded-xl border border-line bg-bg p-4">
+          <div key={s.label} className="border-t border-line pt-3">
             <dt className="sr-only">{s.label}</dt>
             <dd>
-              <span className="text-2xl font-medium">{fmt.format(s.value)}</span>
+              <span className="font-baslik text-3xl">{fmt.format(s.value)}</span>
               <span className="mt-1 block text-xs text-muted">{s.label}</span>
             </dd>
           </div>
@@ -141,7 +141,7 @@ export function OtomasyonHesapFormu({ locale, service, contactHref }: { locale: 
         <Link
           href={contactHref}
           onNavigate={() => sendDraft({ target: contactHref.split("#")[1], service, note: savingsNote(locale, input, withCost), prompt: t.prompt })}
-          className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm hover:border-accent"
+          className="inline-flex items-center gap-2 rounded-full border border-field px-6 py-3 font-semibold hover:border-accent hover:text-accent"
         >
           {t.toMessage} <ArrowRight className="size-4" />
         </Link>
