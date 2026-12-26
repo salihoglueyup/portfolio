@@ -5,7 +5,6 @@ import { profiles } from "@/lib/data/profile";
 import { paths, type Locale } from "@/lib/i18n";
 import { MobileMenu, MobileMenuFallback } from "@/components/layout/MobileMenu";
 import { CommandMenu } from "@/components/ui/CommandMenu";
-import { Monogram } from "@/components/ui/Monogram";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import type { CommandItem } from "@/lib/command";
 import { servicesByLocale } from "@/lib/data/services";
@@ -44,39 +43,29 @@ function commandItems(locale: Locale): CommandItem[] {
 
 export function Header({ locale }: { locale: Locale }) {
   return (
-    <header className="ust-menu sticky top-0 z-50">
-      <div className="sayfa flex h-16 items-center justify-between gap-x-6">
-        <Link href={paths[locale].home} className="flex min-w-0 items-center gap-2.5 text-sm font-medium">
-          <Monogram className="size-7 shrink-0" />
-          <span className="truncate">{profiles[locale].name}</span>
+    <header className="satir cerceveli sticky! top-0 z-50 bg-bg">
+      <div className="ic flex h-14 items-center gap-x-4">
+        <Link href={paths[locale].home} className="mr-auto py-1 font-mono text-[1.15rem] font-bold leading-none tracking-tighter">
+          EZS <span className="sr-only">{`${profiles[locale].name}, ${ui[locale].command.home}`}</span>
         </Link>
-        <nav
-          aria-label={ui[locale].nav.label}
-          className="hidden gap-5 text-sm text-fg/85 lg:flex"
-        >
+        <nav aria-label={ui[locale].nav.label} className="hidden gap-4 text-[0.9375rem] text-muted md:flex">
           <Suspense fallback={<NavLinksFallback locale={locale} />}>
             <NavLinks locale={locale} />
           </Suspense>
         </nav>
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1">
           <CommandMenu
             locale={locale}
             items={commandItems(locale)}
             ask={features.assistant() ? { site: profiles[locale].siteUrl, email: profiles[locale].email } : undefined}
           />
-          {/* Geniş ekran altında tema, dil ve iletişim telefon menüsünde */}
-          <ThemeToggle locale={locale} className="max-lg:hidden" />
-          <span className="max-lg:hidden">
+          {/* Telefonda tema ve dil menünün içinde */}
+          <ThemeToggle locale={locale} className="max-md:hidden" />
+          <span className="max-md:hidden">
             <Suspense fallback={<LanguageSwitchFallback locale={locale} />}>
               <LanguageSwitch locale={locale} />
             </Suspense>
           </span>
-          <Link
-            href={paths[locale].section("iletisim")}
-            className="rounded-full bg-accent px-4 py-2 text-sm font-medium text-bg hover:bg-fg max-lg:hidden"
-          >
-            {ui[locale].nav.contact}
-          </Link>
           <Suspense fallback={<MobileMenuFallback locale={locale} ask={features.assistant()} />}>
             <MobileMenu locale={locale} ask={features.assistant()} />
           </Suspense>

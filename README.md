@@ -6,11 +6,11 @@
 
 Yapay Zekâ Sistem Analisti ve Full-Stack Developer olarak yaptığım işleri anlatan kişisel sitem. Müşterinin benimle konuşmadan önce kim olduğumu, ne yaptığımı ve bana nasıl ulaşacağını görmesi için tasarlandı.
 
-![Ana sayfa: akşam ışıkları yanmış, kâğıttan kesilmiş Boğaz](docs/gorseller/ana-sayfa.webp)
+![Ana sayfa: EZS harflerinin teknik çizimi, ad, kısa bilgiler ve GitHub katkı tablosu](docs/gorseller/ana-sayfa.webp)
 
 ## Sitede neler var
 
-- **Ana sayfa:** kâğıttan Boğaz sahnesi (koyu temada akşam, açık temada gündüz), projeler, hizmetler, ben ve çalışma adımlarım, yazılar, sık sorulanlar, iletişim
+- **Ana sayfa:** teknik çizimli giriş ve GitHub katkıları, ben, projeler, hizmetler, çalışma adımlarım, deneyim, eğitim, teknolojiler, yazılar, sık sorulanlar, iletişim
 - **Projeler:** etikete göre filtrelenen liste ve her proje için ayrı sayfa
 - **Hakkımda:** deneyim, eğitim, sertifikalar, gönüllülük
 - **İki dil:** Türkçe (`/`) ve İngilizce (`/en`)
@@ -20,7 +20,7 @@ Yapay Zekâ Sistem Analisti ve Full-Stack Developer olarak yaptığım işleri a
 
 ## Teknolojiler
 
-Next.js (App Router, Cache Components) · React · TypeScript · Tailwind CSS · MDX. Animasyonların neredeyse tamamı saf CSS.
+Next.js (App Router, Cache Components) · React · TypeScript · Tailwind CSS · MDX. Animasyonların neredeyse tamamı saf CSS. Düzen [chanhdai.com](https://chanhdai.com) sitesinden esinlendi.
 
 ## Çalıştırma
 

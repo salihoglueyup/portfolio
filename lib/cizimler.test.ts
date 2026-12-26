@@ -3,7 +3,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { drawings } from "../components/ui/drawings";
-import { DARK, LEFT, shareSvg } from "../components/ui/drawings/shareSvg";
+import { LEFT, PALET, shareSvg } from "../components/ui/drawings/shareSvg";
 import { getProjects } from "./projects";
 
 describe("sistem çizimleri", () => {
@@ -23,8 +23,8 @@ describe("sistem çizimleri", () => {
     expect(svg).toContain(`viewBox="${LEFT[slug]} -5 608 342"`);
   });
 
-  it("paylaşım görselinin renkleri koyu temayla aynıdır", () => {
+  it("paylaşım görselinin renkleri aydınlık temayla aynıdır", () => {
     const theme = fs.readFileSync("app/globals.css", "utf8").match(/@theme \{[\s\S]*?\n\}/)![0];
-    for (const [key, value] of Object.entries(DARK)) expect(theme, key).toContain(`--color-${key}: ${value};`);
+    for (const [key, value] of Object.entries(PALET)) expect(theme, key).toContain(`--color-${key}: ${value};`);
   });
 });

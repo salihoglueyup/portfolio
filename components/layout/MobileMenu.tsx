@@ -9,7 +9,7 @@ import { openCommandMenu } from "@/lib/events";
 import { paths, switchPath, type Locale } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
 
-/** Geniş ekran altındaki tam ekran menü: sayfalar, iletişim, arama, tema ve dil. */
+/** Telefondaki yan menü: sayfalar, iletişim, arama, tema ve dil. */
 function Panel({ locale, pathname, ask }: { locale: Locale; pathname: string; ask: boolean }) {
   const t = ui[locale];
   const p = paths[locale];
@@ -19,8 +19,8 @@ function Panel({ locale, pathname, ask }: { locale: Locale; pathname: string; as
 
   const links = [
     { href: p.home, label: t.command.home },
-    { href: p.services, label: t.nav.services },
     { href: p.projects, label: t.nav.projects },
+    { href: p.services, label: t.nav.services },
     { href: p.section("surec"), label: t.nav.process },
     { href: p.blog, label: t.nav.blog },
     { href: p.about, label: t.nav.about },
@@ -34,42 +34,42 @@ function Panel({ locale, pathname, ask }: { locale: Locale; pathname: string; as
         onClick={() => dialog.current?.showModal()}
         aria-label={t.menu.open}
         aria-haspopup="dialog"
-        className="rounded-full border border-line p-2 text-fg hover:border-accent lg:hidden"
+        className="grid size-9 place-items-center text-fg hover:text-accent md:hidden"
       >
-        <Menu className="size-4" aria-hidden="true" />
+        <Menu className="size-5" aria-hidden="true" />
       </button>
 
       <dialog
         ref={dialog}
         aria-label={t.nav.label}
         onClick={(event) => event.target === dialog.current && close()}
-        className="acilir-pencere m-0 ml-auto h-dvh [--gelis:100%_0] max-h-none w-[min(22rem,100vw)] max-w-none border-l border-line bg-bg p-0 text-fg backdrop:bg-bg/60 backdrop:backdrop-blur-sm"
+        className="acilir-pencere m-0 ml-auto h-dvh [--gelis:100%_0] max-h-none w-[min(22rem,100vw)] max-w-none border-l border-line bg-bg p-0 text-fg backdrop:bg-bg/70"
       >
-        <div className="flex h-full flex-col p-5">
-          <div className="flex items-center justify-between">
-            <span className="text-sm text-accent">{t.menu.title}</span>
+        <div className="flex min-h-full flex-col">
+          <div className="flex h-14 items-center justify-between border-b border-line px-4">
+            <span className="bilgi">{t.menu.title}</span>
             <button
               type="button"
               autoFocus
               onClick={close}
               aria-label={t.menu.close}
-              className="rounded-full border border-line p-2 hover:border-accent"
+              className="grid size-9 place-items-center hover:text-accent"
             >
-              <X className="size-4" aria-hidden="true" />
+              <X className="size-5" aria-hidden="true" />
             </button>
           </div>
 
-          <nav aria-label={t.nav.label} className="mt-8">
-            <ul className="space-y-1">
+          <nav aria-label={t.nav.label}>
+            <ul>
               {links.map((link) => {
                 const active = !link.href.includes("#") && (pathname === link.href || (link.href !== p.home && pathname.startsWith(`${link.href}/`)));
                 return (
-                  <li key={link.href}>
+                  <li key={link.href} className="border-b border-line">
                     <Link
                       href={link.href}
                       onClick={close}
                       aria-current={active ? "page" : undefined}
-                      className="block rounded-xl px-3 py-3 text-xl hover:bg-surface aria-[current=page]:text-accent"
+                      className="block px-4 py-3 font-[550] hover:bg-surface aria-[current=page]:text-accent"
                     >
                       {link.label}
                     </Link>
@@ -79,18 +79,18 @@ function Panel({ locale, pathname, ask }: { locale: Locale; pathname: string; as
             </ul>
           </nav>
 
-          <div className="mt-auto space-y-3 border-t border-line pt-5">
+          <div className="mt-auto grid gap-2.5 p-4 pt-8">
             <Link
               href={p.section("iletisim")}
               onClick={close}
-              className="block rounded-full bg-accent px-5 py-3 text-center text-sm font-medium text-bg hover:bg-fg"
+              className="dugme dugme-dolu justify-center"
             >
               {t.nav.contact}
             </Link>
             <Link
               href={p.resume}
               onClick={close}
-              className="flex items-center justify-center gap-2 rounded-full border border-line px-5 py-3 text-sm hover:border-accent"
+              className="dugme justify-center"
             >
               <FileText className="size-4" aria-hidden="true" /> {t.command.resume}
             </Link>
@@ -101,7 +101,7 @@ function Panel({ locale, pathname, ask }: { locale: Locale; pathname: string; as
                   close();
                   openCommandMenu();
                 }}
-                className="flex flex-1 items-center justify-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm hover:border-accent"
+                className="dugme flex-1 justify-center"
               >
                 <Search className="size-4" aria-hidden="true" /> {ask ? t.menu.searchAsk : t.menu.search}
               </button>
@@ -110,7 +110,7 @@ function Panel({ locale, pathname, ask }: { locale: Locale; pathname: string; as
               <a
                 href={pathname ? switchPath(pathname, other) : paths[other].home}
                 hrefLang={other}
-                className="rounded-full border border-line px-3 py-2 text-sm hover:border-accent"
+                className="bilgi grid min-h-9 min-w-9 place-items-center hover:text-fg"
               >
                 <span className="sr-only">{t.language.label} </span>
                 {t.language.short}

@@ -65,8 +65,8 @@ export function BellekHesap({ locale }: { locale: Locale }) {
   const fmt = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
 
   return (
-    <figure className="not-prose rounded-2xl bg-surface p-5 sm:p-8 print:border print:border-line">
-      <figcaption className="font-baslik text-2xl leading-tight">{t.title}</figcaption>
+    <figure className="not-prose border border-line bg-surface p-4 sm:p-6">
+      <figcaption className="text-lg font-semibold leading-snug">{t.title}</figcaption>
       <p className="mt-2 text-sm text-muted">{t.note}</p>
 
       <label htmlFor={`${id}-size`} className="mt-5 block text-sm">
@@ -98,7 +98,7 @@ export function BellekHesap({ locale }: { locale: Locale }) {
       <SpokenResult text={`${fmt.format(gb)} GB ${t.need}. ${t.fits} ${t.tiers[tier]}`} />
       <div className="mt-6 grid gap-4 sm:grid-cols-[auto_1fr] sm:gap-10">
         <div>
-          <span className="font-baslik text-4xl">~{fmt.format(gb)} GB</span>
+          <span className="font-mono text-4xl tracking-tight">~{fmt.format(gb)} GB</span>
           <span className="mt-1 block text-xs text-muted">{t.need}</span>
         </div>
         <div>
@@ -110,7 +110,7 @@ export function BellekHesap({ locale }: { locale: Locale }) {
 
       {/* Aynı sonuç çubukta: dolan kısım gereken bellek, işaretler kartlar. Metni yukarıda. */}
       <div aria-hidden="true" className="grafik @container mt-6">
-        <div className="relative h-4 overflow-hidden rounded-md border border-line bg-bg">
+        <div className="relative h-4 overflow-hidden border border-line bg-bg">
           <div
             className={`absolute inset-y-0 left-0 w-full origin-left transition-transform duration-(--sure-uzun) ease-(--yavaslayan) ${over ? "iki-kume" : "bg-accent"}`}
             style={{ transform: `scaleX(${Math.min(gb / BAR_GB, 1)})` }}

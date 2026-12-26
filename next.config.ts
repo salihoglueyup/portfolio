@@ -25,11 +25,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // İki dilin ayrı kök düzeni olduğu için eşleşmeyen adreslere ortak 404 gerekir.
   experimental: { globalNotFound: true },
-  headers: async () => [
-    { source: "/:path*", headers: securityHeaders },
-    // Giriş sahnesi: dosyalar değişince klasörün sürümü de değişir (public/sahne/v1), bu yüzden uzun saklanabilir
-    { source: "/sahne/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
-  ],
+  headers: async () => [{ source: "/:path*", headers: securityHeaders }],
   // İngilizce yazı ve projelerin eski (Türkçe adlı) adresleri
   redirects: async () => enRedirects(),
   // Sayfaların Markdown sürümü: /projeler/x.md → app/md/[...path]

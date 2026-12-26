@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { BellekHesap } from "@/components/lab/BellekHesap";
@@ -18,26 +19,29 @@ export function ToolsView({ locale }: { locale: Locale }) {
   const posts = getPosts(locale);
 
   return (
-    <main className="sayfa pb-24 pt-12">
+    <main>
       <PageHead locale={locale} crumbs={[[t.title, paths[locale].tools]]} title={t.title} lead={t.lead} />
-      <div className="mt-12 grid grid-cols-1 items-start gap-x-8 gap-y-14 xl:grid-cols-2">
       {TOOLS.map(({ id, post: slug, Tool }) => {
         const post = posts.find((p) => p.slug === slug);
         return (
-          <section key={id} id={id} className="min-w-0">
+          <Fragment key={id}>
+            <div aria-hidden="true" className="bant" />
+          <section id={id} className="satir">
+            <div className="ic py-6">
             <Tool locale={locale} />
             {post && (
               <Link
                 href={paths[locale].post(post.slug)}
-                className="mt-4 inline-block py-1 text-accent underline underline-offset-4 hover:text-fg"
+                className="mt-4 inline-block max-w-full py-1 text-accent underline underline-offset-4 hover:text-fg"
               >
                 {t.related}: {post.title} <ArrowRight className="inline size-4" />
               </Link>
             )}
+            </div>
           </section>
+          </Fragment>
         );
       })}
-      </div>
     </main>
   );
 }

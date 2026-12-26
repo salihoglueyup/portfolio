@@ -1,20 +1,21 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { Bolum } from "@/components/ui/Bolum";
 
-/** Başlıklı kısa bağlantı listesi (ilgili yazılar, ilgili hizmetler). Liste boşsa hiç görünmez. */
-export function RelatedLinks({ title, links }: { title: string; links: { href: string; text: string }[] }) {
+/** Başlıklı bağlantı satırları (ilgili yazılar, ilgili hizmetler). Liste boşsa hiç görünmez. */
+export function RelatedLinks({ id, title, links }: { id: string; title: string; links: { href: string; text: string }[] }) {
   if (!links.length) return null;
   return (
-    <section>
-      <h2 className="text-2xl">{title}</h2>
-      <ul className="mt-4 space-y-1">
+    <Bolum id={id} title={title}>
+      <ul>
         {links.map((link) => (
-          <li key={link.href}>
-            <Link href={link.href} className="inline-block py-1 underline decoration-fg/40 underline-offset-4 hover:text-accent hover:decoration-accent">
-              {link.text}
+          <li key={link.href} className="satir">
+            <Link href={link.href} className="ic flex items-center justify-between gap-5 py-3 font-[550] wrap-anywhere hover:bg-surface">
+              {link.text} <ArrowRight className="size-4 shrink-0 text-muted" />
             </Link>
           </li>
         ))}
       </ul>
-    </section>
+    </Bolum>
   );
 }

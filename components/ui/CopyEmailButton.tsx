@@ -23,7 +23,7 @@ export function CopyEmailButton({ locale, email }: { locale: Locale; email: stri
     <button
       type="button"
       onClick={copy}
-      className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm hover:border-accent"
+      className="dugme"
     >
       {status === "copied" ? <Check className="size-4" /> : <Copy className="size-4" />}
       <span aria-live="polite">

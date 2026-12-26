@@ -199,3 +199,34 @@ export function flowText(project: string, locale: Locale) {
   if (continues) return `${label}\n\n- ${lanes.map(line).join(" → ")}`;
   return [label, "", ...lanes.map((lane) => `- ${lane.title ? `${lane.title}: ` : ""}${line(lane)}`)].join("\n");
 }
+
+/** Birçok parçanın tek uygulamada birleştiği projeler (components/ui/Merkez.tsx) */
+export interface Hub {
+  label: string;
+  parts: string[];
+  center: FlowStep;
+  outside: FlowStep[];
+}
+
+export const hubs: Record<string, Record<Locale, Hub>> = {
+  "axiar-one": {
+    tr: {
+      label: "Beş modül tek uygulamada birleşir; uygulama MongoDB veritabanını kullanır, tekrar eden işler n8n ve webhook ile bağlanır.",
+      parts: ["Müşteri", "Stok", "Finans", "İnsan kaynakları", "Proje"],
+      center: step("Tek uygulama", "React ve Express"),
+      outside: [step("MongoDB", "veritabanı"), step("n8n ve webhook", "tekrar eden işler")],
+    },
+    en: {
+      label: "Five modules come together in one application; it stores data in MongoDB, and repetitive work is connected through n8n and webhooks.",
+      parts: ["Customers", "Stock", "Finance", "HR", "Projects"],
+      center: step("One application", "React and Express"),
+      outside: [step("MongoDB", "database"), step("n8n and webhooks", "repetitive work")],
+    },
+  },
+};
+
+export function getHub(project: string, locale: Locale): Hub {
+  const hub = hubs[project]?.[locale];
+  if (!hub) throw new Error(`lib/data/flows.ts: "${project}" (${locale}) şeması yok`);
+  return hub;
+}

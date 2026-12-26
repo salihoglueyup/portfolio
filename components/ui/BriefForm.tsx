@@ -9,7 +9,7 @@ import type { Locale } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
 
 const field =
-  "mt-1.5 w-full rounded-xl border border-field bg-bg px-3.5 py-2.5 text-sm text-fg placeholder:text-muted focus:border-accent aria-invalid:border-red-400 light:aria-invalid:border-red-700";
+  "mt-1.5 w-full border border-field bg-bg px-3 py-2 text-sm text-fg placeholder:text-muted focus:border-accent aria-invalid:border-red-700 dark:aria-invalid:border-red-400";
 
 declare global {
   interface Window {
@@ -202,7 +202,7 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
   // Alana ait hata alanın hemen altında, gönderimle ilgili olan düğmelerin üstünde çıkar.
   const fieldError = (show: boolean) =>
     show && (
-      <span id={errorId} role="alert" className="belir mt-1.5 block text-sm text-red-300 light:text-red-700">
+      <span id={errorId} role="alert" className="belir mt-1.5 block text-sm text-red-700 dark:text-red-300">
         {error}
       </span>
     );
@@ -216,7 +216,7 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
       {server && near && (
         <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="lazyOnload" onLoad={renderWidget} onReady={renderWidget} />
       )}
-      <h3 className="text-lg font-medium">{title ?? t.title}</h3>
+      <h3 className="font-semibold">{title ?? t.title}</h3>
       <p className="mt-1 text-sm text-muted">{server ? t.leadServer : t.lead}</p>
 
       <div className="mt-6 grid gap-4 @md:grid-cols-2">
@@ -239,7 +239,7 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
                   key={example.text}
                   type="button"
                   onClick={() => applyExample(example)}
-                  className="rounded-full border border-line px-3 py-1.5 text-left text-xs text-fg/90 hover:border-accent hover:text-fg"
+                  className="border border-line px-2.5 py-1.5 text-left text-[0.8125rem] leading-snug text-muted hover:border-field hover:text-fg"
                 >
                   {example.text}
                 </button>
@@ -281,9 +281,9 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
           />
           {fieldError(emailError)}
         </label>
-        <details className="acilir group @md:col-span-2">
+        <details className="acilir group/ek @md:col-span-2">
           <summary className="inline-flex cursor-pointer list-none items-center gap-2 py-1 text-sm text-accent hover:text-fg [&::-webkit-details-marker]:hidden">
-            <ChevronDown className="size-4 transition-transform group-open:rotate-180" /> {t.details}
+            <ChevronDown className="size-4 transition-transform group-open/ek:rotate-180" /> {t.details}
           </summary>
           <div className="mt-3 grid gap-4 @md:grid-cols-2">
             <label className="text-sm @md:col-span-2">
@@ -310,7 +310,7 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
       {server && <div ref={widget} className="mt-5 min-h-[65px]" />}
 
       {error && !messageError && !emailError && (
-        <p id={errorId} role="alert" className="belir mt-3 text-sm text-red-300 light:text-red-700">
+        <p id={errorId} role="alert" className="belir mt-3 text-sm text-red-700 dark:text-red-300">
           {error}
           {error === t.failed && mailto && (
             <a href={mailto} className="ml-2 underline">
@@ -323,7 +323,7 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
         <button
           type="submit"
           disabled={status === "sending" || (server && !token)}
-          className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-bg hover:bg-fg disabled:cursor-not-allowed disabled:opacity-60"
+          className="dugme dugme-dolu disabled:cursor-not-allowed disabled:opacity-60"
         >
           {server && status === "sent" ? (
             <>
@@ -340,7 +340,7 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
           <button
             type="button"
             onClick={copyMessage}
-            className="inline-flex items-center gap-2 rounded-full border border-field px-5 py-3 text-sm hover:border-accent"
+            className="dugme"
           >
             {copy === "copied" ? <Check className="size-4" /> : <Copy className="size-4" />} {t.copy}
           </button>

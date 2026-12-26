@@ -31,7 +31,7 @@ content/projeler/*.mdx ──┘
 
 ## Proje sistemi
 
-`lib/projects.ts` içindeki `getProjects()` her `.mdx` dosyasının üst bilgisini okur, doğrular ve sıralar. `_` ile başlayan dosyalar ve `draft: true` olanlar atlanır. Her projenin bir kâğıt feneri olmalı (`public/sahne/v1/fener-<ad>.webp`), yoksa `lib/fenerler.test.ts` hata verir. `featured: true` olan projeler ana sayfada feneriyle, kalanlar altındaki "Diğer işler" listesinde görünür; proje listesinde de önce onlar gelir.
+`lib/projects.ts` içindeki `getProjects()` her `.mdx` dosyasının üst bilgisini okur, doğrular ve sıralar. `_` ile başlayan dosyalar ve `draft: true` olanlar atlanır. `featured: true` olan projeler listelerde önce gelir. Ana sayfa bütün projeleri açılır satır hâlinde gösterir; ilki açık gelir.
 
 Build şu durumlarda **bilerek** hata verir:
 
@@ -46,17 +46,31 @@ Build şu durumlarda **bilerek** hata verir:
 
 - `components/layout/`: üst menü, alt bilgi
 - `components/sections/`: ana sayfa bölümleri
-- `components/ui/`: kartlar, proje görseli, küçük parçalar
+- `components/ui/`: satırlar (`Bolum`, `AcilirSatir`, `Kayitlar`), şemalar (`Akis`, `Merkez`), küçük parçalar
 
-Ana sayfanın girişi `BogazFilmi` bileşenidir: koyu temada ışıkların yandığı 5 saniyelik film bir kez oynar, açık temada aynı yerin gündüz görseli durur. Film sayfa yüklendikten sonra iner; hareket azaltmada, veri tasarrufunda ve açık temada hiç inmez.
+Ana sayfanın girişi `Hero` bileşenidir. EZS harflerinin eşölçülü çizimi `lib/cizim.ts` içindeki ölçülerden, Kız Kulesi `Cizim.tsx` içindeki çizgilerden SVG olarak üretilir; görsel dosyası inmez.
+
+GitHub katkı tablosu (`components/ui/Katki.tsx`) herkese açık katkı sayfasından günde bir kez okunur (`lib/katki.ts`). Sayfa okunamazsa `lib/data/katki.json` içindeki son kayıt kendi tarihiyle gösterilir.
 
 ## Görünüm
 
-Tasarımın adı kâğıt fener: arkadan ışıklı, kâğıttan kesilmiş Boğaz. Koyu tema akşam (lacivert, pencere sarısı), açık tema gündüz. Renkler `app/globals.css` içindeki `@theme` bloğunda, girişteki sahne ve animasyonlar aynı dosyada saf CSS. Başlıklar Young Serif, gövde Figtree, kod bilgisayarda bulunan sabit genişlikli yazı tipidir. Sahne dosyaları tarayıcıda bir yıl saklanır; değişirse yeni klasöre (`public/sahne/v2`) konur. Hareket süreleri üç değişkendedir: `--sure-kisa` (dokunma, renk), `--sure-orta` (yer değiştirme), `--sure-uzun` (açılış, sayfa geçişi); bileşende `duration-(--sure-orta)` gibi kullanılır. `prefers-reduced-motion` açıkken hareket kapanır.
+Tasarımın adı teknik çizim: açık gri zemin, ince çizgili çerçeve, taralı bantlar, tek mavi. Düzen [chanhdai.com](https://chanhdai.com) sitesinden esinlendi (kodu alınmadı). Renkler `app/globals.css` içindeki `@theme` bloğunda, koyu tema aynı dosyada. Yazılar Schibsted Grotesk, etiket ve bilgiler JetBrains Mono.
 
-Hareket bir şey anlatıyorsa vardır: girişte akşam olur ve ışıklar yanar, proje akışındaki oklar okudukça dolar (`.akis-ok`), sızıntı demosunda pencereler yer değiştirir, bellek çubuğu dolar. Sürekli çalışan animasyon eklenmez. Bunu `e2e/etkilesim.e2e.ts` denetler.
+Sayfa 48rem genişliğinde tek sütundur ve satırlardan kurulur:
 
-- Her projenin ve hizmetin kâğıt feneri vardır (`lib/data/fenerler.ts`, `public/sahne/v1`). Kartlar `LanternCard`, sayfa başları `PageHead` ile kurulur. İç sayfalarda kutu yerine çizgiyle ayrılmış bölümler kullanılır.
+| Sınıf | İşi |
+|---|---|
+| `cerceveli` | sütunun iki yanındaki çizgiler |
+| `satir` | ekran boyu alt çizgi, içerik sütunda |
+| `ic` | satırın iç boşluğu |
+| `bant` | bölümleri ayıran taralı şerit |
+| `baslik`, `bilgi` | bölüm başlığı, küçük bilgi yazısı |
+| `dugme`, `dugme-dolu` | düğmeler |
+
+Yeni bölüm `Bolum` bileşeniyle açılır (bant, başlık, içerik). Köşeler düzdür, gölge ve kart yoktur.
+
+Hareket süreleri üç değişkendedir: `--sure-kisa` (dokunma, renk), `--sure-orta` (yer değiştirme), `--sure-uzun` (açılış, sayfa geçişi). `prefers-reduced-motion` açıkken hareket kapanır. Sürekli çalışan animasyon eklenmez; bunu `e2e/etkilesim.e2e.ts` denetler.
+
 - `components/ui/drawings/` içindeki sistem çizimleri paylaşım görsellerinde kullanılır (gerçek akıştan).
 
 ## Bilinmesi gerekenler
@@ -73,11 +87,11 @@ Hareket bir şey anlatıyorsa vardır: girişte akşam olur ve ışıklar yanar,
 
 ## Tema ve hızlı geçiş
 
-- Renkler `app/globals.css` içinde; açık tema `:root[data-theme="light"]` ile değişkenleri ezer. Tailwind'de `light:` öneki açık temaya özel stil verir.
-- Seçim `localStorage` (`tema`) içinde tutulur. Seçim yoksa site koyu açılır, sistem ayarına bakılmaz (`lib/theme.ts`). Betik `<body>` başında çalışır; yanlış temanın bir an görünmesini önler.
+- Renkler `app/globals.css` içinde; koyu tema `:root[data-theme="dark"]` ile değişkenleri ezer. Tailwind'de `dark:` öneki koyu temaya özel stil verir.
+- Seçim `localStorage` (`tema`) içinde tutulur. Seçim yoksa site aydınlık açılır, sistem ayarına bakılmaz (`lib/theme.ts`). Betik `<body>` başında çalışır; yanlış temanın bir an görünmesini önler.
 - Ctrl+K / ⌘K menüsü (`components/ui/CommandMenu.tsx`) öğelerini build sırasında `Header.tsx` içindeki `commandItems` üretir: sayfalar, hizmetler, projeler, yazılar, dil ve tema.
 
-- Sayfa geçişleri React `<ViewTransition>` ile: karttaki fener, gidilen proje ya da hizmet sayfasının başındaki fenere dönüşür (`proje-<ad>`, `hizmet-<id>`). Hareket azaltma ayarında animasyon kapanır.
+- Sayfa geçişleri React `<ViewTransition>` ile kısa bir yumuşamadır. Hareket azaltma ayarında kapanır.
 
 ## IndexNow
 

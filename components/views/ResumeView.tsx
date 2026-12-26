@@ -11,9 +11,14 @@ const bare = (url: string) => url.replace(/^https?:\/\//, "");
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="mt-8 border-t border-line pt-6 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-x-16 print:mt-3.5 print:block print:border-0 print:pt-0">
-      <h2 className="break-after-avoid text-xl print:border-b print:border-line print:pb-1 print:text-sm print:text-accent">{title}</h2>
-      <div className="max-lg:mt-4 print:mt-0">{children}</div>
+    <section className="print:mt-3.5">
+      <div aria-hidden="true" className="bant" />
+      <div className="satir">
+        <h2 className="ic baslik break-after-avoid py-1.5 print:border-b print:border-line print:py-0 print:pb-1 print:text-sm print:text-accent">{title}</h2>
+      </div>
+      <div className="satir">
+        <div className="ic py-4 print:py-0">{children}</div>
+      </div>
     </section>
   );
 }
@@ -50,15 +55,23 @@ export function ResumeView({ locale }: { locale: Locale }) {
   ];
 
   return (
-    <main className="sayfa pb-24 pt-12 print:max-w-none print:p-0 print:text-[9.5pt] print:leading-snug">
-      <Breadcrumbs locale={locale} items={[[t.resume.title, paths[locale].resume]]} />
-      <div className="no-print mb-10 mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-        <PrintButton label={t.resume.print} />
-        <p className="text-sm text-muted">{t.resume.hint}</p>
+    <main className="print:text-[9.5pt] print:leading-snug">
+      <div className="satir no-print">
+        <div className="ic py-2.5">
+          <Breadcrumbs locale={locale} items={[[t.resume.title, paths[locale].resume]]} />
+        </div>
       </div>
+      <div className="satir no-print">
+        <div className="ic flex flex-wrap items-center gap-x-4 gap-y-2 py-3">
+          <PrintButton label={t.resume.print} />
+          <p className="text-sm text-muted">{t.resume.hint}</p>
+        </div>
+      </div>
+      <div aria-hidden="true" className="bant" />
 
-      <div>
-        <h1 className="text-4xl sm:text-5xl print:text-3xl">{profile.name}</h1>
+      <div className="satir">
+      <div className="ic py-4 print:py-0">
+        <h1 className="text-[min(2.1rem,9vw)] font-[620] leading-tight tracking-tight sm:text-[2.5rem] print:text-3xl">{profile.name}</h1>
         <p className="mt-1 text-accent">{profile.title}</p>
         <p className="mt-1 text-xs text-muted">
           {t.resume.updated}: {t.months[Number(RESUME_UPDATED.slice(5)) - 1]} {RESUME_UPDATED.slice(0, 4)}
@@ -74,11 +87,14 @@ export function ResumeView({ locale }: { locale: Locale }) {
           ))}
         </ul>
       </div>
+      </div>
 
-      <div className="mt-6 max-w-[46em] space-y-2 leading-relaxed print:max-w-none text-muted print:mt-2.5 print:space-y-1 print:leading-snug">
+      <div className="satir">
+      <div className="ic space-y-2 py-4 print:mt-2.5 print:space-y-1 print:py-0 print:leading-snug">
         {profile.resumeSummary.map((p) => (
           <p key={p}>{p}</p>
         ))}
+      </div>
       </div>
 
       <Block title={t.resume.skills}>

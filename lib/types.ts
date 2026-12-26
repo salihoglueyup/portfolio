@@ -1,6 +1,8 @@
 export interface Profile {
   name: string;
   title: string;
+  /** Unvanın parçaları; girişte ayrı satırlarda durur */
+  roles: string[];
   headline: string;
   intro: string;
   /** Giriş başlığının altındaki kısa satır */
@@ -63,6 +65,10 @@ export interface Project {
   liveUrl?: string;
   repoUrl?: string;
   cover?: { src: string; alt: string };
+  /** Ana sayfadaki açılır satırda görünen kısa uyarı (ör. verinin örnek olduğu) */
+  note?: string;
+  /** Gövdedeki "Benim rolüm" maddeleri */
+  highlights: string[];
   /** Gövdedeki "##" başlıkları (içindekiler) */
   toc: { id: string; title: string }[];
   /** Son anlamlı güncelleme, YYYY-AA-GG */

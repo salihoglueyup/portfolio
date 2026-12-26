@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { headings } from "./headings";
-import { getPosts, PINNED_POST } from "./posts";
+import { getPosts } from "./posts";
 import { getProjects } from "./projects";
 
 describe("yazılar", () => {
@@ -15,10 +15,6 @@ describe("yazılar", () => {
       { id: "veri-nasıl-hazırlanıyordu", title: "Veri nasıl hazırlanıyordu" },
       { id: "şu-an-durum", title: "Şu an durum" },
     ]);
-  });
-
-  it("sabit yazı iki dilde de vardır", () => {
-    for (const locale of ["tr", "en"] as const) expect(getPosts(locale).map((p) => p.slug)).toContain(PINNED_POST);
   });
 
   it("ilgili proje alanı var olan bir projeyi gösterir", () => {

@@ -67,8 +67,8 @@ export function OtomasyonHesapFormu({ locale, service, contactHref }: { locale: 
   ];
 
   return (
-    <figure className="not-prose rounded-2xl bg-surface p-5 sm:p-8 print:border print:border-line">
-      <figcaption className="font-baslik text-2xl leading-tight">{t.title}</figcaption>
+    <figure className="not-prose border border-line bg-surface p-4 sm:p-6">
+      <figcaption className="text-lg font-semibold leading-snug">{t.title}</figcaption>
       <p className="mt-2 text-sm text-muted">{t.note}</p>
 
       <div className="mt-5 grid gap-4 sm:grid-cols-3">
@@ -99,7 +99,7 @@ export function OtomasyonHesapFormu({ locale, service, contactHref }: { locale: 
           min={0}
           value={cost}
           onChange={(e) => setCost(e.target.value)}
-          className="mt-1.5 w-full rounded-xl border border-field bg-bg px-3.5 py-2.5 text-sm focus:border-accent"
+          className="mt-1.5 w-full border border-field bg-bg px-3 py-2 text-sm focus:border-accent"
         />
       </label>
 
@@ -114,7 +114,7 @@ export function OtomasyonHesapFormu({ locale, service, contactHref }: { locale: 
           <div key={s.label} className="border-t border-line pt-3">
             <dt className="sr-only">{s.label}</dt>
             <dd>
-              <span className="font-baslik text-3xl">{fmt.format(s.value)}</span>
+              <span className="font-mono text-3xl tracking-tight">{fmt.format(s.value)}</span>
               <span className="mt-1 block text-xs text-muted">{s.label}</span>
             </dd>
           </div>
@@ -141,7 +141,7 @@ export function OtomasyonHesapFormu({ locale, service, contactHref }: { locale: 
         <Link
           href={contactHref}
           onNavigate={() => sendDraft({ target: contactHref.split("#")[1], service, note: savingsNote(locale, input, withCost), prompt: t.prompt })}
-          className="inline-flex items-center gap-2 rounded-full border border-field px-6 py-3 font-semibold hover:border-accent hover:text-accent"
+          className="dugme"
         >
           {t.toMessage} <ArrowRight className="size-4" />
         </Link>

@@ -4,6 +4,7 @@ import type { Profile } from "../types";
 const tr: Profile = {
   name: "Eyüp Zeki Salihoğlu",
   title: "Yapay Zekâ Sistem Analisti · Full-Stack Developer",
+  roles: ["Yapay Zekâ Sistem Analisti", "Full-Stack Developer"],
   headline: "Yapay zekâyla çalışan sistemler kuruyorum.",
   intro:
     "Otomasyon, web uygulaması ve güvenliği bir araya getirip işini kolaylaştıran sistemleri baştan sona kuruyorum.",
@@ -33,6 +34,7 @@ const tr: Profile = {
 const en: Profile = {
   ...tr,
   title: "AI Systems Analyst & Full-Stack Developer",
+  roles: ["AI Systems Analyst", "Full-Stack Developer"],
   headline: "I build systems that run on AI.",
   intro: "I combine automation, web applications and security, and build solutions end to end that make your work easier.",
   tagline: "Automation, web applications and security: from the problem to production.",

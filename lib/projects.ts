@@ -4,6 +4,7 @@ import matter from "gray-matter";
 import { headings, updatedField } from "./headings";
 import type { Locale } from "./i18n";
 import { PROJECT_STATUSES, PROJECT_TAGS, PROJECT_TYPES, type Project } from "./types";
+import { label, ui } from "./ui";
 
 function oneOf<T extends string>(list: readonly T[], value: unknown, fail: (m: string) => never, field: string) {
   if (value === undefined || value === "") return undefined;
@@ -13,6 +14,10 @@ function oneOf<T extends string>(list: readonly T[], value: unknown, fail: (m: s
 
 // Her dilin kendi klasörü vardır.
 export const CONTENT = { tr: { dir: "projeler" }, en: { dir: "projects" } };
+
+/** "Benim rolüm" bölümünün maddeleri, düz yazı olarak */
+const roleItems = (content: string) =>
+  content.match(/^## (?:Benim rolüm|My role)\r?\n([\s\S]*?)(?=^## |$(?![\s\S]))/m)?.[1].match(/^- .+$/gm)?.map((line) => line.slice(2).replaceAll("**", "").trim()) ?? [];
 
 function read(root: string, locale: Locale, file: string): Project | null {
   const dir = path.join(root, "content", CONTENT[locale].dir);
@@ -51,6 +56,8 @@ function read(root: string, locale: Locale, file: string): Project | null {
     // Şirket projesinde depo linki hiçbir zaman gösterilmez.
     repoUrl: type === "şirket" ? undefined : data.repoUrl || undefined,
     cover: data.cover ? { src: data.cover, alt: data.coverAlt } : undefined,
+    note: data.note || undefined,
+    highlights: roleItems(content),
     toc: headings(content),
     updated: updatedField(data.updated, fail),
   };
@@ -71,3 +78,17 @@ export function getProjects(locale: Locale = "tr", root = process.cwd()): Projec
   }
   return projects;
 }
+
+/** Projenin alanı ve varsa eğitim çalışması olduğu, tek satırda: "Yapay zekâ, eğitim projesi" */
+export const projectKind = (locale: Locale, { tags, type }: Pick<Project, "tags" | "type">) =>
+  [...tags.map((tag) => label(locale, tag)), ...(type === "eğitim" ? [ui[locale].projects.educational] : [])].join(", ");
+
+/** Listelerde gösterilen kısım (components/ui/ProjeSatirlari.tsx) */
+export const projectLine = (locale: Locale, project: Project) => ({
+  slug: project.slug,
+  title: project.title,
+  summary: project.summary,
+  tags: project.tags,
+  stack: project.stack,
+  kind: projectKind(locale, project),
+});

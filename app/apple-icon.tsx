@@ -13,9 +13,11 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0e1a44",
-          color: "#ffcf82",
-          fontSize: 62,
+          background: "#20262b",
+          color: "#f8f9fa",
+          fontSize: 64,
+          fontWeight: 700,
+          letterSpacing: -3,
         }}
       >
         EZS

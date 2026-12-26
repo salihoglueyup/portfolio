@@ -104,18 +104,18 @@ export function CommandMenu({
         type="button"
         onClick={() => open()}
         aria-keyshortcuts="Control+K Meta+K"
-        className="inline-flex items-center gap-2 rounded-full border border-line p-2 text-fg hover:border-accent lg:px-3"
+        className="flex min-h-9 min-w-9 items-center justify-center gap-2 text-muted hover:text-fg md:border-l md:border-line md:pl-4"
       >
         <Search className="size-4" aria-hidden="true" />
         <span className="sr-only">{t.open}</span>
-        <kbd className="hidden font-mono text-[11px] text-fg/85 lg:inline">Ctrl K</kbd>
+        <kbd className="hidden bg-surface px-1.5 py-0.5 font-mono text-xs md:inline">Ctrl K</kbd>
       </button>
 
       <dialog
         ref={dialog}
         aria-label={t.open}
         onClick={(event) => event.target === dialog.current && dialog.current?.close()}
-        className="acilir-pencere m-auto mt-[12vh] w-[min(36rem,calc(100vw-2rem))] rounded-2xl border border-line bg-surface p-0 text-fg shadow-2xl backdrop:bg-bg/70 backdrop:backdrop-blur-sm"
+        className="acilir-pencere m-auto mt-[12vh] w-[min(36rem,calc(100vw-2rem))] border border-edge bg-bg p-0 text-fg backdrop:bg-bg/80"
       >
         {question && ask ? (
           <>
@@ -160,7 +160,7 @@ export function CommandMenu({
                 <div key={keys} className="flex items-center justify-between gap-4">
                   <dt className="text-muted">{description}</dt>
                   <dd>
-                    <kbd className="rounded-md border border-line bg-bg px-2 py-0.5 font-mono text-xs">{keys}</kbd>
+                    <kbd className="border border-line bg-surface px-2 py-0.5 font-mono text-xs">{keys}</kbd>
                   </dd>
                 </div>
               ))}
@@ -177,18 +177,18 @@ export function CommandMenu({
               aria-selected={i === active}
               onMouseMove={() => setActive(i)}
               onClick={() => run(item)}
-              className="flex cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-sm aria-selected:bg-accent/15"
+              className="flex cursor-pointer items-center justify-between gap-3 px-3 py-2.5 text-sm aria-selected:bg-soft"
             >
               <span className="flex min-w-0 items-center gap-2">
                 {item.action === "ask" && <Sparkles className="size-4 shrink-0 text-accent" aria-hidden="true" />}
                 <span className="truncate">{item.label}</span>
               </span>
-              <span className="shrink-0 font-mono text-[11px] text-muted">{item.group}</span>
+              <span className="shrink-0 font-mono text-xs text-muted">{item.group}</span>
             </li>
           ))}
         </ul>
         )}
-        <p className="border-t border-line px-4 py-2 font-mono text-[11px] text-muted">{t.hint}</p>
+        <p className="border-t border-line px-4 py-2 font-mono text-xs text-muted">{t.hint}</p>
           </>
         )}
       </dialog>

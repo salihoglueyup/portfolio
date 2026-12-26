@@ -26,7 +26,7 @@ export function BackToTop({ label }: { label: string }) {
       onClick={top}
       aria-label={label}
       tabIndex={visible ? 0 : -1}
-      className={`no-print fixed bottom-5 right-5 z-40 rounded-full border border-line bg-surface/90 p-3 text-fg shadow-lg backdrop-blur transition-opacity hover:border-accent ${
+      className={`no-print fixed bottom-5 right-5 z-40 border border-field bg-bg p-3 text-fg transition-opacity hover:border-fg ${
         visible ? "opacity-100" : "pointer-events-none opacity-0"
       }`}
     >

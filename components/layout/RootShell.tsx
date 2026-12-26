@@ -1,4 +1,4 @@
-import { Figtree, Young_Serif } from "next/font/google";
+import { JetBrains_Mono, Schibsted_Grotesk } from "next/font/google";
 import { ViewTransition } from "react";
 import { Analytics } from "@vercel/analytics/next";
 import { Footer } from "@/components/layout/Footer";
@@ -11,8 +11,8 @@ import { themeScript } from "@/lib/theme";
 import { ui } from "@/lib/ui";
 import "@/app/globals.css";
 
-const figtree = Figtree({ variable: "--font-figtree", subsets: ["latin", "latin-ext"] });
-const youngSerif = Young_Serif({ variable: "--font-young-serif", weight: "400", subsets: ["latin", "latin-ext"] });
+const schibsted = Schibsted_Grotesk({ variable: "--font-schibsted", subsets: ["latin", "latin-ext"] });
+const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin", "latin-ext"] });
 
 /** İki dilin kök düzeni: <html lang> doğru olsun diye her dil kendi kökünü kurar. */
 export function RootShell({ locale, children }: { locale: Locale; children: React.ReactNode }) {
@@ -22,7 +22,7 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
       lang={locale}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${figtree.variable} ${youngSerif.variable}`}
+      className={`${schibsted.variable} ${jetbrains.variable}`}
     >
       <body className="bg-bg font-sans antialiased">
         {/* İçerik boyanmadan önce çalışır, yanlış temanın bir an görünmesini önler. */}
@@ -30,12 +30,12 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
         <JsonLd data={siteGraph(locale)} />
         <a
           href="#icerik"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-fg focus:px-5 focus:py-3 focus:text-sm focus:font-medium focus:text-bg"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-fg focus:px-5 focus:py-3 focus:text-sm focus:font-medium focus:text-bg"
         >
           {ui[locale].skip}
         </a>
         <Header locale={locale} />
-        <div id="icerik" tabIndex={-1} className="outline-none">
+        <div id="icerik" tabIndex={-1} className="cerceveli outline-none">
           <ViewTransition default="sayfa">{children}</ViewTransition>
         </div>
         <Footer locale={locale} />

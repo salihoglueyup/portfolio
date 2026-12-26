@@ -1,3 +1,5 @@
+> Bu plan 15 Aralık 2026 tarihlidir ve tamamlandı. Bugünkü görünüm (teknik çizim) `docs/mimari.md` içinde anlatılır; önceki tasarımlar `kagit-fener` ve `eski-kimlik` etiketlerinde durur.
+
 # Tasarım planı
 
 15 Aralık 2026'da canlı site üç bağımsız bakışla incelendi (görsel kimlik, ziyaretçi yolculuğu, hareket).

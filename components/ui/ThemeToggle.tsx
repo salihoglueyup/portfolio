@@ -12,12 +12,12 @@ export function ThemeToggle({ locale, className = "" }: { locale: Locale; classN
     <button
       type="button"
       onClick={(event) => toggleTheme(event.currentTarget)}
-      className={`rounded-full border border-line p-2 text-fg hover:border-accent ${className}`}
+      className={`grid size-9 place-items-center text-muted hover:text-fg ${className}`}
     >
-      <Sun className="size-4 light:hidden" aria-hidden="true" />
-      <Moon className="hidden size-4 light:block" aria-hidden="true" />
-      <span className="sr-only light:hidden">{t.toLight}</span>
-      <span className="sr-only hidden light:inline">{t.toDark}</span>
+      <Sun className="hidden size-4 dark:block" aria-hidden="true" />
+      <Moon className="size-4 dark:hidden" aria-hidden="true" />
+      <span className="sr-only hidden dark:inline">{t.toLight}</span>
+      <span className="sr-only dark:hidden">{t.toDark}</span>
     </button>
   );
 }

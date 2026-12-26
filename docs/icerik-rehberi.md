@@ -7,7 +7,9 @@
 3. Gövdede en az `## Problem` ve `## Benim rolüm` başlıkları olsun (adlarını değiştirme).
 4. `draft: false` yap, `npm run build` ile kontrol et.
 
-Öne çıkan projede `## Benim rolüm` altındaki ilk iki madde ana sayfada "Ne yaptım?" olarak görünür; en önemlilerini başa yaz.
+Şeması `hubs` içinde olan projede (Axiar One) `## Benim rolüm` maddeleri ana sayfada da görünür.
+
+Üst bilgideki `note` satırı ana sayfadaki açılır satırda uyarı olarak çıkar (ör. verinin örnek olduğu). Projenin simgesi `components/ui/Simge.tsx` içinde seçilir.
 
 ## Güncellenme tarihi
 
@@ -40,7 +42,7 @@ Etkileşimli demo gömmek için bileşeni `mdx-components.tsx` içine ekleyip ya
 
 Liste, RSS, site haritası ve llms dosyaları kendiliğinden güncellenir. En az bir yayınlanmış yazı kalmalı, yoksa build durur.
 
-Ana sayfadaki sabit yazı `lib/posts.ts` içindeki `PINNED_POST` ile seçilir. O yazının adını değiştirirsen veya taslağa alırsan burayı da güncelle.
+Ana sayfada en yeni üç yazı görünür.
 
 ## Görseller
 
@@ -49,7 +51,7 @@ Ana sayfadaki sabit yazı `lib/posts.ts` içindeki `PINNED_POST` ile seçilir. O
 | Kapak | `public/projeler/<ad>/kapak.webp` | 16:9, yaklaşık 1600×900 |
 | Yazı içi | `public/projeler/<ad>/` | genişlik en az 1200 |
 
-Kapak proje metninin üstünde görünür; yoksa sayfa yalnızca fenerle açılır. Ekran görüntüsünü örnek verilerle al.
+Kapak proje metninin üstünde görünür; yoksa sayfa doğrudan metinle açılır. Ekran görüntüsünü örnek verilerle al.
 
 ## Diğer içerikler
 
@@ -76,11 +78,9 @@ Tablolar ve üstü çizili metin için `remark-gfm` açık.
 
 ## Proje akışları
 
-Akış çizimi resim değil, yazıdır. Adımlar iki dilde `lib/data/flows.ts` dosyasına yazılır, proje metnine `<Akis proje="<ad>" locale="tr" />` satırı eklenir (İngilizce dosyada `locale="en"`). Aynı veri `.md` sürümlerinde ve `llms-full.txt` dosyasında düz yazı olarak çıkar. Birbirini izlemeyen parçalar için şeride `unordered: true` verilir; o zaman ok ve numara konmaz.
+Akış çizimi resim değil, yazıdır. Adımlar iki dilde `lib/data/flows.ts` dosyasına yazılır, proje metnine `<Akis proje="<ad>" locale="tr" />` satırı eklenir (İngilizce dosyada `locale="en"`). Aynı veri `.md` sürümlerinde ve `llms-full.txt` dosyasında düz yazı olarak çıkar. Birbirini izlemeyen parçalar için şeride `unordered: true` verilir; o zaman aralarına çizgi konmaz.
 
-## Kâğıt fener
-
-Her projenin ve her hizmetin bir feneri vardır: `public/sahne/v1/fener-<proje adı>.webp`, hizmetlerde `fener-hizmet-<id>.webp` (900×1125). Yeni proje eklerken fenerini de ekle; `lib/fenerler.test.ts` eksik olanı söyler.
+Tek uygulamada toplanan parçalar için `hubs` kullanılır: parçalar solda, uygulama ortada, bağlandığı yerler sağda durur. Metne `<Merkez proje="<ad>" locale="tr" />` eklenir. Bir projede ya akış ya merkez şeması olur.
 
 ## Sistem çizimi
 

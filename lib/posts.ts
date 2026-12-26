@@ -22,9 +22,6 @@ export interface Post {
   draft: boolean;
 }
 
-/** Ana sayfada sabit duran yazı. Dosyada değil burada durur: Notion aktarımı yazı dosyasını baştan yazar. Sıralamayı ve RSS akışını etkilemez. */
-export const PINNED_POST = "cyberguard-olcum-hatasi";
-
 export const POSTS_DIR: Record<Locale, string> = { tr: "yazilar", en: "blog" };
 
 /** `root` yalnızca testlerde değişir. En yeni yazı başta döner. */

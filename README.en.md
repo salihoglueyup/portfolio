@@ -6,11 +6,11 @@
 
 My personal site as an AI Systems Analyst and Full-Stack Developer. It is built so a prospective client can see who I am, what I do and how to reach me before we ever talk. The site is available in Turkish and English.
 
-![Home page: the Bosphorus cut from paper, its evening lights on](docs/gorseller/ana-sayfa.webp)
+![Home page: a technical drawing of the letters EZS, name, short facts and the GitHub contribution graph](docs/gorseller/ana-sayfa.webp)
 
 ## What is in it
 
-- **Home:** a paper Bosphorus scene (evening in the dark theme, daytime in the light one), projects, services, about me and how I work, posts, FAQ, contact
+- **Home:** an opening with a technical drawing and GitHub contributions, about me, projects, services, how I work, experience, education, technologies, posts, FAQ, contact
 - **Projects:** a list filtered by tag and a page for each project
 - **About:** experience, education, certificates, volunteering
 - **For search engines and AI tools:** `sitemap.xml`, `robots.txt`, `llms.txt`, Schema.org Person

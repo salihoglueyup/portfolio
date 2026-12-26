@@ -89,8 +89,8 @@ export function LeakDemo({ locale }: { locale: Locale }) {
   ];
 
   return (
-    <figure className="not-prose rounded-2xl bg-surface p-5 sm:p-8 print:border print:border-line">
-      <figcaption className="font-baslik text-2xl leading-tight">{t.title}</figcaption>
+    <figure className="not-prose border border-line bg-surface p-4 sm:p-6">
+      <figcaption className="text-lg font-semibold leading-snug">{t.title}</figcaption>
       <p className="mt-2 text-sm text-muted">{t.note}</p>
 
       <RadioPills
@@ -126,7 +126,7 @@ export function LeakDemo({ locale }: { locale: Locale }) {
           <div key={s.label} className="border-t border-line pt-3">
             <dt className="sr-only">{s.label}</dt>
             <dd>
-              <span className={`font-baslik text-3xl ${s.value > 0 ? "text-fg" : "text-accent"}`}>{percent(locale, s.value)}</span>
+              <span className={`font-mono text-3xl tracking-tight ${s.value > 0 ? "text-fg" : "text-accent"}`}>{percent(locale, s.value)}</span>
               <span className="mt-1 block text-xs leading-snug text-muted">{s.label}</span>
             </dd>
           </div>
@@ -140,14 +140,14 @@ export function LeakDemo({ locale }: { locale: Locale }) {
           {overlap.windows.map((w, i) => (
             <div key={i} className="relative h-3">
               <span
-                className={`absolute inset-y-0 rounded-sm transition-[left,width,background-color] duration-(--sure-uzun) ${w.test ? "bg-fg" : "bg-accent/35"}`}
+                className={`absolute inset-y-0 transition-[left,width,background-color] duration-(--sure-uzun) ${w.test ? "bg-fg" : "bg-accent/35"}`}
                 style={{ left: `${(w.start / overlap.records.length) * 100}%`, width: `${(window / overlap.records.length) * 100}%` }}
               />
             </div>
           ))}
           <div className="flex h-6 gap-px pt-1">
             {overlap.records.map((side, i) => (
-              <span key={i} className={`flex-1 rounded-[2px] ${sideClass[side]}`} />
+              <span key={i} className={`flex-1 ${sideClass[side]}`} />
             ))}
           </div>
         </div>
@@ -156,20 +156,20 @@ export function LeakDemo({ locale }: { locale: Locale }) {
 
       <div className="mt-6">
         <p className="text-xs text-muted">{t.strip}</p>
-        <div aria-hidden="true" className="mt-2 flex h-6 gap-px overflow-hidden rounded-md grafik">
+        <div aria-hidden="true" className="mt-2 flex h-6 gap-px overflow-hidden grafik">
           {sample.map((test, i) => (
             <span key={i} className={`flex-1 ${test ? "bg-fg" : "bg-accent/35"}`} />
           ))}
         </div>
         <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
           <span className="inline-flex items-center gap-1.5">
-            <span className="size-2.5 rounded-sm bg-accent/35 grafik" /> {t.train}
+            <span className="size-2.5 bg-accent/35 grafik" /> {t.train}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="size-2.5 rounded-sm bg-fg grafik" /> {t.testLabel}
+            <span className="size-2.5 bg-fg grafik" /> {t.testLabel}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="iki-kume size-2.5 rounded-sm grafik" /> {t.both}
+            <span className="iki-kume size-2.5 grafik" /> {t.both}
           </span>
         </p>
       </div>

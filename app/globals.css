@@ -1,51 +1,125 @@
 @import "tailwindcss";
 
-/* Açık tema: <html data-theme="light"> (seçim lib/theme.ts). */
-@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+/* Koyu tema: <html data-theme="dark"> (seçim lib/theme.ts). Seçim yoksa site aydınlık açılır. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* Kâğıt fener: koyu tema Boğaz'da akşam (lacivert kâğıt, yanan pencere sarısı), açık tema aynı yerin gündüzü.
-   Renkler tek yerde: temayı değiştirmek için sadece bu bloğu düzenle. */
+/* Teknik çizim: açık gri kâğıt, ince çizgili çerçeve, tek mavi.
+   Renkler tek yerde: temayı değiştirmek için bu bloğu ve altındaki koyu paleti düzenle. */
 @theme {
-  --color-bg: #0e1a44;
-  --color-surface: #16245a;
-  --color-line: #31427f;
-  --color-fg: #f7f9ff;
-  --color-muted: #c0cbf1;
-  --color-accent: #ffcf82;
-  /* Form alanı çerçevesi: zeminle en az 3:1 kontrast */
-  --color-field: #7f92d6;
-  --font-sans: var(--font-figtree), system-ui, sans-serif;
-  --font-baslik: var(--font-young-serif), Georgia, serif;
-  /* Yalnızca kod: bilgisayarda zaten bulunan yazı tipi, indirme gerektirmez */
-  --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  --color-bg: #f8f9fa;
+  --color-surface: #eff2f4;
+  --color-line: #e0e4e7;
+  --color-fg: #20262b;
+  --color-muted: #5a656e;
+  --color-accent: #2d5480;
+  /* Şemada işin asıl yapıldığı kutunun zemini */
+  --color-soft: #e4ecf4;
+  /* Süs çizgileri: simge kutusu, çizimin kenarı */
+  --color-edge: #9aa5ad;
+  /* Anlam taşıyan çizgi ve form çerçevesi: zeminle en az 3:1 kontrast */
+  --color-field: #7c8891;
+  /* Bölüm arasındaki tarama */
+  --color-hatch: #d6dbdf;
+  /* Katkı tablosunun dört basamağı */
+  --color-heat-1: #a9c0d8;
+  --color-heat-2: #7fa0c1;
+  --color-heat-3: #557da5;
+  --color-heat-4: #2d5480;
+  --font-sans: var(--font-schibsted), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, Consolas, monospace;
   --default-transition-duration: var(--sure-kisa);
 }
 
-/* Üst menü, içerik ve alt menünün ortak hizası */
-@utility sayfa {
-  margin-inline: auto;
-  max-width: 88rem;
-  padding-inline: clamp(min(1.25rem, 6.25vw), 5vw, 4rem);
-}
-
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   /* Hareket süreleri tek yerde. Kısa: dokunma ve renk. Orta: yer değiştirme. Uzun: açılış ve sayfa geçişi. */
   --sure-kisa: 160ms;
   --sure-orta: 240ms;
   --sure-uzun: 400ms;
   --yavaslayan: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Ortadaki 48rem'lik sütunun iki yanında kalan boşluk */
+  --kenar: max(0.5rem, 50% - 24rem);
 }
 
-:root[data-theme="light"] {
-  color-scheme: light;
-  --color-bg: #eef4fd;
-  --color-surface: #ffffff;
-  --color-line: #c3d1ec;
-  --color-fg: #0e1a44;
-  --color-muted: #43527e;
-  --color-accent: #2242a4;
-  --color-field: #6b7cab;
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #181b1e;
+  --color-surface: #212529;
+  --color-line: #2b3035;
+  --color-fg: #dde2e5;
+  --color-muted: #a0aab1;
+  --color-accent: #9bbcdc;
+  --color-soft: #243140;
+  --color-edge: #626d75;
+  --color-field: #7c8891;
+  --color-hatch: #30363b;
+  --color-heat-1: #34506b;
+  --color-heat-2: #4a6f93;
+  --color-heat-3: #7099c0;
+  --color-heat-4: #a5c6e6;
+}
+
+/* Çerçeve. cerceveli: sütunun iki yan çizgisi. satir: ekran boyu alt çizgisi olan satır, içeriği sütunda durur.
+   ic: satırın içindeki yazının yan boşluğu. bant: bölümler arasındaki taralı şerit. */
+@utility cerceveli {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 var(--kenar);
+    border-inline: 1px solid var(--color-line);
+    pointer-events: none;
+  }
+}
+@utility satir {
+  padding-inline: var(--kenar);
+  border-bottom: 1px solid var(--color-line);
+}
+@utility ic {
+  padding-inline: min(1rem, 4.5vw);
+}
+@utility bant {
+  height: 2rem;
+  border-bottom: 1px solid var(--color-line);
+  background: repeating-linear-gradient(135deg, var(--color-hatch) 0 1px, transparent 1px 8px);
+}
+/* Bölüm başlığı */
+@utility baslik {
+  font-size: min(1.75rem, 8vw);
+  font-weight: 620;
+  line-height: 1.3;
+  letter-spacing: -0.022em;
+}
+/* Tarih, etiket ve bilgi satırları */
+@utility bilgi {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+@utility dugme {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  border: 1px solid var(--color-field);
+  padding: 0.3rem 0.9rem;
+  font-size: 0.9375rem;
+  font-weight: 550;
+  &:hover {
+    border-color: var(--color-fg);
+    background: var(--color-surface);
+  }
+}
+@utility dugme-dolu {
+  border-color: var(--color-fg);
+  background: var(--color-fg);
+  color: var(--color-bg);
+  &:hover {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+  }
 }
 
 /* Windows yüksek karşıtlık: SVG çizgileri sistem renklerine kendiliğinden dönmez */
@@ -66,7 +140,7 @@
 }
 html {
   /* Klavyeyle geri gidince odaklanan öğe yapışkan üst menünün altında kalmasın */
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 4.5rem;
   scroll-behavior: smooth;
   background: var(--color-bg);
 }
@@ -75,39 +149,21 @@ body {
   color: var(--color-fg);
   /* Yazı büyütülünce uzun kelime sayfayı genişletmesin */
   overflow-wrap: break-word;
-  /* Young Serif'in eski usul rakamları küçük harfe benzer ("%100") */
-  font-variant-numeric: lining-nums;
 }
 
-/* Başlıklar: Young Serif tek kalınlıktır, tarayıcı yapay kalınlaştırma eklemesin */
 @layer base {
   h1,
   h2,
   h3 {
-    font-synthesis: none;
     text-wrap: balance;
   }
-  h1,
-  h2 {
-    font-family: var(--font-baslik);
-    letter-spacing: -0.015em;
-    line-height: 1.12;
+  p,
+  li {
+    text-wrap: pretty;
   }
 }
 
 /* Sayfa geçişleri (React <ViewTransition>) */
-::view-transition-group(.morph) {
-  animation-duration: var(--sure-uzun);
-  animation-timing-function: var(--yavaslayan);
-}
-::view-transition-image-pair(.morph) {
-  animation-name: via-blur;
-}
-@keyframes via-blur {
-  30% {
-    filter: blur(2px);
-  }
-}
 ::view-transition-old(.sayfa) {
   animation: var(--sure-kisa) ease-out both page-out;
 }
@@ -133,14 +189,14 @@ body {
   }
 }
 
-/* Kod renklendirme (rehype-pretty-code): koyu varsayılan, açık temada açık renkler */
+/* Kod renklendirme (rehype-pretty-code): iki temanın rengi de satırda hazır gelir */
 code[data-theme*=" "],
 code[data-theme*=" "] span {
-  color: var(--shiki-dark);
-}
-:root[data-theme="light"] code[data-theme*=" "],
-:root[data-theme="light"] code[data-theme*=" "] span {
   color: var(--shiki-light);
+}
+:root[data-theme="dark"] code[data-theme*=" "],
+:root[data-theme="dark"] code[data-theme*=" "] span {
+  color: var(--shiki-dark);
 }
 
 /* Kod bloğunun başlığı (```python title="..."): bloğun üstüne yapışık bir etiket */
@@ -152,7 +208,6 @@ figcaption[data-rehype-pretty-code-title] {
   margin-bottom: -1px;
   border: 1px solid var(--color-line);
   border-bottom: 0;
-  border-radius: 0.75rem 0.75rem 0 0;
   background: var(--color-surface);
   padding: 0.375rem 0.875rem;
   font-family: var(--font-mono);
@@ -161,9 +216,6 @@ figcaption[data-rehype-pretty-code-title] {
 }
 figcaption[data-rehype-pretty-code-title] + div {
   margin-top: 0;
-}
-figcaption[data-rehype-pretty-code-title] + div > pre {
-  border-top-left-radius: 0;
 }
 
 /* Başlık bağlantıları: başlık gibi görünür, üzerine gelince # işareti */
@@ -178,18 +230,9 @@ figcaption[data-rehype-pretty-code-title] + div > pre {
 article h2 {
   scroll-margin-top: 1rem;
 }
-/* Proje ve yazı metni: satır rahat okunacak genişlikte kalır, çizim, araç ve kod daha geniş yayılır */
+/* Proje ve yazı metni */
 .yazi {
-  font-size: 1.0625rem;
-}
-.yazi > :is(h2, h3, p, ul, ol, blockquote) {
-  max-width: 44rem;
-}
-.yazi > :is(figure, div, [data-rehype-pretty-code-figure]) {
-  max-width: 56rem;
-}
-.yazi > .not-prose {
-  margin-top: 2rem;
+  line-height: 1.7;
 }
 .yazi > :first-child {
   margin-top: 0;
@@ -197,9 +240,9 @@ article h2 {
 
 /* Yazdırma (özgeçmiş PDF'i): beyaz kâğıt, yalnızca içerik. */
 @media print {
-  /* Açık tema seçiliyken de kâğıt beyaz olsun: tema seçicisinden daha özgül */
+  /* Koyu tema seçiliyken de kâğıt beyaz olsun */
   :root,
-  :root[data-theme="light"] {
+  :root[data-theme="dark"] {
     color-scheme: light;
     --color-bg: #fff;
     --color-surface: #fff;
@@ -207,9 +250,11 @@ article h2 {
     --color-fg: #0b1220;
     --color-muted: #3a4658;
     --color-accent: #1d4f80;
+    --kenar: 0px;
   }
   header,
   footer,
+  .bant,
   .no-print {
     display: none !important;
   }
@@ -224,13 +269,14 @@ article h2 {
   main .text-xs {
     font-size: 8pt;
   }
-  .bogaz {
-    min-height: 0 !important;
-    padding-bottom: 0 !important;
-    background: none !important;
-  }
-  .bogaz::after {
+  .cerceveli::before {
     display: none;
+  }
+  .satir {
+    border: 0;
+  }
+  .ic {
+    padding-inline: 0;
   }
 }
 
@@ -242,32 +288,20 @@ article h2 {
   label {
     transition: color var(--sure-kisa), background-color var(--sure-kisa), border-color var(--sure-kisa);
   }
-  :is(a, button)[class*="rounded-full"] {
-    transition: color var(--sure-kisa), background-color var(--sure-kisa), border-color var(--sure-kisa), scale var(--sure-kisa);
-  }
-  :is(a, button)[class*="rounded-full"]:active {
-    scale: 0.97;
-  }
 }
 
 /* Projenin sınırlarını anlatan bölüm gözden kaçmasın: kenarı çizgili not */
 article h2:is(#sınırlar, #limitations, #veri-hakkında, #about-the-data) {
   border-left: 2px solid var(--color-accent);
   background: var(--color-surface);
-  border-top-right-radius: 1rem;
-  padding: 1.25rem 1.5rem 0;
+  padding: 1rem 1.25rem 0;
 }
 article h2:is(#sınırlar, #limitations, #veri-hakkında, #about-the-data) + p {
   border-left: 2px solid var(--color-accent);
   background: var(--color-surface);
   margin-top: 0;
-  border-bottom-right-radius: 1rem;
-  padding: 0.75rem 1.5rem 1.25rem;
+  padding: 0.5rem 1.25rem 1rem;
   color: var(--color-fg);
-}
-
-section[id] {
-  scroll-margin-top: 1rem;
 }
 
 /* Katmanda durur: bileşen kendi odak görünümünü verirse (ör. arama kutusu) o geçerli olur. */
@@ -376,33 +410,116 @@ html:active-view-transition-type(tema)::view-transition-new(root) {
   }
 }
 
-/* Proje akışı (components/ui/Akis.tsx): oklar okudukça sırayla dolar.
-   Desteklemeyen tarayıcıda, hareket azaltmada ve çıktıda hepsi dolu görünür. */
-@media screen and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .akis-serit {
-      view-timeline: --akis block;
-    }
-    .akis-ok {
-      animation: akis-ok linear both;
-      animation-timeline: view();
-      animation-range: cover 28% cover 42%;
-    }
-    /* Yan yana dizilince adımlar aynı yüksekliktedir: sırayı --i verir */
-    @container (width >= 42rem) {
-      .akis-ok {
-        animation-timeline: --akis;
-        animation-range: cover calc(18% + var(--i) * 6%) cover calc(24% + var(--i) * 6%);
-      }
-    }
+/* Proje akışı (components/ui/Akis.tsx): çizgi üstünde duraklar. Tek şerit geniş alanda yatar, vurgulu durak doludur. */
+.akis li {
+  position: relative;
+  padding: 0 0 1rem 1.6rem;
+  font-size: 0.9375rem;
+  font-weight: 550;
+  line-height: 1.35;
+}
+.akis li:last-child {
+  padding-bottom: 0;
+}
+.akis li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.25rem;
+  width: 11px;
+  height: 11px;
+  border: 1px solid var(--color-field);
+  background: var(--color-bg);
+}
+.akis li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: calc(0.25rem + 11px);
+  bottom: -0.25rem;
+  width: 1px;
+  background: var(--color-field);
+}
+.akis li.ana::before {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+}
+/* Yan yana duran parçalar sıra değildir: aralarında çizgi yok */
+ul.akis li:not(:last-child)::after {
+  display: none;
+}
+@container (width >= 36rem) {
+  .akis-yatay {
+    display: flex;
+  }
+  .akis-yatay li {
+    flex: 1;
+    padding: 1.6rem 1rem 0 0;
+  }
+  .akis-yatay li:not(:last-child)::after {
+    inset: calc(0.25rem + 5px) 0 auto 11px;
+    width: auto;
+    height: 1px;
   }
 }
-@keyframes akis-ok {
-  from {
-    clip-path: inset(0 100% 0 0);
+
+/* Merkez şeması (components/ui/Merkez.tsx): soldaki parçalar ortadaki uygulamada birleşir. Dar alanda alt alta iner. */
+.merkez {
+  display: grid;
+}
+.merkez-kol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: 0.35rem 1.1rem;
+  border: 1px solid var(--color-edge);
+  background: var(--color-bg);
+  padding: 0.7rem 0.85rem;
+}
+.merkez-hat {
+  height: 1.5rem;
+  width: 1px;
+  margin-inline: auto;
+  background: var(--color-field);
+}
+.merkez-hat svg {
+  display: none;
+}
+@container (width >= 40rem) {
+  .merkez {
+    grid-template-columns: 9.6rem minmax(1.5rem, 1fr) 10rem minmax(1.5rem, 1fr) 10.5rem;
+    min-height: 18.5rem;
+    align-items: center;
   }
-  to {
-    clip-path: inset(0);
+  .merkez-kol {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-self: stretch;
+    border: 0;
+    background: none;
+    padding: 0;
+  }
+  .merkez-kol.sag {
+    justify-content: space-around;
+  }
+  .merkez-kol > li {
+    display: grid;
+    align-content: center;
+    min-height: 2.5rem;
+    border: 1px solid var(--color-edge);
+    background: var(--color-bg);
+    padding: 0.4rem 0.75rem;
+  }
+  .merkez-hat {
+    width: 100%;
+    height: 100%;
+    background: none;
+  }
+  .merkez-hat svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
   }
 }
 
@@ -411,166 +528,22 @@ html:active-view-transition-type(tema)::view-transition-new(root) {
   background: repeating-linear-gradient(135deg, var(--color-fg) 0 2px, rgb(from var(--color-accent) r g b / 0.35) 2px 5px);
 }
 
-/* Üst menü: sayfanın başında zeminsizdir (ana sayfada Boğaz'ın üstünde durur), kaydırınca zemini gelir.
-   Kaydırmaya bağlı animasyonu bilmeyen tarayıcıda zemin hep vardır. */
-.ust-menu {
-  background: var(--color-bg);
-  border-bottom: 1px solid var(--color-line);
+/* Girişteki eşölçülü çizim (components/ui/Cizim.tsx): yardımcı çizgiler sütundan taşar, ekran kenarında kesilir */
+.cizim {
+  overflow: visible;
+  clip-path: inset(0 -100vw);
 }
-@supports (animation-timeline: scroll()) {
-  .ust-menu {
-    animation: ust-menu linear both;
-    animation-timeline: scroll(root);
-    /* Telefonda başlık menüye 2rem sonra değer */
-    animation-range: 0 2rem;
-  }
-}
-@keyframes ust-menu {
-  from {
-    background: transparent;
-    border-color: transparent;
-  }
+.cizim :is(path, polygon) {
+  vector-effect: non-scaling-stroke;
 }
 
-/* Girişteki kâğıttan kesilmiş Boğaz (components/sections/Hero.tsx, components/ui/BogazFilmi.tsx).
-   Koyu temada akşam olur ve ışıklar yanar, açık temada aynı yer gündüzdür. Dar ekranın kendi görseli vardır.
-   Görsel değişirse yeni klasöre konur (v2): dosyalar tarayıcıda bir yıl saklanır (next.config.ts). */
-.bogaz {
-  --sahne: url("/sahne/v1/aksam-ilk.webp");
-  --perde: rgb(from var(--color-bg) r g b / 0.92);
-  /* Üst menünün (4rem ve 1px çizgi) altına girer */
-  margin-top: calc(-4rem - 1px);
-  min-height: clamp(35rem, 56.25vw, 62rem);
+/* Katkı tablosu dar ekranda yana kayar ve en yeni haftadan başlar */
+.katki-kaydir {
+  overflow-x: auto;
+  direction: rtl;
 }
-.bogaz[data-kare="son"] {
-  --sahne: url("/sahne/v1/aksam-son.webp");
-}
-[data-theme="light"] .bogaz {
-  --sahne: url("/sahne/v1/gunduz.webp");
-}
-.bogaz-gorsel,
-.bogaz-film {
-  position: absolute;
-  inset: 0;
+.katki-kaydir > svg {
+  direction: ltr;
   width: 100%;
-  height: 100%;
-  /* Alt kenar sayfanın zeminine karışır */
-  mask-image: linear-gradient(#000 88%, transparent);
-}
-.bogaz-gorsel {
-  background: var(--sahne) 60% 100% / cover no-repeat;
-}
-.bogaz-film {
-  object-fit: cover;
-  object-position: 60% 100%;
-  opacity: 0;
-}
-.bogaz[data-kare="film"] .bogaz-film {
-  opacity: 1;
-}
-[data-theme="light"] :is(.bogaz-film, .bogaz-dugme) {
-  display: none;
-}
-/* Yazının arkası: sahnedeki ışıklar ve köprü yazıyla yarışmasın */
-.bogaz-perde {
-  position: absolute;
-  inset: 0 30% 25% 0;
-  background: linear-gradient(100deg, var(--perde) 35%, transparent 90%);
-  mask-image: linear-gradient(#000 70%, transparent);
-}
-/* Üst menünün arkası: ay ve parlak gök, menü yazılarını okunmaz yapmasın */
-:root:not([data-theme="light"]) .bogaz::after {
-  content: "";
-  position: absolute;
-  z-index: -10;
-  inset: 0 0 auto;
-  height: 8rem;
-  background: linear-gradient(rgb(from var(--color-bg) r g b / 0.75) 4rem, transparent);
-}
-/* Gündüz göğünün rengi: köprü ve kule yazının arkasında silikleşir */
-[data-theme="light"] .bogaz {
-  --perde: rgb(205 226 246 / 0.9);
-}
-@media (min-width: 48rem) and (min-height: 35.01rem) {
-  [data-theme="light"] .bogaz-perde {
-    background: linear-gradient(100deg, var(--perde), rgb(from var(--perde) r g b / 0.55) 45%, transparent 90%);
-    mask-image: linear-gradient(#000 60%, transparent);
-  }
-}
-/* Çok geniş ekranda yazı ortaya doğru kayar, perde de onunla uzar */
-@media (min-width: 120.01rem) {
-  .bogaz-perde {
-    background: linear-gradient(100deg, var(--perde) 58%, transparent 92%);
-  }
-  [data-theme="light"] .bogaz-perde {
-    background: linear-gradient(100deg, rgb(from var(--perde) r g b / 0.7) 58%, transparent 92%);
-  }
-}
-@media (max-width: 47.99rem) {
-  .bogaz {
-    --sahne: url("/sahne/v1/aksam-ilk-dar.webp");
-    min-height: 0;
-    /* Yazı gökyüzünde, sahne altında: yüksekliği yazıya göre uzar */
-    padding-bottom: calc(118vw + 3.25rem);
-    background: linear-gradient(#151f5a, #2a3f9a 55%, var(--color-bg) 92%);
-  }
-  .bogaz[data-kare="son"] {
-    --sahne: url("/sahne/v1/aksam-son-dar.webp");
-  }
-  [data-theme="light"] .bogaz {
-    --sahne: url("/sahne/v1/gunduz-dar.webp");
-    background: linear-gradient(#c4def5 60%, var(--color-bg) 92%);
-  }
-  .bogaz-gorsel,
-  .bogaz-film {
-    inset: auto 0 3.25rem;
-    height: 177.8vw;
-    mask-image: linear-gradient(transparent, #000 26%, #000 94%, transparent);
-  }
-  .bogaz-perde {
-    display: none;
-  }
-}
-/* Yan tutulan telefon: sahne ekrana sığar, yazının arkası koyulaşır */
-@media (min-width: 48rem) and (max-height: 35rem) {
-  .bogaz {
-    min-height: 100svh;
-  }
-  .bogaz-perde {
-    inset: 0;
-    background: linear-gradient(90deg, rgb(from var(--perde) r g b / 0.92), var(--perde) 48%, transparent 68%);
-    mask-image: none;
-  }
-}
-/* Film oynamayacaksa ışıkları yanmış son kare görünür */
-@media (prefers-reduced-motion: reduce), (scripting: none) {
-  :root:not([data-theme="light"]) .bogaz {
-    --sahne: url("/sahne/v1/aksam-son.webp");
-  }
-}
-@media (max-width: 47.99rem) and (prefers-reduced-motion: reduce), (max-width: 47.99rem) and (scripting: none) {
-  :root:not([data-theme="light"]) .bogaz {
-    --sahne: url("/sahne/v1/aksam-son-dar.webp");
-  }
-}
-
-/* Hakkımda sayfasının başındaki dikey Boğaz: girişteki dar görselin alt yarısı */
-.bogaz-portre {
-  background: url("/sahne/v1/aksam-son-dar.webp") 50% 88% / cover no-repeat;
-}
-[data-theme="light"] .bogaz-portre {
-  background-image: url("/sahne/v1/gunduz-dar.webp");
-}
-
-/* Alt menünün üst kenarı: sahnedeki kâğıt dalganın aynısı, tek renk */
-.dalga {
-  position: relative;
-}
-.dalga::before {
-  content: "";
-  position: absolute;
-  inset: auto 0 calc(100% - 1px);
-  height: 1.25rem;
-  background: inherit;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 20' preserveAspectRatio='none'%3E%3Cpath d='M0 20V14C22 0 48 0 74 9c16 5.500 30 6 46 5v6z'/%3E%3C/svg%3E") 0 0 / 7.5rem 100% repeat-x;
+  min-width: 46rem;
 }

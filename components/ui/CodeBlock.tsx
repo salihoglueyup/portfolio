@@ -44,13 +44,13 @@ export function CodeBlock(props: React.ComponentProps<"pre">) {
         ref={pre}
         tabIndex={0}
         {...props}
-        className="overflow-x-auto rounded-xl border border-line bg-surface p-4 pr-24 font-mono text-[13px] leading-relaxed text-fg [&_code]:rounded-none [&_code]:bg-transparent [&_code]:p-0"
+        className="overflow-x-auto border border-line bg-bg p-4 pr-24 font-mono text-[13px] leading-relaxed text-fg [&_code]:bg-transparent [&_code]:p-0"
       />
       <button
         type="button"
         onClick={copy}
         onBlur={() => setState("idle")}
-        className="absolute right-2 top-2 inline-flex items-center gap-1.5 rounded-lg border border-line bg-bg/90 px-2.5 py-1.5 text-xs text-muted hover:border-accent hover:text-fg"
+        className="absolute right-2 top-2 inline-flex items-center gap-1.5 border border-line bg-bg px-2.5 py-1.5 text-xs text-muted hover:border-accent hover:text-fg"
       >
         {state === "copied" ? <Check className="size-3.5" aria-hidden="true" /> : <Copy className="size-3.5" aria-hidden="true" />}
         <span className="[:root:lang(en)_&]:hidden">{words.tr.copy}</span>

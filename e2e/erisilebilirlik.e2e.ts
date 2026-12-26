@@ -15,6 +15,8 @@ test.describe("erişilebilirlik", () => {
         await page.emulateMedia({ reducedMotion: "reduce" });
         await page.addInitScript((t) => localStorage.setItem("tema", t), theme);
         await page.goto(path);
+        // Kapalı satırların içi de taransın
+        await page.locator("details").evaluateAll((rows) => rows.forEach((row) => ((row as HTMLDetailsElement).open = true)));
         const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
         const summary = result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).slice(0, 3).join(" | ")}`);
         expect(summary).toEqual([]);

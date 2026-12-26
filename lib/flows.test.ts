@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { flowText, flows, getFlow } from "./data/flows";
+import { flowText, flows, getFlow, getHub, hubs } from "./data/flows";
 import { markdownFor } from "./markdown";
 import { CONTENT, getProjects } from "./projects";
 
@@ -37,5 +37,22 @@ describe("proje akışları", () => {
 
   it("bilinmeyen projede durur", () => {
     expect(() => getFlow("yok", "tr")).toThrow(/akışı yok/);
+  });
+});
+
+describe("merkez şemaları", () => {
+  it.each(["tr", "en"] as const)("%s: her şema kendi proje sayfasında, doğru dille gösterilir", (locale) => {
+    for (const { slug, highlights } of getProjects(locale)) {
+      const body = fs.readFileSync(path.join("content", CONTENT[locale].dir, `${slug}.mdx`), "utf8");
+      expect(body.match(/<Merkez[^>]*>/g) ?? [], slug).toEqual(hubs[slug] ? [`<Merkez proje="${slug}" locale="${locale}" />`] : []);
+      // Ana sayfada akış yerine şema ve rol maddeleri görünür
+      if (hubs[slug]) expect(highlights, slug).toHaveLength(3);
+      expect(Boolean(hubs[slug]) !== Boolean(flows[slug]), slug).toBe(true);
+    }
+  });
+
+  it("iki dilde aynı sayıda parça vardır, düz metinde cümle olarak geçer", () => {
+    for (const { tr, en } of Object.values(hubs)) expect([en.parts.length, en.outside.length]).toEqual([tr.parts.length, tr.outside.length]);
+    expect(markdownFor("/projeler/axiar-one")).toContain(getHub("axiar-one", "tr").label);
   });
 });

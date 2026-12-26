@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { PageHead } from "@/components/ui/PageHead";
 import type { Locale } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
 
@@ -11,16 +12,16 @@ export function ErrorView({ locale, error, retry }: { locale: Locale; error: unk
   }, [error]);
 
   return (
-    <main className="sayfa flex min-h-[60svh] flex-col items-start justify-center">
-      <h1 className="text-4xl sm:text-6xl">{t.title}</h1>
-      <p className="mt-5 text-lg text-muted">{t.text}</p>
+    <main>
+      <PageHead locale={locale} title={t.title} lead={t.text}>
       <button
         type="button"
         onClick={() => retry()}
-        className="mt-8 rounded-full bg-accent px-6 py-3 font-semibold text-bg hover:bg-fg"
+        className="dugme dugme-dolu mt-4"
       >
         {t.retry}
       </button>
+      </PageHead>
     </main>
   );
 }

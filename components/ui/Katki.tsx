@@ -1,0 +1,43 @@
+import { postDate } from "@/components/views/postDate";
+import type { Locale } from "@/lib/i18n";
+import { contributionGrid, getContributions, lastDay } from "@/lib/katki";
+import { ui } from "@/lib/ui";
+
+const fills = ["fill-line", "fill-heat-1", "fill-heat-2", "fill-heat-3", "fill-heat-4"];
+const swatches = ["bg-line", "bg-heat-1", "bg-heat-2", "bg-heat-3", "bg-heat-4"];
+
+/** GitHub'daki son bir yılın katkı tablosu (lib/katki.ts) */
+export async function Katki({ locale }: { locale: Locale }) {
+  const t = ui[locale];
+  const data = await getContributions();
+  const { squares, months, width, height } = contributionGrid(data);
+  const caption = t.contributions.caption
+    .replace("{n}", new Intl.NumberFormat(locale).format(data.total))
+    .replace("{date}", postDate(locale, lastDay(data)));
+
+  return (
+    <figure>
+      {/* Dar ekranda yana kaydırılabildiği için klavyeyle de odaklanır */}
+      <div tabIndex={0} role="group" aria-label={t.contributions.label} className="katki-kaydir grafik">
+        <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={caption} className="block">
+          {months.map(({ x, month }) => (
+            <text key={x} x={x} y="11" className="fill-muted text-[11.5px]">
+              {t.months[month].slice(0, 3)}
+            </text>
+          ))}
+          {squares.map((d, level) => d && <path key={level} d={d} className={fills[level]} />)}
+        </svg>
+      </div>
+      <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm text-muted">
+        {caption}
+        <span aria-hidden="true" className="grafik flex items-center gap-[3px]">
+          <span className="mr-1.5">{t.contributions.less}</span>
+          {swatches.map((color) => (
+            <span key={color} className={`size-3 ${color}`} />
+          ))}
+          <span className="ml-1.5">{t.contributions.more}</span>
+        </span>
+      </figcaption>
+    </figure>
+  );
+}

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import { flowText } from "./data/flows";
+import { flowText, getHub } from "./data/flows";
 import { faqByLocale } from "./data/faq";
 import { profiles } from "./data/profile";
 import { resume, type Entry } from "./data/resume";
@@ -13,7 +13,7 @@ import { markdownPath } from "./pages";
 import { CONTENT, getProjects } from "./projects";
 import { ui } from "./ui";
 
-/** MDX metnini düz Markdown'a indirir: yorumlar, görseller ve gömülü demolar atılır, akışlar yazıya çevrilir, bağlantılar tam adres olur. `demote` başlıkları iki düzey indirir. */
+/** MDX metnini düz Markdown'a indirir: yorumlar, görseller ve gömülü demolar atılır, akış ve şemalar yazıya çevrilir, bağlantılar tam adres olur. `demote` başlıkları iki düzey indirir. */
 export function body(dir: string, slug: string, demote = true) {
   const file = path.join(process.cwd(), "content", dir, `${slug}.mdx`);
   return matter(fs.readFileSync(file, "utf8"))
@@ -21,6 +21,7 @@ export function body(dir: string, slug: string, demote = true) {
     .replace(/\{\/\*[\s\S]*?\*\/\}/g, "")
     .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/<Akis proje="([^"]+)" locale="(tr|en)" \/>/g, (_, slug: string, locale: Locale) => flowText(slug, locale))
+    .replace(/<Merkez proje="([^"]+)" locale="(tr|en)" \/>/g, (_, slug: string, locale: Locale) => getHub(slug, locale).label)
     .replace(/\]\(\//g, `](${profiles.tr.siteUrl}/`)
     // Gömülü demolar (ör. <LeakDemo />) düz metinde yer almaz.
     .replace(/^<[A-Z][^>]*\/>\s*$/gm, "")

@@ -2,7 +2,7 @@
 
 import { useId } from "react";
 
-/** Hap biçimli seçenekler. Gerçek radyo düğmeleridir; ok tuşları ve Tab tarayıcıdan gelir. */
+/** Yan yana kutucuk seçenekler. Gerçek radyo düğmeleridir; ok tuşları ve Tab tarayıcıdan gelir. */
 export function RadioPills<T extends string | number>({
   label,
   options,
@@ -22,7 +22,7 @@ export function RadioPills<T extends string | number>({
         {options.map((option) => (
           <label
             key={option.value}
-            className="relative rounded-full border border-line px-4 py-2 text-sm text-muted hover:border-accent has-checked:border-fg has-checked:bg-fg has-checked:text-bg has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-accent forced-colors:has-checked:border-[Highlight] forced-colors:has-checked:bg-[Highlight] forced-colors:has-checked:text-[HighlightText] forced-colors:has-checked:forced-color-adjust-none"
+            className="relative border border-line bg-bg px-3 py-1.5 text-sm text-muted hover:border-field has-checked:border-fg has-checked:bg-fg has-checked:text-bg has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-accent forced-colors:has-checked:border-[Highlight] forced-colors:has-checked:bg-[Highlight] forced-colors:has-checked:text-[HighlightText] forced-colors:has-checked:forced-color-adjust-none"
           >
             <input
               type="radio"

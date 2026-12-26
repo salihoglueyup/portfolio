@@ -1,67 +1,27 @@
-import type { CSSProperties } from "react";
 import { getFlow } from "@/lib/data/flows";
 import type { Locale } from "@/lib/i18n";
 
-const arrow = "M1 8H23M17 2l6 6-6 6";
-
-/** İki adım arasındaki ok: silik zemin, üstünde kaydırdıkça dolan kopyası (globals.css: .akis-ok) */
-function Connector({ className }: { className: string }) {
-  const svg = { viewBox: "0 0 24 16", fill: "none", stroke: "currentColor", strokeWidth: 1.75, strokeLinecap: "round", strokeLinejoin: "round" } as const;
-  return (
-    <span aria-hidden="true" className={`absolute h-4 w-6 ${className}`}>
-      <svg {...svg} className="absolute inset-0 text-field/60">
-        <path d={arrow} />
-      </svg>
-      <svg {...svg} className="akis-ok absolute inset-0 text-accent">
-        <path d={arrow} />
-      </svg>
-    </span>
-  );
-}
-
 /**
  * Proje akışı. Gerçek yazıdır: büyütülebilir, seçilebilir, ekran okuyucu sırayla okur.
- * Oklar kaydırdıkça sırayla dolar; hareket yalnızca sırayı gösterir, bilgi yazıdadır.
- * Geniş alanda adımlar soldan sağa, dar alanda yukarıdan aşağı dizilir.
+ * Şeritler yan yana durur; tek şerit geniş alanda soldan sağa akar (globals.css: .akis).
  */
 export function Akis({ proje, locale }: { proje: string; locale: Locale }) {
   const { label, lanes, continues } = getFlow(proje, locale);
   return (
-    <figure aria-label={label} className="@container my-8 max-w-4xl">
-      {/* akis-serit: okların dolma sırasını belirleyen alan. Devam eden şeritler tek sıradır, bağımsız şeritler ayrı ayrı dolar. */}
-      <div className={`space-y-8 ${continues ? "akis-serit" : ""}`}>
-        {lanes.map((lane, laneIndex) => {
-          const before = continues ? lanes.slice(0, laneIndex).flatMap((l) => l.steps).length : 0;
+    <figure aria-label={label} className="@container my-7 first:mt-0 last:mb-0">
+      <div className={`grid gap-x-8 gap-y-7 ${lanes.length > 1 ? "@min-[28rem]:grid-cols-2" : ""}`}>
+        {lanes.map((lane, i) => {
           const List = lane.unordered ? "ul" : "ol";
+          const before = continues ? lanes.slice(0, i).flatMap((l) => l.steps).length : 0;
           return (
-            <div key={lane.title ?? laneIndex}>
-              {lane.title && <p className="mb-3 font-semibold">{lane.title}</p>}
-              {/* Madde işareti kapalı olduğu için liste rolü ve numaralar açıkça yazılır */}
-              <List
-                role="list"
-                {...(before > 0 && { start: before + 1 })}
-                className={`flex flex-col @2xl:flex-row ${lane.unordered ? "gap-3" : "gap-8"} ${continues ? "" : "akis-serit"}`}
-              >
-                {lane.steps.map((step, i) => (
-                  <li
-                    key={step.name}
-                    style={{ "--i": before + i } as CSSProperties}
-                    className={`relative flex flex-1 gap-3 @2xl:flex-col @2xl:gap-1 rounded-xl border px-4 py-3 ${step.key ? "border-accent bg-surface" : "border-transparent bg-surface print:border-line"}`}
-                  >
-                    {!lane.unordered && (i > 0 || (before > 0 && !lane.title)) && (
-                      <Connector
-                        className={`-top-6 left-3 rotate-90 @2xl:-left-7 @2xl:top-1/2 @2xl:-translate-y-1/2 @2xl:rotate-0 ${i === 0 ? "@2xl:hidden" : ""}`}
-                      />
-                    )}
-                    {!lane.unordered && (
-                      <span className="text-sm leading-6 text-accent">
-                        {before + i + 1}
-                      </span>
-                    )}
-                    <span className="min-w-0">
-                      <span className="block font-medium leading-6">{step.name}</span>
-                      <span className="block text-sm text-muted">{step.detail}</span>
-                    </span>
+            <div key={lane.title ?? i}>
+              {lane.title && <p className="mb-3 text-[0.9375rem] font-semibold">{lane.title}</p>}
+              {/* Madde işareti kapalı olduğu için liste rolü açıkça yazılır */}
+              <List role="list" {...(before > 0 && { start: before + 1 })} className={`akis ${lanes.length === 1 ? "akis-yatay" : ""}`}>
+                {lane.steps.map((step) => (
+                  <li key={step.name} className={step.key ? "ana" : undefined}>
+                    <span className="block">{step.name}</span>
+                    <span className="block text-sm font-normal text-muted">{step.detail}</span>
                   </li>
                 ))}
               </List>

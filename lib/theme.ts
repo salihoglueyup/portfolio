@@ -1,8 +1,8 @@
-// Site koyu açılır (fenerler ve akşam sahnesi koyuda parlar). Düğmeyle seçilen tema tarayıcıda saklanır.
+// Site herkese aydınlık açılır. Düğmeyle seçilen tema tarayıcıda saklanır.
 export const THEME_KEY = "tema";
 
 /** <head> içinde, sayfa boyanmadan önce çalışır: yanlış temanın bir an görünmesini önler. */
-export const themeScript = `try{document.documentElement.dataset.theme=localStorage.getItem("${THEME_KEY}")||"dark"}catch(e){}`;
+export const themeScript = `try{document.documentElement.dataset.theme=localStorage.getItem("${THEME_KEY}")||"light"}catch(e){}`;
 
 /**
  * Temayı değiştirir. Renk geçişleri bu sırada kapatılır: yoksa her öğe kendi hızında döner ve sayfa bir an
@@ -15,7 +15,7 @@ export function toggleTheme(origin?: Element) {
   const root = document.documentElement;
   // Hedef değişim anında hesaplanır: art arda iki tıklama iki kez değiştirir.
   const apply = () => {
-    const next = root.dataset.theme === "light" ? "dark" : "light";
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
     root.dataset.theme = next;
     try {
       localStorage.setItem(THEME_KEY, next);

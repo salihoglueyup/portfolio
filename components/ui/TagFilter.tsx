@@ -25,7 +25,7 @@ export function TagFilter({
           type="button"
           aria-pressed={active === filter}
           onClick={() => onChange(filter)}
-          className="rounded-full border border-line px-4 py-2 text-sm text-muted hover:border-accent aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-bg"
+          className="border border-line px-3 py-1.5 text-sm text-muted hover:border-field hover:text-fg aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-bg"
         >
           {filter ? label(locale, filter) : ui[locale].projects.everything}
         </button>

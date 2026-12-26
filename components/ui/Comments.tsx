@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { Bolum, Satir } from "@/components/ui/Bolum";
 import type { Locale } from "@/lib/i18n";
 
 // giscus (GitHub Discussions) yorumları. Kurulum: docs/yorumlar.md.
@@ -11,7 +12,7 @@ const CATEGORY_ID = process.env.NEXT_PUBLIC_GISCUS_CATEGORY_ID;
 
 export const commentsEnabled = Boolean(REPO_ID && CATEGORY_ID);
 
-const themeName = () => (document.documentElement.dataset.theme === "light" ? "noborder_light" : "noborder_dark");
+const themeName = () => (document.documentElement.dataset.theme === "dark" ? "noborder_dark" : "noborder_light");
 
 /** Yorum alanı ekrana yaklaşınca yüklenir; sitenin teması değişince yorumların teması da değişir. */
 export function Comments({ locale, title }: { locale: Locale; title: string }) {
@@ -72,9 +73,10 @@ export function Comments({ locale, title }: { locale: Locale; title: string }) {
 
   if (!commentsEnabled) return null;
   return (
-    <section aria-label={title} className="mt-14 border-t border-line pt-8">
-      <h2 className="text-lg">{title}</h2>
-      <div ref={box} className="mt-6 min-h-24" />
-    </section>
+    <Bolum id="yorumlar" title={title}>
+      <Satir>
+        <div ref={box} className="min-h-24" />
+      </Satir>
+    </Bolum>
   );
 }

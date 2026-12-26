@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
 test("dil bağlantısı bulunulan sayfanın karşılığına gider ve geri döner", async ({ page }) => {
   await page.goto("/projeler/cyberguard-ai");
@@ -56,18 +56,18 @@ test.describe("yalnızca masaüstü", () => {
     await expect(page).toHaveURL(/\/projeler\/cyberguard-ai$/);
   });
 
-  test("site koyu açılır, seçilen tema sayfa değişince korunur", async ({ page }) => {
-    // Bilgisayarı açık temada olan ziyaretçi de koyu görür
-    await page.emulateMedia({ colorScheme: "light" });
+  test("site aydınlık açılır, seçilen tema sayfa değişince korunur", async ({ page }) => {
+    // Bilgisayarı koyu temada olan ziyaretçi de aydınlık görür
+    await page.emulateMedia({ colorScheme: "dark" });
     await page.goto("/");
     await page.waitForLoadState("networkidle");
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     await page.getByRole("button", { name: /temaya geç/ }).click();
     // Fareli ekranda tema bir görünüm geçişiyle değişir; değer bir sonraki karede gelir.
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await expect(page.locator("html")).not.toHaveAttribute("data-tema-degisiyor");
     await page.goto("/projeler");
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   });
 
   test("tema düğmesine art arda iki tıklama temayı geri getirir", async ({ page }) => {
@@ -87,6 +87,7 @@ test.describe("yalnızca masaüstü", () => {
 test("teklif formu kısa açıklamayı kabul etmez", async ({ page }) => {
   await page.goto("/#iletisim");
   await page.waitForLoadState("networkidle");
+  await page.getByRole("heading", { name: "Ya da buraya kısaca yaz" }).click();
   const form = page.locator("#iletisim form");
   await form.locator("textarea[name=message]").fill("kısa");
   await form.getByRole("button", { name: "E-postayı hazırla" }).click();
@@ -137,25 +138,6 @@ test("sızıntı demosu yönteme göre sonucu değiştirir", async ({ page }) =>
 });
 
 test.describe("hareket", () => {
-  const clip = (page: Page) =>
-    page.locator("main:visible .akis-ok").evaluateAll((arrows) => arrows.map((a) => getComputedStyle(a).clipPath));
-
-  test("akış okları kaydırdıkça dolar", async ({ page }) => {
-    await page.goto("/projeler/carbontrace");
-    const flow = page.locator("main:visible .akis-serit").first();
-    // Akış ekranın altından yeni girerken boş, ekranın üstüne yaklaşınca dolu
-    await flow.evaluate((e) => scrollTo({ top: e.getBoundingClientRect().top + scrollY - innerHeight + 20, behavior: "instant" }));
-    await expect.poll(async () => (await clip(page))[0]).toContain("100%");
-    await flow.evaluate((e) => scrollTo({ top: e.getBoundingClientRect().bottom + scrollY - 120, behavior: "instant" }));
-    await expect.poll(async () => (await clip(page))[0]).toBe("inset(0px 0% 0px 0px)");
-  });
-
-  test("hareket azaltılınca oklar baştan dolu", async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/projeler/carbontrace");
-    expect(new Set(await clip(page))).toEqual(new Set(["none"]));
-  });
-
   test("ana sayfada durmadan çalışan animasyon yok", async ({ page }) => {
     await page.goto("/");
     const endless = await page.evaluate(() =>
@@ -338,14 +320,16 @@ test("hesap bağlantısı yeni sekmede açılırsa bu sayfadaki form değişmez"
   await expect(page.locator("#talep-automation [name=message]")).toHaveValue("");
 });
 
-test("proje akışı gerçek yazıdır: telefonda alt alta, geniş ekranda yan yana", async ({ page, isMobile }) => {
+test("proje akışı gerçek yazıdır: adımlar alt alta, iki aşama geniş ekranda yan yana", async ({ page, isMobile }) => {
   await page.goto("/projeler/univercity");
   const steps = page.getByRole("figure", { name: /Veri parçalanıp/ }).getByRole("listitem");
   await expect(steps).toHaveCount(8);
-  const [a, b] = [(await steps.nth(0).boundingBox())!, (await steps.nth(1).boundingBox())!];
-  if (isMobile) expect(b.y).toBeGreaterThan(a.y + a.height);
-  else expect(b.x).toBeGreaterThan(a.x + a.width);
-  const size = await steps.nth(0).evaluate((li) => Math.min(...[...li.querySelectorAll("span.block")].map((e) => parseFloat(getComputedStyle(e).fontSize))));
+  const box = async (i: number) => (await steps.nth(i).boundingBox())!;
+  const [first, second, fifth] = [await box(0), await box(1), await box(4)];
+  expect(second.y).toBeGreaterThanOrEqual(first.y + first.height);
+  if (isMobile) expect(fifth.y).toBeGreaterThan(second.y);
+  else expect(fifth.x).toBeGreaterThan(first.x + first.width);
+  const size = await steps.nth(0).evaluate((li) => Math.min(...[li, ...li.querySelectorAll("*")].map((e) => parseFloat(getComputedStyle(e).fontSize))));
   expect(size).toBeGreaterThanOrEqual(14);
 });
 
@@ -358,25 +342,41 @@ test("kod bağlantısı özetin hemen altında, sınırlar notu ölçüm yazıs�
   await expect(page).toHaveURL(/\/yazilar\/cyberguard-olcum-hatasi$/);
 });
 
-test("ana sayfa sırası: bilgiler, projeler, hizmetler, ben, yazılar", async ({ page }) => {
+test("ana sayfa sırası: ben, projeler, hizmetler, geçmişim, yazılar, iletişim", async ({ page }) => {
   await page.goto("/");
   const ids = await page.locator("main > section[id]").evaluateAll((els) => els.map((e) => e.id));
-  expect(ids).toEqual(["projeler", "hizmetler", "hakkimda", "yazilar", "sorular", "iletisim"]);
-  await expect(page.locator("#yazilar")).toContainText("Yüzde 99,96 doğruluk");
-  // Eski bağlantılar çalışmaya devam eder
+  expect(ids).toEqual(["hakkimda", "projeler", "hizmetler", "surec", "deneyim", "egitim", "teknolojiler", "yazilar", "sorular", "iletisim"]);
   await page.goto("/#surec");
-  await expect(page.getByRole("heading", { name: "Sürpriz yok: dört adım." })).toBeInViewport();
-  // Bilgi satırı hakkımda sayfasındaki doğru bölüme götürür
+  await expect(page.getByRole("heading", { name: "Nasıl çalışırım" })).toBeInViewport();
+});
+
+test("ana sayfada her proje kendi satırında açılır, ilki geniş ekranda açık gelir", async ({ page, isMobile }) => {
   await page.goto("/");
-  await page.getByRole("navigation", { name: "Kısaca ben" }).getByRole("link", { name: /stajları/ }).click();
-  await expect(page).toHaveURL(/\/hakkimda#deneyim$/);
-  await expect(page.getByRole("heading", { name: "Deneyim", exact: true })).toBeInViewport();
+  await page.waitForLoadState("networkidle");
+  const rows = page.locator("#projeler details");
+  await expect(rows).toHaveCount(7);
+  await expect(rows.first()).toHaveJSProperty("open", !isMobile);
+  const row = rows.filter({ hasText: "CyberGuard AI" });
+  await expect(row.getByRole("figure")).toBeHidden();
+  await row.locator("summary").click();
+  await expect(row.getByRole("figure")).toBeVisible();
+  await expect(row).toContainText("Canlı ağ trafiğine bağlı değil");
+  await row.getByRole("link", { name: "Projeyi incele (CyberGuard AI)" }).click();
+  await expect(page).toHaveURL(/\/projeler\/cyberguard-ai$/);
+});
+
+test("katkı tablosu ekran okuyucuya tek cümleyle anlatılır, telefonda son haftaları gösterir", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByText(/Son bir yılda GitHub'da [\d.]+ katkı/).first()).toBeVisible();
+  const [left, width, full] = await page.locator(".katki-kaydir").evaluate((e) => [Math.abs(e.scrollLeft), e.clientWidth, e.scrollWidth]);
+  if (full > width) expect(await page.locator(".katki-kaydir").evaluate((e) => getComputedStyle(e).direction)).toBe("rtl");
+  expect(left).toBeLessThanOrEqual(1);
 });
 
 test("hakkımda: deneyim becerilerden önce gelir", async ({ page }) => {
   await page.goto("/hakkimda");
   const y = async (name: string) => (await page.getByRole("heading", { name, exact: true }).boundingBox())!.y;
-  expect(await y("Deneyim")).toBeLessThan(await y("Beceriler"));
+  expect(await y("Deneyim")).toBeLessThan(await y("Teknolojiler"));
 });
 
 test("özgeçmiş geniş ekranda üst menüde", async ({ page, isMobile }) => {

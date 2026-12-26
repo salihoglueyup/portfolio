@@ -5,7 +5,7 @@ import { PageHead } from "@/components/ui/PageHead";
 import { ProjectList } from "@/components/ui/ProjectList";
 import { paths, type Locale } from "@/lib/i18n";
 import { projectListGraph } from "@/lib/jsonld";
-import { getProjects } from "@/lib/projects";
+import { getProjects, projectLine } from "@/lib/projects";
 import { ui } from "@/lib/ui";
 
 export function ProjectsView({ locale }: { locale: Locale }) {
@@ -13,12 +13,10 @@ export function ProjectsView({ locale }: { locale: Locale }) {
   const projects = getProjects(locale);
 
   return (
-    <main className="sayfa pb-24 pt-12">
+    <main>
       <JsonLd data={projectListGraph(locale, projects)} />
       <PageHead locale={locale} crumbs={[[t.pageTitle, paths[locale].projects]]} title={t.pageTitle} lead={t.pageLead} />
-      <div className="mt-10">
-        <ProjectList locale={locale} projects={projects} />
-      </div>
+      <ProjectList locale={locale} projects={projects.map((project) => projectLine(locale, project))} />
       <OpenSource locale={locale} />
       <ClosingContact locale={locale} text={t.ctaAll} />
     </main>

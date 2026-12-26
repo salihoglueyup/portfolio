@@ -7,23 +7,32 @@ type Target = { href: string; title: string; label: string };
 export function PrevNext({ label, prev, next }: { label: string; prev?: Target; next?: Target }) {
   if (!prev && !next) return null;
   return (
-    <nav aria-label={label} className="mt-14 grid gap-x-16 border-t border-line sm:grid-cols-2">
-      {prev && (
-        <Link href={prev.href} rel="prev" className="group py-6">
-          <span className="flex items-center gap-2 text-sm text-muted">
-            <ArrowLeft className="size-4" /> {prev.label}
-          </span>
-          <span className="mt-2 block font-baslik text-xl leading-snug group-hover:text-accent sm:text-2xl">{prev.title}</span>
-        </Link>
-      )}
-      {next && (
-        <Link href={next.href} rel="next" className={`group py-6 sm:col-start-2 sm:border-t-0 sm:text-right ${prev ? "border-t border-line" : ""}`}>
-          <span className="flex items-center gap-2 text-sm text-muted sm:justify-end">
-            {next.label} <ArrowRight className="size-4" />
-          </span>
-          <span className="mt-2 block font-baslik text-xl leading-snug group-hover:text-accent sm:text-2xl">{next.title}</span>
-        </Link>
-      )}
-    </nav>
+    <>
+      <div aria-hidden="true" className="bant" />
+      <nav aria-label={label} className="satir no-print">
+        <div className="grid gap-px bg-line sm:grid-cols-2">
+          <div className="grid bg-bg max-sm:empty:hidden">
+            {prev && (
+              <Link href={prev.href} rel="prev" className="ic py-3.5 hover:bg-surface">
+                <span className="bilgi flex items-center gap-2">
+                  <ArrowLeft className="size-3.5" /> {prev.label}
+                </span>
+                <span className="mt-1 block font-semibold leading-snug">{prev.title}</span>
+              </Link>
+            )}
+          </div>
+          <div className="grid bg-bg max-sm:empty:hidden">
+            {next && (
+              <Link href={next.href} rel="next" className="ic py-3.5 hover:bg-surface sm:text-right">
+                <span className="bilgi flex items-center gap-2 sm:justify-end">
+                  {next.label} <ArrowRight className="size-3.5" />
+                </span>
+                <span className="mt-1 block font-semibold leading-snug">{next.title}</span>
+              </Link>
+            )}
+          </div>
+        </div>
+      </nav>
+    </>
   );
 }
