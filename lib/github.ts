@@ -66,6 +66,7 @@ export function fallbackRepos(): Repo[] {
 export async function fetchRepos(request: typeof fetch = fetch): Promise<Repo[] | null> {
   try {
     const res = await request(`https://api.github.com/users/${USER}/repos?per_page=100&sort=pushed`, {
+      signal: AbortSignal.timeout(8000),
       headers: {
         Accept: "application/vnd.github+json",
         "User-Agent": "portfolyo-sitesi",

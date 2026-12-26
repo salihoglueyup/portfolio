@@ -19,7 +19,7 @@ export async function Katki({ locale }: { locale: Locale }) {
     <figure>
       {/* Dar ekranda yana kaydırılabildiği için klavyeyle de odaklanır */}
       <div tabIndex={0} role="group" aria-label={t.contributions.label} className="katki-kaydir grafik">
-        <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={caption} className="block">
+        <svg viewBox={`0 0 ${width} ${height}`} aria-hidden="true" className="block">
           {months.map(({ x, month }) => (
             <text key={x} x={x} y="11" className="fill-muted text-[11.5px]">
               {t.months[month].slice(0, 3)}

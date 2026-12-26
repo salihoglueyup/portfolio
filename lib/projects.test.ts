@@ -54,11 +54,6 @@ describe("getProjects", () => {
     expect(() => getProjects("tr", site({ "a.mdx": mdx(extra) }))).toThrow(message);
   });
 
-  it("üçten fazla öne çıkan projeyi reddeder", () => {
-    const files = Object.fromEntries([1, 2, 3, 4].map((i) => [`p${i}.mdx`, mdx({ featured: true })]));
-    expect(() => getProjects("tr", site(files))).toThrow(/en fazla 3/);
-  });
-
   it("yayındaki gerçek proje dosyaları geçerlidir", () => {
     expect(getProjects().length).toBeGreaterThan(0);
   });

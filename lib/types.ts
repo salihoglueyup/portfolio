@@ -56,7 +56,6 @@ export interface Project {
   tags: (typeof PROJECT_TAGS)[number][];
   stack: string[];
   order: number;
-  featured: boolean;
   start?: string;
   end?: string;
   role?: string;

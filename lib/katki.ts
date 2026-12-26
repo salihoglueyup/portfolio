@@ -29,8 +29,11 @@ export const lastDay = ({ start, levels }: Contributions) => new Date(Date.parse
 /** `request` yalnızca testte değişir. */
 export async function fetchContributions(request: typeof fetch = fetch) {
   try {
-    const res = await request(URL, { headers: { "User-Agent": "portfolyo-sitesi" } });
-    return res.ok ? parseContributions(await res.text()) : null;
+    const res = await request(URL, { headers: { "User-Agent": "portfolyo-sitesi" }, signal: AbortSignal.timeout(8000) });
+    if (!res.ok) return null;
+    const data = parseContributions(await res.text());
+    if (!data) console.error("GitHub katkı sayfasının biçimi değişmiş olabilir (lib/katki.ts)");
+    return data;
   } catch {
     return null;
   }

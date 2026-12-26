@@ -93,7 +93,7 @@ export function llmsText(locale: Locale, full: boolean) {
           "",
         ]
       : []),
-    `## ${t.faq.title.replace(".", "")}`,
+    `## ${t.faq.title}`,
     ...faqByLocale[locale].flatMap((item) => [`### ${item.question}`, item.answer, ""]),
     `## ${t.nav.contact}`,
     `- ${t.footer.email}: ${profile.email}`,

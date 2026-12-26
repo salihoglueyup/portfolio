@@ -18,7 +18,7 @@ My personal site as an AI Systems Analyst and Full-Stack Developer. It is built 
 
 ## Stack
 
-Next.js (App Router, Cache Components) · React · TypeScript · Tailwind CSS · MDX. Almost all animation is plain CSS.
+Next.js (App Router, Cache Components) · React · TypeScript · Tailwind CSS · MDX. Almost all animation is plain CSS. The layout is inspired by [chanhdai.com](https://chanhdai.com).
 
 ## Running it
 

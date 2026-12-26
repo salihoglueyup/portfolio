@@ -45,7 +45,7 @@ export function Header({ locale }: { locale: Locale }) {
   return (
     <header className="satir cerceveli sticky! top-0 z-50 bg-bg">
       <div className="ic flex h-14 items-center gap-x-4">
-        <Link href={paths[locale].home} className="mr-auto py-1 font-mono text-[1.15rem] font-bold leading-none tracking-tighter">
+        <Link href={paths[locale].home} className="mr-auto py-1 text-[1.2rem] font-bold leading-none tracking-tight">
           EZS <span className="sr-only">{`${profiles[locale].name}, ${ui[locale].command.home}`}</span>
         </Link>
         <nav aria-label={ui[locale].nav.label} className="hidden gap-4 text-[0.9375rem] text-muted md:flex">

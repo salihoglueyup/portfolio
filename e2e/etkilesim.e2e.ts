@@ -346,9 +346,19 @@ test("ana sayfa sırası: ben, projeler, hizmetler, geçmişim, yazılar, ileti�
   await page.goto("/");
   const ids = await page.locator("main > section[id]").evaluateAll((els) => els.map((e) => e.id));
   expect(ids).toEqual(["hakkimda", "projeler", "hizmetler", "surec", "deneyim", "egitim", "teknolojiler", "yazilar", "sorular", "iletisim"]);
-  await page.goto("/#surec");
-  await expect(page.getByRole("heading", { name: "Nasıl çalışırım" })).toBeInViewport();
 });
+
+for (const hash of ["surec", "yazilar"]) {
+  test(`/#${hash} adresi bölümü üst menünün hemen altında açar`, async ({ page }) => {
+    // Telefonda ilk proje kapanırken bölüm yerinden kaymamalı
+    await page.goto(`/#${hash}`);
+    await page.waitForLoadState("networkidle");
+    await page.waitForTimeout(1200);
+    const top = await page.locator(`#${hash}`).evaluate((e) => e.getBoundingClientRect().top);
+    expect(top).toBeGreaterThan(40);
+    expect(top).toBeLessThan(110);
+  });
+}
 
 test("ana sayfada her proje kendi satırında açılır, ilki geniş ekranda açık gelir", async ({ page, isMobile }) => {
   await page.goto("/");

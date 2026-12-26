@@ -2,7 +2,7 @@
 
 ## Genel bakış
 
-Site tamamen statik üretilir; veritabanı ve sunucu tarafı veri çekme yoktur. İçerik depodaki dosyalardan okunur.
+Site statik üretilir; veritabanı yoktur. İçerik depodaki dosyalardan okunur; yalnızca GitHub katkıları ve depo bilgileri günde bir kez GitHub'dan alınır.
 
 ```
 lib/data/*.ts ───────────┐
@@ -31,14 +31,13 @@ content/projeler/*.mdx ──┘
 
 ## Proje sistemi
 
-`lib/projects.ts` içindeki `getProjects()` her `.mdx` dosyasının üst bilgisini okur, doğrular ve sıralar. `_` ile başlayan dosyalar ve `draft: true` olanlar atlanır. `featured: true` olan projeler listelerde önce gelir. Ana sayfa bütün projeleri açılır satır hâlinde gösterir; ilki açık gelir.
+`lib/projects.ts` içindeki `getProjects()` her `.mdx` dosyasının üst bilgisini okur, doğrular ve sıralar. `_` ile başlayan dosyalar ve `draft: true` olanlar atlanır. Listelerdeki sırayı yalnızca `order` belirler. Ana sayfa bütün projeleri açılır satır hâlinde gösterir; ilki geniş ekranda açık gelir.
 
 Build şu durumlarda **bilerek** hata verir:
 
 - `title` veya `summary` yoksa, `summary` 160 karakteri geçerse
 - etiket, tür veya durum listede yoksa
 - kapak görseli tanımlı ama dosya veya `coverAlt` yoksa
-- üçten fazla proje `featured: true` ise
 
 `type: "şirket"` olan projede depo linki hiçbir zaman gösterilmez.
 
@@ -54,7 +53,7 @@ GitHub katkı tablosu (`components/ui/Katki.tsx`) herkese açık katkı sayfası
 
 ## Görünüm
 
-Tasarımın adı teknik çizim: açık gri zemin, ince çizgili çerçeve, taralı bantlar, tek mavi. Düzen [chanhdai.com](https://chanhdai.com) sitesinden esinlendi (kodu alınmadı). Renkler `app/globals.css` içindeki `@theme` bloğunda, koyu tema aynı dosyada. Yazılar Schibsted Grotesk, etiket ve bilgiler JetBrains Mono.
+Tasarımın adı teknik çizim: açık gri zemin, ince çizgili çerçeve, taralı bantlar, tek mavi. Düzen [chanhdai.com](https://chanhdai.com) sitesinden esinlendi (kodu alınmadı). Renkler `app/globals.css` içindeki `@theme` bloğunda, koyu tema aynı dosyada. Yazılar Schibsted Grotesk, etiket ve bilgiler Geist Mono.
 
 Sayfa 48rem genişliğinde tek sütundur ve satırlardan kurulur:
 

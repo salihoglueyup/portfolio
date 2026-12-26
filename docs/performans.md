@@ -64,3 +64,18 @@ Girişteki film (geniş 411 KB, dar 238 KB) sayfa yüklendikten sonra iner. Ana 
 Site artık herkese koyu açılıyor, yani ana sayfadaki film açık temalı bilgisayarlara da iniyor (dar ekranda 233 KB, sayfa yüklendikten sonra). Ana sayfada sekiz ölçüm: performans yedisinde 97–100, birinde 89 (TBT 450 ms, tekrarlanmadı); LCP 1,44–2,18 sn.
 
 Yayından sonra CI'da İngilizce ana sayfanın LCP'si 3,2 sn çıktı: akşam görseli CSS'ten çağrıldığı için geç fark ediliyordu. `BogazFilmi` artık onu `preload` ile önceden istiyor; iki ana sayfada altı ölçümün hepsinde LCP 1,28–1,29 sn. TBT yerelde 47–544 ms arasında oynadı.
+
+## 26 Aralık 2026 (teknik çizim tasarımı, `teknik-kimlik` dalı)
+
+Aynı profil, bilgisayar boştayken her sayfada üç ölçüm, orta değerler:
+
+| Sayfa | Performans | LCP | TBT | JS | Yazı tipi |
+|---|---|---|---|---|---|
+| Ana sayfa | 98 | 1,10 sn | 158 ms | 176 KB | 87 KB |
+| İngilizce ana sayfa | 99 | 1,10 sn | 136 ms | 176 KB | 87 KB |
+| Proje (CyberGuard AI) | 100 | 0,91 sn | 84 ms | 193 KB | 87 KB |
+| Yazı (CyberGuard ölçüm hatası) | 93 | 0,95 sn | 310 ms | 188 KB | 87 KB |
+| Araçlar | 97 | 0,95 sn | 194 ms | 191 KB | 87 KB |
+| Hizmetler | 100 | 0,91 sn | 64 ms | 189 KB | 87 KB |
+
+JetBrains Mono ile yazı tipi 126 KB tutup sınırı aştı; bilgi yazıları tek kalınlıkta Geist Mono'ya geçti.

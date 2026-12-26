@@ -80,13 +80,13 @@ const tr = {
     cta: "Sende de buna benzer bir iş mi var? Birkaç cümleyle anlat, birlikte bakalım.",
     views: "okuma",
   },
-  footer: { label: "Alt menü", contact: "İletişim", email: "E-posta", language: "Bu sayfa İngilizce:" },
+  footer: { label: "Alt menü", email: "E-posta", language: "Bu sayfa İngilizce:" },
   hero: {
     contact: "İletişime geç",
     drawing: "EZS baş harflerinin eşölçülü teknik çizimi",
     tower: "Kız Kulesi çizimi",
     facts: "Kısaca ben",
-    degree: "Yönetim Bilişim Sistemleri",
+    degree: "Yönetim Bilişim Sistemleri mezunu",
     volunteer: "AFAD, gönüllü ekip lideri",
     clock: "yerel saat",
   },
@@ -95,11 +95,6 @@ const tr = {
     caption: "Son bir yılda GitHub'da {n} katkı ({date})",
     less: "Az",
     more: "Çok",
-  },
-  services: {
-    title: "Derdin neyse oradan başlayalım.",
-    lead: "Her biri tek başına da işe yarar. Birbirine bağlarsak tek bir sistem olur.",
-    example: "Örnek iş",
   },
   projects: {
     inspect: "Projeyi incele",
@@ -130,9 +125,8 @@ const tr = {
     next: "Sonraki proje",
     toc: "Bu sayfada",
   },
-  process: { label: "Nasıl çalışırım", title: "Sürpriz yok: dört adım.", output: "Eline geçen" },
+  process: { label: "Nasıl çalışırım", output: "Eline geçen" },
   about: {
-    label: "Hakkımda",
     hello: "Merhaba, ben",
     title: "Hakkımda",
     description: "deneyim, eğitim, sertifikalar ve gönüllülük.",
@@ -144,7 +138,7 @@ const tr = {
     together: "Birlikte bir şey yapalım mı?",
     resume: "Özgeçmiş (yazdırılabilir)",
   },
-  faq: { label: "Sorular", title: "Merak edilenler" },
+  faq: { title: "Merak edilenler" },
   contact: {
     title: "Aklındaki işi konuşalım.",
     lead: "Uzun uzun yazmana gerek yok. Bugün nasıl yapıyorsun, neyin değişmesini istiyorsun? Bu kadarı yeter.",
@@ -197,7 +191,6 @@ const tr = {
     cta: "Birkaç cümleyle anlat, birlikte bakalım.",
   },
   service: {
-    back: "Hizmetler",
     others: "Diğer konular",
     signs: "{title} ne zaman işine yarar?",
     scope: "{title} tarafında neler yapıyorum?",
@@ -303,13 +296,13 @@ const en: typeof tr = {
     cta: "Working on something like this? Tell me about it in a few sentences.",
     views: "reads",
   },
-  footer: { label: "Footer menu", contact: "Contact", email: "Email", language: "This page in Turkish:" },
+  footer: { label: "Footer menu", email: "Email", language: "This page in Turkish:" },
   hero: {
     contact: "Get in touch",
     drawing: "Isometric technical drawing of the initials EZS",
     tower: "Drawing of the Maiden's Tower",
     facts: "About me in short",
-    degree: "Management Information Systems",
+    degree: "BSc, Management Information Systems",
     volunteer: "Volunteer team leader at AFAD",
     clock: "local time",
   },
@@ -318,11 +311,6 @@ const en: typeof tr = {
     caption: "{n} contributions on GitHub in the last year ({date})",
     less: "Less",
     more: "More",
-  },
-  services: {
-    title: "Start with whatever is bothering you.",
-    lead: "Each one is useful on its own; connected, they become one system.",
-    example: "Example",
   },
   projects: {
     inspect: "View the project",
@@ -353,9 +341,8 @@ const en: typeof tr = {
     next: "Next project",
     toc: "On this page",
   },
-  process: { label: "How I work", title: "No surprises: four steps.", output: "You get" },
+  process: { label: "How I work", output: "You get" },
   about: {
-    label: "About",
     hello: "Hi, I'm",
     title: "About",
     description: "experience, education, certificates and volunteering.",
@@ -367,7 +354,7 @@ const en: typeof tr = {
     together: "Would you like to work together?",
     resume: "Résumé (printable)",
   },
-  faq: { label: "Questions", title: "Frequently asked" },
+  faq: { title: "Frequently asked" },
   contact: {
     title: "Let's talk about your project.",
     lead: "A few sentences are enough: how do you do it today, and what would you like to change?",
@@ -420,7 +407,6 @@ const en: typeof tr = {
     cta: "Tell me about it in a few sentences.",
   },
   service: {
-    back: "Services",
     others: "Other topics",
     signs: "When is {title} useful?",
     scope: "What does {title} work include?",

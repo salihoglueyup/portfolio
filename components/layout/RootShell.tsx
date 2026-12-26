@@ -1,4 +1,4 @@
-import { JetBrains_Mono, Schibsted_Grotesk } from "next/font/google";
+import { Geist_Mono, Schibsted_Grotesk } from "next/font/google";
 import { ViewTransition } from "react";
 import { Analytics } from "@vercel/analytics/next";
 import { Footer } from "@/components/layout/Footer";
@@ -12,7 +12,8 @@ import { ui } from "@/lib/ui";
 import "@/app/globals.css";
 
 const schibsted = Schibsted_Grotesk({ variable: "--font-schibsted", subsets: ["latin", "latin-ext"] });
-const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin", "latin-ext"] });
+// Tek kalınlık: iki yazı tipi birlikte 95 KB sınırına sığar
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", weight: "400", subsets: ["latin", "latin-ext"] });
 
 /** İki dilin kök düzeni: <html lang> doğru olsun diye her dil kendi kökünü kurar. */
 export function RootShell({ locale, children }: { locale: Locale; children: React.ReactNode }) {
@@ -22,7 +23,7 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
       lang={locale}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${schibsted.variable} ${jetbrains.variable}`}
+      className={`${schibsted.variable} ${geistMono.variable}`}
     >
       <body className="bg-bg font-sans antialiased">
         {/* İçerik boyanmadan önce çalışır, yanlış temanın bir an görünmesini önler. */}

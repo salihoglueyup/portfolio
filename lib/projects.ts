@@ -46,7 +46,6 @@ function read(root: string, locale: Locale, file: string): Project | null {
     tags: data.tags,
     stack: data.stack ?? [],
     order: data.order ?? 100,
-    featured: data.featured === true,
     start: data.start || undefined,
     end: data.end || undefined,
     role: data.role || undefined,
@@ -66,17 +65,12 @@ function read(root: string, locale: Locale, file: string): Project | null {
 /** `root` yalnızca testlerde değişir. */
 export function getProjects(locale: Locale = "tr", root = process.cwd()): Project[] {
   const dir = path.join(root, "content", CONTENT[locale].dir);
-  const projects = fs
+  return fs
     .readdirSync(dir)
     .filter((file) => file.endsWith(".mdx") && !file.startsWith("_"))
     .map((file) => read(root, locale, file))
     .filter((project) => project !== null)
     .sort((a, b) => a.order - b.order);
-
-  if (projects.filter((p) => p.featured).length > 3) {
-    throw new Error("content/projeler: en fazla 3 proje featured: true olabilir");
-  }
-  return projects;
 }
 
 /** Projenin alanı ve varsa eğitim çalışması olduğu, tek satırda: "Yapay zekâ, eğitim projesi" */

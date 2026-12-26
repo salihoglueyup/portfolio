@@ -26,7 +26,7 @@
   --color-heat-3: #557da5;
   --color-heat-4: #2d5480;
   --font-sans: var(--font-schibsted), system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, Consolas, monospace;
+  --font-mono: var(--font-geist-mono), ui-monospace, Consolas, monospace;
   --default-transition-duration: var(--sure-kisa);
 }
 
@@ -234,6 +234,10 @@ article h2 {
 .yazi {
   line-height: 1.7;
 }
+/* Yazı içindeki araçlar üstteki paragrafa yapışmasın */
+.yazi > .not-prose {
+  margin-top: 1.75rem;
+}
 .yazi > :first-child {
   margin-top: 0;
 }
@@ -250,7 +254,22 @@ article h2 {
     --color-fg: #0b1220;
     --color-muted: #3a4658;
     --color-accent: #1d4f80;
+    --color-soft: #e4ecf4;
+    --color-edge: #9aa5ad;
+    --color-field: #7c8891;
+    --color-heat-1: #a9c0d8;
+    --color-heat-2: #7fa0c1;
+    --color-heat-3: #557da5;
+    --color-heat-4: #2d5480;
     --kenar: 0px;
+  }
+  /* Renk geçişi yarıdayken basılmasın: koyu temadan gelen bağlantılar soluk çıkıyordu */
+  * {
+    transition: none !important;
+  }
+  :root[data-theme="dark"] code[data-theme*=" "],
+  :root[data-theme="dark"] code[data-theme*=" "] span {
+    color: var(--shiki-light);
   }
   header,
   footer,
