@@ -68,7 +68,7 @@ const volunteering: Entry[] = [
     place: "AFAD",
     role: "Gönüllü Ekip Lideri",
     period: "2022 – devam ediyor",
-    summary: "15 kişilik müdahale ekibine liderlik ettim; saha koordinasyonu, lojistik ve kriz yönetimi.",
+    summary: "15 kişilik müdahale ekibine liderlik ediyorum; saha koordinasyonu, lojistik ve kriz yönetimi.",
   },
   {
     place: "İstanbul Aydın Üniversitesi",
@@ -94,7 +94,7 @@ const en: Resume = {
     { place: "Global AI Hub", role: "Akbank GenAI Bootcamp", period: "2026" },
   ],
   volunteering: [
-    { place: "AFAD", role: "Volunteer Team Leader", period: "2022 – present", summary: "Led a 15-person response team: field coordination, logistics and crisis management." },
+    { place: "AFAD", role: "Volunteer Team Leader", period: "2022 – present", summary: "I lead a 15-person response team: field coordination, logistics and crisis management." },
     { place: "Istanbul Aydın University", role: "Class Representative", period: "2024 – 2026", summary: "Handled communication between students and faculty and organised academic events." },
   ],
 };

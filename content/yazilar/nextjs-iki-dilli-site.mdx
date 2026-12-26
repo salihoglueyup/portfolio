@@ -4,6 +4,7 @@ summary: "Bu sitenin Türkçe ve İngilizce sürümünü tek kod tabanında nas�
 tags: ["Web"]
 project: "portfolyo"
 date: "2026-12-14"
+updated: "2026-12-26"
 ---
 
 Bu site iki dilde yayında: Türkçe `/` altında, İngilizce `/en` altında. Hazır bir çeviri kütüphanesi kullanmadım; ihtiyacım olan şey az sayıda sayfanın iki dilde düzgün çalışmasıydı. Bu yazıda kurduğum yapıyı ve yolda düştüğüm tuzakları anlatıyorum.
@@ -23,13 +24,13 @@ Bu yapının bir bedeli var: iki kök düzen arasında geçiş tam sayfa yüklem
 
 ## Adresleri tek yerde eşleştirmek
 
-Türkçe `/hakkimda`, İngilizce `/en/about`. Hizmet adresleri de iki dilde farklı. Bunların hepsini tek bir dosyada tuttum ve dil düğmesinin "bu sayfanın diğer dildeki karşılığı nedir" sorusunu yanıtlayan küçük bir fonksiyon yazdım. Proje ve yazı adları iki dilde aynı kaldığı için eşleştirme kolaylaştı.
+Türkçe `/hakkimda`, İngilizce `/en/about`. Hizmet adresleri de iki dilde farklı. Bunların hepsini tek bir dosyada tuttum ve dil düğmesinin "bu sayfanın diğer dildeki karşılığı nedir" sorusunu yanıtlayan küçük bir fonksiyon yazdım. Başta proje ve yazı adları iki dilde aynıydı. Sonra İngilizce yazılara İngilizce adres verdim: dosya adı kimlik olarak kaldı, adres ayrı bir eşleme dosyasında duruyor, eski adresler kalıcı yönlendirmeyle yenisine gidiyor.
 
 Bu fonksiyonun birim testi var; her yeni sayfa türü eklediğimde ilk bozulan yer burası olurdu.
 
 ## İçerik iki dosyada, test kontrol ediyor
 
-Her proje ve yazı iki MDX dosyası: biri Türkçe klasörde, biri İngilizce klasörde. En kolay unutulan şey ikinci dosya. Bunun için bir test yazdım: her Türkçe içeriğin İngilizce karşılığı yoksa test kırılıyor ve yayın durmuş oluyor.
+Her proje ve yazı iki MDX dosyası: biri Türkçe klasörde, biri İngilizce klasörde. En kolay unutulan şey ikinci dosya. Bunun için bir test yazdım: her Türkçe içeriğin İngilizce karşılığı yoksa test kırılıyor ve eksik olan hemen görünüyor.
 
 ## Arama motoruna iki dili anlatmak
 
@@ -42,7 +43,7 @@ Her proje ve yazı iki MDX dosyası: biri Türkçe klasörde, biri İngilizce kl
 
 Uçtan uca testleri yazarken bir sorun çıktı: olmayan bir proje adresi `404` yerine `200` dönüyordu. Sayfa içinde `notFound()` çağırıyordum ama Cache Components açıkken sayfanın kabuğu önce gönderiliyor ve durum kodu o anda `200` olarak sabitleniyor. Next.js bu durumda sayfaya `noindex` ekliyor, yani arama motoru sayfayı dizine almıyor; yine de bazı araçlar bunu "soft 404" olarak işaretliyor.
 
-Çözüm, kontrolü akış başlamadan önce yapmaktı. Next.js 16'da middleware'in yeni adı olan Proxy, bilinen adreslerin listesine bakıp olmayan adresleri doğrudan 404 sayfasına yönlendiriyor. Liste build sırasında içerikten üretiliyor ve güncel olmadığında birim testi uyarıyor.
+Çözüm, kontrolü akış başlamadan önce yapmaktı. Next.js 16'da middleware'in yeni adı olan Proxy, bilinen adreslerin listesine bakıp olmayan adresleri doğrudan 404 sayfasına yönlendiriyor. Liste küçük bir komutla içerikten üretiliyor; eskirse birim testi kırılıyor.
 
 ## Bugün olsa neyi farklı yapardım
 

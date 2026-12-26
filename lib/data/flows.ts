@@ -112,7 +112,7 @@ export const flows: Record<string, Record<Locale, Flow>> = {
   },
   portfolyo: {
     tr: {
-      label: "Projeler ve yazılar iki dilde dosya olarak yazılır, her gönderimde testler, erişilebilirlik ve hız denetimi çalışır ve site Vercel'de yayına çıkar; canlı site düzenli olarak yoklanır.",
+      label: "Projeler ve yazılar iki dilde dosya olarak yazılır, her gönderimde testler, erişilebilirlik ve hız denetimi çalışır; site Vercel'de yayınlanır; canlı site düzenli olarak yoklanır.",
       lanes: [
         {
           steps: [
@@ -125,7 +125,7 @@ export const flows: Record<string, Record<Locale, Flow>> = {
       ],
     },
     en: {
-      label: "Projects and posts are written as files in two languages; every push runs tests, accessibility and speed checks and the site goes live on Vercel; the live site is checked regularly.",
+      label: "Projects and posts are written as files in two languages; every push runs tests, accessibility and speed checks; the site is published on Vercel; the live site is checked regularly.",
       lanes: [
         {
           steps: [

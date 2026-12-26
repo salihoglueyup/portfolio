@@ -4,6 +4,7 @@ summary: "How I built the Turkish and English versions of this site from one cod
 tags: ["Web"]
 project: "portfolyo"
 date: "2026-12-14"
+updated: "2026-12-26"
 ---
 
 This site runs in two languages: Turkish under `/` and English under `/en`. I did not use a translation library; what I needed was a small number of pages working properly in both languages. In this post I describe the setup and the traps I fell into along the way.
@@ -23,13 +24,13 @@ This setup has a cost: moving between the two root layouts needs a full page loa
 
 ## Matching URLs in one place
 
-Turkish `/hakkimda` is English `/en/about`, and service URLs differ between the languages too. I kept all of them in a single file and wrote a small function that answers the language switch's question: "what is this page's counterpart in the other language?" Project and post slugs stay the same in both languages, which made matching easier.
+Turkish `/hakkimda` is English `/en/about`, and service URLs differ between the languages too. I kept all of them in a single file and wrote a small function that answers the language switch's question: "what is this page's counterpart in the other language?" At first, project and post slugs were the same in both languages. Later I gave the English posts English URLs: the file name stays as the identifier, the URL lives in a separate mapping file, and old URLs redirect permanently to the new ones.
 
 The function has a unit test; every time I added a new kind of page, this is the first place that would have broken.
 
 ## Content in two files, checked by a test
 
-Every project and post is two MDX files: one in the Turkish folder, one in the English folder. The easiest thing to forget is the second file. So I wrote a test: if a Turkish piece has no English counterpart, the test fails and the release stops.
+Every project and post is two MDX files: one in the Turkish folder, one in the English folder. The easiest thing to forget is the second file. So I wrote a test: if a Turkish piece has no English counterpart, the test fails and the missing piece shows up right away.
 
 ## Telling search engines about both languages
 
@@ -42,7 +43,7 @@ Every project and post is two MDX files: one in the Turkish folder, one in the E
 
 While writing end-to-end tests, a problem came up: a project URL that did not exist returned `200` instead of `404`. I was calling `notFound()` inside the page, but with Cache Components enabled the page shell is sent first and the status code is fixed at `200` at that moment. Next.js adds `noindex` to the page in this case, so search engines do not index it; still, some tools flag it as a "soft 404".
 
-The fix was to check before streaming starts. Proxy, the new name for middleware in Next.js 16, looks the path up in a list of known URLs and sends unknown ones straight to the 404 page. The list is generated from the content at build time, and a unit test warns when it is out of date.
+The fix was to check before streaming starts. Proxy, the new name for middleware in Next.js 16, looks the path up in a list of known URLs and sends unknown ones straight to the 404 page. A small command generates the list from the content; if it goes out of date, a unit test fails.
 
 ## What I would do differently today
 
