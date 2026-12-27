@@ -441,3 +441,17 @@ test("özgeçmiş geniş ekranda üst menüde", async ({ page, isMobile }) => {
   // İşverene giden belgede ziyaretçiye seslenen cümle olmaz
   await expect(page.locator("main:visible")).not.toContainText("Seni neyin yorduğunu");
 });
+
+test("içindekiler sayfa sonuna yakın tıklanan bölümü işaretler", async ({ page, isMobile }) => {
+  test.skip(isMobile, "içindekiler geniş ekranda");
+  // Bu yükseklikte sayfa, bölüm okuma çizgisini geçtikten sonra biter. Kayma olmasın ki geçici işaret sayılmasın.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 1920, height: 1060 });
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  const link = page.getByRole("navigation", { name: "Bu sayfada" }).getByRole("link", { name: "Merak edilenler" });
+  await link.click();
+  await expect(page.locator("#sorular")).toBeInViewport();
+  await page.waitForTimeout(300);
+  await expect(link).toHaveAttribute("aria-current", "location");
+});

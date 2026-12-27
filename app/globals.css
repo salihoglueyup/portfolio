@@ -337,6 +337,8 @@ article h2:is(#sınırlar, #limitations, #veri-hakkında, #about-the-data) + p {
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
+    /* Geri gidince çerçevenin üstü yapışkan menünün altında kalmasın */
+    scroll-margin-top: 0.5rem;
   }
 }
 
@@ -574,6 +576,10 @@ ul.akis li:not(:last-child)::after {
 @media (width < 48rem) {
   .katki-kaydir {
     mask-image: linear-gradient(to right, transparent, #000 1.5rem);
+  }
+  /* Maske odak çerçevesini de keser */
+  .katki-kaydir:focus-visible {
+    mask-image: none;
   }
 }
 .katki-kaydir > svg {

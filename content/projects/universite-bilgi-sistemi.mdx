@@ -1,6 +1,6 @@
 ---
 title: "University Information System"
-summary: "A university information system exercise with screens for students, faculty and staff, instant messaging and its own search."
+summary: "A university information system exercise with screens for students, faculty and administrators, instant messaging and a server-side search."
 tags: ["Web","Güvenlik"]
 stack: ["React","Express","MongoDB","Redis","Socket.io","Docker"]
 repoUrl: "https://github.com/salihoglueyup/University-Information-System"
@@ -28,7 +28,7 @@ When student services, announcements and communication are spread across systems
 
 - **Layered protection:** passwords are stored hashed; session, CSRF protection, security headers and two-factor authentication are separate layers.
 - **Session in a cookie:** the session token sits in a cookie that scripts in the browser cannot read (httpOnly).
-- **MeiliSearch for search:** I chose it because it tolerates typos and handles Turkish better than MongoDB's own search ([decision note](https://github.com/salihoglueyup/University-Information-System/blob/main/docs/adr/ADR-006-meilisearch.md)).
+- **MeiliSearch for search:** I chose it because it tolerates typos and handles Turkish better than MongoDB's own search ([decision note](https://github.com/salihoglueyup/University-Information-System/blob/main/docs/adr/ADR-006-meilisearch.md)). For now it exists only on the server; the interface does not use it yet.
 - **Redis is optional:** without Redis, caching is skipped and rate limits are kept in memory, so the application keeps running ([decision note](https://github.com/salihoglueyup/University-Information-System/blob/main/docs/adr/ADR-003-redis-caching.md)).
 - **Automatic checks:** every push to the main branch builds the interface and runs the server tests.
 - **Observability:** Prometheus and Grafana settings are included in the repository.

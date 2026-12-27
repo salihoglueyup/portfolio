@@ -1,6 +1,6 @@
 ---
 title: "Üniversite Bilgi Sistemi"
-summary: "Öğrenci, akademisyen ve personel için ekranları, anlık mesajlaşması ve kendi araması olan bir üniversite bilgi sistemi çalışması."
+summary: "Öğrenci, akademisyen ve yönetici ekranları, anlık mesajlaşması ve sunucu tarafında araması olan bir üniversite bilgi sistemi çalışması."
 tags: ["Web","Güvenlik"]
 stack: ["React","Express","MongoDB","Redis","Socket.io","Docker"]
 repoUrl: "https://github.com/salihoglueyup/University-Information-System"
@@ -28,7 +28,7 @@ draft: false
 
 - **Katmanlı koruma:** parolalar özetlenerek saklanıyor; oturum, CSRF koruması, güvenlik başlıkları ve iki adımlı doğrulama ayrı katmanlar.
 - **Oturum çerezde:** oturum anahtarı, tarayıcıdaki betiklerin okuyamadığı bir çerezde (httpOnly) duruyor.
-- **Arama için MeiliSearch:** yazım hatasını tolere ettiği ve Türkçede MongoDB'nin aramasından daha iyi sonuç verdiği için seçtim ([karar notu](https://github.com/salihoglueyup/University-Information-System/blob/main/docs/adr/ADR-006-meilisearch.md)).
+- **Arama için MeiliSearch:** yazım hatasını tolere ettiği ve Türkçede MongoDB'nin aramasından daha iyi sonuç verdiği için seçtim ([karar notu](https://github.com/salihoglueyup/University-Information-System/blob/main/docs/adr/ADR-006-meilisearch.md)). Şu an yalnızca sunucuda hazır, arayüze bağlı değil.
 - **Redis isteğe bağlı:** Redis yoksa önbellek atlanıyor, istek sınırı bellekte tutuluyor; uygulama çalışmaya devam ediyor ([karar notu](https://github.com/salihoglueyup/University-Information-System/blob/main/docs/adr/ADR-003-redis-caching.md)).
 - **Otomatik kontrol:** ana dala her gönderimde arayüz derleniyor, sunucu testleri çalışıyor.
 - **İzlenebilirlik:** Prometheus ve Grafana ayarları depoda hazır.

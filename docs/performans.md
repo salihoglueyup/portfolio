@@ -79,3 +79,18 @@ Aynı profil, bilgisayar boştayken her sayfada üç ölçüm, orta değerler:
 | Hizmetler | 100 | 0,91 sn | 64 ms | 189 KB | 87 KB |
 
 JetBrains Mono ile yazı tipi 126 KB tutup sınırı aştı; bilgi yazıları tek kalınlıkta Geist Mono'ya geçti.
+
+## 27 Aralık 2026 (sayfa düzeni ve içerik, `guclendirme` dalı)
+
+Aynı profil, her sayfada üç ölçüm, orta değerler:
+
+| Sayfa | Performans | LCP | TBT | JS | Yazı tipi |
+|---|---|---|---|---|---|
+| Ana sayfa | 99 | 1,08 sn | 133 ms | 177 KB | 87 KB |
+| İngilizce ana sayfa | 98 | 1,10 sn | 153 ms | 177 KB | 87 KB |
+| Proje (CyberGuard AI) | 99 | 0,95 sn | 108 ms | 194 KB | 87 KB |
+| Yazı (CyberGuard ölçüm hatası) | 93 | 0,95 sn | 301 ms | 189 KB | 87 KB |
+| Araçlar | 97 | 0,95 sn | 182 ms | 192 KB | 87 KB |
+| Hizmetler | 98 | 0,95 sn | 170 ms | 190 KB | 87 KB |
+
+Aynı gün yapılan ilk turda ana sayfa 93 çıktı (TBT 305 ms). Eski ve yeni sürüm sırayla ölçülünce eskisi 89–95 (beş ölçüm), yenisi 90–94 (dört ölçüm; biri sonuç vermedi) aldı: aralıklar örtüşüyor, fark ölçüm oynaması kadar. TBT bilgisayarın yüküne çok bağlı, tek tura bakıp karar verilmemeli.

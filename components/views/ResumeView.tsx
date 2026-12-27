@@ -32,7 +32,7 @@ function Entries({ entries }: { entries: Entry[] }) {
             <p className="font-medium">
               {e.role} <span className="font-normal text-muted">· {e.place}</span>
             </p>
-            <p className="bilgi shrink-0 print:font-sans print:text-[9pt]">{e.period}</p>
+            <p className="bilgi sm:shrink-0 print:shrink-0 print:font-sans print:text-[9pt]">{e.period}</p>
           </div>
           {e.summary && <p className="mt-1 text-sm leading-relaxed text-muted print:mt-0 print:leading-snug">{e.summary}</p>}
         </li>

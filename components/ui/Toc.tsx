@@ -22,7 +22,7 @@ export function Toc({ title, items, framed }: { title: string; items: { id: stri
       for (const item of items) if (topOf(item.id) <= line) current = item.id;
       // Sayfa sonundaki kısa bölümler çizgiye ulaşamaz: tıklanan bölüm, yoksa sonuncusu.
       if (window.scrollY > 0 && window.innerHeight + window.scrollY >= root.scrollHeight - 2) {
-        const clicked = items.find((item) => `#${item.id}` === decodeURIComponent(location.hash) && topOf(item.id) > line);
+        const clicked = items.find((item) => `#${item.id}` === decodeURIComponent(location.hash) && topOf(item.id) >= 0);
         current = (clicked ?? items[items.length - 1]).id;
       }
       setActive(current);
@@ -52,7 +52,7 @@ export function Toc({ title, items, framed }: { title: string; items: { id: stri
             <a
               href={`#${item.id}`}
               aria-current={active === item.id ? "location" : undefined}
-              className="-ml-px block border-l border-transparent py-0.5 pl-4 text-muted hover:text-fg aria-[current=location]:border-accent aria-[current=location]:text-fg"
+              className="-ml-px block border-l border-transparent py-0.5 pl-4 text-muted hover:text-fg aria-[current=location]:border-accent aria-[current=location]:text-fg forced-colors:border-[Canvas] forced-colors:aria-[current=location]:border-[Highlight]"
             >
               {item.title}
             </a>

@@ -21,7 +21,7 @@ On corporate sites, speed, accessibility and search visibility are often an afte
 
 - I built a Turkish and English site that prerenders every page as static HTML.
 - I added an interactive 3D globe driven by real geographic data.
-- I wrote the serverless service for the contact form and its tests.
+- I wrote the serverless service that handles form submissions, with its tests.
 
 ## How it works
 
@@ -32,8 +32,8 @@ On corporate sites, speed, accessibility and search visibility are often an afte
 - **Prerendering:** search engines see ready HTML instead of an empty page.
 - **The globe loads later:** the 3D code sits in a separate chunk so it does not slow the first view.
 - **The two languages stay in step:** a test checks that the Turkish and English dictionaries have the same keys.
-- **A trap field in the form:** visitors never see it; if a bot fills it in, the message is not stored.
-- **Works without accounts:** with no database (PostgreSQL) or email configured, the form stays in demo mode.
+- **A trap field in the newsletter and application forms:** visitors never see it; if a bot fills it in, the submission is not stored.
+- **Works without accounts:** with no database (PostgreSQL) or email configured, these forms stay in demo mode.
 
 ## Limitations
 

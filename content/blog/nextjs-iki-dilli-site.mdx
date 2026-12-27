@@ -24,7 +24,7 @@ This setup has a cost: moving between the two root layouts needs a full page loa
 
 ## Matching URLs in one place
 
-Turkish `/hakkimda` is English `/en/about`, and service URLs differ between the languages too. I kept all of them in a single file and wrote a small function that answers the language switch's question: "what is this page's counterpart in the other language?" At first, project and post slugs were the same in both languages. Later I gave the English posts English URLs: the file name stays as the identifier, the URL lives in a separate mapping file, and old URLs redirect permanently to the new ones.
+Turkish `/hakkimda` is English `/en/about`, and service URLs differ between the languages too. I kept all of them in a single file and wrote a small function that answers the language switch's question: "what is this page's counterpart in the other language?" At first, project and post slugs were the same in both languages. Later I gave the English posts, and the projects with Turkish names, English URLs: the file name stays as the identifier, the URL lives in a separate mapping file, and old URLs redirect permanently to the new ones.
 
 The function has a unit test; every time I added a new kind of page, this is the first place that would have broken.
 

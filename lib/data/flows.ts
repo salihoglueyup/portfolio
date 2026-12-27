@@ -83,14 +83,14 @@ export const flows: Record<string, Record<Locale, Flow>> = {
       label: "Sayfalar yayın öncesi HTML olarak üretilir; form gönderimi sunucusuz fonksiyonda doğrulanır ve yapılandırılmışsa kaydedilip e-postayla bildirilir.",
       lanes: [
         { title: "Yayın öncesi", steps: [step("React sayfaları", "Türkçe ve İngilizce"), key("Ön üretim", "her adres için HTML"), step("Statik dosyalar", "sitemap ve robots ile")] },
-        { title: "Ziyaretçi formu", steps: [step("İletişim formu", "tarayıcıda doğrulama"), key("Sunucusuz fonksiyon", "sunucuda doğrulama"), step("Kayıt ve e-posta", "yapılandırılmışsa")] },
+        { title: "Ziyaretçi formu", steps: [step("Bülten ve başvuru formu", "tarayıcıda doğrulama"), key("Sunucusuz fonksiyon", "sunucuda doğrulama"), step("Kayıt ve e-posta", "yapılandırılmışsa")] },
       ],
     },
     en: {
       label: "Pages are generated as HTML before release; a form submission is validated in a serverless function and, if configured, stored and emailed.",
       lanes: [
         { title: "Before release", steps: [step("React pages", "Turkish and English"), key("Prerendering", "HTML for every URL"), step("Static files", "with sitemap and robots")] },
-        { title: "Visitor form", steps: [step("Contact form", "browser validation"), key("Serverless function", "server validation"), step("Storage and email", "if configured")] },
+        { title: "Visitor form", steps: [step("Newsletter and application forms", "browser validation"), key("Serverless function", "server validation"), step("Storage and email", "if configured")] },
       ],
     },
   },
@@ -98,14 +98,14 @@ export const flows: Record<string, Record<Locale, Flow>> = {
     tr: {
       label: "React arayüzü Express API ile konuşur, anlık mesajlar aynı sunucudaki Socket.io bağlantısından gelir, veri MongoDB'de tutulur; önbellek, kuyruk ve arama ayrı servislerdedir.",
       lanes: [
-        { title: "İstek yolu", steps: [step("React arayüzü", "öğrenci, akademisyen, personel"), key("Express API", "kimlik ve yetki kontrolü, Socket.io"), step("MongoDB", "kalıcı veri")] },
+        { title: "İstek yolu", steps: [step("React arayüzü", "öğrenci, akademisyen, yönetici"), key("Express API", "kimlik ve yetki kontrolü, Socket.io"), step("MongoDB", "kalıcı veri")] },
         { title: "Yardımcı servisler", unordered: true, steps: [step("Redis", "önbellek"), step("RabbitMQ", "kuyruk"), step("MeiliSearch", "arama")] },
       ],
     },
     en: {
       label: "The React interface talks to the Express API, live messages use a Socket.io connection on the same server, data lives in MongoDB; cache, queue and search are separate services.",
       lanes: [
-        { title: "Request path", steps: [step("React interface", "students, faculty, staff"), key("Express API", "sign-in and permission checks, Socket.io"), step("MongoDB", "persistent data")] },
+        { title: "Request path", steps: [step("React interface", "students, faculty, administrators"), key("Express API", "sign-in and permission checks, Socket.io"), step("MongoDB", "persistent data")] },
         { title: "Supporting services", unordered: true, steps: [step("Redis", "cache"), step("RabbitMQ", "queue"), step("MeiliSearch", "search")] },
       ],
     },

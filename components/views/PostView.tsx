@@ -53,9 +53,16 @@ export function PostView({ locale, post, children }: { locale: Locale; post: Pos
         contentsTitle={ui[locale].blog.contents}
         toc={post.toc}
         after={
-          <div className="mt-10">
-            <ShareBar locale={locale} url={url} />
-          </div>
+          <>
+            {post.updated && (
+              <p className="bilgi mt-8">
+                {ui[locale].projects.updated}: <time dateTime={post.updated}>{postDate(locale, post.updated)}</time>
+              </p>
+            )}
+            <div className="mt-10">
+              <ShareBar locale={locale} url={url} />
+            </div>
+          </>
         }
       >
         {children}
