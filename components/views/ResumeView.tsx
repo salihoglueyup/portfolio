@@ -12,9 +12,9 @@ const bare = (url: string) => url.replace(/^https?:\/\//, "");
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="print:mt-3.5">
-      <div aria-hidden="true" className="bant" />
+      <div aria-hidden="true" className="bant h-4!" />
       <div className="satir">
-        <h2 className="ic baslik break-after-avoid py-1.5 print:border-b print:border-line print:py-0 print:pb-1 print:text-sm print:text-accent">{title}</h2>
+        <h2 className="ic break-after-avoid py-2 text-xl font-semibold leading-snug tracking-tight print:border-b print:border-line print:py-0 print:pb-1 print:text-sm print:text-accent">{title}</h2>
       </div>
       <div className="satir">
         <div className="ic py-4 print:py-0">{children}</div>
@@ -32,7 +32,7 @@ function Entries({ entries }: { entries: Entry[] }) {
             <p className="font-medium">
               {e.role} <span className="font-normal text-muted">· {e.place}</span>
             </p>
-            <p className="shrink-0 text-sm text-muted">{e.period}</p>
+            <p className="bilgi shrink-0 print:font-sans print:text-[9pt]">{e.period}</p>
           </div>
           {e.summary && <p className="mt-1 text-sm leading-relaxed text-muted print:mt-0 print:leading-snug">{e.summary}</p>}
         </li>
@@ -98,10 +98,13 @@ export function ResumeView({ locale }: { locale: Locale }) {
       </div>
 
       <Block title={t.resume.skills}>
-        <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2 print:mt-1.5 print:grid-cols-2 print:gap-y-0.5">
+        <dl className="grid gap-x-6 gap-y-2 text-sm print:mt-1.5 print:grid-cols-2 print:gap-y-0.5">
           {profile.skillGroups.map((g) => (
-            <div key={g.title} className="flex gap-2">
-              <dt className="font-medium">{g.title}:</dt>
+            <div key={g.title} className="grid gap-x-4 sm:grid-cols-[12.5rem_minmax(0,1fr)] print:flex print:gap-2">
+              <dt className="font-medium">
+                {g.title}
+                <span className="hidden print:inline">:</span>
+              </dt>
               <dd className="text-muted">{g.items.join(", ")}</dd>
             </div>
           ))}
@@ -116,12 +119,30 @@ export function ResumeView({ locale }: { locale: Locale }) {
         <ul className="space-y-4 print:mt-1.5 print:space-y-1.5">
           {projects.map((p) => (
             <li key={p.slug} className="break-inside-avoid">
-              <p className="font-medium">
-                <Link href={paths[locale].project(p.slug)} className="hover:text-accent">
-                  {p.title}
-                </Link>{" "}
-                <span className="font-normal text-muted">· {p.stack.slice(0, 4).join(", ")}</span>
-              </p>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                <p className="font-medium">
+                  <Link href={paths[locale].project(p.slug)} className="underline decoration-line underline-offset-4 hover:text-accent print:no-underline">
+                    {p.title}
+                  </Link>{" "}
+                  <span className="font-normal text-muted">· {p.stack.slice(0, 4).join(", ")}</span>
+                  {/* Kâğıtta tıklanamaz: kısa adres aynı satırda yazar */}
+                  {(p.liveUrl ?? p.repoUrl) && <span className="hidden font-normal text-muted print:inline"> · {bare((p.liveUrl ?? p.repoUrl)!)}</span>}
+                </p>
+                <p className="bilgi flex shrink-0 gap-x-3 print:hidden">
+                  {[
+                    { href: p.liveUrl, text: t.projects.isLive },
+                    { href: p.repoUrl, text: t.resume.code },
+                  ].map(
+                    ({ href, text }) =>
+                      href && (
+                        <a key={text} href={href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-fg">
+                          {text}
+                          <span className="sr-only"> ({p.title})</span>
+                        </a>
+                      ),
+                  )}
+                </p>
+              </div>
               <p className="mt-1 text-sm leading-relaxed text-muted print:mt-0 print:leading-snug">{p.summary}</p>
             </li>
           ))}

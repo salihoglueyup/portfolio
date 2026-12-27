@@ -99,7 +99,7 @@ const english: Record<string, Pick<Service, "slug" | "title" | "question" | "des
     slug: "ai-and-rag",
     title: "AI and RAG",
     question: "Does it take too long to find things in your documents?",
-    description: "Assistants that answer from your own documents and cite them, and LLM integration into your existing system.",
+    description: "I build assistants that answer from your own documents and show the source. I can also connect a language model to a system you already use.",
     signs: [
       "The same questions keep coming up in your team.",
       "Knowledge is scattered across files and people.",
@@ -117,7 +117,7 @@ const english: Record<string, Pick<Service, "slug" | "title" | "question" | "des
     slug: "automation",
     title: "Automation",
     question: "Are you doing the same task by hand every day?",
-    description: "Flows that connect your tools: moving data, notifications, reporting and repetitive steps.",
+    description: "I connect the tools you already use, so moving data, notifications, reports and the steps you repeat every day run on their own.",
     signs: [
       "Data copied from one place is pasted into another by hand.",
       "Tasks that need follow-up get forgotten.",
@@ -135,7 +135,7 @@ const english: Record<string, Pick<Service, "slug" | "title" | "question" | "des
     slug: "web-apps",
     title: "Web applications",
     question: "Has your work outgrown spreadsheets and group chats?",
-    description: "A website, admin panel or application for your needs, from the interface to the database.",
+    description: "I build what you need: a website, an admin panel or an application. I handle everything from the interface to the database.",
     signs: [
       "In a shared spreadsheet nobody knows who changed what.",
       "There is no single entry point for customers or the team.",
@@ -153,7 +153,7 @@ const english: Record<string, Pick<Service, "slug" | "title" | "question" | "des
     slug: "security",
     title: "Security",
     question: "Not sure who can access what?",
-    description: "Authentication, role-based authorisation and a review against common web vulnerabilities.",
+    description: "I review sign-in, permissions and common web vulnerabilities. Then I write up what I find in priority order, with suggested fixes.",
     signs: [
       "Everyone shares one account or the same permissions.",
       "Keys and passwords sit inside the code.",

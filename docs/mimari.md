@@ -66,7 +66,7 @@ Sayfa 48rem genişliğinde tek sütundur ve satırlardan kurulur:
 | `baslik`, `bilgi` | bölüm başlığı, küçük bilgi yazısı |
 | `dugme`, `dugme-dolu` | düğmeler |
 
-Yeni bölüm `Bolum` bileşeniyle açılır (bant, başlık, içerik). Köşeler düzdür, gölge ve kart yoktur.
+Yeni bölüm `Bolum` bileşeniyle açılır (bant, başlık, içerik). Köşeler düzdür, gölge ve kart yoktur. Bant yeni bir konuya geçildiğini söyler: sayfa sonundaki yardımcı bölümler (`kucuk`) küçük başlık alır, art arda gelenler yalnızca çizgiyle ayrılır (`bant={false}`).
 
 Hareket süreleri üç değişkendedir: `--sure-kisa` (dokunma, renk), `--sure-orta` (yer değiştirme), `--sure-uzun` (açılış, sayfa geçişi). `prefers-reduced-motion` açıkken hareket kapanır. Sürekli çalışan animasyon eklenmez; bunu `e2e/etkilesim.e2e.ts` denetler.
 

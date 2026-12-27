@@ -77,6 +77,14 @@ export function getProjects(locale: Locale = "tr", root = process.cwd()): Projec
 export const projectKind = (locale: Locale, { tags, type }: Pick<Project, "tags" | "type">) =>
   [...tags.map((tag) => label(locale, tag)), ...(type === "eğitim" ? [ui[locale].projects.educational] : [])].join(", ");
 
+/** Projede açılıp bakılabilecek ne olduğu: "canlı · kodu açık" */
+export const projectLinksNote = (locale: Locale, { liveUrl, repoUrl }: Pick<Project, "liveUrl" | "repoUrl">) =>
+  [liveUrl && ui[locale].projects.isLive, repoUrl && ui[locale].projects.isOpen].filter(Boolean).join(" · ");
+
+/** Listelerdeki bilgi satırı: alanı, sonra açılıp bakılabilecekler */
+export const projectNote = (locale: Locale, project: Pick<Project, "tags" | "type" | "liveUrl" | "repoUrl">) =>
+  [projectKind(locale, project), projectLinksNote(locale, project)].filter(Boolean).join(" · ");
+
 /** Listelerde gösterilen kısım (components/ui/ProjeSatirlari.tsx) */
 export const projectLine = (locale: Locale, project: Project) => ({
   slug: project.slug,
@@ -84,5 +92,5 @@ export const projectLine = (locale: Locale, project: Project) => ({
   summary: project.summary,
   tags: project.tags,
   stack: project.stack,
-  kind: projectKind(locale, project),
+  note: projectNote(locale, project),
 });

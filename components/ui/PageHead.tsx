@@ -33,12 +33,12 @@ export function PageHead({
           </div>
         </div>
       )}
-      <div aria-hidden="true" className="bant" />
+      {!crumbs && <div aria-hidden="true" className="bant" />}
       <div className="satir">
-        <div className="ic flex items-center gap-3.5 pb-2 pt-8">
+        <div className="ic flex items-center gap-3.5 pb-2 pt-7">
           {icon && <Simge icon={icon} className="mt-1 size-9! [&>svg]:size-5" />}
           <h1
-            className={`min-w-0 text-balance font-[620] tracking-tight ${long ? "text-[min(1.65rem,7.2vw)] leading-tight sm:text-3xl sm:leading-tight" : "text-[min(2.1rem,9vw)] leading-tight sm:text-[2.5rem]"}`}
+            className={`min-w-0 text-balance font-[620] tracking-tight ${long ? "text-[min(1.75rem,7.6vw)] leading-tight sm:text-[2.125rem] sm:leading-tight" : "text-[min(2.1rem,9vw)] leading-tight sm:text-[2.5rem]"}`}
           >
             {title}
           </h1>

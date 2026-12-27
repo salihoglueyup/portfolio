@@ -14,7 +14,7 @@ const components: MDXComponents = {
   // Proje akışı ve şeması (lib/data/flows.ts)
   Akis,
   Merkez,
-  h2: (props) => <h2 className="mt-10 text-2xl font-semibold leading-tight tracking-tight" {...props} />,
+  h2: (props) => <h2 className="mt-10 text-[1.3125rem] font-semibold sm:text-2xl leading-tight tracking-tight" {...props} />,
   p: (props) => <p className="mt-4" {...props} />,
   ul: (props) => <ul className="mt-4 list-[square] space-y-2 pl-5 marker:text-field" {...props} />,
   // Kod blokları kendi içinde yana kayar, sayfayı genişletmez; kopyala düğmesi vardır.

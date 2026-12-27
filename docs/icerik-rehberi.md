@@ -42,7 +42,7 @@ Etkileşimli demo gömmek için bileşeni `mdx-components.tsx` içine ekleyip ya
 
 Liste, RSS, site haritası ve llms dosyaları kendiliğinden güncellenir. En az bir yayınlanmış yazı kalmalı, yoksa build durur.
 
-Ana sayfada en yeni üç yazı görünür.
+Ana sayfada öne çıkan yazı (`lib/data/oneCikan.ts`) özetiyle başta durur, ardından en yeni iki yazı gelir.
 
 ## Görseller
 

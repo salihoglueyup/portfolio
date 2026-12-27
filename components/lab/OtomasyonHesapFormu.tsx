@@ -6,11 +6,11 @@ import { ArrowRight } from "lucide-react";
 import { SpokenResult } from "@/components/ui/SpokenResult";
 import { sendDraft } from "@/lib/briefDraft";
 import type { Locale } from "@/lib/i18n";
+import { TOOL_TITLES } from "@/lib/tools/basliklar";
 import { WORK_WEEKS, automationSavings, savingsNote } from "@/lib/tools/otomasyon";
 
 const text = {
   tr: {
-    title: "Bu işi otomatikleştirmek ne kazandırır?",
     note: `Yılda ${WORK_WEEKS} çalışma haftası varsayılır. Otomasyonu kurma ve bakım süresi bu hesaba dahil değil.`,
     perWeek: "Haftada kaç kez yapılıyor",
     minutes: "Her seferinde kaç dakika",
@@ -26,7 +26,6 @@ const text = {
     prompt: "Yapılan iş:",
   },
   en: {
-    title: "What does automating this task save?",
     note: `Assumes ${WORK_WEEKS} working weeks a year. Time to build and maintain the automation is not included.`,
     perWeek: "Times per week",
     minutes: "Minutes each time",
@@ -43,7 +42,7 @@ const text = {
   },
 };
 
-export function OtomasyonHesapFormu({ locale, service, contactHref }: { locale: Locale; service: string; contactHref: string }) {
+export function OtomasyonHesapFormu({ locale, service, contactHref, duz }: { locale: Locale; service: string; contactHref: string; duz?: boolean }) {
   const t = text[locale];
   const id = useId();
   const [perWeek, setPerWeek] = useState(5);
@@ -67,9 +66,9 @@ export function OtomasyonHesapFormu({ locale, service, contactHref }: { locale: 
   ];
 
   return (
-    <figure className="not-prose border border-line bg-surface p-4 sm:p-6">
-      <figcaption className="text-lg font-semibold leading-snug">{t.title}</figcaption>
-      <p className="mt-2 text-sm text-muted">{t.note}</p>
+    <figure className={duz ? "" : "not-prose border border-line bg-surface p-4 sm:p-6"}>
+      <figcaption className={duz ? "sr-only" : "mb-2 text-lg font-semibold leading-snug"}>{TOOL_TITLES.otomasyon[locale]}</figcaption>
+      <p className="text-sm text-muted">{t.note}</p>
 
       <div className="mt-5 grid gap-4 sm:grid-cols-3">
         {sliders.map((s) => (

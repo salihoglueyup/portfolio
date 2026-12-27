@@ -87,7 +87,7 @@ test.describe("yalnızca masaüstü", () => {
 test("teklif formu kısa açıklamayı kabul etmez", async ({ page }) => {
   await page.goto("/#iletisim");
   await page.waitForLoadState("networkidle");
-  await page.getByRole("heading", { name: "Ya da buraya kısaca yaz" }).click();
+  await page.getByRole("heading", { name: "Ne yazacağını bilmiyorsan buradan başla" }).click();
   const form = page.locator("#iletisim form");
   await form.locator("textarea[name=message]").fill("kısa");
   await form.getByRole("button", { name: "E-postayı hazırla" }).click();
@@ -344,8 +344,52 @@ test("kod bağlantısı özetin hemen altında, sınırlar notu ölçüm yazıs�
 
 test("ana sayfa sırası: ben, projeler, hizmetler, geçmişim, yazılar, iletişim", async ({ page }) => {
   await page.goto("/");
-  const ids = await page.locator("main > section[id]").evaluateAll((els) => els.map((e) => e.id));
+  const ids = await page.locator("main section[id]").evaluateAll((els) => els.map((e) => e.id));
   expect(ids).toEqual(["hakkimda", "projeler", "hizmetler", "surec", "deneyim", "egitim", "teknolojiler", "yazilar", "sorular", "iletisim"]);
+});
+
+test("tanıtım cümlesi ve ilk düğme küçük dizüstünün ilk ekranında görünür", async ({ page, isMobile }) => {
+  test.skip(isMobile);
+  await page.setViewportSize({ width: 1366, height: 768 });
+  for (const path of ["/", "/en"]) {
+    await page.goto(path);
+    const button = (await page.locator('main a[href="#iletisim"]').first().boundingBox())!;
+    expect(button.y + button.height, path).toBeLessThan(768);
+  }
+});
+
+test("ana sayfada yandaki içindekiler bölüme götürür ve yerini işaretler", async ({ page, isMobile }) => {
+  test.skip(isMobile);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  const toc = page.getByRole("navigation", { name: "Bu sayfada" });
+  const ids = await page.locator("main section[id]").evaluateAll((els) => els.map((e) => `#${e.id}`));
+  expect(await toc.getByRole("link").evaluateAll((els) => els.map((e) => e.getAttribute("href")))).toEqual(ids);
+  await toc.getByRole("link", { name: "Deneyim" }).click();
+  await expect(toc.getByRole("link", { name: "Deneyim" })).toHaveAttribute("aria-current", "location");
+  await expect(page.locator("#deneyim")).toBeInViewport();
+});
+
+test("telefonda uzun yazının başında kapalı içindekiler var", async ({ page, isMobile }) => {
+  test.skip(!isMobile);
+  await page.goto("/yazilar/rag-belge-asistani");
+  await page.waitForLoadState("networkidle");
+  const contents = page.getByRole("navigation", { name: "İçindekiler" });
+  await expect(contents).toBeHidden();
+  await page.getByText("İçindekiler", { exact: true }).click();
+  await expect(contents).toBeVisible();
+  const last = contents.getByRole("link").last();
+  const id = (await last.getAttribute("href"))!.slice(1);
+  await last.click();
+  await expect(page.locator(`[id="${decodeURIComponent(id)}"]`)).toBeInViewport();
+});
+
+test("hizmet sayfasının başındaki düğme forma götürür", async ({ page }) => {
+  await page.goto("/hizmetler/yapay-zeka-ve-rag");
+  await page.waitForLoadState("networkidle");
+  await page.locator("main").getByRole("link", { name: "İletişime geç" }).click();
+  await expect(page.locator("#yaz")).toBeInViewport();
 });
 
 for (const hash of ["surec", "yazilar"]) {

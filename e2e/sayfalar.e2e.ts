@@ -55,7 +55,7 @@ test("girişte özgeçmiş ve GitHub bağlantısı", async ({ page }) => {
   await page.goto("/");
   const line = page.locator("main:visible section").first();
   await expect(line.getByRole("link", { name: "Özgeçmiş" })).toHaveAttribute("href", "/ozgecmis");
-  await expect(line.getByRole("link", { name: "GitHub" })).toHaveAttribute("href", /github\.com\/salihoglueyup/);
+  await expect(line.getByRole("link", { name: "GitHub" }).first()).toHaveAttribute("href", /github\.com\/salihoglueyup/);
 });
 
 test("bilinmeyen adres 404 döner", async ({ page }) => {

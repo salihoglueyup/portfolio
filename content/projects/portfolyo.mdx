@@ -8,6 +8,7 @@ status: "canlı"
 liveUrl: "https://salihoglueyup.vercel.app"
 repoUrl: "https://github.com/salihoglueyup/portfolio"
 order: 70
+updated: "2026-12-27"
 draft: false
 ---
 
@@ -29,11 +30,22 @@ Whether applying for jobs or looking for freelance work, I needed to show my pro
 
 - **Two root layouts:** Turkish and English live in separate root layouts. Every page is generated at build time with the right `lang`. English posts have their own English addresses.
 - **Content in files:** projects and posts are MDX files. Posts can be imported from Notion.
-- **Contact without an account:** without keys, the form opens your email app with the message ready and saves nothing. With keys, the message is sent from the server.
-- **Ready for cookie-free analytics:** Vercel Analytics is set up; once switched on, it counts visits without cookies.
-- **Automatic checks:** every push runs lint, unit tests, end-to-end tests, an accessibility audit in both themes (axe) and a speed budget (Lighthouse). If one breaks, I see it right away.
-- **Self-monitoring:** the live site is checked daily, every 4 hours and weekly at different depths. When something breaks, an issue is opened on GitHub.
+- **Real 404s:** an address that does not exist is caught before the page starts streaming and returns a 404 code. I explain why that does not happen by itself in [the Next.js post](/en/blog/nextjs-bilingual-site).
+- **Readable for machines too:** every page has a plain Markdown version, and there is an `llms.txt` file.
+- **Automatic checks:** [every push](https://github.com/salihoglueyup/portfolio/blob/main/.github/workflows/ci.yml) runs lint, unit tests, end-to-end tests, an [accessibility audit](https://github.com/salihoglueyup/portfolio/blob/main/e2e/erisilebilirlik.e2e.ts) in both themes (axe) and a [speed budget](https://github.com/salihoglueyup/portfolio/blob/main/lighthouserc.json) (Lighthouse). If one breaks, I see it right away.
+- **Self-monitoring:** the live site is [checked](https://github.com/salihoglueyup/portfolio/blob/main/.github/workflows/canli-izleme.yml) daily, every 4 hours and weekly at different depths. When something breaks, an issue is opened on GitHub, and it is closed once fixed.
+
+## In numbers
+
+| Measure | Limit | Home | Project page |
+|---|---|---|---|
+| Performance score | at least 90 | 98 | 100 |
+| Main content visible (LCP) | at most 2.5 s | 1.10 s | 0.91 s |
+| JavaScript | at most 235 KB | 176 KB | 193 KB |
+| Fonts | at most 95 KB | 87 KB | 87 KB |
+
+Measured with Lighthouse's mobile profile on a production build running locally; each value is the median of three runs (26 December 2026). If one of the limits is exceeded, the check fails.
 
 ## Limitations
 
-Sending the form from the server, the AI assistant that answers questions about the site, the view counter, comments and visit analytics need keys or settings, so they are off for now. The site works fully without them.
+Sending the form from the server, the AI assistant that answers questions about the site, the view counter, comments and cookie-free visit analytics need keys or settings, so they are off for now. The site works fully without them: the form opens your email app with the message ready and saves nothing.

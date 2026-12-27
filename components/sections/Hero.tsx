@@ -9,7 +9,7 @@ import { profiles } from "@/lib/data/profile";
 import { paths, type Locale } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
 
-/** Giriş: teknik çizim, ad ve unvan, kısa bilgiler, iletişim düğmeleri ve GitHub katkıları */
+/** Giriş: teknik çizim, ad, tanıtım cümlesi ve düğmeler; altında kısa bilgiler ve GitHub katkıları */
 export function Hero({ locale }: { locale: Locale }) {
   const profile = profiles[locale];
   const t = ui[locale].hero;
@@ -35,13 +35,32 @@ export function Hero({ locale }: { locale: Locale }) {
         <Cizim label={t.drawing} />
       </div>
       <div className="satir">
-        <div className="grid grid-cols-[min(7rem,28vw)_minmax(0,1fr)] md:grid-cols-[10rem_minmax(0,1fr)]">
+        <div className="grid grid-cols-[min(7rem,28vw)_minmax(0,1fr)] md:grid-cols-[8rem_minmax(0,1fr)]">
           <Kule label={t.tower} />
           <div className="flex flex-col justify-end border-l border-line max-md:justify-center">
             <h1 className="ic py-1 text-[clamp(min(1.65rem,7.2vw),5.6vw,2.35rem)] font-[620] leading-[1.15] tracking-tight md:border-t md:border-line">
               {profile.name}
             </h1>
             <p className="ic border-t border-line py-2 font-mono text-[0.8125rem] text-muted md:text-[0.9063rem]">{profile.headline}</p>
+          </div>
+        </div>
+      </div>
+      <div className="satir">
+        <div className="ic py-4">
+          <p className="text-[1.0625rem]">{profile.intro}</p>
+          <div className="mt-3.5 flex flex-wrap gap-2.5">
+            <a href="#iletisim" className="dugme dugme-dolu">
+              <Mail className="size-4" /> {t.contact}
+            </a>
+            <Link href={paths[locale].resume} className="dugme">
+              <FileText className="size-4" /> {ui[locale].resume.title}
+            </Link>
+            <a href={profile.github} target="_blank" rel="noopener noreferrer" className="dugme">
+              <GithubIcon className="size-4" /> GitHub
+            </a>
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="dugme">
+              <LinkedinIcon className="size-4" /> LinkedIn
+            </a>
           </div>
         </div>
       </div>
@@ -55,22 +74,6 @@ export function Hero({ locale }: { locale: Locale }) {
             </li>
           ))}
         </ul>
-      </div>
-      <div className="satir">
-        <div className="ic flex flex-wrap gap-2.5 py-4">
-          <a href="#iletisim" className="dugme dugme-dolu">
-            <Mail className="size-4" /> {t.contact}
-          </a>
-          <Link href={paths[locale].resume} className="dugme">
-            <FileText className="size-4" /> {ui[locale].resume.title}
-          </Link>
-          <a href={profile.github} target="_blank" rel="noopener noreferrer" className="dugme">
-            <GithubIcon className="size-4" /> GitHub
-          </a>
-          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="dugme">
-            <LinkedinIcon className="size-4" /> LinkedIn
-          </a>
-        </div>
       </div>
       <div className="satir">
         <div className="ic py-4">

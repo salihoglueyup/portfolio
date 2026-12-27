@@ -8,6 +8,7 @@ status: "canlı"
 liveUrl: "https://salihoglueyup.vercel.app"
 repoUrl: "https://github.com/salihoglueyup/portfolio"
 order: 70
+updated: "2026-12-27"
 draft: false
 ---
 
@@ -29,11 +30,22 @@ draft: false
 
 - **İki kök düzen:** Türkçe ve İngilizce ayrı kök düzende kuruludur. Her sayfa doğru `lang` değeriyle, build sırasında üretilir. İngilizce yazıların kendi İngilizce adresi vardır.
 - **İçerik dosyada:** projeler ve yazılar MDX dosyasıdır. Yazılar istenirse Notion'dan aktarılır.
-- **Hesapsız iletişim:** anahtar yoksa form e-posta uygulamasını hazır açar ve hiçbir şey kaydetmez. Anahtar girilince mesaj sunucudan gönderilir.
-- **Çerezsiz ölçüme hazır:** Vercel Analytics kurulu; açıldığında ziyaretleri çerez kullanmadan sayar.
-- **Otomatik kontroller:** her gönderimde lint, birim testleri, uçtan uca testler, iki temada erişilebilirlik denetimi (axe) ve hız bütçesi (Lighthouse) çalışır. Biri kırılırsa hemen görürüm.
-- **Kendini izleme:** canlı site her gün, 4 saatte bir ve haftada bir farklı derinlikte yoklanır. Sorun çıkınca GitHub'da kayıt açılır.
+- **Gerçek 404:** olmayan bir adres, sayfa gönderilmeye başlamadan yakalanır ve 404 koduyla döner. Bunun neden kendiliğinden olmadığını [Next.js yazısında](/yazilar/nextjs-iki-dilli-site) anlattım.
+- **Makineler için de okunur:** her sayfanın düz Markdown sürümü ve bir `llms.txt` dosyası var.
+- **Otomatik kontroller:** [her gönderimde](https://github.com/salihoglueyup/portfolio/blob/main/.github/workflows/ci.yml) lint, birim testleri, uçtan uca testler, iki temada [erişilebilirlik denetimi](https://github.com/salihoglueyup/portfolio/blob/main/e2e/erisilebilirlik.e2e.ts) (axe) ve [hız bütçesi](https://github.com/salihoglueyup/portfolio/blob/main/lighthouserc.json) (Lighthouse) çalışır. Biri kırılırsa hemen görürüm.
+- **Kendini izleme:** canlı site her gün, 4 saatte bir ve haftada bir farklı derinlikte [yoklanır](https://github.com/salihoglueyup/portfolio/blob/main/.github/workflows/canli-izleme.yml). Sorun çıkınca GitHub'da kayıt açılır, düzelince kapanır.
+
+## Rakamlarla
+
+| Ölçü | Sınır | Ana sayfa | Proje sayfası |
+|---|---|---|---|
+| Performans puanı | en az 90 | 98 | 100 |
+| Ana içeriğin görünmesi (LCP) | en çok 2,5 sn | 1,10 sn | 0,91 sn |
+| JavaScript | en çok 235 KB | 176 KB | 193 KB |
+| Yazı tipi | en çok 95 KB | 87 KB | 87 KB |
+
+Lighthouse'un mobil profiliyle, yerelde çalışan üretim sürümünde ölçtüm; her değer üç ölçümün ortası (26 Aralık 2026). Sınırlardan biri aşılırsa kontrol kırılır.
 
 ## Sınırlar
 
-Formun sunucudan gönderimi, siteye soru sorulan yapay zekâ asistanı, okunma sayacı, yorumlar ve ziyaret ölçümü anahtar ya da ayar istediği için şu an kapalı. Site onlar olmadan da eksiksiz çalışıyor.
+Formun sunucudan gönderimi, siteye soru sorulan yapay zekâ asistanı, okunma sayacı, yorumlar ve çerezsiz ziyaret ölçümü anahtar ya da ayar istediği için şu an kapalı. Site onlar olmadan da eksiksiz çalışıyor: form, e-posta uygulamanı mesajın hazır olarak açar ve hiçbir şey kaydetmez.

@@ -50,6 +50,7 @@ export function PostView({ locale, post, children }: { locale: Locale; post: Pos
 
       <Metin
         tocTitle={t.toc}
+        contentsTitle={ui[locale].blog.contents}
         toc={post.toc}
         after={
           <div className="mt-10">
@@ -61,12 +62,13 @@ export function PostView({ locale, post, children }: { locale: Locale; post: Pos
       </Metin>
 
       {project && (
-        <Bolum id="ilgili-proje" title={t.related}>
+        <Bolum id="ilgili-proje" title={t.related} kucuk>
           <ProjeSatirlari locale={locale} projects={[projectLine(locale, project)]} />
         </Bolum>
       )}
       <PrevNext
         label={t.all}
+        bant={!project}
         prev={older && { href: paths[locale].post(older.slug), title: older.title, label: t.older }}
         next={newer && { href: paths[locale].post(newer.slug), title: newer.title, label: t.newer }}
       />

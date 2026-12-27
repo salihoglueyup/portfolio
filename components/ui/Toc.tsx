@@ -5,8 +5,8 @@ import { useEffect, useState } from "react";
 /** Okuma çizgisi: başlığı bu yüksekliğin üstüne çıkan son bölüm okunuyor sayılır (yapışkan üst menü + pay). */
 const READING_LINE = 140;
 
-/** Yapışkan içindekiler; ekranda okunan bölümü işaretler. */
-export function Toc({ title, items }: { title: string; items: { id: string; title: string }[] }) {
+/** Yapışkan içindekiler; ekranda okunan bölümü işaretler. `framed`: satır çizgilerinin üstünde durduğu yerde (ana sayfa) kendi çerçevesi olur. */
+export function Toc({ title, items, framed }: { title: string; items: { id: string; title: string }[]; framed?: boolean }) {
   const [active, setActive] = useState(items[0]?.id);
 
   useEffect(() => {
@@ -44,7 +44,7 @@ export function Toc({ title, items }: { title: string; items: { id: string; titl
 
   if (items.length < 2) return null;
   return (
-    <nav aria-label={title} className="sticky top-20 pt-7">
+    <nav aria-label={title} className={framed ? "sticky top-22 border border-line bg-bg p-4" : "sticky top-20 pt-7"}>
       <p className="bilgi">{title}</p>
       <ol className="mt-3 space-y-1.5 border-l border-line text-sm">
         {items.map((item) => (

@@ -1,11 +1,28 @@
-/** Taralı şeritle ayrılan bölüm: başlık kendi satırında, altındaki satırları çağıran verir. */
-export function Bolum({ id, title, count, children }: { id: string; title: string; count?: number; children: React.ReactNode }) {
+/**
+ * Taralı şeritle ayrılan bölüm: başlık kendi satırında, altındaki satırları çağıran verir.
+ * Sayfa sonundaki yardımcı bölümler (ilgili yazılar gibi) `kucuk` başlık alır; art arda gelenleri `bant={false}` yalnızca çizgiyle ayırır.
+ */
+export function Bolum({
+  id,
+  title,
+  count,
+  kucuk,
+  bant = true,
+  children,
+}: {
+  id: string;
+  title: string;
+  count?: number;
+  kucuk?: boolean;
+  bant?: boolean;
+  children: React.ReactNode;
+}) {
   return (
     <>
-      <div aria-hidden="true" className="bant" />
+      {bant && <div aria-hidden="true" className="bant" />}
       <section id={id} aria-labelledby={`${id}-baslik`}>
         <div className="satir">
-          <h2 id={`${id}-baslik`} className="ic baslik py-1.5">
+          <h2 id={`${id}-baslik`} className={`ic ${kucuk ? "py-2.5 text-[1.0625rem] font-semibold leading-snug" : "baslik py-1.5"}`}>
             {title}
             {count !== undefined && <sup aria-hidden="true" className="bilgi ml-1.5 align-[0.6em] leading-none tracking-normal">({count})</sup>}
           </h2>

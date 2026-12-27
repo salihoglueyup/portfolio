@@ -2,7 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { getProjects } from "./projects";
+import { getProjects, projectLinksNote, projectNote } from "./projects";
 
 const roots: string[] = [];
 
@@ -56,6 +56,35 @@ describe("getProjects", () => {
 
   it("yayındaki gerçek proje dosyaları geçerlidir", () => {
     expect(getProjects().length).toBeGreaterThan(0);
+  });
+
+  it("kodu kapalı projelerin satırında canlı ya da açık kod yazmaz", () => {
+    for (const locale of ["tr", "en"] as const)
+      for (const project of getProjects(locale).filter((p) => ["axiar-one", "carbontrace"].includes(p.slug)))
+        expect(projectLinksNote(locale, project), project.slug).toBe("");
+  });
+
+  it("satırdaki bilgi: alanı, canlısı ve kodu", () => {
+    const project = { tags: ["Web" as const], type: undefined, liveUrl: "https://a.b", repoUrl: "https://c.d" };
+    expect(projectNote("tr", project)).toBe("Web · canlı · kodu açık");
+    expect(projectNote("tr", { ...project, liveUrl: undefined, repoUrl: undefined })).toBe("Web");
+  });
+
+  it("bu sitenin hız tablosundaki sınırlar CI'daki bütçeyle aynı, ölçümler sınırın içinde", () => {
+    const rules = JSON.parse(fs.readFileSync("lighthouserc.json", "utf8")).ci.assert.assertions;
+    const limits = [
+      rules["categories:performance"][1].minScore * 100,
+      rules["largest-contentful-paint"][1].maxNumericValue / 1000,
+      rules["resource-summary:script:size"][1].maxNumericValue / 1000,
+      rules["resource-summary:font:size"][1].maxNumericValue / 1000,
+    ];
+    const number = (cell: string) => Number(cell.replace(",", ".").match(/[\d.]+/)![0]);
+    for (const dir of ["projeler", "projects"]) {
+      const text = fs.readFileSync(`content/${dir}/portfolyo.mdx`, "utf8");
+      const rows = [...text.matchAll(/^\|(?!-)(.+)\|$/gm)].slice(1).map(([, row]) => row.split("|").slice(1).map(number));
+      expect(rows.map(([limit]) => limit), dir).toEqual(limits);
+      rows.forEach(([limit, ...values], i) => values.forEach((v) => (i === 0 ? expect(v).toBeGreaterThanOrEqual(limit) : expect(v).toBeLessThanOrEqual(limit))));
+    }
   });
 
   it("her Türkçe projenin İngilizce karşılığı vardır", () => {

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { Bolum, Satir } from "@/components/ui/Bolum";
 import { HizmetIzgarasi } from "@/components/ui/HizmetIzgarasi";
@@ -16,7 +16,11 @@ export function ServicesView({ locale }: { locale: Locale }) {
   return (
     <main>
       <JsonLd data={servicesPageGraph(locale)} />
-      <PageHead locale={locale} crumbs={[[t.title, paths[locale].services]]} title={t.heading} lead={t.lead} />
+      <PageHead locale={locale} crumbs={[[t.title, paths[locale].services]]} title={t.heading} lead={t.lead}>
+        <a href="#yaz" className="dugme dugme-dolu mt-4">
+          <Mail className="size-4" /> {ui[locale].hero.contact}
+        </a>
+      </PageHead>
       <HizmetIzgarasi locale={locale} services={servicesByLocale[locale]} heading="h2" full />
       <Bolum id="yaz" title={t.cta}>
         <Satir>

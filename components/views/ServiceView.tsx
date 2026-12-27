@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import { Check, Mail } from "lucide-react";
 import { OtomasyonHesap } from "@/components/lab/OtomasyonHesap";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { Process } from "@/components/sections/Process";
@@ -16,6 +16,7 @@ import { faqGraph, serviceGraph } from "@/lib/jsonld";
 import { getProjects, projectLine } from "@/lib/projects";
 import { contactFormId, postsForService } from "@/lib/related";
 import { faqItems, serviceFaq } from "@/lib/serviceFaq";
+import { TOOL_TITLES } from "@/lib/tools/basliklar";
 import type { Service } from "@/lib/types";
 import { ui } from "@/lib/ui";
 
@@ -34,12 +35,10 @@ function Checks({ items }: { items: string[] }) {
 
 export function ServiceView({ locale, service }: { locale: Locale; service: Service }) {
   const t = ui[locale].service;
-  // Hizmeti en iyi gösteren proje başta, ardından aynı etiketi taşıyanlar
-  const projects = getProjects(locale);
-  const related = [
-    ...projects.filter((p) => p.slug === service.example),
-    ...projects.filter((p) => p.slug !== service.example && p.tags.includes(service.tag)),
-  ].slice(0, 2);
+  // Hizmeti en iyi gösteren proje başta, sonra canlısı açılabilenler, sonra aynı etiketi taşıyan öbürleri
+  const projects = getProjects(locale).filter((p) => p.slug === service.example || p.tags.includes(service.tag));
+  const rank = (p: (typeof projects)[number]) => (p.slug === service.example ? 0 : p.liveUrl ? 1 : 2);
+  const related = projects.toSorted((a, b) => rank(a) - rank(b)).slice(0, 3);
   const posts = postsForService(locale, service);
   const faq = serviceFaq(locale, service);
 
@@ -58,27 +57,36 @@ export function ServiceView({ locale, service }: { locale: Locale; service: Serv
         title={service.question}
         lead={service.description}
         long
-      />
+      >
+        <a href="#yaz" className="dugme dugme-dolu mt-4">
+          <Mail className="size-4" /> {ui[locale].hero.contact}
+        </a>
+      </PageHead>
 
-      <Bolum id="ne-zaman" title={faq.signs.question}>
-        <Satir>
-          <Checks items={faq.signs.items} />
-        </Satir>
-      </Bolum>
-      <Bolum id="kapsam" title={faq.scope.question}>
-        <Satir>
-          <Checks items={faq.scope.items} />
-        </Satir>
-      </Bolum>
+      <div aria-hidden="true" className="bant" />
+      <div className="satir">
+        <div className="grid gap-px bg-line md:grid-cols-2">
+          {[
+            { id: "ne-zaman", ...faq.signs },
+            { id: "kapsam", ...faq.scope },
+          ].map(({ id, question, items }) => (
+            <section key={id} id={id} aria-labelledby={`${id}-baslik`} className="ic bg-bg py-5">
+              <h2 id={`${id}-baslik`} className="mb-3.5 text-xl font-semibold leading-snug tracking-tight">
+                {question}
+              </h2>
+              <Checks items={items} />
+            </section>
+          ))}
+        </div>
+      </div>
       <Process locale={locale} title={faq.process.question} />
 
       {service.id === "automation" && (
-        <>
-          <div aria-hidden="true" className="bant" />
+        <Bolum id="hesap" title={TOOL_TITLES.otomasyon[locale]}>
           <Satir>
-            <OtomasyonHesap locale={locale} />
+            <OtomasyonHesap locale={locale} duz />
           </Satir>
-        </>
+        </Bolum>
       )}
 
       {related.length > 0 && (
@@ -86,7 +94,6 @@ export function ServiceView({ locale, service }: { locale: Locale; service: Serv
           <ProjeSatirlari locale={locale} projects={related.map((project) => projectLine(locale, project))} />
         </Bolum>
       )}
-      <RelatedLinks id="ilgili-yazilar" title={t.posts} links={posts.map((post) => ({ href: paths[locale].post(post.slug), text: post.title }))} />
 
       {/* Ne gerektiği, yazmaya başlanan yerin hemen üstünde durur. */}
       <Bolum id="yaz" title={t.cta}>
@@ -106,9 +113,11 @@ export function ServiceView({ locale, service }: { locale: Locale; service: Serv
         </Satir>
       </Bolum>
 
+      <RelatedLinks id="ilgili-yazilar" title={t.posts} links={posts.map((post) => ({ href: paths[locale].post(post.slug), text: post.title }))} />
+
       {/* Yanlış konuya düşen ziyaretçi öbür hizmetlere buradan geçer. */}
       <nav aria-label={t.others}>
-        <Bolum id="diger-konular" title={t.others}>
+        <Bolum id="diger-konular" title={t.others} bant={!posts.length} kucuk>
           <HizmetIzgarasi locale={locale} services={servicesByLocale[locale].filter((s) => s.id !== service.id)} />
         </Bolum>
       </nav>

@@ -35,7 +35,7 @@ describe("düz metin cümleleri", () => {
   });
 
   it("kısaltmalar küçük harfe çevrilmez, llms.txt sayfaları tanıtır", () => {
-    expect(faqByLocale.tr[1].answer).toContain("yapay zekâ ve RAG");
+    expect(faqByLocale.tr.find(({ question }) => question.startsWith("Hangi konularda"))?.answer).toContain("yapay zekâ ve RAG");
     const text = llmsText("tr", false);
     for (const path of ["/hizmetler.md", "/hakkimda.md", "/ozgecmis.md", "/araclar.md"]) expect(text).toContain(path);
     expect(llmsText("en", false)).toContain("/en/tools.md");

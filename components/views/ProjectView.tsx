@@ -32,9 +32,10 @@ export function ProjectView({ locale, project, children }: { locale: Locale; pro
   const { prev, next } = neighbours(locale, project.slug);
 
   const facts = [
+    [t.area, projectKind(locale, project)],
     [t.role, project.role],
     [t.date, project.start && `${formatMonth(locale, project.start)} – ${project.end ? formatMonth(locale, project.end) : t.ongoing}`],
-    // Eğitim projesi olduğu başlığın altında zaten yazıyor
+    // Eğitim projesi olduğu ilk satırda ("Alan") yazıyor
     [t.type, project.type !== "eğitim" && project.type && label(locale, project.type)],
     // Canlı bağlantısı varsa durum düğmeden belli
     [t.status, project.liveUrl ? undefined : project.status && label(locale, project.status)],
@@ -55,7 +56,6 @@ export function ProjectView({ locale, project, children }: { locale: Locale; pro
           [project.title, paths[locale].project(project.slug)],
         ]}
         icon={projectIcon(project.slug)}
-        kicker={projectKind(locale, project)}
         title={project.title}
         lead={project.summary}
       >
@@ -90,6 +90,7 @@ export function ProjectView({ locale, project, children }: { locale: Locale; pro
 
       <Metin
         tocTitle={t.toc}
+        contentsTitle={ui[locale].blog.contents}
         toc={project.toc}
         before={
           project.cover && (
@@ -115,9 +116,10 @@ export function ProjectView({ locale, project, children }: { locale: Locale; pro
       </Metin>
 
       <RelatedLinks id="ilgili-hizmetler" title={t.services} links={services.map((s) => ({ href: paths[locale].service(s.slug), text: s.title }))} />
-      <RelatedLinks id="ilgili-yazilar" title={t.posts} links={posts.map((post) => ({ href: paths[locale].post(post.slug), text: post.title }))} />
+      <RelatedLinks id="ilgili-yazilar" title={t.posts} bant={false} links={posts.map((post) => ({ href: paths[locale].post(post.slug), text: post.title }))} />
       <PrevNext
         label={t.all}
+        bant={false}
         prev={{ href: paths[locale].project(prev.slug), title: prev.title, label: t.prev }}
         next={{ href: paths[locale].project(next.slug), title: next.title, label: t.next }}
       />

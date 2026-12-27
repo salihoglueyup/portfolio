@@ -1,4 +1,5 @@
 import { postDate } from "@/components/views/postDate";
+import { profile } from "@/lib/data/profile";
 import type { Locale } from "@/lib/i18n";
 import { contributionGrid, getContributions, lastDay } from "@/lib/katki";
 import { ui } from "@/lib/ui";
@@ -13,7 +14,8 @@ export async function Katki({ locale }: { locale: Locale }) {
   const { squares, months, width, height } = contributionGrid(data);
   const caption = t.contributions.caption
     .replace("{n}", new Intl.NumberFormat(locale).format(data.total))
-    .replace("{date}", postDate(locale, lastDay(data)));
+    .replace("{date}", postDate(locale, lastDay(data)))
+    .split("GitHub");
 
   return (
     <figure>
@@ -29,7 +31,13 @@ export async function Katki({ locale }: { locale: Locale }) {
         </svg>
       </div>
       <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm text-muted">
-        {caption}
+        <span>
+          {caption[0]}
+          <a href={profile.github} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-fg">
+            GitHub
+          </a>
+          {caption[1]}
+        </span>
         <span aria-hidden="true" className="grafik flex items-center gap-[3px]">
           <span className="mr-1.5">{t.contributions.less}</span>
           {swatches.map((color) => (

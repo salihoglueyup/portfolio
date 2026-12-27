@@ -7,7 +7,7 @@ const tr: Profile = {
   roles: ["Yapay Zekâ Sistem Analisti", "Full-Stack Developer"],
   headline: "Yapay zekâyla çalışan sistemler kuruyorum.",
   intro:
-    "Otomasyon, web uygulaması ve güvenliği bir araya getirip işini kolaylaştıran sistemleri baştan sona kuruyorum.",
+    "Otomasyonu, web uygulamasını ve güvenliği bir araya getirip günlük işini kolaylaştırıyorum.",
   tagline: "Otomasyon, web uygulamaları ve güvenlik: sorundan yayına kadar uçtan uca.",
   about: [
     "Yönetim Bilişim Sistemleri mezunuyum. Yapay zekâ, veri, bilgi teknolojileri ve güvenlik tarafında stajlar yaptım. AFAD'da da gönüllü bir ekibe liderlik ediyorum.",
@@ -36,7 +36,7 @@ const en: Profile = {
   title: "AI Systems Analyst & Full-Stack Developer",
   roles: ["AI Systems Analyst", "Full-Stack Developer"],
   headline: "I build systems that run on AI.",
-  intro: "I combine automation, web applications and security, and build solutions end to end that make your work easier.",
+  intro: "I bring automation, web applications and security together to make your daily work easier.",
   tagline: "Automation, web applications and security: from the problem to production.",
   about: [
     "I have a degree in Management Information Systems and did internships in AI, data, IT and security. I also lead a volunteer team at AFAD, Türkiye's disaster and emergency authority.",

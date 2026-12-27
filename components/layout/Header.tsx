@@ -53,7 +53,8 @@ export function Header({ locale }: { locale: Locale }) {
             <NavLinks locale={locale} />
           </Suspense>
         </nav>
-        <div className="flex shrink-0 items-center gap-1">
+        {/* Son düğmenin iç boşluğu kadar dışarı taşar: simge ve yazı içerik kenarıyla hizalanır */}
+        <div className="-mr-2 flex shrink-0 items-center gap-1">
           <CommandMenu
             locale={locale}
             items={commandItems(locale)}

@@ -4,11 +4,11 @@ import { useId, useState } from "react";
 import { RadioPills } from "@/components/ui/RadioPills";
 import { SpokenResult } from "@/components/ui/SpokenResult";
 import type { Locale } from "@/lib/i18n";
+import { TOOL_TITLES } from "@/lib/tools/basliklar";
 import { memoryGb, SIZES, TIER_GB, tierFor, type Precision, type Tier } from "@/lib/tools/bellek";
 
 const text = {
   tr: {
-    title: "Hangi model bilgisayarımda çalışır?",
     note: "Kaba bir hesap: ağırlıklar ve %15 pay. Uzun metinlerde bağlam için ek bellek gerekir.",
     size: "Model boyutu",
     billion: "milyar parametre",
@@ -28,7 +28,6 @@ const text = {
     } satisfies Record<Tier, string>,
   },
   en: {
-    title: "Which model runs on my computer?",
     note: "A rough estimate: weights plus 15% headroom. Long texts need extra memory for the context.",
     size: "Model size",
     billion: "billion parameters",
@@ -53,7 +52,8 @@ const text = {
 const BAR_GB = 52;
 const marks = Object.entries(TIER_GB) as [Tier, number][];
 
-export function BellekHesap({ locale }: { locale: Locale }) {
+/** `duz`: başlığını sayfanın verdiği yerde kutusuz durur */
+export function BellekHesap({ locale, duz }: { locale: Locale; duz?: boolean }) {
   const t = text[locale];
   const id = useId();
   const [index, setIndex] = useState(3);
@@ -65,9 +65,9 @@ export function BellekHesap({ locale }: { locale: Locale }) {
   const fmt = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
 
   return (
-    <figure className="not-prose border border-line bg-surface p-4 sm:p-6">
-      <figcaption className="text-lg font-semibold leading-snug">{t.title}</figcaption>
-      <p className="mt-2 text-sm text-muted">{t.note}</p>
+    <figure className={duz ? "" : "not-prose border border-line bg-surface p-4 sm:p-6"}>
+      <figcaption className={duz ? "sr-only" : "mb-2 text-lg font-semibold leading-snug"}>{TOOL_TITLES.bellek[locale]}</figcaption>
+      <p className="text-sm text-muted">{t.note}</p>
 
       <label htmlFor={`${id}-size`} className="mt-5 block text-sm">
         <span className="flex justify-between">

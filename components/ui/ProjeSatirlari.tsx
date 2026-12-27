@@ -5,8 +5,8 @@ import { projectIcon, Simge } from "@/components/ui/Simge";
 import { paths, type Locale } from "@/lib/i18n";
 import type { Project } from "@/lib/types";
 
-/** Projenin satırda gösterilen kısmı; `kind` lib/projects.ts'teki projectKind'dan gelir (dosya okuyan kod tarayıcıya girmesin) */
-export type ProjectLine = Pick<Project, "slug" | "title" | "summary" | "tags" | "stack"> & { kind: string };
+/** Projenin satırda gösterilen kısmı; `note` lib/projects.ts'teki projectNote'tan gelir (dosya okuyan kod tarayıcıya girmesin) */
+export type ProjectLine = Pick<Project, "slug" | "title" | "summary" | "tags" | "stack"> & { note: string };
 
 /** Projeler, her satır kendi sayfasına götürür. `stack` kullanılan araçları ekler. */
 export function ProjeSatirlari({ locale, projects, stack, heading: Heading = "h3" }: { locale: Locale; projects: ProjectLine[]; stack?: boolean; heading?: "h2" | "h3" }) {
@@ -18,7 +18,7 @@ export function ProjeSatirlari({ locale, projects, stack, heading: Heading = "h3
             <Simge icon={projectIcon(project.slug)} className="mx-[min(1rem,4vw)] mt-4" />
             <span className="block border-l border-dashed border-line py-3.5 pl-[min(1rem,4vw)]">
               <Heading className="text-[1.0625rem] font-semibold leading-snug group-hover:text-accent">{project.title}</Heading>
-              <span className="bilgi block">{project.kind}</span>
+              <span className="bilgi block">{project.note}</span>
               <span className="mt-1 block text-[0.9375rem] text-muted">{project.summary}</span>
               {stack && <Etiketler items={project.stack} className="mt-3" />}
             </span>

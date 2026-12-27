@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { Bilgi } from "@/components/ui/Bilgi";
-import { Bolum, Satir } from "@/components/ui/Bolum";
+import { Bolum, Satir, satirBaglantisi } from "@/components/ui/Bolum";
 import { postDate } from "@/components/views/postDate";
 import { extraRepos } from "@/lib/data/opensource";
 import { getRepos, repoNameFromUrl } from "@/lib/github";
@@ -13,8 +13,8 @@ export async function OpenSource({ locale }: { locale: Locale }) {
   const t = ui[locale].openSource;
   const repos = await getRepos();
   if (!repos.length) return null;
-  // Depo bir projeye bağlıysa açıklama olarak projenin kendi özeti (sayfanın dilinde) kullanılır.
-  const summaries = new Map(getProjects(locale).map((p) => [repoNameFromUrl(p.repoUrl), p.summary]));
+  // Özeti hemen yukarıdaki listede duran projenin deposu tek satırdır; açıklama yalnızca projesi olmayan depoda yazar.
+  const titles = new Map(getProjects(locale).map((p) => [repoNameFromUrl(p.repoUrl), p.title]));
 
   return (
     <Bolum id="acik-kaynak" title={t.title}>
@@ -24,20 +24,20 @@ export async function OpenSource({ locale }: { locale: Locale }) {
       <ul>
         {repos.map((repo) => {
           const key = repo.name.toLowerCase();
-          const summary = summaries.get(key) ?? extraRepos[key]?.[locale] ?? repo.description;
+          const title = titles.get(key);
+          // Projenin araçları yukarıdaki listede yazıyor; dil yalnızca projesi olmayan depoda gerekir
+          const info = [title ?? repo.language, repo.pushedAt && `${t.updated} ${postDate(locale, repo.pushedAt)}`].filter(Boolean).join(" · ");
           return (
             <li key={repo.name} className="satir">
-              <a href={repo.url} target="_blank" rel="noopener noreferrer" className="ic group block py-3.5 hover:bg-surface">
-                <span className="flex items-center gap-1.5 font-semibold group-hover:text-accent">
-                  <span className="min-w-0 wrap-anywhere">{repo.name}</span>
-                  <ArrowUpRight className="size-4 shrink-0 text-muted" />
-                </span>
-                <span className="mt-0.5 block text-[0.9375rem] text-muted">{summary}</span>
-                {(repo.language || repo.pushedAt) && (
-                  <span className="bilgi mt-1 block">
-                    {[repo.language, repo.pushedAt && `${t.updated} ${postDate(locale, repo.pushedAt)}`].filter(Boolean).join(" · ")}
+              <a href={repo.url} target="_blank" rel="noopener noreferrer" className={`${satirBaglantisi} group`}>
+                <span className="min-w-0">
+                  <span className="flex items-center gap-1.5 group-hover:text-accent">
+                    <span className="min-w-0">{repo.name}</span>
+                    <ArrowUpRight className="size-4 shrink-0 text-muted" />
                   </span>
-                )}
+                  {!title && <span className="mt-0.5 block text-[0.9375rem] font-normal text-muted">{extraRepos[key]?.[locale] ?? repo.description}</span>}
+                </span>
+                {info && <span className="bilgi font-normal md:text-right">{info}</span>}
               </a>
             </li>
           );

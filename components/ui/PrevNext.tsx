@@ -4,11 +4,11 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 type Target = { href: string; title: string; label: string };
 
 /** Önceki ve sonraki sayfa; biri yoksa öbürü kendi tarafında kalır. */
-export function PrevNext({ label, prev, next }: { label: string; prev?: Target; next?: Target }) {
+export function PrevNext({ label, bant = true, prev, next }: { label: string; bant?: boolean; prev?: Target; next?: Target }) {
   if (!prev && !next) return null;
   return (
     <>
-      <div aria-hidden="true" className="bant" />
+      {bant && <div aria-hidden="true" className="bant" />}
       <nav aria-label={label} className="satir no-print">
         <div className="grid gap-px bg-line sm:grid-cols-2">
           <div className="grid bg-bg max-sm:empty:hidden">
