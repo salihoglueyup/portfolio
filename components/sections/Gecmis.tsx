@@ -6,6 +6,7 @@ import { Katki } from "@/components/ui/Katki";
 import { Kayitlar } from "@/components/ui/Kayitlar";
 import { profiles } from "@/lib/data/profile";
 import { resume } from "@/lib/data/resume";
+import { ILERI } from "@/lib/gecis";
 import { paths, type Locale } from "@/lib/i18n";
 import { projectsForSkill } from "@/lib/related";
 import { ui } from "@/lib/ui";
@@ -22,7 +23,7 @@ export function Experience({ locale, kisa }: Props & { kisa?: boolean }) {
         <>
           {/* Kimlik, eğitim bölümü ana sayfadayken paylaşılmış /#egitim adresleri içindir */}
           <div id="egitim" className="satir">
-            <Link href={paths[locale].about} className="ic flex items-center gap-1.5 py-3.5 font-[550] text-accent hover:bg-surface">
+            <Link href={paths[locale].about} transitionTypes={ILERI} className="ic flex items-center gap-1.5 py-3.5 font-[550] text-accent hover:bg-surface">
               {ui[locale].about.all} <ArrowRight className="size-4 shrink-0" />
             </Link>
           </div>

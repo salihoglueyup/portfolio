@@ -11,6 +11,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHead } from "@/components/ui/PageHead";
 import { ProjeSatirlari } from "@/components/ui/ProjeSatirlari";
 import { RelatedLinks } from "@/components/ui/RelatedLinks";
+import { Sayfa } from "@/components/ui/Sayfa";
 import { serviceIcon } from "@/components/ui/Simge";
 import { clientFaqByLocale } from "@/lib/data/faq";
 import { profile } from "@/lib/data/profile";
@@ -52,7 +53,7 @@ export function ServiceView({ locale, service }: { locale: Locale; service: Serv
   const faq = serviceFaq(locale, service);
 
   return (
-    <main>
+    <Sayfa>
       <JsonLd data={serviceGraph(locale, service)} />
       <JsonLd data={faqGraph([...faqItems(faq), ...clientFaqByLocale[locale]])} />
       <PageHead
@@ -151,6 +152,6 @@ export function ServiceView({ locale, service }: { locale: Locale; service: Serv
           <HizmetIzgarasi locale={locale} services={servicesByLocale[locale].filter((s) => s.id !== service.id)} />
         </Bolum>
       </nav>
-    </main>
+    </Sayfa>
   );
 }

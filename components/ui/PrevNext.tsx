@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { GERI, ILERI } from "@/lib/gecis";
 
 type Target = { href: string; title: string; label: string };
 
@@ -13,7 +14,7 @@ export function PrevNext({ label, bant = true, prev, next }: { label: string; ba
         <div className="izgara sm:grid-cols-2">
           <div className="grid bg-bg max-sm:empty:hidden">
             {prev && (
-              <Link href={prev.href} rel="prev" className="ic py-3.5 hover:bg-surface">
+              <Link href={prev.href} rel="prev" transitionTypes={GERI} className="ic py-3.5 hover:bg-surface">
                 <span className="bilgi flex items-center gap-2">
                   <ArrowLeft className="size-3.5" /> {prev.label}
                 </span>
@@ -23,7 +24,7 @@ export function PrevNext({ label, bant = true, prev, next }: { label: string; ba
           </div>
           <div className="grid bg-bg max-sm:empty:hidden">
             {next && (
-              <Link href={next.href} rel="next" className="ic py-3.5 hover:bg-surface sm:text-right">
+              <Link href={next.href} rel="next" transitionTypes={ILERI} className="ic py-3.5 hover:bg-surface sm:text-right">
                 <span className="bilgi flex items-center gap-2 sm:justify-end">
                   {next.label} <ArrowRight className="size-3.5" />
                 </span>

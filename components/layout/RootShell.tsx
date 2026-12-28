@@ -1,5 +1,4 @@
 import { Geist_Mono, Schibsted_Grotesk } from "next/font/google";
-import { ViewTransition } from "react";
 import { Analytics } from "@vercel/analytics/next";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -37,7 +36,7 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
         </a>
         <Header locale={locale} />
         <div id="icerik" tabIndex={-1} className="cerceveli outline-none">
-          <ViewTransition default="sayfa">{children}</ViewTransition>
+          {children}
         </div>
         <Footer locale={locale} />
         <RefCapture />

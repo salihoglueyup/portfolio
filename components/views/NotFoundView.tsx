@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Bolum, satirBaglantisi } from "@/components/ui/Bolum";
 import { Cizim404 } from "@/components/ui/Cizim";
 import { PageHead } from "@/components/ui/PageHead";
+import { Sayfa } from "@/components/ui/Sayfa";
 import { SearchButton } from "@/components/ui/SearchButton";
 import { paths, type Locale } from "@/lib/i18n";
 import { getPosts } from "@/lib/posts";
@@ -22,7 +23,7 @@ export function NotFoundView({ locale, english }: { locale: Locale; english?: bo
   ];
 
   return (
-    <main>
+    <Sayfa>
       <div className="satir overflow-x-clip">
         <Cizim404 />
       </div>
@@ -66,6 +67,6 @@ export function NotFoundView({ locale, english }: { locale: Locale; english?: bo
             ))}
         </ul>
       </Bolum>
-    </main>
+    </Sayfa>
   );
 }

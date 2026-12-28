@@ -6,6 +6,7 @@ import { Bolum, Satir } from "@/components/ui/Bolum";
 import { HizmetIzgarasi } from "@/components/ui/HizmetIzgarasi";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHead } from "@/components/ui/PageHead";
+import { Sayfa } from "@/components/ui/Sayfa";
 import { servicesByLocale } from "@/lib/data/services";
 import { paths, type Locale } from "@/lib/i18n";
 import { servicesPageGraph } from "@/lib/jsonld";
@@ -15,7 +16,7 @@ import { ui } from "@/lib/ui";
 export function ServicesView({ locale }: { locale: Locale }) {
   const t = ui[locale].servicesPage;
   return (
-    <main>
+    <Sayfa>
       <JsonLd data={servicesPageGraph(locale)} />
       <PageHead locale={locale} crumbs={[[t.title, paths[locale].services]]} title={t.heading} lead={t.lead}>
         <a href="#yaz" className="dugme dugme-dolu mt-4">
@@ -37,6 +38,6 @@ export function ServicesView({ locale }: { locale: Locale }) {
           <ContactForm locale={locale} id="talep-hizmetler" title={ui[locale].brief.titleHere} />
         </Satir>
       </Bolum>
-    </main>
+    </Sayfa>
   );
 }

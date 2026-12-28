@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { PageHead } from "@/components/ui/PageHead";
+import { Sayfa } from "@/components/ui/Sayfa";
 import type { Locale } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
 
@@ -12,7 +13,7 @@ export function ErrorView({ locale, error, retry }: { locale: Locale; error: unk
   }, [error]);
 
   return (
-    <main>
+    <Sayfa>
       <PageHead locale={locale} title={t.title} lead={t.text}>
       <button
         type="button"
@@ -22,6 +23,6 @@ export function ErrorView({ locale, error, retry }: { locale: Locale; error: unk
         {t.retry}
       </button>
       </PageHead>
-    </main>
+    </Sayfa>
   );
 }

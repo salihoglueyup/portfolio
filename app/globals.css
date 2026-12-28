@@ -198,12 +198,58 @@ body {
   }
 }
 
-/* Sayfa geçişleri (React <ViewTransition>) */
+/* Sayfa geçişleri (components/ui/Sayfa.tsx). İçeri girerken sayfa sağdan, geri dönerken soldan gelir; yönsüz geçiş yalnızca yumuşar. */
 ::view-transition-old(.sayfa) {
   animation: var(--sure-kisa) ease-out both page-out;
 }
 ::view-transition-new(.sayfa) {
   animation: var(--sure-orta) ease-out 80ms both page-in;
+}
+::view-transition-old(.ileri),
+::view-transition-new(.geri) {
+  --kayma: -2.5rem;
+}
+::view-transition-new(.ileri),
+::view-transition-old(.geri) {
+  --kayma: 2.5rem;
+}
+::view-transition-old(.ileri),
+::view-transition-old(.geri) {
+  animation: var(--sure-kisa) ease-out both sayfa-cik;
+}
+::view-transition-new(.ileri),
+::view-transition-new(.geri) {
+  animation: var(--sure-orta) var(--yavaslayan) 80ms both sayfa-gir;
+}
+@keyframes sayfa-cik {
+  to {
+    opacity: 0;
+    translate: var(--kayma);
+  }
+}
+@keyframes sayfa-gir {
+  from {
+    opacity: 0;
+    translate: var(--kayma);
+  }
+}
+/* Üst menü yerinde durur, kayan sayfa altından geçer. Tema dairesi menüyü de boyadığı için orada ayrılmaz. */
+html:not(:active-view-transition-type(tema)) .ust-menu {
+  view-transition-name: ust-menu;
+}
+/* Telefondaki menüden ve aramadan sayfa seçilince kapanan pencere sayfanın önünde kalır */
+html:not(:active-view-transition-type(tema)) .yan-menu {
+  view-transition-name: yan-menu;
+}
+html:not(:active-view-transition-type(tema)) .arama {
+  view-transition-name: arama;
+}
+::view-transition-group(ust-menu),
+::view-transition-new(ust-menu) {
+  animation: none;
+}
+::view-transition-old(ust-menu) {
+  display: none;
 }
 @keyframes page-out {
   to {
@@ -750,6 +796,62 @@ main {
   }
   .adimlar > li:nth-child(3)::before {
     inset-block-start: 1.5rem;
+  }
+}
+
+/* Aşağı inildikçe çizilenler (components/ui/Sayfa.tsx): taralı şerit ve başlığın çizgisi soldan sağa, adımların çizgisi 1'den 4'e.
+   Yalnızca çizgiler bekler, yazılar hep yerindedir. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Beklerken kırpılmaz: Chrome kendini kırpan öğeyi görünmüyor sayar, çizim hiç başlamazdı */
+  .bant[data-ciz="bekle"] {
+    visibility: hidden;
+  }
+  .bant[data-ciz="oynuyor"] {
+    animation: serit 600ms var(--yavaslayan) backwards;
+  }
+  .bant:is([data-ciz="bekle"], [data-ciz="oynuyor"]) + section > .satir:first-child {
+    border-bottom-color: transparent;
+  }
+  .bant[data-ciz="oynuyor"] + section > .satir:first-child {
+    background: linear-gradient(var(--color-line) 0 0) 0 100% / 100% 1px no-repeat border-box;
+    animation: cizgi 480ms var(--yavaslayan) 120ms backwards;
+  }
+  .adimlar > li[data-ciz]::before {
+    transform-origin: top;
+  }
+  .adimlar > li[data-ciz="bekle"]::before {
+    scale: 1 0;
+  }
+  .adimlar > li[data-ciz="oynuyor"]::before {
+    animation: adim-cizgi 360ms linear backwards;
+  }
+  .adimlar > li[data-ciz="oynuyor"] > span {
+    animation: adim-durak 360ms ease-out backwards;
+  }
+}
+/* Bitişi de yazılı: `none` ile ara değer üretilemez, şerit açılmaz da bir anda belirir */
+@keyframes serit {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes cizgi {
+  from {
+    background-size: 0 1px;
+  }
+}
+@keyframes adim-cizgi {
+  from {
+    scale: 1 0;
+  }
+}
+@keyframes adim-durak {
+  from {
+    border-color: var(--color-accent);
+    background-color: var(--color-soft);
   }
 }
 

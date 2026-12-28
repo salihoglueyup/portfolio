@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { LanguageSwitch, LanguageSwitchFallback, NavLinks, NavLinksFallback } from "@/components/layout/NavLinks";
 import { profiles } from "@/lib/data/profile";
+import { GERI } from "@/lib/gecis";
 import { paths, type Locale } from "@/lib/i18n";
 import { MobileMenu, MobileMenuFallback } from "@/components/layout/MobileMenu";
 import { CommandMenu } from "@/components/ui/CommandMenu";
@@ -43,9 +44,9 @@ function commandItems(locale: Locale): CommandItem[] {
 
 export function Header({ locale }: { locale: Locale }) {
   return (
-    <header className="satir cerceveli sticky! top-0 z-50 bg-bg">
+    <header className="ust-menu satir cerceveli sticky! top-0 z-50 bg-bg">
       <div className="ic flex h-14 items-center gap-x-4">
-        <Link href={paths[locale].home} className="mr-auto py-1 text-[1.2rem] font-bold leading-none tracking-tight">
+        <Link href={paths[locale].home} transitionTypes={GERI} className="mr-auto py-1 text-[1.2rem] font-bold leading-none tracking-tight">
           EZS <span className="sr-only">{`${profiles[locale].name}, ${ui[locale].command.home}`}</span>
         </Link>
         <nav aria-label={ui[locale].nav.label} className="hidden gap-4 text-[0.9375rem] text-muted md:flex">

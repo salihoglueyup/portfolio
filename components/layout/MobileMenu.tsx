@@ -6,6 +6,7 @@ import { useRef } from "react";
 import { FileText, Menu, Search, X } from "lucide-react";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { openCommandMenu } from "@/lib/events";
+import { menuYonu } from "@/lib/gecis";
 import { paths, switchPath, type Locale } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
 
@@ -43,7 +44,7 @@ function Panel({ locale, pathname, ask }: { locale: Locale; pathname: string; as
         ref={dialog}
         aria-label={t.nav.label}
         onClick={(event) => event.target === dialog.current && close()}
-        className="acilir-pencere m-0 ml-auto h-dvh [--gelis:100%_0] max-h-none w-[min(22rem,100vw)] max-w-none border-l border-line bg-bg p-0 text-fg backdrop:bg-bg/70"
+        className="acilir-pencere yan-menu m-0 ml-auto h-dvh [--gelis:100%_0] max-h-none w-[min(22rem,100vw)] max-w-none border-l border-line bg-bg p-0 text-fg backdrop:bg-bg/70"
       >
         <div className="flex min-h-full flex-col">
           <div className="flex h-14 items-center justify-between border-b border-line px-4">
@@ -67,6 +68,7 @@ function Panel({ locale, pathname, ask }: { locale: Locale; pathname: string; as
                   <li key={link.href} className="border-b border-line">
                     <Link
                       href={link.href}
+                      transitionTypes={menuYonu(pathname, link.href, p.home)}
                       onClick={close}
                       aria-current={active ? "page" : undefined}
                       className="block px-4 py-3 font-[550] hover:bg-surface aria-[current=page]:text-accent"

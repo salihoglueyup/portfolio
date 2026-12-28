@@ -8,6 +8,7 @@ import { Process } from "@/components/sections/Process";
 import { Projects } from "@/components/sections/Projects";
 import { Services } from "@/components/sections/Services";
 import { BackToTop } from "@/components/ui/BackToTop";
+import { Sayfa } from "@/components/ui/Sayfa";
 import { Toc } from "@/components/ui/Toc";
 import type { Locale } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
@@ -28,7 +29,7 @@ export function HomeView({ locale }: { locale: Locale }) {
   ];
 
   return (
-    <main>
+    <Sayfa>
       <Hero locale={locale} />
       <div className="relative">
         <aside className="no-print absolute inset-y-0 left-[calc(50%+25.25rem)] z-10 hidden w-52 pt-8 xl:block">
@@ -45,6 +46,6 @@ export function HomeView({ locale }: { locale: Locale }) {
         <Contact locale={locale} />
       </div>
       <BackToTop label={t.blog.top} />
-    </main>
+    </Sayfa>
   );
 }

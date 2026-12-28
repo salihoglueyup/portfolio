@@ -1,5 +1,6 @@
 import { ClosingContact } from "@/components/sections/ClosingContact";
 import { OpenSource } from "@/components/sections/OpenSource";
+import { Sayfa } from "@/components/ui/Sayfa";
 import { drawings } from "@/components/ui/drawings";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHead } from "@/components/ui/PageHead";
@@ -18,12 +19,12 @@ export function ProjectsView({ locale }: { locale: Locale }) {
   const figures = Object.fromEntries(projects.map(({ slug }) => [slug, drawings[slug] && <SistemCizimi key={slug} proje={slug} />]));
 
   return (
-    <main>
+    <Sayfa>
       <JsonLd data={projectListGraph(locale, projects)} />
       <PageHead locale={locale} crumbs={[[t.pageTitle, paths[locale].projects]]} title={t.pageTitle} lead={t.pageLead} />
       <ProjectList locale={locale} projects={projects.map((project) => projectLine(locale, project))} figures={figures} />
       <OpenSource locale={locale} />
       <ClosingContact locale={locale} text={t.ctaAll} />
-    </main>
+    </Sayfa>
   );
 }

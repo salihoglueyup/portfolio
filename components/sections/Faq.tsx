@@ -4,6 +4,7 @@ import { AcilirSatir } from "@/components/ui/AcilirSatir";
 import { Bolum } from "@/components/ui/Bolum";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { homeFaq, servicesFaq } from "@/lib/data/faq";
+import { ILERI } from "@/lib/gecis";
 import { paths, type Locale } from "@/lib/i18n";
 import { faqGraph } from "@/lib/jsonld";
 import { ui } from "@/lib/ui";
@@ -22,7 +23,7 @@ export function Faq({ locale, kisa }: { locale: Locale; kisa?: boolean }) {
       ))}
       {kisa && (
         <div className="satir">
-          <Link href={`${paths[locale].services}#sorular`} className="ic flex items-center gap-1.5 py-3.5 font-[550] text-accent hover:bg-surface">
+          <Link href={`${paths[locale].services}#sorular`} transitionTypes={ILERI} className="ic flex items-center gap-1.5 py-3.5 font-[550] text-accent hover:bg-surface">
             {t.more} <ArrowRight className="size-4 shrink-0" />
           </Link>
         </div>

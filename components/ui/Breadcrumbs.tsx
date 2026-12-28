@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { GERI } from "@/lib/gecis";
 import { paths, type Locale } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
 
@@ -23,7 +24,7 @@ export function Breadcrumbs({ locale, items }: { locale: Locale; items: [name: s
                   {name}
                 </span>
               ) : (
-                <Link href={path} className="hover:text-fg">
+                <Link href={path} transitionTypes={GERI} className="hover:text-fg">
                   {name}
                 </Link>
               )}

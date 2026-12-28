@@ -6,6 +6,7 @@ import { OtomasyonHesap } from "@/components/lab/OtomasyonHesap";
 import { Bolum, Satir } from "@/components/ui/Bolum";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHead } from "@/components/ui/PageHead";
+import { Sayfa } from "@/components/ui/Sayfa";
 import { SayfaIzi } from "@/components/ui/SayfaIzi";
 import { paths, type Locale } from "@/lib/i18n";
 import { toolsGraph } from "@/lib/jsonld";
@@ -25,7 +26,7 @@ export function ToolsView({ locale }: { locale: Locale }) {
   const posts = getPosts(locale);
 
   return (
-    <main>
+    <Sayfa>
       <SayfaIzi />
       <JsonLd data={toolsGraph(locale)} />
       <PageHead locale={locale} crumbs={[[t.title, paths[locale].tools]]} title={t.title} lead={t.lead} />
@@ -44,6 +45,6 @@ export function ToolsView({ locale }: { locale: Locale }) {
           </Bolum>
         );
       })}
-    </main>
+    </Sayfa>
   );
 }

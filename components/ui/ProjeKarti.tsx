@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Etiketler } from "@/components/ui/Etiketler";
 import { PaftaCercevesi } from "@/components/ui/Pafta";
+import { ILERI } from "@/lib/gecis";
 import { paths, type Locale } from "@/lib/i18n";
 import { projectKind, projectLinksNote } from "@/lib/projects";
 import type { Project } from "@/lib/types";
@@ -16,7 +17,7 @@ export function ProjeKarti({ locale, project, genis }: { locale: Locale; project
       <PaftaCercevesi proje={project.slug} locale={locale} adsiz={!genis} className="transition-colors group-hover:border-accent" />
       <div className="mt-4 flex flex-wrap items-start justify-between gap-x-4">
         <h3 className={`font-semibold leading-snug ${genis ? "text-xl tracking-tight" : "text-[1.0625rem]"}`}>
-          <Link href={paths[locale].project(project.slug)} className="yayilan group-hover:text-accent">
+          <Link href={paths[locale].project(project.slug)} transitionTypes={ILERI} className="yayilan group-hover:text-accent">
             {project.title}
           </Link>
         </h3>

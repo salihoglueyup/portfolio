@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { menuYonu } from "@/lib/gecis";
 import { paths, switchPath, type Locale } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
 
@@ -21,6 +22,7 @@ function List({ locale, pathname }: { locale: Locale; pathname: string }) {
       <Link
         key={link.href}
         href={link.href}
+        transitionTypes={menuYonu(pathname, link.href, paths[locale].home)}
         aria-current={active ? "page" : undefined}
         className="whitespace-nowrap py-1 underline-offset-4 hover:text-fg aria-[current=page]:text-fg aria-[current=page]:underline"
       >

@@ -6,6 +6,7 @@ import { Bogaz } from "@/components/ui/Bogaz";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHead } from "@/components/ui/PageHead";
+import { Sayfa } from "@/components/ui/Sayfa";
 import { profiles } from "@/lib/data/profile";
 import { paths, type Locale } from "@/lib/i18n";
 import { aboutGraph } from "@/lib/jsonld";
@@ -16,7 +17,7 @@ export function AboutView({ locale }: { locale: Locale }) {
   const t = ui[locale].about;
 
   return (
-    <main>
+    <Sayfa>
       <JsonLd data={aboutGraph(locale)} />
       <div className="satir overflow-x-clip">
         <Bogaz />
@@ -48,6 +49,6 @@ export function AboutView({ locale }: { locale: Locale }) {
       <Education locale={locale} />
       <Skills locale={locale} />
       <ClosingContact locale={locale} text={t.together} />
-    </main>
+    </Sayfa>
   );
 }

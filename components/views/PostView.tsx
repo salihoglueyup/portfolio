@@ -2,6 +2,7 @@ import { ClosingContact } from "@/components/sections/ClosingContact";
 import { BackToTop } from "@/components/ui/BackToTop";
 import { Bolum } from "@/components/ui/Bolum";
 import { Comments } from "@/components/ui/Comments";
+import { Sayfa } from "@/components/ui/Sayfa";
 import { ShareBar } from "@/components/ui/ShareBar";
 import { profiles } from "@/lib/data/profile";
 import { postNeighbours, serviceForTags } from "@/lib/related";
@@ -27,7 +28,7 @@ export function PostView({ locale, post, children }: { locale: Locale; post: Pos
   const url = `${profiles[locale].siteUrl}${paths[locale].post(post.slug)}`;
 
   return (
-    <main>
+    <Sayfa>
       <SayfaIzi />
       <JsonLd data={postGraph(locale, post)} />
       <PageHead
@@ -84,6 +85,6 @@ export function PostView({ locale, post, children }: { locale: Locale; post: Pos
       <Comments locale={locale} title={t.comments} />
       <ClosingContact locale={locale} text={t.cta} service={serviceForTags(locale, post.tags)} />
       <BackToTop label={t.top} />
-    </main>
+    </Sayfa>
   );
 }

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { TagFilter } from "@/components/ui/TagFilter";
 import { postDate } from "@/components/views/postDate";
+import { ILERI } from "@/lib/gecis";
 import { paths, type Locale } from "@/lib/i18n";
 import type { Post } from "@/lib/posts";
 import type { ProjectTag } from "@/lib/types";
@@ -31,7 +32,7 @@ export function PostList({ locale, posts, featured, figure }: Props) {
       <ul>
         {shown.map((post) => (
           <li key={post.slug} className="satir">
-            <Link href={paths[locale].post(post.slug)} className={`ic group hover:bg-surface ${post === first ? "grid items-center gap-x-8 py-6 md:grid-cols-[minmax(0,1fr)_auto]" : "block py-4"}`}>
+            <Link href={paths[locale].post(post.slug)} transitionTypes={ILERI} className={`ic group hover:bg-surface ${post === first ? "grid items-center gap-x-8 py-6 md:grid-cols-[minmax(0,1fr)_auto]" : "block py-4"}`}>
               <div>
                 {post === first && <p className="bilgi mb-1.5 text-accent">{t.featured}</p>}
                 <h2 className={`font-semibold leading-snug group-hover:text-accent ${post === first ? "text-[1.375rem]" : "text-lg"}`}>{post.title}</h2>

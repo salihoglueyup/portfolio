@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { PrintButton } from "@/components/ui/PrintButton";
+import { Sayfa } from "@/components/ui/Sayfa";
 import { profiles } from "@/lib/data/profile";
 import { RESUME_UPDATED, resume, type Entry } from "@/lib/data/resume";
 import { paths, type Locale } from "@/lib/i18n";
@@ -55,7 +56,7 @@ export function ResumeView({ locale }: { locale: Locale }) {
   ];
 
   return (
-    <main className="print:text-[9.5pt] print:leading-snug">
+    <Sayfa className="print:text-[9.5pt] print:leading-snug">
       <div className="satir no-print">
         <div className="ic py-2.5">
           <Breadcrumbs locale={locale} items={[[t.resume.title, paths[locale].resume]]} />
@@ -162,6 +163,6 @@ export function ResumeView({ locale }: { locale: Locale }) {
           <Entries entries={history.volunteering} />
         </Block>
       </div>
-    </main>
+    </Sayfa>
   );
 }

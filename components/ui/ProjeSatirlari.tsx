@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Etiketler } from "@/components/ui/Etiketler";
 import { projectIcon, Simge } from "@/components/ui/Simge";
+import { ILERI } from "@/lib/gecis";
 import { paths, type Locale } from "@/lib/i18n";
 import type { Project } from "@/lib/types";
 
@@ -22,7 +23,7 @@ export function ProjeSatirlari({ locale, projects, stack, figures, heading: Head
         const figure = figures?.[project.slug];
         return (
           <li key={project.slug} className="satir">
-            <Link href={paths[locale].project(project.slug)} className="group grid grid-cols-[auto_minmax(0,1fr)_auto] hover:bg-surface">
+            <Link href={paths[locale].project(project.slug)} transitionTypes={ILERI} className="group grid grid-cols-[auto_minmax(0,1fr)_auto] hover:bg-surface">
               <Simge icon={projectIcon(project.slug)} className="mx-[min(1rem,4vw)] mt-4" />
               <span className="block border-l border-dashed border-line py-3.5 pl-[min(1rem,4vw)]">
                 <Heading className="text-[1.0625rem] font-semibold leading-snug group-hover:text-accent">{project.title}</Heading>

@@ -115,7 +115,7 @@ export function CommandMenu({
         ref={dialog}
         aria-label={t.open}
         onClick={(event) => event.target === dialog.current && dialog.current?.close()}
-        className="acilir-pencere m-auto mt-[12vh] w-[min(36rem,calc(100vw-2rem))] border border-edge bg-bg p-0 text-fg backdrop:bg-bg/80"
+        className="acilir-pencere arama m-auto mt-[12vh] w-[min(36rem,calc(100vw-2rem))] border border-edge bg-bg p-0 text-fg backdrop:bg-bg/80"
       >
         {question && ask ? (
           <>

@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Bolum, satirBaglantisi } from "@/components/ui/Bolum";
 import { postDate } from "@/components/views/postDate";
 import { FEATURED_POST } from "@/lib/data/oneCikan";
+import { ILERI } from "@/lib/gecis";
 import { paths, type Locale } from "@/lib/i18n";
 import { getPosts } from "@/lib/posts";
 import { ui } from "@/lib/ui";
@@ -21,7 +22,7 @@ export function LatestPosts({ locale }: { locale: Locale }) {
       <ul>
         {shown.map((post) => (
           <li key={post.slug} className="satir">
-            <Link href={paths[locale].post(post.slug)} className={satirBaglantisi}>
+            <Link href={paths[locale].post(post.slug)} transitionTypes={ILERI} className={satirBaglantisi}>
               <span>
                 {post.title}
                 {post === featured && <span className="mt-1 block text-[0.9375rem] font-normal text-muted">{post.summary}</span>}
@@ -33,7 +34,7 @@ export function LatestPosts({ locale }: { locale: Locale }) {
           </li>
         ))}
         <li className="satir">
-          <Link href={paths[locale].blog} className="ic flex items-center gap-1.5 py-3.5 font-[550] text-accent hover:bg-surface">
+          <Link href={paths[locale].blog} transitionTypes={ILERI} className="ic flex items-center gap-1.5 py-3.5 font-[550] text-accent hover:bg-surface">
             {t.all} <ArrowRight className="size-4" />
           </Link>
         </li>

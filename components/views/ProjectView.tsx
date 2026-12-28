@@ -6,6 +6,7 @@ import { BackToTop } from "@/components/ui/BackToTop";
 import { Bilgi } from "@/components/ui/Bilgi";
 import { Etiketler } from "@/components/ui/Etiketler";
 import { GithubIcon } from "@/components/ui/Icons";
+import { Sayfa } from "@/components/ui/Sayfa";
 import { drawings } from "@/components/ui/drawings";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Metin } from "@/components/ui/Metin";
@@ -50,7 +51,7 @@ export function ProjectView({ locale, project, children }: { locale: Locale; pro
   ].filter((link) => link.href);
 
   return (
-    <main>
+    <Sayfa>
       <SayfaIzi />
       <JsonLd data={projectGraph(locale, project, services)} />
       <PageHead
@@ -132,6 +133,6 @@ export function ProjectView({ locale, project, children }: { locale: Locale; pro
       />
       <ClosingContact locale={locale} text={t.cta} service={serviceForTags(locale, project.tags)} />
       <BackToTop label={ui[locale].blog.top} />
-    </main>
+    </Sayfa>
   );
 }

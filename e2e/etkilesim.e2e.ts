@@ -601,6 +601,142 @@ for (const from of ["/projeler", "/"]) {
   });
 }
 
+test("içeri girerken sayfa ileri, listeye dönerken geri kayar; yan yana sayfalarda yön yoktur", async ({ page, isMobile }) => {
+  test.skip(isMobile);
+  await page.goto("/projeler", { waitUntil: "networkidle" });
+  await page.evaluate(() => {
+    const w = window as unknown as { gecis: string[] };
+    w.gecis = [];
+    const start = document.startViewTransition.bind(document) as (o: unknown) => ViewTransition;
+    document.startViewTransition = ((o: { types?: string[] }) => {
+      const transition = start(o);
+      transition.ready.then(
+        () => {
+          const moves = document.getAnimations().map((a) => `${(a.effect as KeyframeEffect).pseudoElement} ${(a as CSSAnimation).animationName}`);
+          // Sayfanın grubu yerinden oynarsa kaydırılmış sayfa dikey uçar; üst menü de kıpırdamaz
+          const strays = moves.filter((m) => /group\((_|ust-menu)|\(ust-menu\) /.test(m));
+          w.gecis.push([o.types?.join() || "yok", moves.some((m) => m.endsWith("sayfa-gir")), strays.length].join(" "));
+        },
+        () => {},
+      );
+      return transition;
+    }) as typeof document.startViewTransition;
+  });
+  const seen = () => page.evaluate(() => (window as unknown as { gecis: string[] }).gecis);
+  await page.evaluate(() => scrollTo({ top: 600, behavior: "instant" }));
+  await page.locator("main:visible").locator('a[href="/projeler/ecozyon-tech"]').click();
+  await expect(page).toHaveURL(/ecozyon-tech$/);
+  await expect.poll(seen).toEqual(["ileri true 0"]);
+  await page.getByRole("banner").getByRole("link", { name: "Projeler" }).click();
+  await expect(page).toHaveURL(/\/projeler$/);
+  await expect.poll(seen).toEqual(["ileri true 0", "geri true 0"]);
+  await page.getByRole("banner").getByRole("link", { name: "Hizmetler" }).click();
+  await expect(page).toHaveURL(/\/hizmetler$/);
+  await expect.poll(seen).toEqual(["ileri true 0", "geri true 0", "yok false 0"]);
+});
+
+test.describe("aşağı inildikçe çizilenler", () => {
+  const states = (page: Page) => page.locator("main:visible").evaluate((m) => [...m.querySelectorAll<HTMLElement>("[data-ciz]")].map((e) => e.dataset.ciz));
+
+  test("şerit soldan sağa bir kez açılır, sayfaya dönünce yeniden başlamaz", async ({ page }) => {
+    await page.goto("/", { waitUntil: "networkidle" });
+    const strip = page.locator("main:visible .bant:has(+ #hizmetler)");
+    await expect(strip).toHaveAttribute("data-ciz", "bekle");
+    // Yarı yolda durdurulup bakılır: şerit bir anda belirmesin, yazı beklemesin
+    await strip.evaluate((e) => {
+      e.addEventListener("animationstart", () => e.getAnimations().forEach((a) => a.pause()));
+      scrollTo({ top: e.getBoundingClientRect().top + scrollY - innerHeight / 2, behavior: "instant" });
+    });
+    await expect(strip).toHaveAttribute("data-ciz", "oynuyor");
+    await expect.poll(() => strip.evaluate((e) => e.getAnimations()[0]?.playState)).toBe("paused");
+    const right = await strip.evaluate((e) => {
+      e.getAnimations()[0].currentTime = 60;
+      return parseFloat(getComputedStyle(e).clipPath.split(" ")[1]);
+    });
+    expect(right).toBeGreaterThan(5);
+    expect(right).toBeLessThan(95);
+    await expect(page.locator("#hizmetler h2")).toHaveCSS("opacity", "1");
+    await strip.evaluate((e) => e.getAnimations()[0].play());
+    await expect(strip).toHaveAttribute("data-ciz", "bitti");
+    await page.locator("#hizmetler").getByRole("link", { name: /Otomasyon/ }).click();
+    await expect(page).toHaveURL(/otomasyon$/);
+    await page.goBack();
+    await expect(strip).toBeVisible();
+    await expect(strip).toHaveAttribute("data-ciz", "bitti");
+  });
+
+  test("uzağa gidip dönünce hiçbir çizgi yeniden oynamaz", async ({ page, isMobile }) => {
+    test.skip(isMobile);
+    await page.goto("/", { waitUntil: "networkidle" });
+    await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+    await expect.poll(async () => (await states(page)).every((s) => s === "bitti")).toBe(true);
+    // Next.js en çok üç sayfa saklar; dördüncüde ana sayfa atılır, dönünce yeniden kurulur
+    for (const [name, path] of [["Projeler", "/projeler"], ["Hizmetler", "/hizmetler"], ["Hakkımda", "/hakkimda"]]) {
+      await page.getByRole("banner").getByRole("link", { name }).click();
+      await page.waitForURL(`**${path}`);
+    }
+    for (const path of ["/hizmetler", "/projeler", "/"]) {
+      await page.goBack();
+      await page.waitForURL(`**${path}`);
+    }
+    await expect(page.locator("main:visible #hizmetler")).toBeAttached();
+    expect((await states(page)).filter((s) => s !== "bitti")).toEqual([]);
+  });
+
+  test("betik geç gelirse ekrandaki çizgi silinip yeniden çizilmez", async ({ page }) => {
+    await page.addInitScript(() => {
+      const seen = ((window as unknown as { silinen: string[] }).silinen = [] as string[]);
+      new MutationObserver((all) => {
+        for (const { target } of all) {
+          const box = (target as HTMLElement).getBoundingClientRect();
+          if ((target as HTMLElement).dataset.ciz === "bekle" && box.bottom > 0 && box.top < innerHeight) seen.push((target as HTMLElement).className);
+        }
+      }).observe(document, { subtree: true, attributeFilter: ["data-ciz"] });
+    });
+    await page.route("**/*.js", async (route) => {
+      await new Promise((r) => setTimeout(r, 800));
+      await route.continue();
+    });
+    await page.goto("/#surec", { waitUntil: "networkidle" });
+    await expect.poll(async () => (await states(page)).includes("bekle")).toBe(true);
+    expect(await page.evaluate(() => (window as unknown as { silinen: string[] }).silinen)).toEqual([]);
+  });
+
+  test("çalışma adımları 1'den 4'e sırayla çizilir", async ({ page }) => {
+    await page.goto("/", { waitUntil: "networkidle" });
+    await page.evaluate(() => {
+      const log = ((window as unknown as { sira: number[] }).sira = [] as number[]);
+      document.querySelectorAll<HTMLElement>(".adimlar > li").forEach((e, i) =>
+        new MutationObserver(() => e.dataset.ciz === "oynuyor" && log.push(i + 1)).observe(e, { attributeFilter: ["data-ciz"] }),
+      );
+      document.querySelector("#surec")!.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+    await expect.poll(() => page.evaluate(() => (window as unknown as { sira: number[] }).sira)).toEqual([1, 2, 3, 4]);
+  });
+
+  test("en alta atlayınca bekleyen çizgi kalmaz", async ({ page }) => {
+    for (const path of ["/", "/hizmetler", "/projeler/cyberguard-ai"]) {
+      await page.goto(path, { waitUntil: "networkidle" });
+      expect(await states(page), path).toContain("bekle");
+      await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+      await expect.poll(async () => (await states(page)).every((s) => s === "bitti"), path).toBe(true);
+    }
+  });
+
+  test("hareket azaltmada ve baskıda her çizgi yerindedir", async ({ page }) => {
+    const hidden = () =>
+      page.locator("main:visible").evaluate((m) => [...m.querySelectorAll(".bant")].filter((e) => getComputedStyle(e).visibility === "hidden").length);
+    await page.goto("/", { waitUntil: "networkidle" });
+    expect(await hidden()).toBeGreaterThan(0);
+    await page.emulateMedia({ media: "print" });
+    expect(await hidden()).toBe(0);
+    await page.emulateMedia({ media: "screen", reducedMotion: "reduce" });
+    expect(await hidden()).toBe(0);
+    await page.goto("/hizmetler", { waitUntil: "networkidle" });
+    expect(await states(page)).toEqual([]);
+  });
+});
+
 test("kod bağlantısı özetin hemen altında, sınırlar notu ölçüm yazısına bağlı", async ({ page }) => {
   await page.goto("/projeler/cyberguard-ai");
   const code = (await page.getByRole("link", { name: "Kaynak kodu" }).boundingBox())!;
