@@ -25,7 +25,29 @@ The admission scores and quotas are **not real**. To develop the system I genera
 
 ## How it works
 
+<Pafta proje="univercity" locale="en" />
+
 <Akis proje="univercity" locale="en" />
+
+## A piece of the code
+
+The rules section of the instructions sent to the model with every question (in Turkish, because the assistant answers in Turkish). The second rule matters most: if the documents do not hold the answer, say so instead of guessing.
+
+```text title="rag_pipeline.py"
+ÖNEMLİ KURALLAR:
+1. Yalnızca sağlanan belgelerdeki bilgileri kullan
+2. Eğer belgeler yeterli bilgi içermiyorsa, bunu açıkça söyle
+3. Puan, kontenjan ve üniversite bilgilerini net bir şekilde belirt
+4. Yanıtın sonunda "📚 Kaynaklar:" başlığı altında kullandığın üniversite ve bölümleri listele
+5. Türkçe yaz
+
+BELGELER:
+{context}
+
+KULLANICI SORUSU: {query}
+```
+
+[View on GitHub](https://github.com/salihoglueyup/UniverCity-Universite-Rehber-Asistani/blob/ea87f663328b322a49e81d3c844a1666fb4639d6/rag_pipeline.py#L76-L86)
 
 ## Technical choices
 
@@ -33,3 +55,7 @@ The admission scores and quotas are **not real**. To develop the system I genera
 - **In-memory store:** no separate database; the index is built when the application starts.
 - **Strict answer rules:** the model is told to use only the retrieved parts, to say so when they are not enough, and to list its sources.
 - **Sources on screen:** the records behind each answer can be opened and read.
+
+## Limitations
+
+Records are split into parts of three sentences, and the university's name does not appear in every part. The model only sees the text of the part, so it can mix up two universities. The fix is clear: add the name to the start of every part. I have not done it yet.

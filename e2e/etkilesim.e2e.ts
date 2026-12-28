@@ -603,3 +603,15 @@ test("ana sayfadaki hizmetler otomasyon hesabına götürür", async ({ page }) 
   await expect(page).toHaveURL(/\/araclar#otomasyon$/);
   await expect(page.locator("main:visible #otomasyon")).toBeInViewport();
 });
+
+test("belge demosu: başlık yokken yanlış kaynak, başlıkla doğrusu, cevabı yoksa bilmiyorum", async ({ page }) => {
+  await page.goto("/hizmetler/yapay-zeka-ve-rag");
+  await page.waitForLoadState("networkidle");
+  const demo = page.locator("main:visible #kaynak");
+  await expect(demo).toContainText("Yanlış belge.");
+  await demo.getByLabel("Belge başlığını her parçaya ekle").check();
+  await expect(demo).toContainText("Bulunan kaynak: Masraf kuralları");
+  await expect(demo).not.toContainText("Yanlış belge.");
+  await demo.getByRole("radio", { name: "Kreş yardımı var mı?" }).check();
+  await expect(demo).toContainText("Belgelerde bu sorunun cevabı yok.");
+});

@@ -35,6 +35,27 @@ draft: false
 - **Otomatik kontroller:** [her gönderimde](https://github.com/salihoglueyup/portfolio/blob/main/.github/workflows/ci.yml) lint, birim testleri, uçtan uca testler, iki temada [erişilebilirlik denetimi](https://github.com/salihoglueyup/portfolio/blob/main/e2e/erisilebilirlik.e2e.ts) (axe) ve [hız bütçesi](https://github.com/salihoglueyup/portfolio/blob/main/lighthouserc.json) (Lighthouse) çalışır. Biri kırılırsa hemen görürüm.
 - **Kendini izleme:** canlı site her gün, 4 saatte bir ve haftada bir farklı derinlikte [yoklanır](https://github.com/salihoglueyup/portfolio/blob/main/.github/workflows/canli-izleme.yml). Sorun çıkınca GitHub'da kayıt açılır, düzelince kapanır.
 
+## Koddan bir parça
+
+[Ölçüm hatası yazısındaki](/yazilar/cyberguard-olcum-hatasi) demonun doğru yöntemi: kayıtlar önce ikiye bölünüyor, pencereler sonra her parçanın içinde açılıyor. Hiçbir kayıt iki tarafa birden düşmediği için sızıntı sıfır.
+
+```ts title="lib/leak.ts"
+if (method === "splitFirst") {
+  // Önce kayıtlar bölünür, pencereler her parçanın kendi içinde çıkarılır.
+  const cut = Math.round(records * (1 - testRatio));
+  const train = Math.max(0, cut - window + 1);
+  const test = Math.max(0, records - cut - window + 1);
+  return {
+    isTest: [...Array(train).fill(false), ...Array(test).fill(true)],
+    leakedWindows: 0,
+    sharedRecords: 0,
+    trainNeighbour: 0,
+  };
+}
+```
+
+[GitHub'da gör](https://github.com/salihoglueyup/portfolio/blob/a7278960e71113b56c6faa1f6e8dc79180b16d5b/lib/leak.ts#L38-L49)
+
 ## Rakamlarla
 
 | Ölçü | Sınır | Ana sayfa | Proje sayfası |

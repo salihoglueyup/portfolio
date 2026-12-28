@@ -35,6 +35,27 @@ Whether applying for jobs or looking for freelance work, I needed to show my pro
 - **Automatic checks:** [every push](https://github.com/salihoglueyup/portfolio/blob/main/.github/workflows/ci.yml) runs lint, unit tests, end-to-end tests, an [accessibility audit](https://github.com/salihoglueyup/portfolio/blob/main/e2e/erisilebilirlik.e2e.ts) in both themes (axe) and a [speed budget](https://github.com/salihoglueyup/portfolio/blob/main/lighthouserc.json) (Lighthouse). If one breaks, I see it right away.
 - **Self-monitoring:** the live site is [checked](https://github.com/salihoglueyup/portfolio/blob/main/.github/workflows/canli-izleme.yml) daily, every 4 hours and weekly at different depths. When something breaks, an issue is opened on GitHub, and it is closed once fixed.
 
+## A piece of the code
+
+The correct method in the demo of [the measurement mistake post](/en/blog/cyberguard-measurement-mistake): records are split in two first, and windows are cut inside each part afterwards. No record lands on both sides, so the leak is zero.
+
+```ts title="lib/leak.ts"
+if (method === "splitFirst") {
+  // Önce kayıtlar bölünür, pencereler her parçanın kendi içinde çıkarılır.
+  const cut = Math.round(records * (1 - testRatio));
+  const train = Math.max(0, cut - window + 1);
+  const test = Math.max(0, records - cut - window + 1);
+  return {
+    isTest: [...Array(train).fill(false), ...Array(test).fill(true)],
+    leakedWindows: 0,
+    sharedRecords: 0,
+    trainNeighbour: 0,
+  };
+}
+```
+
+[View on GitHub](https://github.com/salihoglueyup/portfolio/blob/a7278960e71113b56c6faa1f6e8dc79180b16d5b/lib/leak.ts#L38-L49)
+
 ## In numbers
 
 | Measure | Limit | Home | Project page |

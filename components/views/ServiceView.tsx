@@ -1,4 +1,5 @@
 import { Check, Mail } from "lucide-react";
+import { KaynakDemo } from "@/components/lab/gec";
 import { OtomasyonHesap } from "@/components/lab/OtomasyonHesap";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { Process } from "@/components/sections/Process";
@@ -93,6 +94,14 @@ export function ServiceView({ locale, service }: { locale: Locale; service: Serv
         </Satir>
       </Bolum>
       <Process locale={locale} title={faq.process.question} />
+
+      {service.id === "ai" && (
+        <Bolum id="kaynak" title={TOOL_TITLES.kaynak[locale]}>
+          <Satir className="py-5">
+            <KaynakDemo locale={locale} duz />
+          </Satir>
+        </Bolum>
+      )}
 
       {service.id === "automation" && (
         <Bolum id="hesap" title={TOOL_TITLES.otomasyon[locale]}>

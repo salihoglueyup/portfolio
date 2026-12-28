@@ -86,7 +86,9 @@ Tek uygulamada toplanan parçalar için `hubs` kullanılır: parçalar solda, uy
 
 ## Sistem çizimi
 
-Çizimler yalnızca paylaşım görselinde görünür. Sayfada aynı akış yazı olarak durur (yukarıda).
+Çizimler paylaşım görselinde görünür. Sayfada da göstermek için `components/ui/Pafta.tsx` içine bölüm adlarını ekleyip MDX'te `<Pafta proje="univercity" locale="tr" />` yazın; çizim ekran okuyucudan gizlidir, aynı akış altında yazıyla durmalıdır.
+
+**Koddan bir parça:** proje sayfasına en çok 15 satır kod ve tam commit numaralı GitHub bağlantısı konur. Satır aralığını ve iki dilin aynı olduğunu `lib/kodParcasi.test.ts` denetler. Kodu mülakatta anlatabiliyor olmalısın.
 
 1. Yalnızca `lib/data/flows.ts` içinde olan ve projenin kodundan doğrulanmış bir akışı çiz. Akış bilinmiyorsa çizme.
 2. `components/ui/drawings/<Ad>Drawing.tsx`: 640×360 alan, çizgi kalınlıkları `style.ts` dosyasından, renkler yalnızca `var(--color-*)`. Yazı eklenmez.

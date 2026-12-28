@@ -1,10 +1,11 @@
 import type { MDXComponents } from "mdx/types";
 import { IlkIs } from "@/components/lab/IlkIs";
-import { BellekHesap, LeakDemo } from "@/components/lab/gec";
+import { BellekHesap, KaynakDemo, LeakDemo } from "@/components/lab/gec";
 import { OtomasyonHesap } from "@/components/lab/OtomasyonHesap";
 import { Akis } from "@/components/ui/Akis";
 import { CodeBlock } from "@/components/ui/CodeBlock";
 import { Merkez } from "@/components/ui/Merkez";
+import { Pafta } from "@/components/ui/Pafta";
 
 const components: MDXComponents = {
   // Yazılara gömülebilen etkileşimli demolar
@@ -12,9 +13,11 @@ const components: MDXComponents = {
   BellekHesap,
   OtomasyonHesap,
   IlkIs,
+  KaynakDemo,
   // Proje akışı ve şeması (lib/data/flows.ts)
   Akis,
   Merkez,
+  Pafta,
   h2: (props) => <h2 className="mt-10 text-[1.3125rem] font-semibold sm:text-2xl leading-tight tracking-tight" {...props} />,
   p: (props) => <p className="mt-4" {...props} />,
   ul: (props) => <ul className="mt-4 list-[square] space-y-2 pl-5 marker:text-field" {...props} />,

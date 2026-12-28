@@ -25,7 +25,29 @@ Taban puanları ve kontenjanlar **gerçek değildir**. Sistemi geliştirmek içi
 
 ## Nasıl çalışıyor
 
+<Pafta proje="univercity" locale="tr" />
+
 <Akis proje="univercity" locale="tr" />
+
+## Koddan bir parça
+
+Modele her soruda giden talimatın kurallar kısmı. İkinci kural en önemlisi: belgelerde cevap yoksa model tahmin yürütmesin, bunu söylesin.
+
+```text title="rag_pipeline.py"
+ÖNEMLİ KURALLAR:
+1. Yalnızca sağlanan belgelerdeki bilgileri kullan
+2. Eğer belgeler yeterli bilgi içermiyorsa, bunu açıkça söyle
+3. Puan, kontenjan ve üniversite bilgilerini net bir şekilde belirt
+4. Yanıtın sonunda "📚 Kaynaklar:" başlığı altında kullandığın üniversite ve bölümleri listele
+5. Türkçe yaz
+
+BELGELER:
+{context}
+
+KULLANICI SORUSU: {query}
+```
+
+[GitHub'da gör](https://github.com/salihoglueyup/UniverCity-Universite-Rehber-Asistani/blob/ea87f663328b322a49e81d3c844a1666fb4639d6/rag_pipeline.py#L76-L86)
 
 ## Teknik tercihler
 
@@ -33,3 +55,7 @@ Taban puanları ve kontenjanlar **gerçek değildir**. Sistemi geliştirmek içi
 - **Bellek içi depo:** ayrı bir veritabanı kurmadan, uygulama açılırken dizin oluşturuluyor.
 - **Sıkı yanıt kuralları:** modelden yalnızca bulunan parçaları kullanması, bilgi yetmiyorsa bunu söylemesi ve kaynakları listelemesi isteniyor.
 - **Kaynaklar ekranda:** yanıtın altında hangi kayıtlardan yararlanıldığı açılıp görülebiliyor.
+
+## Sınırlar
+
+Kayıtlar üçer cümlelik parçalara bölünüyor ve üniversitenin adı her parçada geçmiyor. Model yalnızca parçanın metnini gördüğü için iki üniversitenin bilgisini karıştırabilir. Düzeltmesi belli: adı her parçanın başına eklemek. Bunu henüz yapmadım.

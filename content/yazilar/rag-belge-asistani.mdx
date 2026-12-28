@@ -28,6 +28,10 @@ Genel bir sohbet aracına şirketinin izin yönetmeliğini sorarsan iki şeyden 
 - **Belgeler eskiyor.** Yönetmelik güncellenince arama dizini de güncellenmeli. Kimin, ne zaman güncelleyeceği baştan belli olmalı.
 - **Yetkiler unutuluyor.** Herkesin görmemesi gereken belgeler aynı dizine girerse asistan onları herkese anlatır. Arama, soran kişinin görebileceği belgelerle sınırlanmalı.
 
+Parçanın hangi belgeden geldiği içinde yazmayınca arama nasıl karışıyor, aşağıda deneyebilirsin.
+
+<KaynakDemo locale="tr" />
+
 ## Her zaman RAG gerekmez
 
 Toplam metin küçükse arama katmanına hiç gerek olmayabilir. Güncel modeller yüz binlerce kelimeyi tek seferde okuyabiliyor. Bu site için yazdığım, henüz yayına açmadığım "Bana sor" asistanını da böyle kurdum: sitenin bütün metni zaten birkaç bin kelime, hepsi modele veriliyor ve önbelleğe alınıyor. Ayrı bir vektör veritabanı yok. Daha az parça, daha az bozulacak yer demek.

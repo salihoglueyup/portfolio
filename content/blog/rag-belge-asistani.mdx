@@ -28,6 +28,10 @@ Ask a general chat tool about your company's leave policy and one of two things 
 - **Documents go stale.** When the policy changes, the search index has to change too. Who updates it, and when, should be clear from the start.
 - **Permissions are forgotten.** If documents that not everyone should see go into the same index, the assistant will tell everyone about them. Search should be limited to documents the person asking is allowed to see.
 
+You can try below how the search gets confused when a part does not say which document it came from.
+
+<KaynakDemo locale="en" />
+
 ## You do not always need RAG
 
 If the total amount of text is small, you may not need a search layer at all. Current models can read hundreds of thousands of words in one go. I built the "Ask" assistant for this site the same way, though it is not switched on yet: the whole site is only a few thousand words, so all of it goes to the model and is cached, with no separate vector database. Fewer parts means fewer things that can break.
