@@ -1,7 +1,10 @@
+import { ViewTransition } from "react";
+import { Oynat } from "@/components/ui/Oynat";
 import { drawings } from "@/components/ui/drawings";
 import { PARTS } from "@/components/ui/drawings/bolumler";
 import { LEFT } from "@/components/ui/drawings/shareSvg";
 import type { Locale } from "@/lib/i18n";
+import { ui } from "@/lib/ui";
 
 /** Projenin çizimi, bulunduğu çerçevede yatay ortalı (`.pafta` içinde durur) */
 export function SistemCizimi({ proje }: { proje: string }) {
@@ -14,20 +17,28 @@ export function SistemCizimi({ proje }: { proje: string }) {
   );
 }
 
-/** Çerçeveli sistem çizimi ve bölümlerinin adları (components/ui/drawings). Aynı akış sayfada yazıyla da durduğu için ekran okuyucudan gizlidir. */
+/**
+ * Çerçeveli sistem çizimi ve bölümlerinin adları (components/ui/drawings). Görününce sistemi bir kez oynatır.
+ * Aynı akış sayfada yazıyla da durduğu için ekran okuyucudan gizlidir. Projeler listesindeki küçük çizim
+ * (ProjeSatirlari) aynı geçiş adını taşır; tıklanınca büyüyerek buraya gelir.
+ */
 export function Pafta({ proje, locale, className = "my-7" }: { proje: string; locale: Locale; className?: string }) {
   const parts = PARTS[proje];
   if (!drawings[proje] || !parts) throw new Error(`components/ui/Pafta.tsx: "${proje}" çizimi yok`);
   return (
-    <div aria-hidden="true" className={`pafta grafik ${className}`}>
-      <SistemCizimi proje={proje} />
-      <div className="relative grid border-t border-line bg-bg" style={{ gridTemplateColumns: parts.widths.map((w) => `minmax(0, ${w}fr)`).join(" ") }}>
-        {parts[locale].map((part) => (
-          <span key={part} className="bilgi border-line px-1 py-2 text-center leading-snug wrap-anywhere hyphens-auto not-first:border-l max-sm:text-xs sm:px-2">
-            {part}
-          </span>
-        ))}
-      </div>
-    </div>
+    <Oynat label={ui[locale].projects.replay} className={className}>
+      <ViewTransition name={`cizim-${proje}`} share="cizim" default="none">
+        <div aria-hidden="true" className="pafta grafik">
+          <SistemCizimi proje={proje} />
+          <div className="relative grid border-t border-line bg-bg" style={{ gridTemplateColumns: parts.widths.map((w) => `minmax(0, ${w}fr)`).join(" ") }}>
+            {parts[locale].map((part) => (
+              <span key={part} className="bilgi border-line px-1 py-2 text-center leading-snug wrap-anywhere hyphens-auto not-first:border-l max-sm:text-xs sm:px-2">
+                {part}
+              </span>
+            ))}
+          </div>
+        </div>
+      </ViewTransition>
+    </Oynat>
   );
 }

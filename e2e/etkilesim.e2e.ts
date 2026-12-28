@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 test("dil bağlantısı bulunulan sayfanın karşılığına gider ve geri döner", async ({ page }) => {
   await page.goto("/projeler/cyberguard-ai");
@@ -439,6 +439,108 @@ test("proje çizimi metinden önce gelir; listede geniş ekranda çizim, telefon
   const drawing = (await page.locator("main:visible .pafta").boundingBox())!;
   const problem = (await page.getByRole("heading", { name: "Problem" }).boundingBox())!;
   expect(drawing.y + drawing.height).toBeLessThan(problem.y);
+});
+
+test("giriş çizimi oturumda bir kez çizilir", async ({ page }) => {
+  // Kısa süren hareket sayfanın içinde kaydedilir; dışarıdan bakmak yavaş makinede kaçırabilirdi
+  await page.addInitScript(() => {
+    const seen = ((window as unknown as { oynayan: string[] }).oynayan = []) as string[];
+    document.addEventListener("animationstart", (e) => e.animationName.startsWith("cizim-") && seen.push(e.animationName));
+  });
+  const played = () => page.evaluate(() => (window as unknown as { oynayan: string[] }).oynayan.length);
+  const flag = () => page.evaluate(() => "cizim" in document.documentElement.dataset);
+  await page.goto("/");
+  // Ölçü çizgisi, üç harf ve üç tarama
+  await expect.poll(played).toBe(7);
+  await expect.poll(flag).toBe(false);
+  // Başka sayfaya gidip dönünce ve yenileyince yeniden oynamaz
+  await page.locator("main:visible").getByRole("link", { name: "Özgeçmiş" }).first().click();
+  await expect(page).toHaveURL(/\/ozgecmis$/);
+  await page.goBack();
+  await expect(page.locator("main:visible .cizim")).toBeVisible();
+  expect(await played()).toBe(7);
+  await page.reload();
+  // İşaret boyanmadan önce konur; yüklenen sayfada yoksa çizim oynamaz
+  expect(await flag()).toBe(false);
+  expect(await played()).toBe(0);
+});
+
+test.describe("proje çiziminin oynaması", () => {
+  const state = (page: Page) => page.locator("main:visible .oynat").getAttribute("data-durum");
+  const faded = (page: Page) =>
+    page.locator("main:visible .oynat").evaluate((e) => [...e.querySelectorAll("[data-adim]")].filter((x) => getComputedStyle(x).opacity !== "1").length);
+
+  test("görününce bir kez oynar, düğme yeniden oynatır, sayfaya dönünce kendiliğinden başlamaz", async ({ page }) => {
+    await page.goto("/projeler/univercity");
+    await page.locator("main:visible .oynat").scrollIntoViewIfNeeded();
+    await expect.poll(() => state(page)).toBe("oynuyor");
+    await expect.poll(() => state(page)).toBe("bitti");
+    expect(await faded(page)).toBe(0);
+    await page.getByRole("button", { name: "Çizimi yeniden oynat" }).click();
+    expect(await state(page)).toBe("oynuyor");
+    expect(await faded(page)).toBeGreaterThan(0);
+    await page.getByRole("banner").getByRole("link", { name: /Ana sayfa/ }).click();
+    await expect(page).toHaveURL(/\/$/);
+    await page.goBack();
+    await expect(page.locator("main:visible .oynat")).toBeVisible();
+    expect(await state(page)).toBe("bitti");
+  });
+
+  test("oynaması biten çizim, hareketsiz çizimle aynıdır", async ({ page, isMobile }) => {
+    test.skip(isMobile);
+    const places = () =>
+      page.locator("main:visible .oynat").evaluate((e) => {
+        e.dataset.durum = "bitti";
+        const frame = e.getBoundingClientRect();
+        return [...e.querySelectorAll(".pafta svg *")].map((x) => x.getBoundingClientRect()).map((r) => [r.x - frame.x, r.y - frame.y, r.width, r.height].map(Math.round));
+      });
+    for (const slug of ["axiar-one", "univercity", "cyberguard-ai", "carbontrace", "universite-bilgi-sistemi", "ecozyon-tech", "portfolyo"]) {
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await page.goto(`/projeler/${slug}`);
+      const played = await places();
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      expect(played, slug).toEqual(await places());
+    }
+  });
+
+  test("baskıda ve hareket azaltmada çizim tamdır, düğme yoktur", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/projeler/cyberguard-ai");
+    expect(await faded(page)).toBe(0);
+    await expect(page.locator("main:visible .oynat-dugme")).toBeHidden();
+    // Hareket açık, çizim daha oynamadan yazdırılırsa
+    await page.emulateMedia({ reducedMotion: "no-preference", media: "print" });
+    await page.locator("main:visible .oynat").evaluate((e) => (e.dataset.durum = "bekle"));
+    expect(await faded(page)).toBe(0);
+    await expect(page.locator("main:visible .oynat-dugme")).toBeHidden();
+  });
+
+  test.describe("JavaScript kapalıyken", () => {
+    test.use({ javaScriptEnabled: false });
+    test("çizim tam görünür, işe yaramayan düğme görünmez", async ({ page }) => {
+      await page.goto("/projeler/cyberguard-ai");
+      expect(await faded(page)).toBe(0);
+      await expect(page.locator(".oynat-dugme")).toBeHidden();
+    });
+  });
+});
+
+test("projeler listesindeki çizim, projenin sayfasına büyüyerek gider", async ({ page, isMobile }) => {
+  test.skip(isMobile);
+  await page.goto("/projeler", { waitUntil: "networkidle" });
+  await page.evaluate(() => {
+    const names = ((window as unknown as { gecis: Set<string> }).gecis = new Set<string>());
+    const look = () => {
+      for (const a of document.getAnimations()) names.add((a.effect as KeyframeEffect | null)?.pseudoElement ?? "");
+      requestAnimationFrame(look);
+    };
+    look();
+  });
+  await page.locator("main:visible").getByRole("link", { name: /UniverCity/ }).first().click();
+  await expect(page).toHaveURL(/\/projeler\/univercity$/);
+  await expect
+    .poll(() => page.evaluate(() => [...(window as unknown as { gecis: Set<string> }).gecis].filter((n) => n.includes("group(cizim-"))))
+    .toEqual(["::view-transition-group(cizim-univercity)"]);
 });
 
 test("kod bağlantısı özetin hemen altında, sınırlar notu ölçüm yazısına bağlı", async ({ page }) => {

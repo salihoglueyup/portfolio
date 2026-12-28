@@ -70,6 +70,13 @@ Yeni bölüm `Bolum` bileşeniyle açılır (bant, başlık, içerik). Köşeler
 
 Hareket süreleri üç değişkendedir: `--sure-kisa` (dokunma, renk), `--sure-orta` (yer değiştirme), `--sure-uzun` (açılış, sayfa geçişi). `prefers-reduced-motion` açıkken hareket kapanır. Sürekli çalışan animasyon eklenmez; bunu `e2e/etkilesim.e2e.ts` denetler.
 
+Sayfa başına kendiliğinden başlayan en çok bir hareket olur; ad, tanıtım, düğme ve gerçek yazı hiç beklemez. Çizimin bitmiş hâli varsayılandır, gizli hâli yalnızca `@keyframes` içinde durur; baskıda, hareket azaltmada ve JavaScript kapalıyken çizim tam görünür.
+
+- **Giriş:** `cizimScript` (`lib/theme.ts`) ana sayfa oturumda ilk kez açılırken `<html>`e `data-cizim` koyar, 1,6 saniye sonra kaldırır.
+- **Proje çizimi:** `components/ui/Oynat.tsx` çizim görününce `data-adim` adımlarını sırayla bir kez oynatır. Next.js eski sayfayı gizleyip sakladığı için "bir kez" kuralı `data-durum` ile tutulur.
+- **Listeden sayfaya:** iki çizim aynı `<ViewTransition name="cizim-…">` adını taşır. Tarayıcının geri düğmesinde oynamaz.
+- `pathLength` ile `non-scaling-stroke` birlikte kullanılmaz: Chrome'da çizgi yarım kalır. Yerine `scale`, `translate` ve `opacity`.
+
 - `components/ui/drawings/` içindeki sistem çizimleri gerçek akıştan gelir: `Pafta` ile proje sayfasında, küçük hâliyle projeler listesinde ve paylaşım görsellerinde durur. Liste tarayıcıda çalıştığı için çizimler `ProjectsView`da üretilip hazır verilir.
 
 ## Bilinmesi gerekenler

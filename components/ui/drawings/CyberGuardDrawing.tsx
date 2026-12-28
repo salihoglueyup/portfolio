@@ -17,7 +17,7 @@ export function CyberGuardDrawing() {
   return (
     <svg {...svg}>
       {/* Kayıtlar: her satır bir kayıt, her çizgi bir özellik */}
-      <g stroke="var(--color-field)" className={bold}>
+      <g data-adim="1" stroke="var(--color-field)" className={bold}>
         {Array.from({ length: ROWS }, (_, r) =>
           Array.from({ length: 5 }, (_, c) => {
             const inside = r >= FIRST && r < FIRST + 10;
@@ -26,27 +26,27 @@ export function CyberGuardDrawing() {
         )}
       </g>
       {/* Pencere birer kayıt kayar; kesikli çerçeve bir sonraki penceredir */}
-      <rect x="73" y={TOP + 19} width="140" height={BOTTOM - TOP} stroke="var(--color-accent)" strokeOpacity="0.6" strokeDasharray="3 6" />
-      <rect x="66" y={TOP} width="140" height={BOTTOM - TOP} stroke="var(--color-accent)" />
-      <path d={`M48 ${TOP}v${BOTTOM - TOP}M42 ${TOP}h12M42 ${BOTTOM}h12`} stroke="var(--color-field)" />
+      <rect data-adim="2" x="73" y={TOP + 19} width="140" height={BOTTOM - TOP} stroke="var(--color-accent)" strokeOpacity="0.6" strokeDasharray="3 6" />
+      <rect data-adim="2" x="66" y={TOP} width="140" height={BOTTOM - TOP} stroke="var(--color-accent)" />
+      <path data-adim="2" d={`M48 ${TOP}v${BOTTOM - TOP}M42 ${TOP}h12M42 ${BOTTOM}h12`} stroke="var(--color-field)" />
       {/* Süzgeç bir seferde komşu 5 kayda bakar */}
-      <rect x="71" y={TOP + 3} width="130" height="89" fill="var(--color-accent)" fillOpacity="0.14" />
-      <path d={`M201 ${TOP + 3}L262 ${cell(1)}M201 ${TOP + 92}L262 ${cell(1)}`} stroke="var(--color-field)" />
-      <g stroke="var(--color-accent)" fill="var(--color-bg)">
+      <rect data-adim="3" x="71" y={TOP + 3} width="130" height="89" fill="var(--color-accent)" fillOpacity="0.14" />
+      <path data-adim="3" d={`M201 ${TOP + 3}L262 ${cell(1)}M201 ${TOP + 92}L262 ${cell(1)}`} stroke="var(--color-field)" />
+      <g data-adim="3" stroke="var(--color-accent)" fill="var(--color-bg)">
         {[0, 1, 2].map((i) => (
           <path key={i} d={`M${262 + i * 16} ${TOP + 14}l22 -14v${BOTTOM - TOP - 14}l-22 14z`} />
         ))}
       </g>
       {/* LSTM: havuzlamadan sonra kalan 5 adım; durum yukarıdan aşağı taşınır */}
-      <path d={Array.from({ length: 5 }, (_, i) => `M316 ${cell(i)}H386`).join("")} stroke="var(--color-field)" />
-      <path d={`M394 ${cell(0)}V${cell(4)}`} stroke="var(--color-accent)" className={bold} />
-      <g stroke="var(--color-accent)" fill="var(--color-bg)" className={bold}>
+      <path data-adim="4 ciz" d={Array.from({ length: 5 }, (_, i) => `M316 ${cell(i)}H386`).join("")} stroke="var(--color-field)" />
+      <path data-adim="5 in" d={`M394 ${cell(0)}V${cell(4)}`} stroke="var(--color-accent)" className={bold} />
+      <g data-adim="4" stroke="var(--color-accent)" fill="var(--color-bg)" className={bold}>
         {Array.from({ length: 5 }, (_, i) => (
           <circle key={i} cx="394" cy={cell(i)} r="8" fill={i === 4 ? "var(--color-accent)" : undefined} />
         ))}
       </g>
       {/* İki olası sonuç; hiçbiri seçilmiş gibi durmaz */}
-      <g stroke="var(--color-accent)">
+      <g data-adim="6" stroke="var(--color-accent)">
         <path d={`M402 ${cell(4)}H412C436 ${cell(4)} 418 ${MID} 442 ${MID}C464 ${MID} 458 ${MID - 54} 480 ${MID - 54}M442 ${MID}C464 ${MID} 458 ${MID + 54} 480 ${MID + 54}`} />
         <circle cx="489" cy={MID - 54} r="8" />
         <circle cx="489" cy={MID + 54} r="8" />

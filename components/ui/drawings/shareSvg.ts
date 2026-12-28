@@ -15,6 +15,7 @@ export async function shareSvg(slug: string) {
   if (!Drawing) return undefined;
   const { renderToStaticMarkup } = await import("react-dom/server");
   return renderToStaticMarkup(createElement(Drawing))
+    .replace(/ data-adim="[^"]*"/g, "")
     .replaceAll('class="kalin"', 'stroke-width="4"')
     .replace('class="ince"', 'stroke-width="3"')
     .replace(/var\(--color-(\w+)\)/g, (_, key: string) => PALET[key as keyof typeof PALET])

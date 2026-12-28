@@ -92,7 +92,7 @@ Tek uygulamada toplanan parçalar için `hubs` kullanılır: parçalar solda, uy
 **Koddan bir parça:** proje sayfasına en çok 15 satır kod ve tam commit numaralı GitHub bağlantısı konur. Satır aralığını ve iki dilin aynı olduğunu `lib/kodParcasi.test.ts` denetler. Kodu mülakatta anlatabiliyor olmalısın.
 
 1. Yalnızca `lib/data/flows.ts` içinde olan ve projenin kodundan doğrulanmış bir akışı çiz. Akış bilinmiyorsa çizme, proje taslak kalsın.
-2. `components/ui/drawings/<Ad>Drawing.tsx`: 640×360 alan, çizgi kalınlıkları `style.ts` dosyasından, renkler yalnızca `var(--color-*)`. Yazı eklenmez, köşeler düzdür.
+2. `components/ui/drawings/<Ad>Drawing.tsx`: 640×360 alan, çizgi kalınlıkları `style.ts` dosyasından, renkler yalnızca `var(--color-*)`. Yazı eklenmez, köşeler düzdür. Her parçaya hangi adımda belireceğini yazan `data-adim` verilir (`style.ts` anlatır); birbirini izlemeyen parçalar aynı adımdadır.
 3. Proje adını `drawings/index.ts` listesine, bölüm adlarını ve genişliklerini `drawings/bolumler.ts` dosyasına ekle. Adlar akıştaki adımlardan gelir.
 4. Sayfada ve paylaşım görselinde ortalanması için `drawings/shareSvg.ts` içindeki `LEFT` değerini ver ve görsele bak (adresi sayfanın `og:image` etiketinde).
 5. Akış değişince çizimi de güncelle. CarbonTrace çizimindeki oran (`ARC`) her yıl değişir.

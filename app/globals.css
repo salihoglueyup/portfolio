@@ -190,6 +190,12 @@ body {
   }
 }
 
+/* Projeler listesindeki çizim, projenin sayfasındaki çizime büyür */
+::view-transition-group(.cizim) {
+  animation-duration: var(--sure-uzun);
+  animation-timing-function: var(--yavaslayan);
+}
+
 /* Kod renklendirme (rehype-pretty-code): iki temanın rengi de satırda hazır gelir */
 code[data-theme*=" "],
 code[data-theme*=" "] span {
@@ -538,6 +544,89 @@ main {
 }
 .pafta .ince :is(.kalin, .kalin > *) {
   stroke-width: 1.5px;
+}
+
+/* Çizimin oynaması (components/ui/Oynat.tsx): adımlar silik taslaktan koyu çizgiye sırayla döner.
+   Bitmiş hâl varsayılandır; baskıda, hareket azaltmada ve JavaScript kapalıyken çizim tam görünür. */
+.oynat-dugme {
+  display: none;
+}
+@media screen and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .oynat-dugme {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 1.75rem;
+    margin-left: auto;
+  }
+  .oynat-dugme:hover {
+    color: var(--color-fg);
+  }
+  .oynat [data-adim] {
+    --bas: calc(250ms + (var(--adim) - 1) * 300ms);
+  }
+  [data-adim~="1"] { --adim: 1; }
+  [data-adim~="2"] { --adim: 2; }
+  [data-adim~="3"] { --adim: 3; }
+  [data-adim~="4"] { --adim: 4; }
+  [data-adim~="5"] { --adim: 5; }
+  [data-adim~="6"] { --adim: 6; }
+  /* fill-box yalnızca uzayan çizgilerde: `transform` özniteliği olan parçanın (CarbonTrace'in dilimi) dönme noktasını kaydırırdı */
+  [data-adim~="ciz"] { --once: 0 1; transform-box: fill-box; transform-origin: left; }
+  [data-adim~="in"] { --once: 1 0; transform-box: fill-box; transform-origin: top; }
+  [data-adim~="dus"] { --yer: 0 -90px; }
+  /* Betik gelmeden önce silik bekler; betik hiç gelmezse üç saniye sonra tam görünür */
+  .oynat:not([data-durum]) [data-adim] {
+    animation: adim 3s step-end;
+  }
+  .oynat[data-durum="bekle"] [data-adim] {
+    animation: adim 1s step-end both paused;
+  }
+  .oynat[data-durum="oynuyor"] [data-adim] {
+    animation: adim 420ms var(--yavaslayan) var(--bas) backwards;
+  }
+}
+@keyframes adim {
+  from {
+    opacity: 0.15;
+    scale: var(--once, 1 1);
+    translate: var(--yer, 0 0);
+  }
+}
+
+/* Girişin çizilmesi (components/ui/Cizim.tsx): ölçü ortadan açılır, harfler sırayla yükselir, tarama dolar.
+   İşareti lib/theme.ts koyar ve kaldırır. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-cizim] .cizim-olcu {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: cizim-olcu 600ms var(--yavaslayan) backwards;
+  }
+  [data-cizim] .cizim-harf {
+    animation: cizim-harf 480ms var(--yavaslayan) backwards;
+  }
+  [data-cizim] .cizim-harf-1 { animation-delay: 150ms; }
+  [data-cizim] .cizim-harf-2 { animation-delay: 300ms; }
+  [data-cizim] .cizim-harf-3 { animation-delay: 450ms; }
+  [data-cizim] .cizim-tarama {
+    animation: cizim-tarama 450ms ease-out 800ms backwards;
+  }
+}
+@keyframes cizim-olcu {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes cizim-harf {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+@keyframes cizim-tarama {
+  from {
+    fill-opacity: 0;
+  }
 }
 
 /* Merkez şeması (components/ui/Merkez.tsx): soldaki parçalar ortadaki uygulamada birleşir. Dar alanda alt alta iner. */

@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { RefCapture } from "@/components/ui/RefCapture";
 import type { Locale } from "@/lib/i18n";
 import { siteGraph } from "@/lib/jsonld";
-import { themeScript } from "@/lib/theme";
+import { cizimScript, themeScript } from "@/lib/theme";
 import { ui } from "@/lib/ui";
 import "@/app/globals.css";
 
@@ -27,7 +27,7 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
     >
       <body className="bg-bg font-sans antialiased">
         {/* İçerik boyanmadan önce çalışır, yanlış temanın bir an görünmesini önler. */}
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: `${themeScript}${cizimScript}` }} />
         <JsonLd data={siteGraph(locale)} />
         <a
           href="#icerik"

@@ -4,7 +4,7 @@ import { angle, guides, letters } from "@/lib/cizim";
 const text = "fill-muted font-mono text-[20px] sm:text-[12px]";
 const arrows = { markerStart: "url(#cizim-ok)", markerEnd: "url(#cizim-ok)" };
 
-/** Girişteki teknik çizim: eşölçülü EZS harfleri, yardımcı çizgiler ve sütunun gerçek genişliğini yazan ölçü. */
+/** Girişteki teknik çizim: eşölçülü EZS harfleri, yardımcı çizgiler ve sütunun gerçek genişliğini yazan ölçü. Oturumda bir kez çizilir (lib/theme.ts, app/globals.css). */
 export function Cizim({ label }: { label: string }) {
   return (
     <svg viewBox="0 0 768 424" role="img" aria-label={label} fill="none" className="cizim block w-full print:hidden">
@@ -21,14 +21,15 @@ export function Cizim({ label }: { label: string }) {
           <path key={d} d={d} />
         ))}
       </g>
-      {letters.map(({ top, sides }) => (
-        <g key={top}>
+      {letters.map(({ top, sides }, i) => (
+        // Arkadaki harf önce çizilir ama okuma sırasıyla belirir: E, Z, S
+        <g key={top} className={`cizim-harf cizim-harf-${letters.length - i}`}>
           <path d={sides.join("")} className="fill-bg stroke-edge" />
           <polygon points={top} className="fill-bg" />
-          <polygon points={top} fill="url(#cizim-tarama)" className="stroke-field" strokeWidth="1.1" />
+          <polygon points={top} fill="url(#cizim-tarama)" className="cizim-tarama stroke-field" strokeWidth="1.1" />
         </g>
       ))}
-      <path d="M0 22H768" className="stroke-edge" {...arrows} />
+      <path d="M0 22H768" className="cizim-olcu stroke-edge" {...arrows} />
       <rect x="352" y="8" width="64" height="28" className="fill-bg" />
       <text x="384" y="26.5" textAnchor="middle" className={text}>
         <SutunGenisligi />

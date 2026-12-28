@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Etiketler } from "@/components/ui/Etiketler";
@@ -30,9 +31,11 @@ export function ProjeSatirlari({ locale, projects, stack, figures, heading: Head
                 {stack && <Etiketler items={project.stack} className="mt-3" />}
               </span>
               {figure && (
-                <span aria-hidden="true" className="pafta grafik m-4 hidden w-48 self-center transition-colors group-hover:border-accent md:block">
-                  {figure}
-                </span>
+                <ViewTransition name={`cizim-${project.slug}`} share="cizim" default="none">
+                  <span aria-hidden="true" className="pafta grafik m-4 hidden w-48 self-center transition-colors group-hover:border-accent md:block">
+                    {figure}
+                  </span>
+                </ViewTransition>
               )}
               <ArrowRight
                 className={`mx-[min(1rem,4vw)] mt-5 size-4 text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent ${figure ? "md:hidden" : ""}`}

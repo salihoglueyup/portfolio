@@ -102,6 +102,7 @@ const tr = {
   },
   projects: {
     inspect: "Projeyi incele",
+    replay: "Çizimi yeniden oynat",
     educational: "eğitim projesi",
     title: "Parçaları birbirine bağlayan işler.",
     all: "Tüm projeler",
@@ -329,6 +330,7 @@ const en: typeof tr = {
   },
   projects: {
     inspect: "View the project",
+    replay: "Replay the drawing",
     educational: "educational project",
     title: "Work that connects the pieces.",
     all: "All projects",

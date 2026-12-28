@@ -25,46 +25,46 @@ export function UniverCityDrawing() {
   return (
     <svg {...svg}>
       {/* Kayıtlar */}
-      <g stroke="var(--color-field)" fill="var(--color-bg)">
+      <g data-adim="1" stroke="var(--color-field)" fill="var(--color-bg)">
         {[2, 1, 0].map((i) => (
           <rect key={i} x={46 + i * 11} y={112 - i * 11} width="76" height="104" />
         ))}
       </g>
-      <g stroke="var(--color-field)" className={bold}>
+      <g data-adim="1" stroke="var(--color-field)" className={bold}>
         {[0, 1, 2, 3, 4].map((i) => (
           <path key={i} d={`M60 ${132 + i * 16}h${[46, 34, 42, 28, 38][i]}`} />
         ))}
       </g>
-      <path d="M152 164h32M178 158l7 6-7 6" stroke="var(--color-accent)" />
+      <path data-adim="2 ciz" d="M152 164h32M178 158l7 6-7 6" stroke="var(--color-accent)" />
       {/* Vektör uzayı */}
-      <g fill="var(--color-field)">
+      <g data-adim="2" fill="var(--color-field)">
         {others.map((p) => (
           <circle key={`${p.x}-${p.y}`} cx={p.x} cy={p.y} r="3.5" />
         ))}
       </g>
-      <g stroke="var(--color-accent)">
+      <g data-adim="4" stroke="var(--color-accent)">
         {closest.map((p) => (
           <path key={`${p.x}-${p.y}`} d={`M${QUESTION.x} ${QUESTION.y}L${p.x} ${p.y}`} />
         ))}
       </g>
-      <g fill="var(--color-accent)">
+      <g data-adim="4" fill="var(--color-accent)">
         {closest.map((p) => (
           <circle key={`${p.x}-${p.y}`} cx={p.x} cy={p.y} r="6" />
         ))}
       </g>
       {/* Soru yukarıdan gelir */}
-      <path d={`M${QUESTION.x} 56V${QUESTION.y - 10}`} stroke="var(--color-fg)" strokeDasharray="3 6" />
-      <circle cx={QUESTION.x} cy={QUESTION.y} r="7" fill="var(--color-fg)" />
-      <path d="M414 164h32M440 158l7 6-7 6" stroke="var(--color-accent)" />
+      <path data-adim="3 in" d={`M${QUESTION.x} 56V${QUESTION.y - 10}`} stroke="var(--color-fg)" strokeDasharray="3 6" />
+      <circle data-adim="3 dus" cx={QUESTION.x} cy={QUESTION.y} r="7" fill="var(--color-fg)" />
+      <path data-adim="5 ciz" d="M414 164h32M440 158l7 6-7 6" stroke="var(--color-accent)" />
       {/* Yanıt ve altındaki beş kaynak */}
-      <rect x="462" y="92" width="124" height="144" stroke="var(--color-accent)" fill="var(--color-bg)" />
-      <g stroke="var(--color-field)" className={bold}>
+      <rect data-adim="5" x="462" y="92" width="124" height="144" stroke="var(--color-accent)" fill="var(--color-bg)" />
+      <g data-adim="5" stroke="var(--color-field)" className={bold}>
         {[0, 1, 2, 3].map((i) => (
           <path key={i} d={`M480 ${116 + i * 17}h${[88, 74, 82, 48][i]}`} />
         ))}
       </g>
-      <path d="M462 192h124" stroke="var(--color-accent)" />
-      <g fill="var(--color-accent)">
+      <path data-adim="6" d="M462 192h124" stroke="var(--color-accent)" />
+      <g data-adim="6" fill="var(--color-accent)">
         {[0, 1, 2, 3, 4].map((i) => (
           <circle key={i} cx={482 + i * 21} cy="214" r="6" />
         ))}

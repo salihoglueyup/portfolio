@@ -13,22 +13,22 @@ export function UniversiteDrawing() {
   return (
     <svg {...svg}>
       {/* Arayüz */}
-      <rect x="40" y={MID - 54} width="124" height="108" stroke="var(--color-accent)" fill="var(--color-bg)" />
-      <path d={`M40 ${MID - 32}h124`} stroke="var(--color-accent)" />
-      <g stroke="var(--color-field)" className={bold}>
+      <rect data-adim="1" x="40" y={MID - 54} width="124" height="108" stroke="var(--color-accent)" fill="var(--color-bg)" />
+      <path data-adim="1" d={`M40 ${MID - 32}h124`} stroke="var(--color-accent)" />
+      <g data-adim="1" stroke="var(--color-field)" className={bold}>
         <path d={`M56 ${MID - 12}h44M56 ${MID + 8}h92M56 ${MID + 28}h70`} />
       </g>
       {/* İstek ve anlık bağlantı */}
-      <path d={`M164 ${MID - 14}h86M243 ${MID - 20}l7 6-7 6`} stroke="var(--color-accent)" />
-      <path d={`M172 ${MID + 18}h70`} stroke="var(--color-field)" strokeDasharray="4 5" />
-      <path d={`M175 ${MID + 12}l-7 6 7 6M243 ${MID + 12}l7 6-7 6`} stroke="var(--color-field)" />
+      <path data-adim="2 ciz" d={`M164 ${MID - 14}h86M243 ${MID - 20}l7 6-7 6`} stroke="var(--color-accent)" />
+      <path data-adim="2" d={`M172 ${MID + 18}h70`} stroke="var(--color-field)" strokeDasharray="4 5" />
+      <path data-adim="2" d={`M175 ${MID + 12}l-7 6 7 6M243 ${MID + 12}l7 6-7 6`} stroke="var(--color-field)" />
       {/* API: kimlik ve yetki kontrolü burada yapılır (giriş ve belge doğrulama adresleri hariç) */}
-      <rect x="254" y="46" width="92" height="240" stroke="var(--color-accent)" fill="var(--color-accent)" fillOpacity="0.12" className={bold} />
-      <path d={`M288 ${MID - 4}v-10a12 12 0 0 1 24 0v10`} stroke="var(--color-fg)" className={bold} />
-      <rect x="280" y={MID - 4} width="40" height="30" stroke="var(--color-fg)" className={bold} />
+      <rect data-adim="3" x="254" y="46" width="92" height="240" stroke="var(--color-accent)" fill="var(--color-accent)" fillOpacity="0.12" className={bold} />
+      <path data-adim="3" d={`M288 ${MID - 4}v-10a12 12 0 0 1 24 0v10`} stroke="var(--color-fg)" className={bold} />
+      <rect data-adim="3" x="280" y={MID - 4} width="40" height="30" stroke="var(--color-fg)" className={bold} />
       {/* Servisler API'ye ayrı ayrı bağlanır */}
       {marks.map((mark, i) => (
-        <g key={i}>
+        <g key={i} data-adim="4">
           <path d={`M346 ${y(i)}h52`} stroke="var(--color-field)" />
           {i === 0 ? (
             <g stroke="var(--color-accent)" fill="var(--color-bg)">

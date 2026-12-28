@@ -36,9 +36,27 @@ describe("sistem çizimleri", () => {
     expect(renderToStaticMarkup(createElement(Drawing!))).not.toMatch(/NaN|undefined|<text|#[0-9a-f]{6}/i);
   });
 
+  it.each(Object.entries(drawings))("%s: her parçanın adımı vardır, adımlar 1'den başlar ve atlamaz", (_slug, Drawing) => {
+    const html = renderToStaticMarkup(createElement(Drawing!));
+    const marks = [...html.matchAll(/data-adim="([^"]*)"/g)].map((m) => m[1]);
+    for (const mark of marks) expect(mark).toMatch(/^[1-6]( (ciz|in|dus))?$/);
+    const steps = [...new Set(marks.map((mark) => Number(mark[0])))].sort();
+    expect(steps).toEqual(steps.map((_, i) => i + 1));
+    // Her öğe kendisi ya da grubuyla bir adımdadır; işaretsiz kalan parça çizim başlarken tek başına koyu dururdu
+    const loose: string[] = [];
+    const inStep: boolean[] = [];
+    for (const [tag, close, name] of html.matchAll(/<(\/?)(\w+)[^>]*>/g)) {
+      if (close) {
+        if (name === "g") inStep.pop();
+      } else if (name === "g") inStep.push(Boolean(inStep.at(-1)) || tag.includes("data-adim"));
+      else if (name !== "svg" && !inStep.at(-1) && !tag.includes("data-adim")) loose.push(tag);
+    }
+    expect(loose).toEqual([]);
+  });
+
   it.each(Object.keys(drawings))("%s: paylaşım görseli düz SVG'ye eksiksiz çevrilir", async (slug) => {
     const svg = (await shareSvg(slug))!;
-    expect(svg).not.toMatch(/var\(|class=|<text|undefined|NaN/);
+    expect(svg).not.toMatch(/var\(|class=|data-|<text|undefined|NaN/);
     expect(svg).toContain('stroke-width="3"');
     expect(svg).toContain(`viewBox="${LEFT[slug]} -5 608 342"`);
   });

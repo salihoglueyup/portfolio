@@ -5,6 +5,12 @@ export const THEME_KEY = "tema";
 export const themeScript = `try{document.documentElement.dataset.theme=localStorage.getItem("${THEME_KEY}")||"light"}catch(e){}`;
 
 /**
+ * Yalnızca ana sayfa ilk kez açılırken çalışır: girişteki çizim oturumda bir kez çizilsin diye <html>'e işaret koyar,
+ * çizim bitince kaldırır (app/globals.css, "Girişin çizilmesi"). Boyanmadan önce çalışmalı; yoksa çizim görünüp silinir.
+ */
+export const cizimScript = `try{if(/^\\/(en\\/?)?$/.test(location.pathname)&&!sessionStorage.getItem("cizim")){sessionStorage.setItem("cizim","1");document.documentElement.dataset.cizim="";setTimeout(function(){delete document.documentElement.dataset.cizim},1600)}}catch(e){}`;
+
+/**
  * Temayı değiştirir. Renk geçişleri bu sırada kapatılır: yoksa her öğe kendi hızında döner ve sayfa bir an
  * iki temanın karışımı gibi görünür. `origin` verilirse (fareli ekranda tema düğmesi) yeni tema düğmeden
  * açılan bir daireyle gelir; dokunmatik ekranda ve hareket azaltmada anında değişir.
