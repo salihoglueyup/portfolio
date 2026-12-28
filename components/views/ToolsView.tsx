@@ -4,6 +4,7 @@ import { BellekHesap } from "@/components/lab/BellekHesap";
 import { OtomasyonHesap } from "@/components/lab/OtomasyonHesap";
 import { Bolum, Satir } from "@/components/ui/Bolum";
 import { PageHead } from "@/components/ui/PageHead";
+import { SayfaIzi } from "@/components/ui/SayfaIzi";
 import { paths, type Locale } from "@/lib/i18n";
 import { getPosts } from "@/lib/posts";
 import { TOOL_TITLES } from "@/lib/tools/basliklar";
@@ -21,6 +22,7 @@ export function ToolsView({ locale }: { locale: Locale }) {
 
   return (
     <main>
+      <SayfaIzi />
       <PageHead locale={locale} crumbs={[[t.title, paths[locale].tools]]} title={t.title} lead={t.lead} />
       {TOOLS.map(({ id, post: slug, Tool }) => {
         const post = posts.find((p) => p.slug === slug);

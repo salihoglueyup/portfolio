@@ -2,6 +2,7 @@ import { Check, Mail } from "lucide-react";
 import { OtomasyonHesap } from "@/components/lab/OtomasyonHesap";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { Process } from "@/components/sections/Process";
+import { AcilirSatir } from "@/components/ui/AcilirSatir";
 import { Bolum, Satir } from "@/components/ui/Bolum";
 import { HizmetIzgarasi } from "@/components/ui/HizmetIzgarasi";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -9,6 +10,7 @@ import { PageHead } from "@/components/ui/PageHead";
 import { ProjeSatirlari } from "@/components/ui/ProjeSatirlari";
 import { RelatedLinks } from "@/components/ui/RelatedLinks";
 import { serviceIcon } from "@/components/ui/Simge";
+import { clientFaqByLocale } from "@/lib/data/faq";
 import { profile } from "@/lib/data/profile";
 import { servicesByLocale } from "@/lib/data/services";
 import { paths, type Locale } from "@/lib/i18n";
@@ -20,12 +22,17 @@ import { TOOL_TITLES } from "@/lib/tools/basliklar";
 import type { Service } from "@/lib/types";
 import { ui } from "@/lib/ui";
 
-function Checks({ items }: { items: string[] }) {
+/** `kutu`: yapılanı değil, ziyaretçinin kendine soracağı ya da hazırlayacağı şeyi sayar; onay işareti yanıltır */
+function Checks({ items, kutu }: { items: string[]; kutu?: boolean }) {
   return (
     <ul className="space-y-2">
       {items.map((item) => (
         <li key={item} className="flex gap-3">
-          <Check className="mt-1 size-4 shrink-0 text-accent" />
+          {kutu ? (
+            <span aria-hidden="true" className="mx-0.5 mt-1.5 size-3 shrink-0 border border-field" />
+          ) : (
+            <Check className="mt-1 size-4 shrink-0 text-accent" />
+          )}
           <span className="min-w-0 wrap-anywhere">{item}</span>
         </li>
       ))}
@@ -45,7 +52,7 @@ export function ServiceView({ locale, service }: { locale: Locale; service: Serv
   return (
     <main>
       <JsonLd data={serviceGraph(locale, service)} />
-      <JsonLd data={faqGraph(faqItems(faq))} />
+      <JsonLd data={faqGraph([...faqItems(faq), ...clientFaqByLocale[locale]])} />
       <PageHead
         locale={locale}
         crumbs={[
@@ -67,14 +74,14 @@ export function ServiceView({ locale, service }: { locale: Locale; service: Serv
       <div className="satir">
         <div className="grid gap-px bg-line md:grid-cols-2">
           {[
-            { id: "ne-zaman", ...faq.signs },
-            { id: "kapsam", ...faq.scope },
-          ].map(({ id, question, items }) => (
+            { id: "ne-zaman", kutu: true, ...faq.signs },
+            { id: "kapsam", kutu: false, ...faq.scope },
+          ].map(({ id, kutu, question, items }) => (
             <section key={id} id={id} aria-labelledby={`${id}-baslik`} className="ic bg-bg py-5">
               <h2 id={`${id}-baslik`} className="mb-3.5 text-xl font-semibold leading-snug tracking-tight">
                 {question}
               </h2>
-              <Checks items={items} />
+              <Checks items={items} kutu={kutu} />
             </section>
           ))}
         </div>
@@ -95,11 +102,19 @@ export function ServiceView({ locale, service }: { locale: Locale; service: Serv
         </Bolum>
       )}
 
+      <Bolum id="sorular" title={ui[locale].faq.title}>
+        {clientFaqByLocale[locale].map((item) => (
+          <AcilirSatir key={item.question} title={item.question}>
+            <p>{item.answer}</p>
+          </AcilirSatir>
+        ))}
+      </Bolum>
+
       {/* Ne gerektiği, yazmaya başlanan yerin hemen üstünde durur. */}
       <Bolum id="yaz" title={t.cta}>
         <Satir>
           <h3 className="mb-3 font-semibold">{faq.needs.question}</h3>
-          <Checks items={faq.needs.items} />
+          <Checks items={faq.needs.items} kutu />
           <p className="mt-3 text-[0.9375rem] text-muted">{t.needsNote}</p>
           <p className="mt-3 text-[0.9375rem] text-muted">
             {t.direct}:{" "}

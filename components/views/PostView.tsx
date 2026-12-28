@@ -11,6 +11,7 @@ import { PageHead } from "@/components/ui/PageHead";
 import { PrevNext } from "@/components/ui/PrevNext";
 import { ProjeSatirlari } from "@/components/ui/ProjeSatirlari";
 import { ViewCount } from "@/components/ui/ViewCount";
+import { SayfaIzi } from "@/components/ui/SayfaIzi";
 import { features } from "@/lib/server/env";
 import { postDate } from "@/components/views/postDate";
 import { paths, type Locale } from "@/lib/i18n";
@@ -27,6 +28,7 @@ export function PostView({ locale, post, children }: { locale: Locale; post: Pos
 
   return (
     <main>
+      <SayfaIzi />
       <JsonLd data={postGraph(locale, post)} />
       <PageHead
         locale={locale}

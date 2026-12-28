@@ -22,6 +22,7 @@ export function AboutView({ locale }: { locale: Locale }) {
           {profile.about.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
+          {profile.availability && <p>{profile.availability}</p>}
         </div>
         <div className="mt-5 flex flex-wrap gap-2.5">
           <Link href={paths[locale].section("iletisim")} className="dugme dugme-dolu">

@@ -20,7 +20,7 @@ test("Markdown sürümleri ve makine dosyaları", async ({ request }) => {
     expect(res.status(), path).toBe(200);
     expect(res.headers()["content-type"]).toContain("text/markdown");
   }
-  for (const path of ["/llms.txt", "/en/llms-full.txt", "/rss.xml", "/sitemap.xml", "/robots.txt"]) {
+  for (const path of ["/llms.txt", "/en/llms-full.txt", "/rss.xml", "/sitemap.xml", "/robots.txt", "/.well-known/security.txt"]) {
     expect((await request.get(path)).status(), path).toBe(200);
   }
   expect((await request.get("/projeler/olmayan.md")).status()).toBe(404);

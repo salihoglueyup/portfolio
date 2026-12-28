@@ -3,12 +3,22 @@
 import { useEffect, useState } from "react";
 import { ArrowUp } from "lucide-react";
 
-/** Uzun sayfalarda sağ altta beliren "başa dön" düğmesi. */
+/** Uzun sayfalarda sağ altta beliren "başa dön" düğmesi. Telefonda yazının üstüne binmesin diye yalnızca yukarı kaydırırken görünür. */
 export function BackToTop({ label }: { label: string }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 900);
+    const narrow = window.matchMedia("(max-width: 47.99rem)");
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y <= 900) setVisible(false);
+      else if (!narrow.matches) setVisible(true);
+      // Parmağın küçük oynamaları yön sayılmaz
+      else if (Math.abs(y - last) > 8) setVisible(y < last);
+      else return;
+      last = y;
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);

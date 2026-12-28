@@ -2,6 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
+import { RESUME_PROJECTS } from "./data/oneCikan";
 import { getProjects, projectLinksNote, projectNote } from "./projects";
 
 const roots: string[] = [];
@@ -89,5 +90,16 @@ describe("getProjects", () => {
 
   it("her Türkçe projenin İngilizce karşılığı vardır", () => {
     expect(getProjects("en").map((p) => p.slug)).toEqual(getProjects("tr").map((p) => p.slug));
+  });
+});
+
+describe("özgeçmişteki projeler", () => {
+  it.each(["tr", "en"] as const)("%s: listedeki her proje ve basılacak satır var", (locale) => {
+    const projects = getProjects(locale);
+    for (const { slug, lines } of RESUME_PROJECTS) {
+      const project = projects.find((p) => p.slug === slug);
+      expect(project, slug).toBeDefined();
+      for (const i of lines) expect(project!.highlights[i], `${slug} ${i}`).toBeTruthy();
+    }
   });
 });

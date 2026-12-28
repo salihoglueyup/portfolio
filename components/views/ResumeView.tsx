@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { PrintButton } from "@/components/ui/PrintButton";
+import { RESUME_PROJECTS } from "@/lib/data/oneCikan";
 import { profiles } from "@/lib/data/profile";
 import { RESUME_UPDATED, resume, type Entry } from "@/lib/data/resume";
 import { paths, type Locale } from "@/lib/i18n";
@@ -46,7 +47,13 @@ export function ResumeView({ locale }: { locale: Locale }) {
   const profile = profiles[locale];
   const history = resume[locale];
   const t = ui[locale];
-  const projects = getProjects(locale).slice(0, 4);
+  const all = getProjects(locale);
+  // Listedeki adresin ve maddelerin iki dilde de bulunduğunu lib/projects.test.ts denetler
+  const projects = RESUME_PROJECTS.map(({ slug, lines, text: own }) => {
+    const project = all.find((p) => p.slug === slug)!;
+    const text = lines.length ? lines.map((i) => project.highlights[i]).join(" ") : (own?.[locale] ?? project.summary);
+    return { ...project, text: lines.length && project.note ? `${text} ${project.note}` : text };
+  });
   const contacts = [
     { href: `mailto:${profile.email}`, text: profile.email },
     { href: profile.siteUrl + (locale === "en" ? "/en" : ""), text: bare(profile.siteUrl) },
@@ -86,6 +93,7 @@ export function ResumeView({ locale }: { locale: Locale }) {
             </li>
           ))}
         </ul>
+        {profile.availability && <p className="mt-2 text-sm print:mt-1">{profile.availability}</p>}
       </div>
       </div>
 
@@ -143,7 +151,7 @@ export function ResumeView({ locale }: { locale: Locale }) {
                   )}
                 </p>
               </div>
-              <p className="mt-1 text-sm leading-relaxed text-muted print:mt-0 print:leading-snug">{p.summary}</p>
+              <p className="mt-1 text-sm leading-relaxed text-muted print:mt-0 print:leading-snug">{p.text}</p>
             </li>
           ))}
         </ul>

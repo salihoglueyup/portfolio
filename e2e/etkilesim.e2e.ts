@@ -87,7 +87,7 @@ test.describe("yalnızca masaüstü", () => {
 test("teklif formu kısa açıklamayı kabul etmez", async ({ page }) => {
   await page.goto("/#iletisim");
   await page.waitForLoadState("networkidle");
-  await page.getByRole("heading", { name: "Ne yazacağını bilmiyorsan buradan başla" }).click();
+  // Form bu adreste telefonda da açık gelir
   const form = page.locator("#iletisim form");
   await form.locator("textarea[name=message]").fill("kısa");
   await form.getByRole("button", { name: "E-postayı hazırla" }).click();
@@ -113,6 +113,60 @@ test("hazır cümle konuyu seçer ve mesaja eklenir", async ({ page }) => {
   await expect(form.locator("textarea[name=message]")).toBeFocused();
   await expect(form.locator("textarea[name=message]")).toHaveValue(`${text} `);
   await expect(form.locator("select[name=service]")).toHaveValue("Güvenlik");
+});
+
+test("ana sayfada seçilen konunun hazır cümleleri çıkar", async ({ page }) => {
+  await page.goto("/#iletisim");
+  await page.waitForLoadState("networkidle");
+  const form = page.locator("#iletisim form");
+  const chips = form.getByRole("group", { name: "Şunlardan biri gibi mi?" }).getByRole("button");
+  await expect(chips).toHaveCount(4);
+  const first = await chips.first().textContent();
+  await form.locator("select[name=service]").selectOption("Güvenlik");
+  await expect(chips).toHaveCount(3);
+  await expect(chips.first()).not.toHaveText(first!);
+});
+
+test("ana sayfadaki form geniş ekranda açık; telefonda iletişim bağlantısıyla açılır", async ({ page, isMobile }) => {
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  const details = page.locator("#iletisim details").first();
+  await expect(details).toHaveJSProperty("open", !isMobile);
+  await page.locator('main a[href="#iletisim"]').first().click();
+  await expect(details).toHaveJSProperty("open", true);
+  // Başka sayfadan gelince de
+  await page.goto("/projeler");
+  await page.waitForLoadState("networkidle");
+  await page.locator("main").getByRole("link", { name: "İletişime geç" }).click();
+  await expect(page).toHaveURL(/\/#iletisim$/);
+  await expect(page.locator("#iletisim details").first()).toHaveJSProperty("open", true);
+});
+
+test("mesajın sonuna önce okunan yazı da yazılır, Gmail aynı metinle açılır", async ({ page, context }) => {
+  await context.route("https://mail.google.com/**", (route) => route.fulfill({ body: "gmail" }));
+  await page.goto("/yazilar/kucuk-isletmede-otomasyon");
+  await page.waitForLoadState("networkidle");
+  await page.locator("main").getByRole("link", { name: "İletişime geç" }).click();
+  await expect(page).toHaveURL(/#talep-automation$/);
+  const form = page.locator("main:visible form");
+  await form.locator("textarea[name=message]").fill("Faturaları her ay elle giriyoruz, otomatikleşsin istiyoruz.");
+  const popup = page.waitForEvent("popup");
+  await form.getByRole("button", { name: "Gmail'de aç" }).click();
+  const url = new URL((await popup).url());
+  expect(url.hostname).toBe("mail.google.com");
+  expect(url.searchParams.get("body")).toContain("Yazdığım sayfa: /hizmetler/otomasyon ← /yazilar/kucuk-isletmede-otomasyon");
+});
+
+test("telefonda başa dön düğmesi yalnızca yukarı kaydırınca görünür", async ({ page, isMobile }) => {
+  test.skip(!isMobile);
+  await page.goto("/yazilar/kucuk-isletmede-otomasyon");
+  await page.waitForLoadState("networkidle");
+  const button = page.getByRole("button", { name: "Sayfanın başına dön", includeHidden: true });
+  await page.evaluate(() => window.scrollTo({ top: 1500, behavior: "instant" }));
+  await page.waitForTimeout(150);
+  await expect(button).toHaveCSS("opacity", "0");
+  await page.evaluate(() => window.scrollTo({ top: 1300, behavior: "instant" }));
+  await expect(button).toHaveCSS("opacity", "1");
 });
 
 test("hizmetler sayfası dört hizmete, hizmet sayfası öbür üçüne götürür", async ({ page }) => {

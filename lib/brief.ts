@@ -27,11 +27,18 @@ export const REF_KEY = "gelis";
 export const cleanRef = (value: unknown) =>
   typeof value === "string" && /^[a-z0-9-]{1,30}$/i.test(value) ? value.toLowerCase() : "";
 
-/** "Geldiğim sayfa" değeri: site içi yol (en çok 120 karakter) ve varsa kaynak, ör. "/yazilar/x (linkedin)" */
+/** Son okunan yazı, proje ya da araç sayfasının oturumdaki anahtarı */
+export const PAGE_KEY = "son-sayfa";
+
+/** "Yazdığım sayfa" satırı: formun sayfası, varsa öncesinde okunan sayfa ve siteye gelinen kaynak */
+export const sourceLine = (page: string, from: string, ref: string) =>
+  [page, from && from !== page ? `← ${from}` : "", ref ? `(${ref})` : ""].filter(Boolean).join(" ");
+
+/** `sourceLine` çıktısını denetler: site içi yollar (en çok 120 karakter) ve kaynak, ör. "/hizmetler/otomasyon ← /yazilar/x (linkedin)" */
 export function cleanSource(value: unknown) {
   if (typeof value !== "string") return "";
-  const match = value.trim().match(/^(\/[\w\-./%]{0,119})(?: \(([a-z0-9-]{1,30})\))?$/i);
-  return match ? (match[2] ? `${match[1]} (${match[2].toLowerCase()})` : match[1]) : "";
+  const match = value.trim().match(/^(\/[\w\-./%]{0,119})(?: ← (\/[\w\-./%]{0,119}))?(?: \(([a-z0-9-]{1,30})\))?$/i);
+  return match ? sourceLine(match[1], match[2] ?? "", match[3]?.toLowerCase() ?? "") : "";
 }
 
 const clean = (value: unknown) => (typeof value === "string" ? value.trim() : "");
@@ -72,4 +79,11 @@ export function briefBody(locale: Locale, brief: Brief) {
 export function briefMailto(locale: Locale, email: string, input: Partial<Brief>) {
   const { brief } = validateBrief(input, false);
   return `mailto:${email}?subject=${encodeURIComponent(briefSubject(locale, brief))}&body=${encodeURIComponent(briefBody(locale, brief))}`;
+}
+
+/** Aynı metni Gmail'in yeni ileti penceresinde açan adres; yalnızca ziyaretçi düğmeye basınca kullanılır */
+export function briefGmail(locale: Locale, email: string, input: Partial<Brief>) {
+  const { brief } = validateBrief(input, false);
+  const query = new URLSearchParams({ view: "cm", fs: "1", to: email, su: briefSubject(locale, brief), body: briefBody(locale, brief) });
+  return `https://mail.google.com/mail/?${query}`;
 }

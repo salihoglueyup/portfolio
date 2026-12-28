@@ -2,8 +2,8 @@
 
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import Script from "next/script";
-import { Check, ChevronDown, Copy, Send } from "lucide-react";
-import { BRIEF_LIMITS, REF_KEY, briefBody, briefMailto, validateBrief, type Brief } from "@/lib/brief";
+import { Check, ChevronDown, Copy, ExternalLink, Send } from "lucide-react";
+import { BRIEF_LIMITS, PAGE_KEY, REF_KEY, briefBody, briefGmail, briefMailto, sourceLine, validateBrief, type Brief } from "@/lib/brief";
 import { mergeDraft, onDraft, takeDraft } from "@/lib/briefDraft";
 import type { Locale } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
@@ -27,7 +27,7 @@ export interface BriefFormProps {
   /** Önceden seçili konu (hizmet adı); yoksa "emin değilim" seçilidir */
   defaultService?: string;
   title?: string;
-  /** Mesaj kutusunun üstündeki hazır cümleler; basınca konu seçilir, cümle kutuya eklenir */
+  /** Mesaj kutusunun üstündeki hazır cümleler: konu seçiliyse onunkiler, değilse her konudan ilki. Basınca konu seçilir, cümle kutuya eklenir. */
   examples?: { service: string; text: string }[];
   /** Sayfaya özgü kimlik. Next gizlenen sayfaları belgede tuttuğu için her sayfada farklı olmalı. */
   id?: string;
@@ -41,6 +41,7 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
   const t = ui[locale].brief;
   const server = Boolean(siteKey);
   const [error, setError] = useState("");
+  const [topic, setTopic] = useState(defaultService ?? t.other);
   const [status, setStatus] = useState<Status>("idle");
   const [mailto, setMailto] = useState("");
   const [token, setToken] = useState("");
@@ -83,7 +84,7 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
         const message = form.elements.namedItem("message") as HTMLTextAreaElement;
         message.value = mergeDraft(message.value, draft, lastNote.current);
         lastNote.current = draft.note;
-        (form.elements.namedItem("service") as HTMLSelectElement).value = draft.service;
+        setTopic(draft.service);
         message.focus({ preventScroll: true });
         message.setSelectionRange(message.value.length, message.value.length);
         message.scrollTop = message.scrollHeight;
@@ -112,13 +113,15 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
   /** Alanları okur; eksik varsa hatayı gösterip ilgili alana götürür. */
   function read(form: HTMLFormElement, requireEmail: boolean) {
     const data = Object.fromEntries(new FormData(form)) as unknown as Brief & { website?: string };
-    // Mesaja formun bulunduğu sayfa ve siteye gelinen kaynak eklenir (formun altındaki not bunu söyler).
+    // Mesaja formun bulunduğu sayfa, öncesinde okunan yazı ya da proje ve siteye gelinen kaynak eklenir (formun altındaki not bunu söyler).
+    let from = "";
     let ref = "";
     try {
+      from = sessionStorage.getItem(PAGE_KEY) ?? "";
       ref = sessionStorage.getItem(REF_KEY) ?? "";
     } catch {}
     // Yalnızca gönderenin metni gördüğü yollarda (e-posta uygulaması, kopyala); sunucudan gönderimde eklenmez.
-    if (!server) data.source = ref ? `${window.location.pathname} (${ref})` : window.location.pathname;
+    if (!server) data.source = sourceLine(window.location.pathname, from, ref);
     const { brief, errors } = validateBrief(data, requireEmail);
     if (errors.length) {
       setError(errors.includes("message") ? t.tooShort : errors.includes("email") ? t.badEmail : t.tooLong);
@@ -140,6 +143,14 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
     } catch {
       setCopy("failed");
     }
+  }
+
+  /** E-posta uygulaması olmayanlar için: metni Gmail'in yeni ileti penceresinde açar, göndermeyi ziyaretçi yapar. */
+  function openGmail() {
+    setStatus("idle");
+    setCopy("idle");
+    const input = formRef.current && read(formRef.current, false);
+    if (input) window.open(briefGmail(locale, email, input.data), "_blank", "noopener,noreferrer");
   }
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
@@ -167,6 +178,7 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
       if (res.ok) {
         setStatus("sent");
         form.reset();
+        setTopic(defaultService ?? t.other);
         lastNote.current = undefined;
         setToken("");
         window.turnstile?.reset(widgetId.current);
@@ -187,7 +199,7 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
     const form = formRef.current;
     if (!form) return;
     const message = form.elements.namedItem("message") as HTMLTextAreaElement;
-    (form.elements.namedItem("service") as HTMLSelectElement).value = example.service;
+    setTopic(example.service);
     if (!message.value.includes(example.text)) message.value = message.value.trim() ? `${message.value.trimEnd()}\n${example.text} ` : `${example.text} `;
     message.focus();
     message.setSelectionRange(message.value.length, message.value.length);
@@ -206,6 +218,8 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
         {error}
       </span>
     );
+  const own = examples.filter((example) => example.service === topic);
+  const shown = own.length ? own : examples.filter((example, i) => examples.findIndex((e) => e.service === example.service) === i);
   const optional = <span className="text-muted"> ({t.optional})</span>;
 
   return (
@@ -222,19 +236,19 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
       <div className="mt-6 grid gap-4 @md:grid-cols-2">
         <label className="text-sm @md:col-span-2">
           {t.service}
-          <select name="service" className={field} defaultValue={defaultService ?? t.other}>
+          <select name="service" className={field} value={topic} onChange={(event) => setTopic(event.target.value)}>
             {[...services, t.other].map((s) => (
               <option key={s}>{s}</option>
             ))}
           </select>
         </label>
-        {examples.length > 0 && (
+        {shown.length > 0 && (
           <div role="group" aria-labelledby={`${errorId}-ornek`} className="@md:col-span-2">
             <p id={`${errorId}-ornek`} className="text-sm text-muted">
               {t.examples}
             </p>
             <div className="mt-2 flex flex-wrap gap-2">
-              {examples.map((example) => (
+              {shown.map((example) => (
                 <button
                   key={example.text}
                   type="button"
@@ -337,13 +351,14 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
         </button>
         {/* E-posta uygulaması olmayanlar için; sunucudan gönderimde gerek kalmaz. */}
         {!server && (
-          <button
-            type="button"
-            onClick={copyMessage}
-            className="dugme"
-          >
-            {copy === "copied" ? <Check className="size-4" /> : <Copy className="size-4" />} {t.copy}
-          </button>
+          <>
+            <button type="button" onClick={openGmail} className="dugme">
+              <ExternalLink className="size-4" /> {t.gmail}
+            </button>
+            <button type="button" onClick={copyMessage} className="dugme">
+              {copy === "copied" ? <Check className="size-4" /> : <Copy className="size-4" />} {t.copy}
+            </button>
+          </>
         )}
       </div>
       {!server && <p className="mt-3 text-xs text-muted">{t.sourceNote}</p>}

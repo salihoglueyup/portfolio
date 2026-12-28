@@ -5,15 +5,11 @@ import { features } from "@/lib/server/env";
 
 /**
  * Teklif formunu sitenin bilgileriyle kurar; ana sayfada ve hizmet sayfalarında aynı form kullanılır.
- * Hazır cümleler hizmetlerin "ne zaman işine yarar" maddelerinden gelir: konu seçiliyse onunkiler,
- * değilse her hizmetten ilki.
+ * Hazır cümleler hizmetlerin "ne zaman işine yarar" maddelerinden gelir.
  */
 export function ContactForm(props: Pick<BriefFormProps, "locale" | "defaultService" | "title" | "id">) {
   const services = servicesByLocale[props.locale];
-  const chosen = services.find((s) => s.title === props.defaultService);
-  const examples = chosen
-    ? chosen.signs.map((text) => ({ service: chosen.title, text }))
-    : services.map((s) => ({ service: s.title, text: s.signs[0] }));
+  const examples = services.flatMap((s) => s.signs.map((text) => ({ service: s.title, text })));
   return (
     <BriefForm
       {...props}

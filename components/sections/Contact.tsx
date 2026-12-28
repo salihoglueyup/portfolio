@@ -27,7 +27,7 @@ export function Contact({ locale }: { locale: Locale }) {
         <p className="bilgi mt-3 wrap-anywhere">{profile.email}</p>
       </Satir>
       {/* Form sunucudan göndermiyorsa yalnızca e-postayı hazırlar; başlığı da öyle söyler */}
-      <AcilirSatir icon={PenLine} title={features.contact() ? ui[locale].brief.title : ui[locale].brief.titleDraft}>
+      <AcilirSatir open hash="#iletisim" icon={PenLine} title={features.contact() ? ui[locale].brief.title : ui[locale].brief.titleDraft}>
         <ContactForm locale={locale} title={ui[locale].brief.titleHere} />
       </AcilirSatir>
     </Bolum>

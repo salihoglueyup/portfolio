@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AppWindow, Clock, CodeXml, FileText, GraduationCap, HeartHandshake, Mail, MapPin, type LucideIcon } from "lucide-react";
+import { AppWindow, BriefcaseBusiness, Clock, CodeXml, FileText, GraduationCap, HeartHandshake, Mail, MapPin, type LucideIcon } from "lucide-react";
 import { Cizim, Kule } from "@/components/ui/Cizim";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
 import { Katki } from "@/components/ui/Katki";
@@ -74,6 +74,12 @@ export function Hero({ locale }: { locale: Locale }) {
             </li>
           ))}
         </ul>
+        {profile.availability && (
+          <p className="ic flex items-center gap-3.5 border-t border-dashed border-line py-3 text-[0.9375rem]">
+            <Simge icon={BriefcaseBusiness} />
+            <span className="min-w-0">{profile.availability}</span>
+          </p>
+        )}
       </div>
       <div className="satir">
         <div className="ic py-4">

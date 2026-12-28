@@ -1,3 +1,4 @@
+import { clientFaqByLocale } from "./data/faq";
 import { profiles } from "./data/profile";
 import { resume } from "./data/resume";
 import { servicesByLocale } from "./data/services";
@@ -81,6 +82,7 @@ export function markdownFor(path: string): string | null {
       `> ${profile.title}, ${profile.location}`,
       "",
       ...(path === p.resume ? profile.resumeSummary : profile.about),
+      profile.availability,
       "",
       `## ${t.about.experience}`,
       ...entries(history.experience),
@@ -133,6 +135,7 @@ export function markdownFor(path: string): string | null {
       "",
       `> ${service.question} ${service.description}`,
       ...Object.values(faq).flatMap(({ question, items }) => ["", `## ${question}`, ...items.map((item) => `- ${item}`)]),
+      ...clientFaqByLocale[locale].flatMap(({ question, answer }) => ["", `## ${question}`, answer]),
       ...(related.length ? ["", `## ${t.service.related}`, ...related.map((pr) => link(locale, pr.title, p.project(pr.slug), pr.summary))] : []),
       ...(posts.length ? ["", `## ${t.service.posts}`, ...posts.map((po) => link(locale, po.title, p.post(po.slug)))] : []),
       "",

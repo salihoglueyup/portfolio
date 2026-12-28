@@ -12,6 +12,7 @@ import { PageHead } from "@/components/ui/PageHead";
 import { PrevNext } from "@/components/ui/PrevNext";
 import { RelatedLinks } from "@/components/ui/RelatedLinks";
 import { projectIcon } from "@/components/ui/Simge";
+import { SayfaIzi } from "@/components/ui/SayfaIzi";
 import { postDate } from "@/components/views/postDate";
 import { paths, type Locale } from "@/lib/i18n";
 import { projectGraph } from "@/lib/jsonld";
@@ -48,6 +49,7 @@ export function ProjectView({ locale, project, children }: { locale: Locale; pro
 
   return (
     <main>
+      <SayfaIzi />
       <JsonLd data={projectGraph(locale, project, services)} />
       <PageHead
         locale={locale}

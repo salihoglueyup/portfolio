@@ -8,6 +8,8 @@ export interface Profile {
   /** Giriş başlığının altındaki kısa satır */
   tagline: string;
   about: string[];
+  /** Ne aradığı, tek satır. Silinirse sitenin hiçbir yerinde görünmez. */
+  availability?: string;
   location: string;
   email: string;
   github: string;

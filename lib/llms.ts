@@ -50,6 +50,7 @@ export function llmsText(locale: Locale, full: boolean) {
     `> ${profile.title}, ${profile.location}. ${profile.intro}`,
     "",
     ...profile.about,
+    ...(profile.availability ? [profile.availability] : []),
     "",
     `## ${t.nav.services}`,
     ...servicesByLocale[locale].map((s) => `- [${s.title}](${base}${markdownPath(paths[locale].service(s.slug))}): ${s.description}`),

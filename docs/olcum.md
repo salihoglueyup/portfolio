@@ -4,7 +4,7 @@ Site çerez kullanmaz ve ziyaretçiyi takip etmez. Neyin işe yaradığını iki
 
 ## 1. İletişim mesajındaki "Yazdığım sayfa" satırı
 
-Formdan gelen her mesajın sonunda, formun gönderildiği sayfa yazar (ör. `Yazdığım sayfa: /yazilar/kucuk-isletmede-otomasyon`). Formun altında bunu söyleyen bir not var; gönderen isterse satırı siler. Satır yalnızca e-posta uygulamasıyla ve kopyalayarak gönderimde eklenir; sunucudan gönderimde (anahtarlar girilince) eklenmez, çünkü orada gönderen metni görmez.
+Formdan gelen her mesajın sonunda, formun gönderildiği sayfa yazar (ör. `Yazdığım sayfa: /hizmetler/otomasyon ← /yazilar/kucuk-isletmede-otomasyon`). Oktan sonraki, gönderenin o oturumda en son okuduğu yazı, proje ya da araç sayfasıdır (`components/ui/SayfaIzi.tsx`, yalnızca tarayıcının oturum belleğinde durur). Formun altında bunu söyleyen bir not var; gönderen isterse satırı siler. Satır yalnızca e-posta uygulamasıyla, Gmail'le ve kopyalayarak gönderimde eklenir; sunucudan gönderimde (anahtarlar girilince) eklenmez, çünkü orada gönderen metni görmez.
 
 Siteye dışarıdan verdiğin bağlantıların sonuna `?ref=` eklersen, kaynak da satıra yazılır:
 

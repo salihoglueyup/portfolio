@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { briefBody, briefMailto, cleanRef, cleanSource, validateBrief } from "./brief";
+import { briefBody, briefGmail, briefMailto, cleanRef, cleanSource, sourceLine, validateBrief } from "./brief";
 
 const brief = { service: "Otomasyon", name: "Ayşe", email: "", company: "", message: "Faturaları elle giriyoruz & çok sürüyor.", timeline: "", budget: "" };
 
@@ -12,6 +12,15 @@ describe("teklif e-postası", () => {
     expect(body).toContain("Konu: Otomasyon");
     expect(body).toContain("& çok sürüyor.");
     expect(body).not.toContain("Bütçe");
+  });
+
+  it("Gmail bağlantısı aynı konu ve metni taşır", () => {
+    const mail = new URL(briefMailto("tr", "a@b.co", brief)).searchParams;
+    const gmail = new URL(briefGmail("tr", "a@b.co", brief));
+    expect(gmail.origin).toBe("https://mail.google.com");
+    expect(gmail.searchParams.get("to")).toBe("a@b.co");
+    expect(gmail.searchParams.get("su")).toBe(mail.get("subject"));
+    expect(gmail.searchParams.get("body")).toBe(mail.get("body"));
   });
 
   it("İngilizce etiket kullanır", () => {
@@ -44,6 +53,15 @@ describe("geldiğim sayfa", () => {
     const { brief: b } = validateBrief({ ...brief, source: "/yazilar/kucuk-isletmede-otomasyon (linkedin)" }, false);
     expect(briefBody("tr", b).endsWith("Yazdığım sayfa: /yazilar/kucuk-isletmede-otomasyon (linkedin)")).toBe(true);
     expect(briefBody("en", { ...b, source: "/en/services/automation" })).toContain("Sent from: /en/services/automation");
+  });
+
+  it("form başka sayfadaysa önce okunan sayfa da yazılır, aynı sayfa iki kez yazılmaz", () => {
+    const line = sourceLine("/hizmetler/otomasyon", "/yazilar/kucuk-isletmede-otomasyon", "linkedin");
+    expect(line).toBe("/hizmetler/otomasyon ← /yazilar/kucuk-isletmede-otomasyon (linkedin)");
+    expect(cleanSource(line)).toBe(line);
+    expect(sourceLine("/", "", "")).toBe("/");
+    expect(sourceLine("/araclar", "/araclar", "")).toBe("/araclar");
+    expect(cleanSource("/x ← https://kotu.example")).toBe("");
   });
 
   it("sayfa bilgisi yoksa satır da yok", () => {

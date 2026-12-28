@@ -4,13 +4,14 @@ import type { Locale } from "@/lib/i18n";
 // Bağlantı çizgileri 100×100 alanda; kutuların ortasına denk gelir ve alanla birlikte esner.
 const spread = (n: number) => Array.from({ length: n }, (_, i) => 6.7 + (i * 86.6) / (n - 1));
 
-function Hat({ paths }: { paths: string[] }) {
+/** Kollar ortadaki dik gövdeye, gövde de merkeze bağlanır. Her parça bir kez çizilir: üst üste binen çizgi koyulaşır. */
+function Hat({ ys, sag }: { ys: number[]; sag?: boolean }) {
+  const arms = ys.map((y) => (sag ? `M50 ${y}H100` : `M0 ${y}H50`)).join("");
+  const trunk = `M50 ${Math.min(...ys)}V${Math.max(...ys)}`;
   return (
     <span aria-hidden="true" className="merkez-hat">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="var(--color-field)">
-        {paths.map((d) => (
-          <path key={d} d={d} vectorEffect="non-scaling-stroke" />
-        ))}
+        <path d={`${arms}${trunk}${sag ? "M0 50H50" : "M50 50H100"}`} vectorEffect="non-scaling-stroke" />
       </svg>
     </span>
   );
@@ -27,12 +28,12 @@ export function Merkez({ proje, locale }: { proje: string; locale: Locale }) {
             <li key={part}>{part}</li>
           ))}
         </ul>
-        <Hat paths={spread(parts.length).map((y) => `M0 ${y}H50V50H100`)} />
+        <Hat ys={spread(parts.length)} />
         <p className="border border-accent bg-soft px-3.5 py-4">
           {center.name}
           <span className="block text-sm font-normal">{center.detail}</span>
         </p>
-        <Hat paths={outside.map((_, i) => `M0 50H50V${((i + 0.5) * 100) / outside.length}H100`)} />
+        <Hat sag ys={outside.map((_, i) => ((i + 0.5) * 100) / outside.length)} />
         <ul role="list" className="merkez-kol sag">
           {outside.map((item) => (
             <li key={item.name}>
