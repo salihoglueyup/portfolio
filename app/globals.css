@@ -287,7 +287,7 @@ article h2 {
     display: none !important;
   }
   @page {
-    margin: 10mm 12mm;
+    margin: 9mm 12mm;
   }
   /* Özgeçmişteki küçük yazılar kâğıtta da gövdeye oranla küçük kalsın (tek sayfa) */
   main .text-sm {

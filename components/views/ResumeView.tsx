@@ -11,7 +11,7 @@ const bare = (url: string) => url.replace(/^https?:\/\//, "");
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="print:mt-2.5">
+    <section className="print:mt-2">
       <div aria-hidden="true" className="bant h-4!" />
       <div className="satir">
         <h2 className="ic break-after-avoid py-2 text-xl font-semibold leading-snug tracking-tight print:border-b print:border-line print:py-0 print:pb-1 print:text-sm print:text-accent">{title}</h2>
@@ -25,7 +25,7 @@ function Block({ title, children }: { title: string; children: React.ReactNode }
 
 function Entries({ entries }: { entries: Entry[] }) {
   return (
-    <ul className="space-y-4 print:mt-1.5 print:space-y-1.5">
+    <ul className="space-y-4 print:mt-1 print:space-y-1">
       {entries.map((e) => (
         <li key={`${e.place}-${e.role}`} className="break-inside-avoid">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 sm:flex-nowrap print:flex-nowrap">
@@ -71,7 +71,7 @@ export function ResumeView({ locale }: { locale: Locale }) {
 
       <div className="satir">
       <div className="ic py-4 print:py-0">
-        <h1 className="text-[min(2.1rem,9vw)] font-[620] leading-tight tracking-tight sm:text-[2.5rem] print:text-3xl">{profile.name}</h1>
+        <h1 className="text-[min(2.1rem,9vw)] font-[620] leading-tight tracking-tight sm:text-[2.5rem] print:text-2xl">{profile.name}</h1>
         <p className="mt-1 text-accent">{profile.title}</p>
         <p className="mt-1 text-xs text-muted">
           {t.resume.updated}: {t.months[Number(RESUME_UPDATED.slice(5)) - 1]} {RESUME_UPDATED.slice(0, 4)}
@@ -91,7 +91,7 @@ export function ResumeView({ locale }: { locale: Locale }) {
       </div>
 
       <div className="satir">
-      <div className="ic space-y-2 py-4 print:mt-2.5 print:space-y-1 print:py-0 print:leading-snug">
+      <div className="ic space-y-2 py-4 print:mt-2 print:space-y-1 print:py-0 print:leading-snug">
         {profile.resumeSummary.map((p) => (
           <p key={p}>{p}</p>
         ))}
@@ -99,7 +99,7 @@ export function ResumeView({ locale }: { locale: Locale }) {
       </div>
 
       <Block title={t.resume.skills}>
-        <dl className="grid gap-x-6 gap-y-2 text-sm print:mt-1.5 print:grid-cols-2 print:gap-y-0.5">
+        <dl className="grid gap-x-6 gap-y-2 text-sm print:mt-1 print:grid-cols-2 print:gap-y-0.5">
           {profile.skillGroups.map((g) => (
             <div key={g.title} className="grid gap-x-4 sm:grid-cols-[12.5rem_minmax(0,1fr)] print:flex print:gap-2">
               <dt className="font-medium">
@@ -117,7 +117,7 @@ export function ResumeView({ locale }: { locale: Locale }) {
       </Block>
 
       <Block title={t.resume.projects}>
-        <ul className="space-y-4 print:mt-1.5 print:space-y-1.5">
+        <ul className="space-y-4 print:mt-1 print:space-y-1">
           {projects.map((p) => (
             <li key={p.slug} className="break-inside-avoid">
               <div className="flex flex-wrap items-baseline justify-between gap-x-4">
