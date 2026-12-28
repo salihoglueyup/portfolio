@@ -2,6 +2,7 @@ import { Geist_Mono, Schibsted_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { BolumGecmisi } from "@/components/ui/BolumGecmisi";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { RefCapture } from "@/components/ui/RefCapture";
 import type { Locale } from "@/lib/i18n";
@@ -39,6 +40,7 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
           {children}
         </div>
         <Footer locale={locale} />
+        <BolumGecmisi />
         <RefCapture />
         {/* Çerezsiz ziyaret ölçümü; Vercel panelinde açılıp NEXT_PUBLIC_ANALYTICS=1 verilince çalışır. */}
         {process.env.NEXT_PUBLIC_ANALYTICS === "1" && <Analytics />}

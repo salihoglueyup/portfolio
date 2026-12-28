@@ -85,6 +85,7 @@ Sayfa açılırken kendiliğinden başlayan en çok bir hareket olur; aşağı i
 
 - `next.config.ts` içinde `cacheComponents` açık. Dinamik rotada `generateStaticParams` en az bir kayıt döndürmeli, yani en az bir proje yayında kalmalı.
 - Next.js sürümü yeni; kod yazmadan önce `node_modules/next/dist/docs/` altındaki ilgili kılavuza bakılır (`AGENTS.md`).
+- Sayfa içi bağlantılar düz `<a href="#…">` olabilir: `components/ui/BolumGecmisi.tsx` (kök düzende) geçmiş kaydını Next.js'e tanıtır. O olmadan başka sayfadan geri dönünce adres değişir, ekran değişmez.
 - Üretim sunucusu açıkken yeniden build alınırsa sunucuyu yeniden başlat, yoksa stil dosyaları 500 verir.
 
 ## Arama ve yapay zekâ görünürlüğü

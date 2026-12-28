@@ -818,6 +818,54 @@ test("ana sayfada yandaki içindekiler bölüme götürür ve yerini işaretler"
   await expect(page.locator("#deneyim")).toBeInViewport();
 });
 
+/** Bölüm bağlantısından sonra başka sayfaya geçip geri dönünce, ekrandaki sayfa da adresle birlikte dönmeli. */
+async function leaveAndGoBack(page: Page, isMobile: boolean) {
+  const from = page.url();
+  if (isMobile) await page.getByRole("button", { name: "Menüyü aç" }).click();
+  const menu = isMobile ? page.getByRole("dialog", { name: "Ana menü" }) : page.getByRole("banner");
+  await menu.getByRole("link", { name: "Projeler" }).click();
+  await expect(page).toHaveURL(/\/projeler$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Projeler" })).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL(from);
+  await expect(page.getByRole("heading", { level: 1, name: "Projeler" })).toBeHidden();
+}
+
+test("yandaki içindekilerden sonra başka sayfaya geçince geri düğmesi bölüme döner", async ({ page, isMobile }) => {
+  test.skip(isMobile, "içindekiler geniş ekranda");
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  await page.getByRole("navigation", { name: "Bu sayfada" }).getByRole("link", { name: "Deneyim" }).click();
+  await expect(page).toHaveURL(/\/#deneyim$/);
+  await expect(page.locator("#deneyim")).toBeInViewport();
+  await leaveAndGoBack(page, isMobile);
+  await expect(page.locator("#deneyim")).toBeInViewport();
+});
+
+test("tanıtımdaki iletişim düğmesinden sonra geri düğmesi ana sayfaya döner", async ({ page, isMobile }) => {
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  await page.locator('main a[href="#iletisim"]').first().click();
+  await expect(page).toHaveURL(/\/#iletisim$/);
+  await expect(page.locator("#iletisim")).toBeInViewport();
+  await leaveAndGoBack(page, isMobile);
+  await expect(page.locator("#iletisim")).toBeInViewport();
+});
+
+test("telefonda yazının içindekilerinden sonra geri düğmesi yazıya döner", async ({ page, isMobile }) => {
+  test.skip(!isMobile);
+  await page.goto("/yazilar/rag-belge-asistani");
+  await page.waitForLoadState("networkidle");
+  await page.getByText("İçindekiler", { exact: true }).click();
+  const last = page.getByRole("navigation", { name: "İçindekiler" }).getByRole("link").last();
+  const target = page.locator(`[id="${decodeURIComponent((await last.getAttribute("href"))!.slice(1))}"]`);
+  await last.click();
+  await expect(target).toBeInViewport();
+  await leaveAndGoBack(page, isMobile);
+  await expect(target).toBeInViewport();
+});
+
 test("telefonda uzun yazının başında kapalı içindekiler var", async ({ page, isMobile }) => {
   test.skip(!isMobile);
   await page.goto("/yazilar/rag-belge-asistani");
