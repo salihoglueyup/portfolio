@@ -4,7 +4,7 @@ import { angle, digits, guides, letters, type Letter } from "@/lib/cizim";
 const text = "fill-muted font-mono text-[20px] sm:text-[12px]";
 const arrows = { markerStart: "url(#cizim-ok)", markerEnd: "url(#cizim-ok)" };
 
-const Tarama = ({ id }: { id: string }) => (
+export const Tarama = ({ id }: { id: string }) => (
   <pattern id={id} width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
     <path d="M0 0V7" className="stroke-hatch" strokeWidth="2.4" />
   </pattern>

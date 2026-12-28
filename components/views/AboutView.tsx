@@ -2,6 +2,7 @@ import Link from "next/link";
 import { FileText, Mail } from "lucide-react";
 import { ClosingContact } from "@/components/sections/ClosingContact";
 import { Education, Experience, Skills, Volunteering } from "@/components/sections/Gecmis";
+import { Bogaz } from "@/components/ui/Bogaz";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHead } from "@/components/ui/PageHead";
@@ -17,6 +18,9 @@ export function AboutView({ locale }: { locale: Locale }) {
   return (
     <main>
       <JsonLd data={aboutGraph(locale)} />
+      <div className="satir overflow-x-clip">
+        <Bogaz />
+      </div>
       <PageHead locale={locale} crumbs={[[t.title, paths[locale].about]]} kicker={`${profile.title}, ${profile.location}`} title={t.title}>
         <div className="space-y-3">
           {profile.about.map((paragraph) => (
