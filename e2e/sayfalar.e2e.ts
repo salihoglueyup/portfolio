@@ -46,6 +46,8 @@ test("özgeçmiş A4'te tek sayfa, güncelleme tarihli", async ({ page, browserN
     await page.goto(path);
     await expect(page.locator("main:visible")).toContainText(path === "/ozgecmis" ? "Son güncelleme:" : "Last updated:");
     await page.emulateMedia({ media: "print" });
+    // Yazı ölçüsü işletim sistemine göre birkaç piksel oynar: sonda 32 px pay kalmalı
+    await page.evaluate(() => document.querySelector("main")!.insertAdjacentHTML("beforeend", '<div style="height:32px"></div>'));
     const pdf = (await page.pdf({ format: "A4", printBackground: true })).toString("latin1");
     expect(pdf.match(/\/Type\s*\/Page[^s]/g)?.length, path).toBe(1);
   }

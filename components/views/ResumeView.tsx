@@ -11,7 +11,7 @@ const bare = (url: string) => url.replace(/^https?:\/\//, "");
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="print:mt-3.5">
+    <section className="print:mt-2.5">
       <div aria-hidden="true" className="bant h-4!" />
       <div className="satir">
         <h2 className="ic break-after-avoid py-2 text-xl font-semibold leading-snug tracking-tight print:border-b print:border-line print:py-0 print:pb-1 print:text-sm print:text-accent">{title}</h2>
