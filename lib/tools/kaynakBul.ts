@@ -67,8 +67,9 @@ const SKIP: Record<Locale, string[]> = {
   en: ["who", "how", "many", "get", "can", "the", "from", "own", "there"],
 };
 
-/** Ekler aramayı bozmasın diye kelimenin ilk dört harfine bakılır; kısa kelimeler atlanır. */
-const stem = (word: string, locale: Locale) => word.toLocaleLowerCase(locale).slice(0, 4);
+/** Ekler aramayı bozmasın diye kelimenin başına bakılır. İngilizcede daha uzun: dört harfte "computer" ile "company" aynı çıkar. */
+const STEM: Record<Locale, number> = { tr: 4, en: 6 };
+const stem = (word: string, locale: Locale) => word.toLocaleLowerCase(locale).slice(0, STEM[locale]);
 const words = (text: string) => text.match(/[\p{L}\d]+/gu) ?? [];
 
 export function searchStems(question: string, locale: Locale) {

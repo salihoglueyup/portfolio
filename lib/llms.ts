@@ -23,6 +23,8 @@ export function body(dir: string, slug: string, demote = true) {
     .replace(/<Akis proje="([^"]+)" locale="(tr|en)" \/>/g, (_, slug: string, locale: Locale) => flowText(slug, locale))
     .replace(/<Merkez proje="([^"]+)" locale="(tr|en)" \/>/g, (_, slug: string, locale: Locale) => getHub(slug, locale).label)
     .replace(/\]\(\//g, `](${profiles.tr.siteUrl}/`)
+    // Çizimin akışı hemen altında yazıyla duruyor
+    .replace(/^<Pafta [^>]*\/>\s*$/gm, "")
     // Gömülü demo (ör. <LeakDemo />) düz metinde çalışmaz; "aşağıda deneyebilirsin" diyen cümle boşa düşmesin.
     .replace(/^<[A-Z][^>]*locale="(tr|en)"[^>]*\/>\s*$/gm, (_, locale: Locale) => (locale === "tr" ? "(Etkileşimli araç, sayfada deneyebilirsin.)\n" : "(Interactive tool, try it on the page.)\n"))
     .replace(/^<[A-Z][^>]*\/>\s*$/gm, "")

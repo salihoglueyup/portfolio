@@ -58,4 +58,4 @@ KULLANICI SORUSU: {query}
 
 ## Limitations
 
-Records are split into parts of three sentences, and the university's name does not appear in every part. The model only sees the text of the part, so it can mix up two universities. The fix is clear: add the name to the start of every part. I have not done it yet.
+Records are split into parts of three sentences, and the university's name appears only in the first part. In the sample data, a department has the same description at every university. So the 5 closest parts can turn out to be copies of the same text, and the model cannot see which university they came from. The fix is clear: add the name to the start of every part and remove repeated parts. I have not done it yet.

@@ -29,6 +29,26 @@ it("iki dilde aynı sayıda belge, parça ve soru var", () => {
   expect(QUESTIONS.en.map((q) => q.source)).toEqual(QUESTIONS.tr.map((q) => q.source));
 });
 
+it("yalnızca gerçekten ortak olan kelimeler işaretlenir", () => {
+  const marked = (locale: "tr" | "en") =>
+    QUESTIONS[locale].map(({ text }) => {
+      const { stems, parts } = findSource(text, locale, false);
+      return parts.flatMap((p) => markWords(p.text, stems, locale).filter((m) => m.match).map((m) => m.piece));
+    });
+  expect(marked("tr")).toEqual([
+    ["Başvuru", "Onayı", "Başvuru", "Onayı"],
+    ["Yıllık", "izin", "günüdür", "günü", "gününe", "gün"],
+    ["Bilgisayar", "Sisteme", "bilgisayarından"],
+    [],
+  ]);
+  expect(marked("en")).toEqual([
+    ["Requests", "approves", "Requests", "approves"],
+    ["Annual", "leave", "days", "days"],
+    ["computer", "Systems", "accessed", "computer"],
+    [],
+  ]);
+});
+
 it("eşleşen kelimeler ekleriyle birlikte işaretlenir, metin aynen kalır", () => {
   const stems = searchStems("Yıllık izin kaç gün?", "tr");
   const marked = markWords("Yıllık izin 14 iş günüdür.", stems, "tr");

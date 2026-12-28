@@ -58,4 +58,4 @@ KULLANICI SORUSU: {query}
 
 ## Sınırlar
 
-Kayıtlar üçer cümlelik parçalara bölünüyor ve üniversitenin adı her parçada geçmiyor. Model yalnızca parçanın metnini gördüğü için iki üniversitenin bilgisini karıştırabilir. Düzeltmesi belli: adı her parçanın başına eklemek. Bunu henüz yapmadım.
+Kayıtlar üçer cümlelik parçalara bölünüyor, üniversitenin adı yalnızca ilk parçada geçiyor. Örnek veride bir bölümün tanıtımı bütün üniversitelerde aynı. Bu yüzden en yakın 5 parça aynı metnin kopyaları çıkabilir, model de bunların hangi üniversiteden geldiğini göremez. Düzeltmesi belli: adı her parçanın başına eklemek ve tekrar eden parçaları ayıklamak. Bunu henüz yapmadım.
