@@ -10,7 +10,7 @@ My personal site as an AI Systems Analyst and Full-Stack Developer. It is built 
 
 ## What is in it
 
-- **Home:** an opening with a technical drawing and GitHub contributions, about me, projects, services, how I work, experience, education, technologies, posts, FAQ, contact
+- **Home:** an opening with a technical drawing and GitHub contributions, about me, projects, services, how I work, last three jobs, technologies, posts, FAQ, contact
 - **Projects:** a list filtered by tag and a page for each project
 - **About:** experience, education, certificates, volunteering
 - **For search engines and AI tools:** `sitemap.xml`, `robots.txt`, `llms.txt`, Schema.org Person

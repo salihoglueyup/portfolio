@@ -555,7 +555,50 @@ test("kod bağlantısı özetin hemen altında, sınırlar notu ölçüm yazıs�
 test("ana sayfa sırası: ben, projeler, hizmetler, geçmişim, yazılar, iletişim", async ({ page }) => {
   await page.goto("/");
   const ids = await page.locator("main section[id]").evaluateAll((els) => els.map((e) => e.id));
-  expect(ids).toEqual(["hakkimda", "projeler", "hizmetler", "surec", "deneyim", "egitim", "teknolojiler", "yazilar", "sorular", "iletisim"]);
+  expect(ids).toEqual(["hakkimda", "projeler", "hizmetler", "surec", "deneyim", "teknolojiler", "yazilar", "sorular", "iletisim"]);
+});
+
+test("ana sayfada son üç iş durur, hepsi Hakkımda'dadır; eski /#egitim adresi oraya giden satırı açar", async ({ page }) => {
+  await page.goto("/#egitim");
+  await expect(page.locator("#deneyim").getByRole("listitem")).toHaveCount(3);
+  const all = page.locator("#egitim").getByRole("link");
+  await expect(all).toBeInViewport();
+  await all.click();
+  await expect(page).toHaveURL(/\/hakkimda$/);
+  await expect(page.locator("main:visible #deneyim").getByRole("listitem")).toHaveCount(5);
+  await expect(page.locator("main:visible #egitim")).toBeVisible();
+});
+
+test("ne aradığım tanıtım cümlesinin altında, düğmelerin üstünde yazar", async ({ page }) => {
+  await page.goto("/");
+  const text = (await page.getByText("Tam zamanlı işe ve serbest projelere açığım").first().boundingBox())!;
+  const intro = (await page.getByText("Otomasyonu, web uygulamasını ve güvenliği").first().boundingBox())!;
+  const button = (await page.locator('main a[href="#iletisim"]').first().boundingBox())!;
+  expect(intro.y + intro.height).toBeLessThanOrEqual(text.y);
+  expect(text.y + text.height).toBeLessThanOrEqual(button.y);
+});
+
+test("çalışma adımları sırayla okunur: geniş ekranda iki sütun, ikisi de yukarıdan aşağı", async ({ page, isMobile }) => {
+  await page.goto("/");
+  const steps = page.locator("#surec li");
+  const box = async (i: number) => (await steps.nth(i).boundingBox())!;
+  const [one, two, three] = [await box(0), await box(1), await box(2)];
+  expect(two.y).toBeGreaterThanOrEqual(one.y + one.height - 1);
+  if (isMobile) expect(three.y).toBeGreaterThan(two.y);
+  else {
+    expect(three.x).toBeGreaterThan(one.x);
+    expect(three.y).toBeCloseTo(one.y, 0);
+  }
+});
+
+test("öne çıkan yazı en üstte durur, süzünce ayrıcalığı kalkar", async ({ page }) => {
+  await page.goto("/yazilar", { waitUntil: "networkidle" });
+  const rows = page.locator("main:visible ul > li:has(h2)");
+  await expect(rows.first()).toContainText("Öne çıkan");
+  await expect(rows.first().getByRole("link")).toHaveAttribute("href", "/yazilar/cyberguard-olcum-hatasi");
+  await expect(rows.locator('a[href="/yazilar/cyberguard-olcum-hatasi"]')).toHaveCount(1);
+  await page.locator("main:visible").getByRole("button", { name: /^Güvenlik/ }).click();
+  await expect(page.getByText("Öne çıkan")).toHaveCount(0);
 });
 
 test("tanıtım cümlesi ve ilk düğme küçük dizüstünün ilk ekranında görünür", async ({ page, isMobile }) => {

@@ -10,7 +10,7 @@ Yapay Zekâ Sistem Analisti ve Full-Stack Developer olarak yaptığım işleri a
 
 ## Sitede neler var
 
-- **Ana sayfa:** teknik çizimli giriş ve GitHub katkıları, ben, projeler, hizmetler, çalışma adımlarım, deneyim, eğitim, teknolojiler, yazılar, sık sorulanlar, iletişim
+- **Ana sayfa:** teknik çizimli giriş ve GitHub katkıları, ben, projeler, hizmetler, çalışma adımlarım, son üç iş, teknolojiler, yazılar, sık sorulanlar, iletişim
 - **Projeler:** etikete göre filtrelenen liste ve her proje için ayrı sayfa
 - **Hakkımda:** deneyim, eğitim, sertifikalar, gönüllülük
 - **İki dil:** Türkçe (`/`) ve İngilizce (`/en`)

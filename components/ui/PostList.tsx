@@ -9,11 +9,14 @@ import type { Post } from "@/lib/posts";
 import type { ProjectTag } from "@/lib/types";
 import { label, ui } from "@/lib/ui";
 
-/** Yazı listesi: en yeni başta, konuya göre süzülebilir */
-export function PostList({ locale, posts }: { locale: Locale; posts: Post[] }) {
+type Props = { locale: Locale; posts: Post[]; featured?: string; figure?: React.ReactNode };
+
+/** Yazı listesi: öne çıkan yazı şekliyle en üstte, ardından en yeniler; konuya göre süzülünce düz tarih sırası */
+export function PostList({ locale, posts, featured, figure }: Props) {
   const t = ui[locale].blog;
   const [active, setActive] = useState<ProjectTag | "">("");
-  const shown = active ? posts.filter((p) => p.tags.includes(active)) : posts;
+  const first = active ? undefined : posts.find((p) => p.slug === featured);
+  const shown = active ? posts.filter((p) => p.tags.includes(active)) : [...(first ? [first] : []), ...posts.filter((p) => p !== first)];
 
   return (
     <>
@@ -28,12 +31,16 @@ export function PostList({ locale, posts }: { locale: Locale; posts: Post[] }) {
       <ul>
         {shown.map((post) => (
           <li key={post.slug} className="satir">
-            <Link href={paths[locale].post(post.slug)} className="ic group block py-4 hover:bg-surface">
-              <h2 className="text-lg font-semibold leading-snug group-hover:text-accent">{post.title}</h2>
-              <p className="mt-1.5 text-[0.9375rem] text-muted">{post.summary}</p>
-              <p className="bilgi mt-2">
-                <time dateTime={post.date}>{postDate(locale, post.date)}</time> · {post.minutes} {t.minutes} · {post.tags.map((tag) => label(locale, tag)).join(", ")}
-              </p>
+            <Link href={paths[locale].post(post.slug)} className={`ic group hover:bg-surface ${post === first ? "grid items-center gap-x-8 py-6 md:grid-cols-[minmax(0,1fr)_auto]" : "block py-4"}`}>
+              <div>
+                {post === first && <p className="bilgi mb-1.5 text-accent">{t.featured}</p>}
+                <h2 className={`font-semibold leading-snug group-hover:text-accent ${post === first ? "text-[1.375rem]" : "text-lg"}`}>{post.title}</h2>
+                <p className={`mt-1.5 ${post === first ? "" : "text-[0.9375rem] text-muted"}`}>{post.summary}</p>
+                <p className="bilgi mt-2">
+                  <time dateTime={post.date}>{postDate(locale, post.date)}</time> · {post.minutes} {t.minutes} · {post.tags.map((tag) => label(locale, tag)).join(", ")}
+                </p>
+              </div>
+              {post === first && figure}
             </Link>
           </li>
         ))}

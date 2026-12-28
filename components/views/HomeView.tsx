@@ -1,7 +1,7 @@
 import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { Faq } from "@/components/sections/Faq";
-import { Education, Experience, Skills } from "@/components/sections/Gecmis";
+import { Experience, TopSkills } from "@/components/sections/Gecmis";
 import { Hero } from "@/components/sections/Hero";
 import { LatestPosts } from "@/components/sections/LatestPosts";
 import { Process } from "@/components/sections/Process";
@@ -21,7 +21,6 @@ export function HomeView({ locale }: { locale: Locale }) {
     { id: "hizmetler", title: t.nav.services },
     { id: "surec", title: t.process.label },
     { id: "deneyim", title: t.about.experience },
-    { id: "egitim", title: t.about.learning },
     { id: "teknolojiler", title: t.projects.technologies },
     { id: "yazilar", title: t.blog.title },
     { id: "sorular", title: t.faq.title },
@@ -39,9 +38,8 @@ export function HomeView({ locale }: { locale: Locale }) {
         <Projects locale={locale} />
         <Services locale={locale} />
         <Process locale={locale} />
-        <Experience locale={locale} />
-        <Education locale={locale} />
-        <Skills locale={locale} />
+        <Experience locale={locale} kisa />
+        <TopSkills locale={locale} />
         <LatestPosts locale={locale} />
         <Faq locale={locale} />
         <Contact locale={locale} />

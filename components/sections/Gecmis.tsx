@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BadgeCheck, BriefcaseBusiness, GraduationCap, HeartHandshake } from "lucide-react";
+import { ArrowRight, BadgeCheck, BriefcaseBusiness, GraduationCap, HeartHandshake } from "lucide-react";
 import { Bolum } from "@/components/ui/Bolum";
 import { Etiketler } from "@/components/ui/Etiketler";
 import { Kayitlar } from "@/components/ui/Kayitlar";
@@ -11,11 +11,20 @@ import { ui } from "@/lib/ui";
 
 type Props = { locale: Locale };
 
-export function Experience({ locale }: Props) {
+/** `kisa` (ana sayfa): son üç kayıt ve Hakkımda bağlantısı */
+export function Experience({ locale, kisa }: Props & { kisa?: boolean }) {
   const { experience } = resume[locale];
   return (
     <Bolum id="deneyim" title={ui[locale].about.experience} count={experience.length}>
-      <Kayitlar icon={BriefcaseBusiness} entries={experience} />
+      <Kayitlar icon={BriefcaseBusiness} entries={kisa ? experience.slice(0, 3) : experience} />
+      {kisa && (
+        // Kimlik, eğitim bölümü ana sayfadayken paylaşılmış /#egitim adresleri içindir
+        <div id="egitim" className="satir">
+          <Link href={paths[locale].about} className="ic flex items-center gap-1.5 py-3.5 font-[550] text-accent hover:bg-surface">
+            {ui[locale].about.all} <ArrowRight className="size-4 shrink-0" />
+          </Link>
+        </div>
+      )}
     </Bolum>
   );
 }
@@ -71,15 +80,26 @@ function UsedIn({ locale, items }: Props & { items: string[] }) {
   );
 }
 
-/** `projeler` verilirse her aracın kullanıldığı projeler de yazılır (Hakkımda) */
-export function Skills({ locale, projeler }: Props & { projeler?: boolean }) {
+/** Ana sayfa: en çok kullandığım araçlar, tek satırda. Hepsi ve kullanıldığı projeler Hakkımda'da. */
+export function TopSkills({ locale }: Props) {
+  return (
+    <Bolum id="teknolojiler" title={ui[locale].projects.technologies} kucuk bant={false}>
+      <div className="satir">
+        <Etiketler items={profiles[locale].featuredSkills} className="ic py-3.5" />
+      </div>
+    </Bolum>
+  );
+}
+
+/** Bütün araçlar, kullanıldığı projelerle */
+export function Skills({ locale }: Props) {
   return (
     <Bolum id="teknolojiler" title={ui[locale].projects.technologies}>
       {profiles[locale].skillGroups.map((group) => (
         <div key={group.title} className="satir">
           <div className="ic grid items-baseline gap-x-4 gap-y-2 py-3.5 md:grid-cols-[12.5rem_minmax(0,1fr)]">
             <h3 className="font-semibold">{group.title}</h3>
-            {projeler ? <UsedIn locale={locale} items={group.items} /> : <Etiketler items={group.items} />}
+            <UsedIn locale={locale} items={group.items} />
           </div>
         </div>
       ))}

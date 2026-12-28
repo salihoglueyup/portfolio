@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Bolum, satirBaglantisi } from "@/components/ui/Bolum";
+import { Cizim404 } from "@/components/ui/Cizim";
 import { PageHead } from "@/components/ui/PageHead";
 import { SearchButton } from "@/components/ui/SearchButton";
 import { paths, type Locale } from "@/lib/i18n";
@@ -22,7 +23,10 @@ export function NotFoundView({ locale, english }: { locale: Locale; english?: bo
 
   return (
     <main>
-      <PageHead locale={locale} kicker="404" title={t.notFound.title} lead={t.notFound.lead}>
+      <div className="satir overflow-x-clip">
+        <Cizim404 />
+      </div>
+      <PageHead locale={locale} title={t.notFound.title} lead={t.notFound.lead}>
         <div className="mt-4 flex flex-wrap gap-2.5">
           <Link href={p.home} className="dugme dugme-dolu">
             {t.notFound.home}

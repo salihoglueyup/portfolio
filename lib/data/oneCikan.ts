@@ -1,6 +1,6 @@
 import type { Locale } from "@/lib/i18n";
 
-/** Ana sayfadaki yazı listesinin başında, özetiyle duran yazı (dosya adı). Yazının kendi dosyasında durmaz: Notion aktarımı o dosyaları baştan yazar. */
+/** Ana sayfadaki ve /yazilar sayfasındaki listenin başında duran yazı (dosya adı). Şekli components/ui/OrtakKayitlar.tsx; yazı değişirse o da değişir. Yazının kendi dosyasında durmaz: Notion aktarımı o dosyaları baştan yazar. */
 export const FEATURED_POST = "cyberguard-olcum-hatasi";
 
 /**

@@ -629,6 +629,61 @@ main {
   }
 }
 
+/* Kız Kulesi (components/ui/Cizim.tsx): koyu temada feneri ve pencereleri yanar */
+.kule-huzme {
+  display: none;
+}
+@media screen {
+  [data-theme="dark"] .kule-huzme {
+    display: block;
+    fill: var(--color-accent);
+    opacity: 0.12;
+  }
+  [data-theme="dark"] .kule-fener {
+    fill: var(--color-accent);
+    stroke: var(--color-accent);
+  }
+  [data-theme="dark"] .kule-pencere {
+    stroke: var(--color-accent);
+    stroke-width: 2;
+  }
+}
+
+/* Nasıl çalışırım (components/sections/Process.tsx): numaralı duraklar tek çizgide. Geniş ekranda her sütunun çizgisi kendi içinde kalır. */
+.adimlar > li::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(min(1rem, 4.5vw) + 0.875rem);
+  border-inline-start: 1px solid var(--color-field);
+}
+.adimlar > li:first-child::before {
+  inset-block-start: 1.5rem;
+}
+.adimlar > li:last-child::before {
+  inset-block-end: auto;
+  height: 1.5rem;
+}
+@media (width >= 48rem) {
+  .adimlar > li:nth-child(n + 3) {
+    border-inline-start: 1px solid var(--color-line);
+  }
+  .adimlar > li:nth-child(2)::before {
+    inset-block-end: auto;
+    height: 1.5rem;
+  }
+  .adimlar > li:nth-child(3)::before {
+    inset-block-start: 1.5rem;
+  }
+}
+
+/* Kâğıtta satırın yan boşluğu kalkar ve kutunun zemini basılmaz: çizgi numaraların üstünden geçerdi */
+@media print {
+  .adimlar > li::before {
+    display: none;
+  }
+}
+
 /* Merkez şeması (components/ui/Merkez.tsx): soldaki parçalar ortadaki uygulamada birleşir. Dar alanda alt alta iner. */
 .merkez {
   display: grid;

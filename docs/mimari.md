@@ -47,7 +47,7 @@ Build şu durumlarda **bilerek** hata verir:
 - `components/sections/`: ana sayfa bölümleri
 - `components/ui/`: satırlar (`Bolum`, `AcilirSatir`, `Kayitlar`), şemalar (`Akis`, `Merkez`), küçük parçalar
 
-Ana sayfanın girişi `Hero` bileşenidir. EZS harflerinin eşölçülü çizimi `lib/cizim.ts` içindeki ölçülerden, Kız Kulesi `Cizim.tsx` içindeki çizgilerden SVG olarak üretilir; görsel dosyası inmez.
+Ana sayfanın girişi `Hero` bileşenidir. EZS harflerinin eşölçülü çizimi `lib/cizim.ts` içindeki ölçülerden, Kız Kulesi `Cizim.tsx` içindeki çizgilerden SVG olarak üretilir; görsel dosyası inmez. Bulunamayan sayfadaki 404 aynı ölçülerle çizilir. Kulenin feneri koyu temada yanar. Ana sayfada son üç iş ve en çok kullanılan araçlar durur; hepsi, eğitim ve sertifikalar Hakkımda sayfasındadır.
 
 GitHub katkı tablosu (`components/ui/Katki.tsx`) herkese açık katkı sayfasından günde bir kez okunur (`lib/katki.ts`). Sayfa okunamazsa `lib/data/katki.json` içindeki son kayıt kendi tarihiyle gösterilir.
 
