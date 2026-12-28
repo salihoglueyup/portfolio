@@ -1,21 +1,32 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { AcilirSatir } from "@/components/ui/AcilirSatir";
 import { Bolum } from "@/components/ui/Bolum";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { faqByLocale } from "@/lib/data/faq";
-import type { Locale } from "@/lib/i18n";
+import { homeFaq, servicesFaq } from "@/lib/data/faq";
+import { paths, type Locale } from "@/lib/i18n";
 import { faqGraph } from "@/lib/jsonld";
 import { ui } from "@/lib/ui";
 
-export function Faq({ locale }: { locale: Locale }) {
-  const faq = faqByLocale[locale];
+/** Sorular iki sayfaya bölünür, hiçbiri iki yerde durmaz: `kisa` (ana sayfa) ilk beşi ve kalanların bağlantısı, yoksa (Hizmetler) kalanlar. */
+export function Faq({ locale, kisa }: { locale: Locale; kisa?: boolean }) {
+  const t = ui[locale].faq;
+  const faq = kisa ? homeFaq(locale) : servicesFaq(locale);
   return (
-    <Bolum id="sorular" title={ui[locale].faq.title}>
+    <Bolum id="sorular" title={t.title}>
       <JsonLd data={faqGraph(faq)} />
       {faq.map((item) => (
         <AcilirSatir key={item.question} title={item.question}>
           <p>{item.answer}</p>
         </AcilirSatir>
       ))}
+      {kisa && (
+        <div className="satir">
+          <Link href={`${paths[locale].services}#sorular`} className="ic flex items-center gap-1.5 py-3.5 font-[550] text-accent hover:bg-surface">
+            {t.more} <ArrowRight className="size-4 shrink-0" />
+          </Link>
+        </div>
+      )}
     </Bolum>
   );
 }

@@ -1,33 +1,15 @@
 import Link from "next/link";
-import { AppWindow, Clock, CodeXml, FileText, GraduationCap, HeartHandshake, Mail, MapPin, type LucideIcon } from "lucide-react";
+import { FileText, Mail } from "lucide-react";
 import { Cizim, Kule } from "@/components/ui/Cizim";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
-import { Katki } from "@/components/ui/Katki";
-import { Saat } from "@/components/ui/Saat";
-import { Simge } from "@/components/ui/Simge";
 import { profiles } from "@/lib/data/profile";
 import { paths, type Locale } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
 
-/** Giriş: teknik çizim, ad, tanıtım cümlesi ve düğmeler; altında kısa bilgiler ve GitHub katkıları */
+/** Giriş: teknik çizim, ad, tanıtım cümlesi ve düğmeler */
 export function Hero({ locale }: { locale: Locale }) {
   const profile = profiles[locale];
   const t = ui[locale].hero;
-  const facts: { icon: LucideIcon; text: React.ReactNode }[] = [
-    { icon: CodeXml, text: profile.roles[0] },
-    { icon: AppWindow, text: profile.roles[1] },
-    { icon: GraduationCap, text: t.degree },
-    { icon: MapPin, text: profile.location },
-    {
-      icon: Clock,
-      text: (
-        <>
-          <Saat locale={locale} /> <span className="text-muted">{`// ${t.clock}`}</span>
-        </>
-      ),
-    },
-    { icon: HeartHandshake, text: t.volunteer },
-  ];
 
   return (
     <section aria-label={profile.name}>
@@ -63,22 +45,6 @@ export function Hero({ locale }: { locale: Locale }) {
               <LinkedinIcon className="size-4" /> LinkedIn
             </a>
           </div>
-        </div>
-      </div>
-      <div aria-hidden="true" className="bant" />
-      <div className="satir">
-        <ul aria-label={t.facts} className="ic grid gap-x-8 gap-y-3 py-4 font-mono text-sm md:grid-flow-col md:grid-cols-2 md:grid-rows-3">
-          {facts.map(({ icon, text }, i) => (
-            <li key={i} className="flex items-center gap-3.5">
-              <Simge icon={icon} />
-              <span className="min-w-0">{text}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className="satir">
-        <div className="ic py-4">
-          <Katki locale={locale} />
         </div>
       </div>
     </section>

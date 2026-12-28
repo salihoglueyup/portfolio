@@ -8,9 +8,9 @@
 4. Akışını ve sistem çizimini ekle ("Proje akışları" ve "Sistem çizimi" bölümleri). Yayındaki her projede ikisi de bulunur, `npm test` çizimi denetler.
 5. `draft: false` yap, `npm run build` ile kontrol et.
 
-Şeması `hubs` içinde olan projede (Axiar One) `## Benim rolüm` maddeleri ana sayfada da görünür.
+Ana sayfada ilk üç proje (`order`) çizimiyle, kalanlar kısa satırla durur. İlk projenin `## Benim rolüm` maddeleri ve araçları da ana sayfada görünür. İlk üçe girecek projenin çizimi (`components/ui/drawings/`) olmalıdır, yoksa derleme durur.
 
-Üst bilgideki `note` satırı ana sayfadaki açılır satırda uyarı olarak çıkar (ör. verinin örnek olduğu). Projenin simgesi `components/ui/Simge.tsx` içinde seçilir.
+Üst bilgideki `note` satırı ana sayfadaki çizimli kartta ve maddeleri özgeçmişe giren projede (`RESUME_PROJECTS`) uyarı olarak çıkar (ör. verinin örnek olduğu). Kısa satırlarda görünmez; aynı uyarıyı projenin "Sınırlar" bölümüne de yaz. Projenin simgesi `components/ui/Simge.tsx` içinde seçilir.
 
 ## Güncellenme tarihi
 
@@ -63,7 +63,7 @@ Kapak proje metninin üstünde görünür; yoksa sayfa sistem çizimiyle açıl�
 - Hizmetler ve hizmet sayfaları: `lib/data/services.ts`
 - Çalışma adımları: `lib/data/process.ts` (buradaki "Elinize geçen" satırları müşteriye verilmiş sözdür)
 - Deneyim, eğitim, sertifika: `lib/data/resume.ts`
-- Sık sorulan sorular: `lib/data/faq.ts` (her yanıt tek başına anlaşılmalı; fiyat veya süre sözü yazma)
+- Sık sorulan sorular: `lib/data/faq.ts` (her yanıt tek başına anlaşılmalı; fiyat veya süre sözü yazma). `HOME` listesindekiler ana sayfada, kalanlar Hizmetler sayfasında durur
 
 ## Yayından önce kontrol
 
@@ -87,7 +87,7 @@ Tek uygulamada toplanan parçalar için `hubs` kullanılır: parçalar solda, uy
 
 ## Sistem çizimi
 
-Çizim proje sayfasının başında, projeler listesinde (geniş ekranda) ve paylaşım görselinde görünür. Kapak görseli olan projede kapak başta durur, çizim "Nasıl çalışıyor" bölümüne `<Pafta proje="ecozyon-tech" locale="tr" />` ile konur. Çizim ekran okuyucudan gizlidir; aynı akış sayfada `<Akis>` ya da `<Merkez>` ile yazıyla da durmalıdır.
+Çizim proje sayfasının başında, ilk üç projede ana sayfada, projeler listesinde (geniş ekranda) ve paylaşım görselinde görünür. Kapak görseli olan projede kapak başta durur, çizim "Nasıl çalışıyor" bölümüne `<Pafta proje="ecozyon-tech" locale="tr" />` ile konur. Çizim ekran okuyucudan gizlidir; aynı akış sayfada `<Akis>` ya da `<Merkez>` ile yazıyla da durmalıdır.
 
 **Koddan bir parça:** proje sayfasına en çok 15 satır kod ve tam commit numaralı GitHub bağlantısı konur. Satır aralığını ve iki dilin aynı olduğunu `lib/kodParcasi.test.ts` denetler. Kodu mülakatta anlatabiliyor olmalısın.
 

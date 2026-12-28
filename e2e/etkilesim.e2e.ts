@@ -581,23 +581,25 @@ test.describe("proje çiziminin oynaması", () => {
   });
 });
 
-test("projeler listesindeki çizim, projenin sayfasına büyüyerek gider", async ({ page, isMobile }) => {
-  test.skip(isMobile);
-  await page.goto("/projeler", { waitUntil: "networkidle" });
-  await page.evaluate(() => {
-    const names = ((window as unknown as { gecis: Set<string> }).gecis = new Set<string>());
-    const look = () => {
-      for (const a of document.getAnimations()) names.add((a.effect as KeyframeEffect | null)?.pseudoElement ?? "");
-      requestAnimationFrame(look);
-    };
-    look();
+for (const from of ["/projeler", "/"]) {
+  test(`${from} sayfasındaki çizim, projenin sayfasına büyüyerek gider`, async ({ page, isMobile }) => {
+    test.skip(isMobile);
+    await page.goto(from, { waitUntil: "networkidle" });
+    await page.evaluate(() => {
+      const names = ((window as unknown as { gecis: Set<string> }).gecis = new Set<string>());
+      const look = () => {
+        for (const a of document.getAnimations()) names.add((a.effect as KeyframeEffect | null)?.pseudoElement ?? "");
+        requestAnimationFrame(look);
+      };
+      look();
+    });
+    await page.locator("main:visible").getByRole("link", { name: /UniverCity/ }).first().click();
+    await expect(page).toHaveURL(/\/projeler\/univercity$/);
+    await expect
+      .poll(() => page.evaluate(() => [...(window as unknown as { gecis: Set<string> }).gecis].filter((n) => n.includes("group(cizim-"))))
+      .toEqual(["::view-transition-group(cizim-univercity)"]);
   });
-  await page.locator("main:visible").getByRole("link", { name: /UniverCity/ }).first().click();
-  await expect(page).toHaveURL(/\/projeler\/univercity$/);
-  await expect
-    .poll(() => page.evaluate(() => [...(window as unknown as { gecis: Set<string> }).gecis].filter((n) => n.includes("group(cizim-"))))
-    .toEqual(["::view-transition-group(cizim-univercity)"]);
-});
+}
 
 test("kod bağlantısı özetin hemen altında, sınırlar notu ölçüm yazısına bağlı", async ({ page }) => {
   await page.goto("/projeler/cyberguard-ai");
@@ -703,7 +705,6 @@ test("hizmet sayfasının başındaki düğme forma götürür", async ({ page }
 
 for (const hash of ["surec", "yazilar"]) {
   test(`/#${hash} adresi bölümü üst menünün hemen altında açar`, async ({ page }) => {
-    // Telefonda ilk proje kapanırken bölüm yerinden kaymamalı
     await page.goto(`/#${hash}`);
     await page.waitForLoadState("networkidle");
     await page.waitForTimeout(1200);
@@ -713,19 +714,61 @@ for (const hash of ["surec", "yazilar"]) {
   });
 }
 
-test("ana sayfada her proje kendi satırında açılır, ilki geniş ekranda açık gelir", async ({ page, isMobile }) => {
+test("ana sayfada ilk üç proje çizimiyle, kalanlar kısa satırla durur; kartın her yeri projeye götürür", async ({ page, isMobile }) => {
   await page.goto("/");
   await page.waitForLoadState("networkidle");
-  const rows = page.locator("#projeler details");
-  await expect(rows).toHaveCount(7);
-  await expect(rows.first()).toHaveJSProperty("open", !isMobile);
-  const row = rows.filter({ hasText: "CyberGuard AI" });
-  await expect(row.getByRole("figure")).toBeHidden();
-  await row.locator("summary").click();
-  await expect(row.getByRole("figure")).toBeVisible();
-  await expect(row).toContainText("Canlı ağ trafiğine bağlı değil");
-  await row.getByRole("link", { name: "Projeyi incele (CyberGuard AI)" }).click();
+  const items = page.locator("#projeler li:has(h3)");
+  await expect(items).toHaveCount(7);
+  await expect(items.locator(".pafta:visible")).toHaveCount(3);
+  const box = async (i: number) => (await items.nth(i).boundingBox())!;
+  const [one, two, three] = [await box(0), await box(1), await box(2)];
+  if (isMobile) expect(three.y).toBeGreaterThanOrEqual(two.y + two.height);
+  else {
+    expect(one.width).toBeGreaterThan(two.width * 1.9);
+    expect(three.y).toBeCloseTo(two.y, 0);
+    // Yan yana iki kartın başlıkları aynı hizada
+    const title = async (i: number) => (await items.nth(i).getByRole("heading").boundingBox())!.y;
+    expect(await title(2)).toBeCloseTo(await title(1), 0);
+    const summary = async (text: string) => (await items.getByText(text).boundingBox())!.y;
+    expect(await summary("Ağ trafiği kayıtlarında")).toBeCloseTo(await summary("Üniversite ve bölüm sorularına"), 0);
+  }
+  // Örnek veri ve sınır uyarısı kartta da yazar
+  await expect(items.filter({ hasText: "CyberGuard AI" })).toContainText("Canlı ağ trafiğine bağlı değil");
+  // Bağlantı kartın üstüne yayıldığı için çizimin olduğu yere tıklanır
+  const drawing = items.filter({ hasText: "CyberGuard AI" }).locator(".pafta");
+  await drawing.scrollIntoViewIfNeeded();
+  await drawing.click({ force: true });
   await expect(page).toHaveURL(/\/projeler\/cyberguard-ai$/);
+});
+
+test("ana sayfa %200 yazıda dar telefondan taşmaz", async ({ page, isMobile }) => {
+  test.skip(!isMobile);
+  await page.setViewportSize({ width: 320, height: 700 });
+  for (const path of ["/", "/en"]) {
+    await page.goto(path);
+    await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), path).toBeLessThanOrEqual(0);
+  }
+});
+
+test("sorular ana sayfa ile Hizmetler arasında bölünür, hiçbiri iki yerde durmaz", async ({ page }) => {
+  const questions = () => page.locator("main:visible #sorular summary").allInnerTexts();
+  await page.goto("/");
+  const home = await questions();
+  expect(home).toHaveLength(5);
+  await page.locator("#sorular").getByRole("link", { name: "Diğer sorular" }).click();
+  await expect(page).toHaveURL(/\/hizmetler#sorular$/);
+  await expect(page.locator("main:visible #sorular")).toBeInViewport();
+  const rest = await questions();
+  expect(rest.length).toBeGreaterThan(0);
+  expect(rest.filter((q) => home.includes(q))).toEqual([]);
+});
+
+test("ana sayfada mezuniyet ve gönüllülük bir kez yazar", async ({ page }) => {
+  await page.goto("/");
+  const text = await page.locator("main").innerText();
+  expect(text.match(/Yönetim Bilişim Sistemleri/g)).toHaveLength(1);
+  expect(text.match(/AFAD/g)).toHaveLength(1);
 });
 
 test("katkı tablosu ekran okuyucuya tek cümleyle anlatılır, telefonda son haftaları gösterir", async ({ page }) => {

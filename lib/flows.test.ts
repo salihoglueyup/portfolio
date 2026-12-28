@@ -56,7 +56,7 @@ describe("merkez şemaları", () => {
     for (const { slug, highlights } of getProjects(locale)) {
       const body = fs.readFileSync(path.join("content", CONTENT[locale].dir, `${slug}.mdx`), "utf8");
       expect(body.match(/<Merkez[^>]*>/g) ?? [], slug).toEqual(hubs[slug] ? [`<Merkez proje="${slug}" locale="${locale}" />`] : []);
-      // Ana sayfada akış yerine şema ve rol maddeleri görünür
+      // Ana sayfadaki kartta ve proje sayfasında üç rol maddesi
       if (hubs[slug]) expect(highlights, slug).toHaveLength(3);
       expect(Boolean(hubs[slug]) !== Boolean(flows[slug]), slug).toBe(true);
     }

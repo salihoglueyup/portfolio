@@ -6,7 +6,7 @@ const DAR = "(max-width: 47.99rem)";
 
 /**
  * Açık başlayan <details>. Telefonda sayfa uzamasın diye ilk açılışta kapanır; sonra ziyaretçinin bıraktığı gibi kalır.
- * Kapatmayı satır içi betik ilk çizimden önce yapar: /#surec gibi adresler doğru yerde durur. Site içi geçişte betik
+ * Kapatmayı satır içi betik ilk çizimden önce yapar: açık kutu bir an görünüp kapanmaz. Site içi geçişte betik
  * çalışmaz, orada etki kapatır (Next.js kılavuzu: preventing-flash-before-hydration).
  * `hash` verilirse o adrese gelen ziyaretçide telefonda da açılır (ör. "İletişime geç" → form).
  */

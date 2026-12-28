@@ -81,7 +81,6 @@ const tr = {
     related: "İlgili proje",
     toc: "Bu yazıda",
     contents: "İçindekiler",
-    readPost: "Bu projeden çıkan yazı",
     cta: "Sende de buna benzer bir iş mi var? Birkaç cümleyle anlat, birlikte bakalım.",
     views: "okuma",
   },
@@ -91,8 +90,6 @@ const tr = {
     drawing: "EZS baş harflerinin eşölçülü teknik çizimi",
     tower: "Kız Kulesi çizimi",
     facts: "Kısaca ben",
-    degree: "Yönetim Bilişim Sistemleri mezunu",
-    volunteer: "AFAD, gönüllü ekip lideri",
     clock: "yerel saat",
   },
   contributions: {
@@ -102,7 +99,6 @@ const tr = {
     more: "Çok",
   },
   projects: {
-    inspect: "Projeyi incele",
     replay: "Çizimi yeniden oynat",
     educational: "eğitim projesi",
     title: "Parçaları birbirine bağlayan işler.",
@@ -148,7 +144,7 @@ const tr = {
     together: "Birlikte bir şey yapalım mı?",
     resume: "Özgeçmiş (yazdırılabilir)",
   },
-  faq: { title: "Merak edilenler" },
+  faq: { title: "Merak edilenler", more: "Diğer sorular" },
   contact: {
     title: "Aklındaki işi konuşalım.",
     lead: "Uzun uzun yazmana gerek yok. Bugün nasıl yapıyorsun, neyin değişmesini istiyorsun? Bu kadarı yeter.",
@@ -311,7 +307,6 @@ const en: typeof tr = {
     related: "Related project",
     toc: "In this post",
     contents: "Contents",
-    readPost: "The post that came out of this project",
     cta: "Working on something like this? Tell me about it in a few sentences.",
     views: "reads",
   },
@@ -321,8 +316,6 @@ const en: typeof tr = {
     drawing: "Isometric technical drawing of the initials EZS",
     tower: "Drawing of the Maiden's Tower",
     facts: "About me in short",
-    degree: "BSc, Management Information Systems",
-    volunteer: "Volunteer team leader at AFAD",
     clock: "local time",
   },
   contributions: {
@@ -332,7 +325,6 @@ const en: typeof tr = {
     more: "More",
   },
   projects: {
-    inspect: "View the project",
     replay: "Replay the drawing",
     educational: "educational project",
     title: "Work that connects the pieces.",
@@ -378,7 +370,7 @@ const en: typeof tr = {
     together: "Would you like to work together?",
     resume: "Résumé (printable)",
   },
-  faq: { title: "Frequently asked" },
+  faq: { title: "Frequently asked", more: "More questions" },
   contact: {
     title: "Let's talk about your project.",
     lead: "A few sentences are enough: how do you do it today, and what would you like to change?",

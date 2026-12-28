@@ -31,7 +31,7 @@ content/projeler/*.mdx ──┘
 
 ## Proje sistemi
 
-`lib/projects.ts` içindeki `getProjects()` her `.mdx` dosyasının üst bilgisini okur, doğrular ve sıralar. `_` ile başlayan dosyalar ve `draft: true` olanlar atlanır. Listelerdeki sırayı yalnızca `order` belirler. Ana sayfa bütün projeleri açılır satır hâlinde gösterir; ilki geniş ekranda açık gelir.
+`lib/projects.ts` içindeki `getProjects()` her `.mdx` dosyasının üst bilgisini okur, doğrular ve sıralar. `_` ile başlayan dosyalar ve `draft: true` olanlar atlanır. Listelerdeki sırayı yalnızca `order` belirler. Ana sayfada ilk üçü çizimiyle, kalanlar kısa satırla gelir.
 
 Build şu durumlarda **bilerek** hata verir:
 
@@ -47,7 +47,7 @@ Build şu durumlarda **bilerek** hata verir:
 - `components/sections/`: ana sayfa bölümleri
 - `components/ui/`: satırlar (`Bolum`, `AcilirSatir`, `Kayitlar`), şemalar (`Akis`, `Merkez`), küçük parçalar
 
-Ana sayfanın girişi `Hero` bileşenidir. EZS harflerinin eşölçülü çizimi `lib/cizim.ts` içindeki ölçülerden, Kız Kulesi `Cizim.tsx` içindeki çizgilerden SVG olarak üretilir; görsel dosyası inmez. Bulunamayan sayfadaki 404 aynı ölçülerle çizilir. Hakkımda'nın başındaki Boğaz çizimi `components/ui/Bogaz.tsx` içindedir. Kulenin feneri koyu temada yanar. Ana sayfada son üç iş ve en çok kullanılan araçlar durur; hepsi, eğitim ve sertifikalar Hakkımda sayfasındadır.
+Ana sayfanın girişi `Hero` bileşenidir. EZS harflerinin eşölçülü çizimi `lib/cizim.ts` içindeki ölçülerden, Kız Kulesi `Cizim.tsx` içindeki çizgilerden SVG olarak üretilir; görsel dosyası inmez. Bulunamayan sayfadaki 404 aynı ölçülerle çizilir. Hakkımda'nın başındaki Boğaz çizimi `components/ui/Bogaz.tsx` içindedir. Kulenin feneri koyu temada yanar. Ana sayfada ilk üç proje çizimiyle (`ProjeKarti`), kalanlar kısa satırla (`ProjeSatirlari`) gelir. Son üç iş, GitHub katkıları ve en çok kullanılan araçlar arka arkaya durur; hepsi, eğitim ve sertifikalar Hakkımda sayfasındadır.
 
 GitHub katkı tablosu (`components/ui/Katki.tsx`) herkese açık katkı sayfasından günde bir kez okunur (`lib/katki.ts`). Sayfa okunamazsa `lib/data/katki.json` içindeki son kayıt kendi tarihiyle gösterilir.
 
@@ -75,10 +75,10 @@ Sayfa başına kendiliğinden başlayan en çok bir hareket olur; ad, tanıtım,
 - **Giriş:** `cizimScript` (`lib/theme.ts`) ana sayfa oturumda ilk kez açılırken `<html>`e `data-cizim` koyar, 1,6 saniye sonra kaldırır.
 - **Proje çizimi:** `components/ui/Oynat.tsx` çizim görününce `data-adim` adımlarını sırayla bir kez oynatır. Next.js eski sayfayı gizleyip sakladığı için "bir kez" kuralı `data-durum` ile tutulur.
 - **Düğmeler:** basınca 1 px iner. Kopyalama düğmeleri `components/ui/Kopyala.tsx` kullanır: sonuç 2,5 saniye (hata 5) durur, her kopyalamada süre baştan başlar. Düğmenin genişliği değişmez; kod bloğunda yalnızca hata yazısı genişletir. Formdaki "Mesajı kopyala" kendi uzun mesajını kullanır.
-- **Listeden sayfaya:** iki çizim aynı `<ViewTransition name="cizim-…">` adını taşır. Tarayıcının geri düğmesinde oynamaz.
+- **Listeden ve ana sayfadan projeye:** iki çizim aynı `<ViewTransition name="cizim-…">` adını taşır. Tarayıcının geri düğmesinde oynamaz.
 - `pathLength` ile `non-scaling-stroke` birlikte kullanılmaz: Chrome'da çizgi yarım kalır. Yerine `scale`, `translate` ve `opacity`.
 
-- `components/ui/drawings/` içindeki sistem çizimleri gerçek akıştan gelir: `Pafta` ile proje sayfasında, küçük hâliyle projeler listesinde ve paylaşım görsellerinde durur. Liste tarayıcıda çalıştığı için çizimler `ProjectsView`da üretilip hazır verilir.
+- `components/ui/drawings/` içindeki sistem çizimleri gerçek akıştan gelir: `Pafta` ile proje sayfasında, hareketsiz hâliyle (`PaftaCercevesi`) ana sayfada, küçük hâliyle projeler listesinde ve paylaşım görsellerinde durur. Liste tarayıcıda çalıştığı için çizimler `ProjectsView`da üretilip hazır verilir.
 
 ## Bilinmesi gerekenler
 

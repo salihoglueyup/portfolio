@@ -6,7 +6,7 @@ import type { Locale } from "@/lib/i18n";
  * Proje akışı. Gerçek yazıdır: büyütülebilir, seçilebilir, ekran okuyucu sırayla okur.
  * Şeritler yan yana durur; tek şerit geniş alanda soldan sağa akar (globals.css: .akis).
  */
-export function Akis({ proje, locale, yalin }: { proje: string; locale: Locale; yalin?: boolean }) {
+export function Akis({ proje, locale }: { proje: string; locale: Locale }) {
   const { label, lanes, continues } = getFlow(proje, locale);
   return (
     <figure className="@container my-7 first:mt-0 last:mb-0">
@@ -30,7 +30,7 @@ export function Akis({ proje, locale, yalin }: { proje: string; locale: Locale; 
           );
         })}
       </div>
-      <SekilAlti yalin={yalin}>{label}</SekilAlti>
+      <SekilAlti>{label}</SekilAlti>
     </figure>
   );
 }

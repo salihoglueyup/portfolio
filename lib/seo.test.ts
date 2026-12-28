@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { POST_SEARCH, SERVICE_SEARCH, TOOLS_SEARCH } from "./data/seo";
-import { faqByLocale } from "./data/faq";
+import { faqByLocale, homeFaq, servicesFaq } from "./data/faq";
 import { servicesByLocale } from "./data/services";
 import { llmsText } from "./llms";
 import { getPosts } from "./posts";
@@ -22,6 +22,11 @@ describe("arama başlıkları", () => {
     for (const byLocale of [...Object.values(SERVICE_SEARCH), TOOLS_SEARCH])
       for (const { title } of Object.values(byLocale)) expect(`${title} | Eyüp Zeki Salihoğlu`.length, title).toBeLessThanOrEqual(65);
   });
+});
+
+it.each(["tr", "en"] as const)("%s: ana sayfada beş soru, kalanı Hizmetler'de; hiçbiri kaybolmaz", (locale) => {
+  expect(homeFaq(locale)).toHaveLength(5);
+  expect(homeFaq(locale).length + servicesFaq(locale).length).toBe(faqByLocale[locale].length);
 });
 
 describe("düz metin cümleleri", () => {

@@ -10,7 +10,7 @@ export function PrevNext({ label, bant = true, prev, next }: { label: string; ba
     <>
       {bant && <div aria-hidden="true" className="bant" />}
       <nav aria-label={label} className="satir no-print">
-        <div className="grid gap-px bg-line sm:grid-cols-2">
+        <div className="izgara sm:grid-cols-2">
           <div className="grid bg-bg max-sm:empty:hidden">
             {prev && (
               <Link href={prev.href} rel="prev" className="ic py-3.5 hover:bg-surface">

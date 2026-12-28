@@ -74,7 +74,7 @@ export function ServiceView({ locale, service }: { locale: Locale; service: Serv
 
       <div aria-hidden="true" className="bant" />
       <div className="satir">
-        <div className="grid gap-px bg-line md:grid-cols-2">
+        <div className="izgara md:grid-cols-2">
           {[
             { id: "ne-zaman", kutu: true, ...faq.signs },
             { id: "kapsam", kutu: false, ...faq.scope },

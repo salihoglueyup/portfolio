@@ -91,3 +91,12 @@ function build(locale: Locale): Question[] {
 }
 
 export const faqByLocale: Record<Locale, Question[]> = { tr: build("tr"), en: build("en") };
+
+/** Ana sayfada duran sorular: yazmadan önce akla gelenler. Bir kısmı hizmet sayfalarında da var. */
+const HOME: Record<Locale, string[]> = {
+  tr: ["Teknik bilgim yok, yine de yazabilir miyim?", "İlk görüşme ücretli mi?", "İşin sonunda elimde ne kalıyor?", "Kod ve hesaplar kimin oluyor?", "Yayından sonra bir şey bozulursa?"],
+  en: ["I'm not technical. Can I still write to you?", "Is the first conversation paid?", "What do I have at the end?", "Who owns the code and the accounts?", "What if something breaks after launch?"],
+};
+export const homeFaq = (locale: Locale) => faqByLocale[locale].filter(({ question }) => HOME[locale].includes(question));
+/** Kalanlar Hizmetler sayfasında */
+export const servicesFaq = (locale: Locale) => faqByLocale[locale].filter(({ question }) => !HOME[locale].includes(question));

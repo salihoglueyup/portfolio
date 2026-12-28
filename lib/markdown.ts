@@ -1,4 +1,4 @@
-import { clientFaqByLocale } from "./data/faq";
+import { clientFaqByLocale, servicesFaq } from "./data/faq";
 import { profiles } from "./data/profile";
 import { flowText } from "./data/flows";
 import { resume } from "./data/resume";
@@ -65,6 +65,7 @@ export function markdownFor(path: string): string | null {
       t.servicesPage.lead,
       "",
       ...servicesByLocale[locale].map((s) => link(locale, s.title, p.service(s.slug), `${s.question} ${s.description}`)),
+      ...servicesFaq(locale).flatMap(({ question, answer }) => ["", `## ${question}`, answer]),
     ]);
 
   if (path === p.tools)

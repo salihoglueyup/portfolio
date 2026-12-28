@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Mail } from "lucide-react";
 import { ContactForm } from "@/components/sections/ContactForm";
+import { Faq } from "@/components/sections/Faq";
 import { Bolum, Satir } from "@/components/ui/Bolum";
 import { HizmetIzgarasi } from "@/components/ui/HizmetIzgarasi";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -22,6 +23,7 @@ export function ServicesView({ locale }: { locale: Locale }) {
         </a>
       </PageHead>
       <HizmetIzgarasi locale={locale} services={servicesByLocale[locale]} heading="h2" full />
+      <Faq locale={locale} />
       <Bolum id="yaz" title={t.cta}>
         <Satir>
           <p>

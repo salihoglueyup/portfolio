@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, BriefcaseBusiness, GraduationCap, HeartHandshake } from "lucide-react";
-import { Bolum } from "@/components/ui/Bolum";
+import { Bolum, Satir } from "@/components/ui/Bolum";
 import { Etiketler } from "@/components/ui/Etiketler";
+import { Katki } from "@/components/ui/Katki";
 import { Kayitlar } from "@/components/ui/Kayitlar";
 import { profiles } from "@/lib/data/profile";
 import { resume } from "@/lib/data/resume";
@@ -11,19 +12,24 @@ import { ui } from "@/lib/ui";
 
 type Props = { locale: Locale };
 
-/** `kisa` (ana sayfa): son üç kayıt ve Hakkımda bağlantısı */
+/** `kisa` (ana sayfa): son üç kayıt, Hakkımda bağlantısı ve GitHub katkıları */
 export function Experience({ locale, kisa }: Props & { kisa?: boolean }) {
   const { experience } = resume[locale];
   return (
     <Bolum id="deneyim" title={ui[locale].about.experience} count={experience.length}>
       <Kayitlar icon={BriefcaseBusiness} entries={kisa ? experience.slice(0, 3) : experience} />
       {kisa && (
-        // Kimlik, eğitim bölümü ana sayfadayken paylaşılmış /#egitim adresleri içindir
-        <div id="egitim" className="satir">
-          <Link href={paths[locale].about} className="ic flex items-center gap-1.5 py-3.5 font-[550] text-accent hover:bg-surface">
-            {ui[locale].about.all} <ArrowRight className="size-4 shrink-0" />
-          </Link>
-        </div>
+        <>
+          {/* Kimlik, eğitim bölümü ana sayfadayken paylaşılmış /#egitim adresleri içindir */}
+          <div id="egitim" className="satir">
+            <Link href={paths[locale].about} className="ic flex items-center gap-1.5 py-3.5 font-[550] text-accent hover:bg-surface">
+              {ui[locale].about.all} <ArrowRight className="size-4 shrink-0" />
+            </Link>
+          </div>
+          <Satir>
+            <Katki locale={locale} />
+          </Satir>
+        </>
       )}
     </Bolum>
   );

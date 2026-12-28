@@ -8,7 +8,7 @@ import type { Service } from "@/lib/types";
 export function HizmetIzgarasi({ locale, services, full, heading: Heading = "h3" }: { locale: Locale; services: Service[]; full?: boolean; heading?: "h2" | "h3" }) {
   return (
     <div className="satir">
-      <ul className="grid gap-px bg-line md:grid-cols-2">
+      <ul className="izgara md:grid-cols-2">
         {services.map((service) => (
           <li key={service.id} className="grid bg-bg md:last:odd:col-span-2">
             <Link href={paths[locale].service(service.slug)} className="ic group grid grid-cols-[auto_minmax(0,1fr)_auto] gap-x-3.5 py-4 hover:bg-surface">

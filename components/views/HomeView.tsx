@@ -41,7 +41,7 @@ export function HomeView({ locale }: { locale: Locale }) {
         <Experience locale={locale} kisa />
         <TopSkills locale={locale} />
         <LatestPosts locale={locale} />
-        <Faq locale={locale} />
+        <Faq locale={locale} kisa />
         <Contact locale={locale} />
       </div>
       <BackToTop label={t.blog.top} />

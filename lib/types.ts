@@ -68,7 +68,7 @@ export interface Project {
   liveUrl?: string;
   repoUrl?: string;
   cover?: { src: string; alt: string };
-  /** Ana sayfadaki açılır satırda görünen kısa uyarı (ör. verinin örnek olduğu) */
+  /** Ana sayfadaki çizimli kartta ve maddeleri yazılan projede özgeçmişte görünen kısa uyarı (ör. verinin örnek olduğu) */
   note?: string;
   /** Gövdedeki "Benim rolüm" maddeleri */
   highlights: string[];

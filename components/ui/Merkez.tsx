@@ -19,7 +19,7 @@ function Hat({ ys, sag }: { ys: number[]; sag?: boolean }) {
 }
 
 /** Birçok parçanın tek uygulamada birleştiği proje şeması (lib/data/flows.ts: hubs). Kutular gerçek yazıdır. */
-export function Merkez({ proje, locale, yalin }: { proje: string; locale: Locale; yalin?: boolean }) {
+export function Merkez({ proje, locale }: { proje: string; locale: Locale }) {
   const { label, parts, center, outside } = getHub(proje, locale);
   return (
     <figure className="@container my-7 first:mt-0 last:mb-0">
@@ -44,7 +44,7 @@ export function Merkez({ proje, locale, yalin }: { proje: string; locale: Locale
           ))}
         </ul>
       </div>
-      <SekilAlti yalin={yalin}>{label}</SekilAlti>
+      <SekilAlti>{label}</SekilAlti>
     </figure>
   );
 }

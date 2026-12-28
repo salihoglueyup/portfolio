@@ -18,18 +18,18 @@ export function SistemCizimi({ proje }: { proje: string }) {
 }
 
 /**
- * Çerçeveli sistem çizimi ve bölümlerinin adları (components/ui/drawings). Görününce sistemi bir kez oynatır.
- * Aynı akış sayfada yazıyla da durduğu için ekran okuyucudan gizlidir. Projeler listesindeki küçük çizim
- * (ProjeSatirlari) aynı geçiş adını taşır; tıklanınca büyüyerek buraya gelir.
+ * Çerçeveli sistem çizimi ve bölümlerinin adları (components/ui/drawings), hareketsiz. Aynı bilgi yanında yazıyla da
+ * durduğu için ekran okuyucudan gizlidir. Listelerdeki ve ana sayfadaki çizim aynı geçiş adını taşır; tıklanınca
+ * büyüyerek projenin sayfasına gider. `adsiz` bölüm adlarını yazmaz (dar kart).
  */
-export function Pafta({ proje, locale, className = "my-7" }: { proje: string; locale: Locale; className?: string }) {
+export function PaftaCercevesi({ proje, locale, adsiz, className = "" }: { proje: string; locale: Locale; adsiz?: boolean; className?: string }) {
   const parts = PARTS[proje];
   if (!drawings[proje] || !parts) throw new Error(`components/ui/Pafta.tsx: "${proje}" çizimi yok`);
   return (
-    <Oynat label={ui[locale].projects.replay} className={className}>
-      <ViewTransition name={`cizim-${proje}`} share="cizim" default="none">
-        <div aria-hidden="true" className="pafta grafik">
-          <SistemCizimi proje={proje} />
+    <ViewTransition name={`cizim-${proje}`} share="cizim" default="none">
+      <div aria-hidden="true" className={`pafta grafik ${className}`}>
+        <SistemCizimi proje={proje} />
+        {!adsiz && (
           <div className="relative grid border-t border-line bg-bg" style={{ gridTemplateColumns: parts.widths.map((w) => `minmax(0, ${w}fr)`).join(" ") }}>
             {parts[locale].map((part) => (
               <span key={part} className="bilgi border-line px-1 py-2 text-center leading-snug wrap-anywhere hyphens-auto not-first:border-l max-sm:text-xs sm:px-2">
@@ -37,8 +37,17 @@ export function Pafta({ proje, locale, className = "my-7" }: { proje: string; lo
               </span>
             ))}
           </div>
-        </div>
-      </ViewTransition>
+        )}
+      </div>
+    </ViewTransition>
+  );
+}
+
+/** Projenin sayfasındaki çizim: görününce sistemi bir kez oynatır, altında yeniden oynatma düğmesi durur */
+export function Pafta({ proje, locale, className = "my-7" }: { proje: string; locale: Locale; className?: string }) {
+  return (
+    <Oynat label={ui[locale].projects.replay} className={className}>
+      <PaftaCercevesi proje={proje} locale={locale} />
     </Oynat>
   );
 }

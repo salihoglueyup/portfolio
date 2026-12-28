@@ -69,6 +69,8 @@
     inset: 0 var(--kenar);
     border-inline: 1px solid var(--color-line);
     pointer-events: none;
+    /* Zemini olan kutular ve üzerine gelinen satırlar çizgiyi örtmesin */
+    z-index: 1;
   }
 }
 @utility satir {
@@ -77,6 +79,35 @@
 }
 @utility ic {
   padding-inline: min(1rem, 4.5vw);
+}
+/* Kartın tamamına yayılan başlık bağlantısı; kart `relative` olmalı. Odak halkası da kartı çevreler. */
+@utility yayilan {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  &:focus-visible {
+    outline-style: none;
+  }
+  &:focus-visible::after {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -3px;
+  }
+}
+/* Aralarında ince çizgi olan kutular: çizgi, listenin aralıklardan görünen zeminidir. Kutular kendi zeminini taşır. */
+@utility izgara {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+  background: var(--color-line);
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    background: CanvasText;
+    > * {
+      forced-color-adjust: auto;
+    }
+  }
 }
 @utility bant {
   height: clamp(1.25rem, 4vw, 2rem);
@@ -193,7 +224,7 @@ body {
   }
 }
 
-/* Projeler listesindeki çizim, projenin sayfasındaki çizime büyür */
+/* Ana sayfadaki ve projeler listesindeki çizim, projenin sayfasındaki çizime büyür */
 ::view-transition-group(.cizim) {
   animation-duration: var(--sure-uzun);
   animation-timing-function: var(--yavaslayan);
