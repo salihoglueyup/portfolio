@@ -139,7 +139,7 @@ export function OtomasyonHesapFormu({ locale, service, contactHref, duz }: { loc
         )}
         <Link
           href={contactHref}
-          onNavigate={() => sendDraft({ target: contactHref.split("#")[1], service, note: savingsNote(locale, input, withCost), prompt: t.prompt })}
+          onNavigate={() => sendDraft({ source: "hesap", target: contactHref.split("#")[1], service, note: savingsNote(locale, input, withCost), prompt: t.prompt })}
           className="dugme"
         >
           {t.toMessage} <ArrowRight className="size-4" />

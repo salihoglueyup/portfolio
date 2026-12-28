@@ -157,13 +157,17 @@ test("mesajın sonuna önce okunan yazı da yazılır, Gmail aynı metinle açı
   expect(url.searchParams.get("body")).toContain("Yazdığım sayfa: /hizmetler/otomasyon ← /yazilar/kucuk-isletmede-otomasyon");
 });
 
-test("çok uzun mesajda e-posta uygulaması yerine öbür yollar önerilir", async ({ page }) => {
+test("çok uzun mesajda e-posta uygulaması yerine öbür yollar önerilir", async ({ page, isMobile }) => {
+  test.skip(isMobile, "Sınır yalnızca Windows'ta");
   await page.goto("/hizmetler/otomasyon#yaz");
   await page.waitForLoadState("networkidle");
   const form = page.locator("main:visible form");
   await form.locator("textarea[name=message]").fill("İşçilik ücretlerini elle giriyoruz. ".repeat(33).trim());
   await form.getByRole("button", { name: "E-postayı hazırla" }).click();
   await expect(form.getByRole("alert")).toContainText("Mesajı kopyala");
+  // Mesaj kısalınca uyarı kalkar
+  await form.locator("textarea[name=message]").fill("Ücretleri elle giriyoruz.");
+  await expect(form.getByRole("alert")).toHaveCount(0);
 });
 
 test("sayfa yolu %200 yazıda dar telefondan taşmaz", async ({ page, isMobile }) => {
@@ -172,6 +176,8 @@ test("sayfa yolu %200 yazıda dar telefondan taşmaz", async ({ page, isMobile }
   await page.goto("/projeler/universite-bilgi-sistemi");
   await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));
   const nav = page.getByRole("navigation", { name: "Sayfa yolu" });
+  // Üst sayfaların adı okunur kalır
+  expect(await nav.getByRole("link").evaluateAll((links) => links.every((a) => a.scrollWidth <= a.clientWidth + 1 || getComputedStyle(a).display === "inline"))).toBe(true);
   const right = await nav.evaluate((e) => Math.max(...[...e.querySelectorAll("li, a, span, svg")].map((x) => x.getBoundingClientRect().right)));
   expect(right).toBeLessThanOrEqual(320);
 });
@@ -550,6 +556,37 @@ test("işler üç soruya göre sıralanır ve liste otomasyon formuna taşınır
   await tool.getByRole("link", { name: "Bu listeyle bana yaz" }).click();
   await expect(page).toHaveURL(/\/hizmetler\/otomasyon#talep-automation$/);
   await expect(page.locator("main:visible form textarea[name=message]")).toHaveValue(/1\. Talebi tabloya yazmak \(haftada 50 dakika\)\n2\. Fatura kesmek/);
+});
+
+test("iki aracın notu da mesajda kalır", async ({ page }) => {
+  await page.goto("/araclar");
+  await page.waitForLoadState("networkidle");
+  await page.getByRole("link", { name: "Bu hesapla bana yaz" }).click();
+  const message = page.locator("main:visible form textarea[name=message]");
+  await expect(message).toHaveValue(/Yapılan iş: $/);
+  await page.goBack();
+  const tool = page.locator("main:visible #ilkIs");
+  await tool.getByLabel("Ne yapılıyor").first().fill("Rapor hazırlamak");
+  await tool.getByRole("link", { name: "Bu listeyle bana yaz" }).click();
+  await expect(message).toHaveValue(/Yapılan iş:[\s\S]*1\. Rapor hazırlamak/);
+});
+
+test("iş listesinde sayı silinip yeniden yazılabilir", async ({ page }) => {
+  await page.goto("/araclar#ilkIs");
+  await page.waitForLoadState("networkidle");
+  const tool = page.locator("main:visible #ilkIs");
+  const row = tool.getByRole("group", { name: "İş 1", exact: true });
+  await row.getByLabel("Ne yapılıyor").fill("Fatura kesmek");
+  const minutes = row.getByLabel("Kaç dakika");
+  await minutes.press("Home");
+  await minutes.press("Delete");
+  await minutes.press("2");
+  await expect(minutes).toHaveValue("20");
+  await minutes.fill("");
+  await expect(tool).toContainText("sıraya girer: Fatura kesmek");
+  await minutes.fill("5000");
+  await minutes.blur();
+  await expect(minutes).toHaveValue("600");
 });
 
 test("Hakkımda'da her aracın yanında kullanıldığı projeler yazar", async ({ page }) => {

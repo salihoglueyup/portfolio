@@ -31,6 +31,9 @@ describe("ilk iş sıralaması", () => {
     expect(weeklyTime("tr", 0.5)).toBe("haftada 30 dakika");
     expect(weeklyTime("tr", 1.75)).toBe("haftada 1,8 saat");
     expect(weeklyTime("en", 2)).toBe("2 hours a week");
+    expect(weeklyTime("en", 1)).toBe("1 hour a week");
+    expect(weeklyTime("en", 1 / 60)).toBe("1 minute a week");
+    expect(weeklyTime("tr", 0.995)).toBe("haftada 1 saat");
   });
 
   it("en uzun liste bile mesaj sınırına sığar", () => {

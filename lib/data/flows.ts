@@ -96,14 +96,14 @@ export const flows: Record<string, Record<Locale, Flow>> = {
   },
   "universite-bilgi-sistemi": {
     tr: {
-      label: "Her istek API'deki kimlik ve yetki kontrolünden geçer; önbellek, kuyruk ve arama ayrı servislerdedir.",
+      label: "İstekler API'de kimlik kontrolünden, gerekirse yetki kontrolünden geçer; önbellek, kuyruk ve arama ayrı servislerdedir.",
       lanes: [
         { title: "İstek yolu", steps: [step("React arayüzü", "öğrenci, akademisyen, yönetici"), key("Express API", "kimlik ve yetki kontrolü, Socket.io"), step("MongoDB", "kalıcı veri")] },
         { title: "Yardımcı servisler", unordered: true, steps: [step("Redis", "önbellek"), step("RabbitMQ", "kuyruk"), step("MeiliSearch", "arama")] },
       ],
     },
     en: {
-      label: "Requests go through the sign-in and permission checks in the API; cache, queue and search are separate services.",
+      label: "Requests pass a sign-in check in the API, and a permission check where needed; cache, queue and search are separate services.",
       lanes: [
         { title: "Request path", steps: [step("React interface", "students, faculty, administrators"), key("Express API", "sign-in and permission checks, Socket.io"), step("MongoDB", "persistent data")] },
         { title: "Supporting services", unordered: true, steps: [step("Redis", "cache"), step("RabbitMQ", "queue"), step("MeiliSearch", "search")] },

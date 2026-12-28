@@ -13,7 +13,7 @@ import { markdownPath } from "./pages";
 import { CONTENT, getProjects } from "./projects";
 import { ui } from "./ui";
 
-/** MDX metnini düz Markdown'a indirir: yorumlar, görseller ve gömülü demolar atılır, akış ve şemalar yazıya çevrilir, bağlantılar tam adres olur. `demote` başlıkları iki düzey indirir. */
+/** MDX metnini düz Markdown'a indirir: yorumlar ve görseller atılır, akış ve şemalar yazıya çevrilir, gömülü demoların yerine sayfada oldukları yazılır, bağlantılar tam adres olur. `demote` başlıkları iki düzey indirir. */
 export function body(dir: string, slug: string, demote = true) {
   const file = path.join(process.cwd(), "content", dir, `${slug}.mdx`);
   return matter(fs.readFileSync(file, "utf8"))
@@ -23,7 +23,8 @@ export function body(dir: string, slug: string, demote = true) {
     .replace(/<Akis proje="([^"]+)" locale="(tr|en)" \/>/g, (_, slug: string, locale: Locale) => flowText(slug, locale))
     .replace(/<Merkez proje="([^"]+)" locale="(tr|en)" \/>/g, (_, slug: string, locale: Locale) => getHub(slug, locale).label)
     .replace(/\]\(\//g, `](${profiles.tr.siteUrl}/`)
-    // Gömülü demolar (ör. <LeakDemo />) düz metinde yer almaz.
+    // Gömülü demo (ör. <LeakDemo />) düz metinde çalışmaz; "aşağıda deneyebilirsin" diyen cümle boşa düşmesin.
+    .replace(/^<[A-Z][^>]*locale="(tr|en)"[^>]*\/>\s*$/gm, (_, locale: Locale) => (locale === "tr" ? "(Etkileşimli araç, sayfada deneyebilirsin.)\n" : "(Interactive tool, try it on the page.)\n"))
     .replace(/^<[A-Z][^>]*\/>\s*$/gm, "")
     .replace(/^## /gm, demote ? "#### " : "## ")
     .replace(/\n{3,}/g, "\n\n")

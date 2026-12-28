@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { mergeDraft, onDraft, sendDraft, takeDraft } from "./briefDraft";
 
-const draft = { target: "talep-automation", service: "Otomasyon", note: "Yılda 77 saat.", prompt: "Yapılan iş:" };
+const draft = { source: "hesap" as const, target: "talep-automation", service: "Otomasyon", note: "Yılda 77 saat.", prompt: "Yapılan iş:" };
 
 describe("form taslağı", () => {
   it("boş mesaja notu ve devam satırını koyar", () => {
@@ -15,6 +15,11 @@ describe("form taslağı", () => {
   it("yeni hesap eski notun yerine geçer, yazılan devam eder", () => {
     const first = `${mergeDraft("", draft)}fatura`;
     expect(mergeDraft(first, { ...draft, note: "Yılda 90 saat, $& değil." }, draft.note)).toBe("Yılda 90 saat, $& değil.\n\nYapılan iş: fatura");
+  });
+
+  it("başka aracın notu öncekinin yerine geçmez, sona eklenir", () => {
+    const first = `${mergeDraft("", draft)}fatura`;
+    expect(mergeDraft(first, { note: "İşler: 1. Rapor", prompt: "Araçlar:" })).toBe("Yılda 77 saat.\n\nYapılan iş: fatura\n\nİşler: 1. Rapor");
   });
 
   it("taslak bir kez alınır ve dinleyiciye haber verilir", () => {

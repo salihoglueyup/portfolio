@@ -3,6 +3,8 @@
 export interface BriefDraft {
   /** Notu alacak formun kimliği; başka sayfadaki form yanlışlıkla almasın */
   target: string;
+  /** Notu gönderen araç: yeni not yalnızca aynı aracın eski notunun yerine geçer */
+  source: "hesap" | "liste";
   /** Formdaki konu seçeneği */
   service: string;
   /** Mesaja eklenecek cümle */
@@ -35,10 +37,10 @@ export function onDraft(listener: () => void) {
 }
 
 /**
- * Notu mesaja ekler, ziyaretçinin yazdığını silmez. `previous` daha önce eklenen nottur:
+ * Notu mesaja ekler, ziyaretçinin yazdığını silmez. `previous` aynı aracın daha önce eklediği nottur:
  * hesap değişip tekrar eklenirse eskisinin yerine yenisi geçer.
  */
-export function mergeDraft(message: string, { note, prompt }: BriefDraft, previous?: string) {
+export function mergeDraft(message: string, { note, prompt }: Pick<BriefDraft, "note" | "prompt">, previous?: string) {
   if (previous && message.includes(previous)) return message.replace(previous, () => note);
   return message.trim() ? `${message.trimEnd()}\n\n${note}` : `${note}\n\n${prompt} `;
 }

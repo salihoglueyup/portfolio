@@ -67,15 +67,17 @@ export function reasonFor(locale: Locale, task: RankedTask) {
   return task.missing.length ? task.missing.map((check) => t[check]).join(" ") : t.ready;
 }
 
-const UNITS: Record<Locale, { hours: string; minutes: string }> = {
-  tr: { hours: "saat", minutes: "dakika" },
-  en: { hours: "hours", minutes: "minutes" },
+const UNITS: Record<Locale, Record<"hour" | "minute", [one: string, many: string]>> = {
+  tr: { hour: ["saat", "saat"], minute: ["dakika", "dakika"] },
+  en: { hour: ["hour", "hours"], minute: ["minute", "minutes"] },
 };
 
 /** Haftalık süre: bir saatten kısaysa dakika olarak */
 export function weeklyTime(locale: Locale, hours: number) {
-  const format = (value: number, digits: number) => new Intl.NumberFormat(locale, { maximumFractionDigits: digits }).format(value);
-  const amount = hours < 1 ? `${format(hours * 60, 0)} ${UNITS[locale].minutes}` : `${format(hours, 1)} ${UNITS[locale].hours}`;
+  // Önce yuvarlanır: 59,6 dakika "60 dakika" değil "1 saat" olsun
+  const minutes = Math.max(1, Math.round(hours * 60));
+  const [value, unit] = minutes < 60 ? ([minutes, "minute"] as const) : ([Math.round(hours * 10) / 10, "hour"] as const);
+  const amount = `${new Intl.NumberFormat(locale).format(value)} ${UNITS[locale][unit][value === 1 ? 0 : 1]}`;
   return locale === "tr" ? `haftada ${amount}` : `${amount} a week`;
 }
 

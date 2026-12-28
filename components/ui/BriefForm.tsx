@@ -4,7 +4,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import Script from "next/script";
 import { Check, ChevronDown, Copy, ExternalLink, Send } from "lucide-react";
 import { BRIEF_LIMITS, MAILTO_LIMIT, PAGE_KEY, REF_KEY, briefBody, briefGmail, briefMailto, sourceLine, validateBrief, type Brief } from "@/lib/brief";
-import { mergeDraft, onDraft, takeDraft } from "@/lib/briefDraft";
+import { mergeDraft, onDraft, takeDraft, type BriefDraft } from "@/lib/briefDraft";
 import type { Locale } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
 
@@ -49,7 +49,7 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
   const [copy, setCopy] = useState<"idle" | "copied" | "failed">("idle");
   const errorId = useId();
   const formRef = useRef<HTMLFormElement>(null);
-  const lastNote = useRef<string>(undefined);
+  const lastNotes = useRef<Partial<Record<BriefDraft["source"], string>>>({});
   const widget = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string>(undefined);
 
@@ -82,8 +82,8 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
         const draft = form && takeDraft(id);
         if (!draft) return;
         const message = form.elements.namedItem("message") as HTMLTextAreaElement;
-        message.value = mergeDraft(message.value, draft, lastNote.current);
-        lastNote.current = draft.note;
+        message.value = mergeDraft(message.value, draft, lastNotes.current[draft.source]);
+        lastNotes.current[draft.source] = draft.note;
         setTopic(draft.service);
         message.focus({ preventScroll: true });
         message.setSelectionRange(message.value.length, message.value.length);
@@ -163,7 +163,7 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
 
     if (!server) {
       const href = briefMailto(locale, email, data);
-      if (href.length > MAILTO_LIMIT) {
+      if (href.length > MAILTO_LIMIT && navigator.userAgent.includes("Windows")) {
         setStatus("idle");
         setError(t.mailTooLong);
         return;
@@ -185,7 +185,7 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
         setStatus("sent");
         form.reset();
         setTopic(defaultService ?? t.other);
-        lastNote.current = undefined;
+        lastNotes.current = {};
         setToken("");
         window.turnstile?.reset(widgetId.current);
         return;
@@ -232,6 +232,7 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
     <form ref={formRef} id={id} onSubmit={submit} onInput={() => {
         setCopy("idle");
         if (status === "sent") setStatus("idle");
+        if (error === t.mailTooLong) setError("");
       }} noValidate className="@container scroll-mt-4 text-left">
       {server && near && (
         <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="lazyOnload" onLoad={renderWidget} onReady={renderWidget} />
