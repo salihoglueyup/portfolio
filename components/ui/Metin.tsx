@@ -12,6 +12,7 @@ export function Metin({ tocTitle, contentsTitle, toc, before, after, children }:
           <Toc title={tocTitle} items={toc} />
         </aside>
         <div className="ic py-7">
+          {before}
           {toc.length >= 4 && (
             <details className="acilir no-print group/toc mb-7 border border-line xl:hidden">
               <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 px-3.5 font-[550] hover:bg-surface [&::-webkit-details-marker]:hidden">
@@ -31,7 +32,6 @@ export function Metin({ tocTitle, contentsTitle, toc, before, after, children }:
               </nav>
             </details>
           )}
-          {before}
           <article className="yazi">{children}</article>
           {after}
         </div>

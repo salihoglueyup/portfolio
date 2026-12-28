@@ -5,6 +5,9 @@ const MID = 168;
 // Oran her yıl değişir; proje metniyle (content/projeler/carbontrace.mdx) birlikte güncellenir.
 const ARC = 2 * Math.PI * 46 * 0.025;
 
+// Halka çizimle birlikte küçülür; sabit kalınlıkta kesik uzunluğu ekran pikseliyle ölçülür ve açı bozulurdu
+const ring = { strokeWidth: 10, vectorEffect: "none" } as const;
+
 /**
  * CarbonTrace'in maliyet kolu (lib/data/flows.ts): emisyon × karbon fiyatı × o yılın oranı, sonunda PDF rapor.
  * Mevzuat yardımcısı kolu çizilmez. Kare sayısı temsilîdir, gerçek veri göstermez.
@@ -21,7 +24,6 @@ export function CarbonTraceDrawing() {
             y={MID - 57 + Math.floor(i / 4) * 30}
             width="24"
             height="24"
-            rx="4"
             fill="var(--color-accent)"
             fillOpacity="0.14"
           />
@@ -33,7 +35,7 @@ export function CarbonTraceDrawing() {
       <path d={`M251 ${MID - 14}a20 20 0 1 0 0 28M211 ${MID - 5}h28M211 ${MID + 5}h24`} stroke="var(--color-fg)" className={bold} />
       {/* Çarpı ve o yılın oranı */}
       <path d={`M297 ${MID - 7}l14 14m0-14l-14 14`} stroke="var(--color-field)" className={bold} />
-      <circle cx="376" cy={MID} r="46" stroke="var(--color-field)" strokeOpacity="0.45" style={{ strokeWidth: 10 }} />
+      <circle cx="376" cy={MID} r="46" stroke="var(--color-field)" strokeOpacity="0.45" style={ring} />
       <circle
         cx="376"
         cy={MID}
@@ -42,7 +44,7 @@ export function CarbonTraceDrawing() {
         strokeLinecap="butt"
         strokeDasharray={`${ARC} 400`}
         transform={`rotate(-90 376 ${MID})`}
-        style={{ strokeWidth: 10 }}
+        style={ring}
       />
       <path d={`M440 ${MID}h32M466 ${MID - 6}l7 6-7 6`} stroke="var(--color-accent)" />
       {/* PDF rapor */}

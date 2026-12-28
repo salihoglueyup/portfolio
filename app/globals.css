@@ -526,8 +526,8 @@ main {
   display: block;
   width: 100%;
   height: auto;
-  /* Çizim paylaşım görseli için yerleştirildi; üstte ve altta kalan boşluk kırpılır */
-  margin: -3.5% 0 -11%;
+  /* Çizim paylaşım görseli için yerleştirildi; üstte ve altta kalan boşluk kırpılır (görünen: 32–299) */
+  margin: -5% 0 -9.5%;
 }
 .pafta .ince :is(path, rect, circle) {
   vector-effect: non-scaling-stroke;

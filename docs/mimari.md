@@ -70,7 +70,7 @@ Yeni bölüm `Bolum` bileşeniyle açılır (bant, başlık, içerik). Köşeler
 
 Hareket süreleri üç değişkendedir: `--sure-kisa` (dokunma, renk), `--sure-orta` (yer değiştirme), `--sure-uzun` (açılış, sayfa geçişi). `prefers-reduced-motion` açıkken hareket kapanır. Sürekli çalışan animasyon eklenmez; bunu `e2e/etkilesim.e2e.ts` denetler.
 
-- `components/ui/drawings/` içindeki sistem çizimleri paylaşım görsellerinde kullanılır (gerçek akıştan); UniverCity'ninki `Pafta` ile proje sayfasında da durur.
+- `components/ui/drawings/` içindeki sistem çizimleri gerçek akıştan gelir: `Pafta` ile proje sayfasında, küçük hâliyle projeler listesinde ve paylaşım görsellerinde durur. Liste tarayıcıda çalıştığı için çizimler `ProjectsView`da üretilip hazır verilir.
 
 ## Bilinmesi gerekenler
 

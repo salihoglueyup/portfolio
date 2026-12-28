@@ -1,25 +1,29 @@
 import { drawings } from "@/components/ui/drawings";
+import { PARTS } from "@/components/ui/drawings/bolumler";
+import { LEFT } from "@/components/ui/drawings/shareSvg";
 import type { Locale } from "@/lib/i18n";
 
-// Çizimin üç bölümünün adı; sütunlar çizimdeki yerlerine göre hizalanır.
-const PARTS: Record<string, Record<Locale, string[]>> = {
-  univercity: {
-    tr: ["Kayıtlar", "Soru ve en yakın 5 parça", "Yanıt ve kaynakları"],
-    en: ["Records", "The question and its 5 closest parts", "The answer and its sources"],
-  },
-};
-
-/** Sistem çizimi (components/ui/drawings). Aynı akış hemen altında yazıyla durduğu için ekran okuyucudan gizlidir. */
-export function Pafta({ proje, locale }: { proje: string; locale: Locale }) {
+/** Projenin çizimi, bulunduğu çerçevede yatay ortalı (`.pafta` içinde durur) */
+export function SistemCizimi({ proje }: { proje: string }) {
   const Drawing = drawings[proje];
-  const parts = PARTS[proje]?.[locale];
-  if (!Drawing || !parts) throw new Error(`components/ui/Pafta.tsx: "${proje}" (${locale}) çizimi yok`);
+  if (!Drawing) return null;
   return (
-    <div aria-hidden="true" className="pafta my-7">
+    <span className="block" style={{ translate: `${((16 - LEFT[proje]) / 640) * 100}%` }}>
       <Drawing />
-      <div className="grid grid-cols-[30fr_35fr_35fr] relative border-t border-line bg-bg">
-        {parts.map((part) => (
-          <span key={part} className="bilgi border-line px-2 py-2 text-center leading-snug not-first:border-l">
+    </span>
+  );
+}
+
+/** Çerçeveli sistem çizimi ve bölümlerinin adları (components/ui/drawings). Aynı akış sayfada yazıyla da durduğu için ekran okuyucudan gizlidir. */
+export function Pafta({ proje, locale, className = "my-7" }: { proje: string; locale: Locale; className?: string }) {
+  const parts = PARTS[proje];
+  if (!drawings[proje] || !parts) throw new Error(`components/ui/Pafta.tsx: "${proje}" çizimi yok`);
+  return (
+    <div aria-hidden="true" className={`pafta ${className}`}>
+      <SistemCizimi proje={proje} />
+      <div className="relative grid border-t border-line bg-bg" style={{ gridTemplateColumns: parts.widths.map((w) => `${w}fr`).join(" ") }}>
+        {parts[locale].map((part) => (
+          <span key={part} className="bilgi border-line px-1 py-2 text-center leading-snug not-first:border-l max-sm:text-xs sm:px-2">
             {part}
           </span>
         ))}

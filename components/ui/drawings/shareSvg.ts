@@ -7,8 +7,8 @@ import { drawings } from "./index";
 /** app/globals.css'teki aydınlık palet */
 export const PALET = { bg: "#f8f9fa", surface: "#eff2f4", line: "#e0e4e7", fg: "#20262b", muted: "#5a656e", accent: "#2d5480", field: "#7c8891", edge: "#9aa5ad" };
 
-/** Çizim ortalansın diye görünen alanın sol kenarı (genişlik 608) */
-export const LEFT: Record<string, number> = { "universite-bilgi-sistemi": -67, "cyberguard-ai": -34, univercity: 12, carbontrace: 14, portfolyo: 16 };
+/** Çizim ortalansın diye görünen alanın sol kenarı (genişlik 608); proje sayfasındaki çizimi de Pafta.tsx buna göre ortalar */
+export const LEFT: Record<string, number> = { "axiar-one": -13, "ecozyon-tech": -9, "universite-bilgi-sistemi": -67, "cyberguard-ai": -34, univercity: 12, carbontrace: 14, portfolyo: 16 };
 
 export async function shareSvg(slug: string) {
   const Drawing = drawings[slug];

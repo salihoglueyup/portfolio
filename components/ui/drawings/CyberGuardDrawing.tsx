@@ -26,11 +26,11 @@ export function CyberGuardDrawing() {
         )}
       </g>
       {/* Pencere birer kayıt kayar; kesikli çerçeve bir sonraki penceredir */}
-      <rect x="73" y={TOP + 19} width="140" height={BOTTOM - TOP} rx="4" stroke="var(--color-accent)" strokeOpacity="0.6" strokeDasharray="3 6" />
-      <rect x="66" y={TOP} width="140" height={BOTTOM - TOP} rx="4" stroke="var(--color-accent)" />
+      <rect x="73" y={TOP + 19} width="140" height={BOTTOM - TOP} stroke="var(--color-accent)" strokeOpacity="0.6" strokeDasharray="3 6" />
+      <rect x="66" y={TOP} width="140" height={BOTTOM - TOP} stroke="var(--color-accent)" />
       <path d={`M48 ${TOP}v${BOTTOM - TOP}M42 ${TOP}h12M42 ${BOTTOM}h12`} stroke="var(--color-field)" />
       {/* Süzgeç bir seferde komşu 5 kayda bakar */}
-      <rect x="71" y={TOP + 3} width="130" height="89" rx="3" fill="var(--color-accent)" fillOpacity="0.14" />
+      <rect x="71" y={TOP + 3} width="130" height="89" fill="var(--color-accent)" fillOpacity="0.14" />
       <path d={`M201 ${TOP + 3}L262 ${cell(1)}M201 ${TOP + 92}L262 ${cell(1)}`} stroke="var(--color-field)" />
       <g stroke="var(--color-accent)" fill="var(--color-bg)">
         {[0, 1, 2].map((i) => (

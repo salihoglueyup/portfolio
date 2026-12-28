@@ -22,7 +22,7 @@ export function PortfolyoDrawing() {
       </g>
       <path d={`M150 ${MID}h30M174 ${MID - 6}l7 6-7 6`} stroke="var(--color-accent)" />
       {/* Kontroller: hepsi geçmeden yayın yok */}
-      <rect x="194" y={MID - 64} width="104" height="128" rx="8" stroke="var(--color-accent)" fill="var(--color-bg)" />
+      <rect x="194" y={MID - 64} width="104" height="128" stroke="var(--color-accent)" fill="var(--color-bg)" />
       {[0, 1, 2].map((i) => (
         <g key={i}>
           <circle cx="218" cy={MID - 32 + i * 32} r="9" stroke="var(--color-accent)" />
@@ -32,7 +32,7 @@ export function PortfolyoDrawing() {
       ))}
       <path d={`M310 ${MID}h30M334 ${MID - 6}l7 6-7 6`} stroke="var(--color-accent)" />
       {/* Yayın: tarayıcı penceresi */}
-      <rect x="354" y={MID - 58} width="132" height="116" rx="7" stroke="var(--color-accent)" fill="var(--color-bg)" />
+      <rect x="354" y={MID - 58} width="132" height="116" stroke="var(--color-accent)" fill="var(--color-bg)" />
       <path d={`M354 ${MID - 38}h132`} stroke="var(--color-accent)" />
       <g fill="var(--color-accent)">
         {[0, 1, 2].map((i) => (

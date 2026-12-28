@@ -412,6 +412,18 @@ test("proje akışı gerçek yazıdır: adımlar alt alta, iki aşama geniş ekr
   expect(size).toBeGreaterThanOrEqual(14);
 });
 
+test("proje çizimi metinden önce gelir; listede geniş ekranda çizim, telefonda ok görünür", async ({ page, isMobile }) => {
+  await page.goto("/projeler");
+  const rows = page.locator("main:visible li:has(a[href^='/projeler/'])");
+  await expect(rows).toHaveCount(7);
+  await expect(rows.locator(".pafta:visible")).toHaveCount(isMobile ? 0 : 7);
+  await rows.first().getByRole("link").click();
+  await expect(page).toHaveURL(/\/projeler\/axiar-one$/);
+  const drawing = (await page.locator("main:visible .pafta").boundingBox())!;
+  const problem = (await page.getByRole("heading", { name: "Problem" }).boundingBox())!;
+  expect(drawing.y + drawing.height).toBeLessThan(problem.y);
+});
+
 test("kod bağlantısı özetin hemen altında, sınırlar notu ölçüm yazısına bağlı", async ({ page }) => {
   await page.goto("/projeler/cyberguard-ai");
   const code = (await page.getByRole("link", { name: "Kaynak kodu" }).boundingBox())!;

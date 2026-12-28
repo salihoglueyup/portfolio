@@ -6,8 +6,10 @@ import { BackToTop } from "@/components/ui/BackToTop";
 import { Bilgi } from "@/components/ui/Bilgi";
 import { Etiketler } from "@/components/ui/Etiketler";
 import { GithubIcon } from "@/components/ui/Icons";
+import { drawings } from "@/components/ui/drawings";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Metin } from "@/components/ui/Metin";
+import { Pafta } from "@/components/ui/Pafta";
 import { PageHead } from "@/components/ui/PageHead";
 import { PrevNext } from "@/components/ui/PrevNext";
 import { RelatedLinks } from "@/components/ui/RelatedLinks";
@@ -95,7 +97,7 @@ export function ProjectView({ locale, project, children }: { locale: Locale; pro
         contentsTitle={ui[locale].blog.contents}
         toc={project.toc}
         before={
-          project.cover && (
+          project.cover ? (
             <Image
               src={project.cover.src}
               alt={project.cover.alt}
@@ -104,6 +106,9 @@ export function ProjectView({ locale, project, children }: { locale: Locale; pro
               sizes="(min-width: 50rem) 46rem, 92vw"
               className="mb-8 aspect-video w-full border border-line object-cover object-top"
             />
+          ) : (
+            // Kapaklı projede çizim metnin içinde, "Nasıl çalışıyor" bölümünde durur
+            drawings[project.slug] && <Pafta proje={project.slug} locale={locale} className="mb-8" />
           )
         }
         after={
