@@ -32,19 +32,19 @@ export function PortfolyoDrawing() {
       ))}
       <path d={`M310 ${MID}h30M334 ${MID - 6}l7 6-7 6`} stroke="var(--color-accent)" />
       {/* Yayın: tarayıcı penceresi */}
-      <rect x="354" y={MID - 58} width="132" height="116" stroke="var(--color-accent)" fill="var(--color-bg)" />
-      <path d={`M354 ${MID - 38}h132`} stroke="var(--color-accent)" />
+      <rect x="354" y={MID - 58} width="118" height="116" stroke="var(--color-accent)" fill="var(--color-bg)" />
+      <path d={`M354 ${MID - 38}h118`} stroke="var(--color-accent)" />
       <g fill="var(--color-accent)">
         {[0, 1, 2].map((i) => (
           <circle key={i} cx={368 + i * 12} cy={MID - 48} r="3" />
         ))}
       </g>
       <g stroke="var(--color-field)" className={bold}>
-        <path d={`M370 ${MID - 16}h62M370 ${MID + 4}h92M370 ${MID + 24}h76`} />
+        <path d={`M370 ${MID - 16}h56M370 ${MID + 4}h84M370 ${MID + 24}h68`} />
       </g>
       {/* İzleme: düzenli yoklama */}
       <path
-        d={`M496 ${MID}h18l10 -28 14 56 12 -40 8 12h38`}
+        d={`M490 ${MID}h24l10 -28 14 56 12 -40 8 12h38`}
         stroke="var(--color-accent)"
         className={bold}
       />

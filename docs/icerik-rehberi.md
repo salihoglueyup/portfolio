@@ -5,7 +5,8 @@
 1. `content/projeler/_sablon.mdx` dosyasını kopyala: `content/projeler/proje-adi.mdx`. Dosya adı adres olur.
 2. Üst bilgiyi doldur; bilmediğin satırı sil.
 3. Gövdede en az `## Problem` ve `## Benim rolüm` başlıkları olsun (adlarını değiştirme).
-4. `draft: false` yap, `npm run build` ile kontrol et.
+4. Akışını ve sistem çizimini ekle ("Proje akışları" ve "Sistem çizimi" bölümleri). Yayındaki her projede ikisi de bulunur, `npm test` çizimi denetler.
+5. `draft: false` yap, `npm run build` ile kontrol et.
 
 Şeması `hubs` içinde olan projede (Axiar One) `## Benim rolüm` maddeleri ana sayfada da görünür.
 
@@ -51,7 +52,7 @@ Ana sayfada öne çıkan yazı (`lib/data/oneCikan.ts`) özetiyle başta durur, 
 | Kapak | `public/projeler/<ad>/kapak.webp` | 16:9, yaklaşık 1600×900 |
 | Yazı içi | `public/projeler/<ad>/` | genişlik en az 1200 |
 
-Kapak proje metninin üstünde görünür; yoksa sayfa doğrudan metinle açılır. Ekran görüntüsünü örnek verilerle al.
+Kapak proje metninin üstünde görünür; yoksa sayfa sistem çizimiyle açılır. Ekran görüntüsünü örnek verilerle al.
 
 ## Diğer içerikler
 
@@ -90,7 +91,7 @@ Tek uygulamada toplanan parçalar için `hubs` kullanılır: parçalar solda, uy
 
 **Koddan bir parça:** proje sayfasına en çok 15 satır kod ve tam commit numaralı GitHub bağlantısı konur. Satır aralığını ve iki dilin aynı olduğunu `lib/kodParcasi.test.ts` denetler. Kodu mülakatta anlatabiliyor olmalısın.
 
-1. Yalnızca `lib/data/flows.ts` içinde olan ve projenin kodundan doğrulanmış bir akışı çiz. Akış bilinmiyorsa çizme.
+1. Yalnızca `lib/data/flows.ts` içinde olan ve projenin kodundan doğrulanmış bir akışı çiz. Akış bilinmiyorsa çizme, proje taslak kalsın.
 2. `components/ui/drawings/<Ad>Drawing.tsx`: 640×360 alan, çizgi kalınlıkları `style.ts` dosyasından, renkler yalnızca `var(--color-*)`. Yazı eklenmez, köşeler düzdür.
 3. Proje adını `drawings/index.ts` listesine, bölüm adlarını ve genişliklerini `drawings/bolumler.ts` dosyasına ekle. Adlar akıştaki adımlardan gelir.
 4. Sayfada ve paylaşım görselinde ortalanması için `drawings/shareSvg.ts` içindeki `LEFT` değerini ver ve görsele bak (adresi sayfanın `og:image` etiketinde).

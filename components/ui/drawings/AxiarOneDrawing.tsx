@@ -2,9 +2,9 @@ import { bold, svg } from "./style";
 
 const MID = 168;
 const y = (i: number) => MID + (i - 2) * 48;
-// Modüller sırayla (lib/data/flows.ts: hubs): müşteri (zarf), stok (kutu), finans (çubuklar), insan kaynakları (kart), proje (sütunlar)
+// Modüller sırayla (lib/data/flows.ts: hubs): müşteri (rehber defteri), stok (kutu), finans (çubuklar), insan kaynakları (kart), proje (sütunlar)
 const marks = [
-  `M82 ${y(0) - 7}h24v14h-24zM82 ${y(0) - 7}l12 8 12-8`,
+  `M86 ${y(0) - 10}h17v20h-17zM83 ${y(0) - 5}h6M83 ${y(0)}h6M83 ${y(0) + 5}h6M93 ${y(0) - 4}h6M93 ${y(0) + 1}h6`,
   `M94 ${y(1) - 9}l10 5v9l-10 5-10-5v-9zM84 ${y(1) - 4}l10 5 10-5M94 ${y(1) + 1}v9`,
   `M85 ${y(2) + 8}v-7M91 ${y(2) + 8}v-12M97 ${y(2) + 8}v-9M103 ${y(2) + 8}v-16`,
   `M84 ${y(3) - 8}h20v16h-20zM88 ${y(3) - 3}h5v6h-5zM97 ${y(3) - 2}h4M97 ${y(3) + 2}h4`,

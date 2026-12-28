@@ -182,6 +182,22 @@ test("sayfa yolu %200 yazıda dar telefondan taşmaz", async ({ page, isMobile }
   expect(right).toBeLessThanOrEqual(320);
 });
 
+test("çizimin bölüm adları dar telefonda ve %200 yazıda kesilmez", async ({ page, isMobile }) => {
+  test.skip(!isMobile);
+  await page.setViewportSize({ width: 320, height: 700 });
+  for (const path of ["/en/projects/portfolio", "/en/projects/ecozyon-tech", "/projeler/cyberguard-ai"]) {
+    await page.goto(path);
+    for (const size of ["100%", "200%"]) {
+      await page.evaluate((s) => (document.documentElement.style.fontSize = s), size);
+      const cut = await page.locator("main:visible .pafta").evaluate((frame) => {
+        const right = frame.getBoundingClientRect().right;
+        return [...frame.querySelectorAll(".bilgi")].filter((e) => e.scrollWidth > e.clientWidth || e.getBoundingClientRect().right > right).map((e) => e.textContent);
+      });
+      expect(cut, `${path} ${size}`).toEqual([]);
+    }
+  }
+});
+
 test("telefonda başa dön düğmesi yalnızca yukarı kaydırınca görünür", async ({ page, isMobile }) => {
   test.skip(!isMobile);
   await page.goto("/yazilar/kucuk-isletmede-otomasyon");
@@ -417,6 +433,7 @@ test("proje çizimi metinden önce gelir; listede geniş ekranda çizim, telefon
   const rows = page.locator("main:visible li:has(a[href^='/projeler/'])");
   await expect(rows).toHaveCount(7);
   await expect(rows.locator(".pafta:visible")).toHaveCount(isMobile ? 0 : 7);
+  await expect(rows.locator(".lucide-arrow-right:visible")).toHaveCount(isMobile ? 7 : 0);
   await rows.first().getByRole("link").click();
   await expect(page).toHaveURL(/\/projeler\/axiar-one$/);
   const drawing = (await page.locator("main:visible .pafta").boundingBox())!;

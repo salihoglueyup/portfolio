@@ -19,11 +19,11 @@ export function Pafta({ proje, locale, className = "my-7" }: { proje: string; lo
   const parts = PARTS[proje];
   if (!drawings[proje] || !parts) throw new Error(`components/ui/Pafta.tsx: "${proje}" çizimi yok`);
   return (
-    <div aria-hidden="true" className={`pafta ${className}`}>
+    <div aria-hidden="true" className={`pafta grafik ${className}`}>
       <SistemCizimi proje={proje} />
-      <div className="relative grid border-t border-line bg-bg" style={{ gridTemplateColumns: parts.widths.map((w) => `${w}fr`).join(" ") }}>
+      <div className="relative grid border-t border-line bg-bg" style={{ gridTemplateColumns: parts.widths.map((w) => `minmax(0, ${w}fr)`).join(" ") }}>
         {parts[locale].map((part) => (
-          <span key={part} className="bilgi border-line px-1 py-2 text-center leading-snug not-first:border-l max-sm:text-xs sm:px-2">
+          <span key={part} className="bilgi border-line px-1 py-2 text-center leading-snug wrap-anywhere hyphens-auto not-first:border-l max-sm:text-xs sm:px-2">
             {part}
           </span>
         ))}

@@ -26,8 +26,8 @@ describe("sistem çizimleri", () => {
     for (const locale of ["tr", "en"] as const) {
       for (const project of getProjects(locale)) {
         const mdx = fs.readFileSync(`content/${locale === "tr" ? "projeler" : "projects"}/${project.slug}.mdx`, "utf8");
-        const inText = mdx.split(`<Pafta proje="${project.slug}" locale="${locale}" />`).length - 1;
-        expect(inText, `${locale} ${project.slug}`).toBe(project.cover ? 1 : 0);
+        const inText = mdx.match(/<Pafta[^>]*>/g) ?? [];
+        expect(inText, `${locale} ${project.slug}`).toEqual(project.cover ? [`<Pafta proje="${project.slug}" locale="${locale}" />`] : []);
       }
     }
   });

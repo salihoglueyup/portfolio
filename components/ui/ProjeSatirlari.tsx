@@ -30,7 +30,7 @@ export function ProjeSatirlari({ locale, projects, stack, figures, heading: Head
                 {stack && <Etiketler items={project.stack} className="mt-3" />}
               </span>
               {figure && (
-                <span aria-hidden="true" className="pafta m-4 hidden w-48 self-center transition-colors group-hover:border-accent md:block">
+                <span aria-hidden="true" className="pafta grafik m-4 hidden w-48 self-center transition-colors group-hover:border-accent md:block">
                   {figure}
                 </span>
               )}
