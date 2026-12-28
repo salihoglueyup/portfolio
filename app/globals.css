@@ -111,6 +111,9 @@
     border-color: var(--color-fg);
     background: var(--color-surface);
   }
+  &:active:not(:disabled) {
+    translate: 0 1px;
+  }
 }
 @utility dugme-dolu {
   border-color: var(--color-fg);
@@ -322,6 +325,48 @@ article h2 {
   summary,
   label {
     transition: color var(--sure-kisa), background-color var(--sure-kisa), border-color var(--sure-kisa);
+  }
+  button:active:not(:disabled) {
+    translate: 0 1px;
+  }
+}
+
+/* Kaydırıcı (components/lab/Kaydirici.tsx). Tutamaç 16 px görünür, saydam kenarıyla 24 px'lik yerden tutulur.
+   Yüksek karşıtlıkta ve kâğıtta tarayıcının kendi kaydırıcısı kalır. */
+.kaydirici {
+  accent-color: var(--color-accent);
+}
+@media screen and (forced-colors: none) {
+  .kaydirici {
+    appearance: none;
+    height: 1.5rem;
+    cursor: pointer;
+    background: linear-gradient(
+        to right,
+        var(--color-accent) calc(0.5rem + var(--dolu) * (100% - 1rem)),
+        var(--color-field) 0
+      )
+      center / calc(100% - 0.5rem) 2px no-repeat;
+  }
+  .kaydirici::-webkit-slider-runnable-track {
+    height: 1.5rem;
+  }
+  .kaydirici::-webkit-slider-thumb {
+    appearance: none;
+    box-sizing: border-box;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 0.25rem solid transparent;
+    border-radius: 0;
+    background: var(--color-accent) padding-box;
+  }
+  .kaydirici::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 0.25rem solid transparent;
+    border-radius: 0;
+    background: var(--color-accent) padding-box;
   }
 }
 

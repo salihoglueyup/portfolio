@@ -1,33 +1,16 @@
-"use client";
-
-import { useState } from "react";
-import { Check, Link2 } from "lucide-react";
+import { Link2 } from "lucide-react";
 import { LinkedinIcon } from "@/components/ui/Icons";
+import { KopyalaDugmesi } from "@/components/ui/Kopyala";
 import type { Locale } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
 
 /** Yazı sonunda paylaşım: bağlantıyı kopyala ve LinkedIn. Yalnızca sayfa adresi gönderilir. */
 export function ShareBar({ locale, url }: { locale: Locale; url: string }) {
-  const t = ui[locale].blog;
-  const [copied, setCopied] = useState(false);
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
-    } catch {
-      setCopied(false);
-    }
-  }
-
+  const { blog, contact } = ui[locale];
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <span className="text-sm text-muted">{t.share}</span>
-      <button type="button" onClick={copy} className="dugme">
-        {copied ? <Check className="size-4" /> : <Link2 className="size-4" />}
-        <span aria-live="polite">{copied ? t.copied : t.copyLink}</span>
-      </button>
+      <span className="text-sm text-muted">{blog.share}</span>
+      <KopyalaDugmesi text={url} icon={<Link2 className="size-4" />} labels={{ copy: blog.copyLink, copied: contact.copied, failed: contact.failed }} />
       <a
         href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`}
         target="_blank"

@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { Kaydirici } from "@/components/lab/Kaydirici";
 import { RadioPills } from "@/components/ui/RadioPills";
 import { SpokenResult } from "@/components/ui/SpokenResult";
 import type { Locale } from "@/lib/i18n";
@@ -76,15 +77,13 @@ export function BellekHesap({ locale, duz }: { locale: Locale; duz?: boolean }) 
             {billions} {t.billion}
           </span>
         </span>
-        <input
+        <Kaydirici
           id={`${id}-size`}
-          type="range"
           min={0}
           max={SIZES.length - 1}
           value={index}
-          onChange={(e) => setIndex(Number(e.target.value))}
+          onChange={setIndex}
           aria-valuetext={`${billions} ${t.billion}`}
-          className="mt-2 w-full accent-[var(--color-accent)]"
         />
       </label>
 

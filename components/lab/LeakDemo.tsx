@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useMemo, useState } from "react";
+import { Kaydirici } from "@/components/lab/Kaydirici";
 import { RadioPills } from "@/components/ui/RadioPills";
 import { SpokenResult } from "@/components/ui/SpokenResult";
 import type { Locale } from "@/lib/i18n";
@@ -106,15 +107,13 @@ export function LeakDemo({ locale }: { locale: Locale }) {
             <span className="flex justify-between">
               {s.label} <span className="tabular-nums text-accent">{s.shown}</span>
             </span>
-            <input
+            <Kaydirici
               id={`${id}-${s.key}`}
-              type="range"
               min={s.min}
               max={s.max}
               step={s.step}
               value={s.value}
-              onChange={(e) => s.set(Number(e.target.value))}
-              className="mt-2 w-full accent-[var(--color-accent)]"
+              onChange={s.set}
             />
           </label>
         ))}

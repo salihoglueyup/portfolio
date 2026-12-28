@@ -38,8 +38,13 @@ test("proje filtresi listeyi daraltır", async ({ page }) => {
   await page.goto("/projeler");
   const cards = page.locator("main a[href^='/projeler/']");
   const all = await cards.count();
-  await page.getByRole("button", { name: "Güvenlik", exact: true }).click();
-  await expect.poll(() => cards.count()).toBeLessThan(all);
+  await expect(page.getByRole("button", { name: `Tümü ${all}`, exact: true })).toBeVisible();
+  const filter = page.getByRole("button", { name: /^Güvenlik \d+$/ });
+  // Süzgeçteki sayı listede kalan proje sayısıdır
+  const count = Number((await filter.innerText()).match(/\d+/)![0]);
+  expect(count).toBeLessThan(all);
+  await filter.click();
+  await expect(cards).toHaveCount(count);
 });
 
 test.describe("yalnızca masaüstü", () => {
@@ -240,6 +245,57 @@ test.describe("hareket", () => {
     );
     expect(endless).toEqual([]);
   });
+});
+
+test("kopyala düğmesi aynı genişlikte kalır, art arda basınca mesaj erken kapanmaz", async ({ page, context, browserName }) => {
+  test.skip(browserName !== "chromium");
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.clock.install();
+  await page.goto("/yazilar/kucuk-isletmede-otomasyon");
+  await page.waitForLoadState("networkidle");
+  const button = page.locator("main:visible").getByRole("button", { name: "Bağlantıyı kopyala" });
+  const message = page.locator("main:visible").getByRole("status").filter({ hasText: "Kopyalandı" });
+  const width = (await button.boundingBox())!.width;
+  await button.click();
+  await expect(message).toHaveCount(1);
+  expect((await button.boundingBox())!.width).toBe(width);
+  await message.locator("span").evaluate((e) => e.setAttribute("data-eski", ""));
+  await page.clock.runFor(2000);
+  await button.click();
+  // İkinci kopyalama cümleyi yeniden ekler, ekran okuyucu bir daha okur
+  await expect(message.locator("span:not([data-eski])")).toHaveText("Kopyalandı");
+  await page.clock.runFor(1500);
+  await expect(message).toHaveCount(1);
+  await page.clock.runFor(1500);
+  await expect(message).toHaveCount(0);
+});
+
+test("kopyalanamazsa düğme bunu söyler", async ({ page }) => {
+  await page.addInitScript(() => {
+    navigator.clipboard.writeText = () => Promise.reject(new Error("izin yok"));
+  });
+  await page.goto("/yazilar/cyberguard-olcum-hatasi");
+  await page.waitForLoadState("networkidle");
+  const main = page.locator("main:visible");
+  const link = main.getByRole("button", { name: "Bağlantıyı kopyala" });
+  await expect(link.getByText("Kopyalanamadı")).toBeHidden();
+  await link.click();
+  await expect(link.getByText("Kopyalanamadı")).toBeVisible();
+  await expect(main.getByRole("status").filter({ hasText: "Kopyalanamadı" })).toHaveCount(1);
+  await main.locator("pre + button").first().click();
+  await expect(main.locator("pre + button").first()).toHaveText(/Kopyalanamadı/);
+});
+
+test("hesaplayıcı kaydırıcıları en az 24 piksel yüksektir, klavyeyle oynar ve çizgisi dolar", async ({ page }) => {
+  await page.goto("/araclar");
+  await page.waitForLoadState("networkidle");
+  const slider = page.locator("#otomasyon input[type=range]").first();
+  expect((await slider.boundingBox())!.height).toBeGreaterThanOrEqual(24);
+  await expect(slider).toHaveCSS("appearance", "none");
+  const [before, fill] = await slider.evaluate((e: HTMLInputElement) => [e.value, e.style.getPropertyValue("--dolu")]);
+  await slider.press("ArrowRight");
+  await expect(slider).toHaveValue(String(Number(before) + 1));
+  expect(await slider.evaluate((e) => e.style.getPropertyValue("--dolu"))).not.toBe(fill);
 });
 
 test("yazıdaki kod bloğu kopyalanır", async ({ page, context, browserName }) => {

@@ -74,6 +74,7 @@ Sayfa başına kendiliğinden başlayan en çok bir hareket olur; ad, tanıtım,
 
 - **Giriş:** `cizimScript` (`lib/theme.ts`) ana sayfa oturumda ilk kez açılırken `<html>`e `data-cizim` koyar, 1,6 saniye sonra kaldırır.
 - **Proje çizimi:** `components/ui/Oynat.tsx` çizim görününce `data-adim` adımlarını sırayla bir kez oynatır. Next.js eski sayfayı gizleyip sakladığı için "bir kez" kuralı `data-durum` ile tutulur.
+- **Düğmeler:** basınca 1 px iner. Kopyalama düğmeleri `components/ui/Kopyala.tsx` kullanır: sonuç 2,5 saniye (hata 5) durur, her kopyalamada süre baştan başlar. Düğmenin genişliği değişmez; kod bloğunda yalnızca hata yazısı genişletir. Formdaki "Mesajı kopyala" kendi uzun mesajını kullanır.
 - **Listeden sayfaya:** iki çizim aynı `<ViewTransition name="cizim-…">` adını taşır. Tarayıcının geri düğmesinde oynamaz.
 - `pathLength` ile `non-scaling-stroke` birlikte kullanılmaz: Chrome'da çizgi yarım kalır. Yerine `scale`, `translate` ve `opacity`.
 

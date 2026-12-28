@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { Kaydirici } from "@/components/lab/Kaydirici";
 import { SpokenResult } from "@/components/ui/SpokenResult";
 import { sendDraft } from "@/lib/briefDraft";
 import type { Locale } from "@/lib/i18n";
@@ -76,14 +77,12 @@ export function OtomasyonHesapFormu({ locale, service, contactHref, duz }: { loc
             <span className="flex justify-between gap-2">
               {s.label} <span className="tabular-nums text-accent">{s.value}</span>
             </span>
-            <input
+            <Kaydirici
               id={`${id}-${s.key}`}
-              type="range"
               min={s.min}
               max={s.max}
               value={s.value}
-              onChange={(e) => s.set(Number(e.target.value))}
-              className="mt-2 w-full accent-[var(--color-accent)]"
+              onChange={s.set}
             />
           </label>
         ))}

@@ -1,42 +1,21 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Check, Copy } from "lucide-react";
+import { useRef } from "react";
+import { Copy } from "lucide-react";
+import { KopyaDuyurusu, KopyaSimgesi, useKopyala } from "@/components/ui/Kopyala";
 
-const words = {
-  tr: { copy: "Kopyala", copied: "Kod kopyalandı.", failed: "Kopyalanamadı; kodu elle seçip kopyala." },
-  en: { copy: "Copy", copied: "Code copied.", failed: "Could not copy; select the code and copy it by hand." },
-};
+/** MDX'in pre öğesi dili bilmez: iki dil de yazılır, sayfanın dili CSS ile seçilir */
+const IkiDil = ({ tr, en }: { tr: string; en: string }) => (
+  <>
+    <span className="[:root:lang(en)_&]:hidden">{tr}</span>
+    <span className="hidden [:root:lang(en)_&]:inline">{en}</span>
+  </>
+);
 
-/**
- * Yazılardaki kod bloğu: kendi içinde yana kayar, sağ üstte kopyala düğmesi vardır.
- * MDX'in pre öğesi dili bilmez; görünen yazı sayfanın diline göre CSS ile seçilir, duyuru tıklanınca.
- */
+/** Yazılardaki kod bloğu: kendi içinde yana kayar, sağ üstte kopyala düğmesi vardır. */
 export function CodeBlock(props: React.ComponentProps<"pre">) {
   const pre = useRef<HTMLPreElement>(null);
-  const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
-  const [message, setMessage] = useState("");
-
-  // Duyuru birkaç saniye sonra silinir; aynı metin ikinci kez yazılınca da yeniden okunsun diye önce boşaltılır.
-  useEffect(() => {
-    if (!message) return;
-    const timer = setTimeout(() => setMessage(""), 4000);
-    return () => clearTimeout(timer);
-  }, [message]);
-
-  async function copy() {
-    setMessage("");
-    await new Promise((resolve) => setTimeout(resolve, 50));
-    const t = words[document.documentElement.lang === "en" ? "en" : "tr"];
-    try {
-      await navigator.clipboard.writeText(pre.current?.innerText.trimEnd() ?? "");
-      setState("copied");
-      setMessage(t.copied);
-    } catch {
-      setState("failed");
-      setMessage(t.failed);
-    }
-  }
+  const { status, tekrar, copy } = useKopyala();
 
   return (
     <div className="relative mt-4">
@@ -48,17 +27,16 @@ export function CodeBlock(props: React.ComponentProps<"pre">) {
       />
       <button
         type="button"
-        onClick={copy}
-        onBlur={() => setState("idle")}
+        onClick={() => copy(pre.current?.innerText.trimEnd() ?? "")}
         className="absolute right-2 top-2 inline-flex items-center gap-1.5 border border-line bg-bg px-2.5 py-1.5 text-xs text-muted hover:border-accent hover:text-fg"
       >
-        {state === "copied" ? <Check className="size-3.5" aria-hidden="true" /> : <Copy className="size-3.5" aria-hidden="true" />}
-        <span className="[:root:lang(en)_&]:hidden">{words.tr.copy}</span>
-        <span className="hidden [:root:lang(en)_&]:inline">{words.en.copy}</span>
+        <KopyaSimgesi status={status} icon={<Copy className="size-3.5" aria-hidden="true" />} className="size-3.5" />
+        {status === "failed" ? <IkiDil tr="Kopyalanamadı" en="Could not copy" /> : <IkiDil tr="Kopyala" en="Copy" />}
       </button>
-      <span role="status" className="sr-only">
-        {message}
-      </span>
+      <KopyaDuyurusu tekrar={tekrar}>
+        {status === "copied" && <IkiDil tr="Kod kopyalandı." en="Code copied." />}
+        {status === "failed" && <IkiDil tr="Kopyalanamadı; kodu elle seçip kopyala." en="Could not copy; select the code and copy it by hand." />}
+      </KopyaDuyurusu>
     </div>
   );
 }
