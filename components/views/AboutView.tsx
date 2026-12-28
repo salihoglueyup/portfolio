@@ -42,7 +42,7 @@ export function AboutView({ locale }: { locale: Locale }) {
       <Experience locale={locale} />
       <Volunteering locale={locale} />
       <Education locale={locale} />
-      <Skills locale={locale} />
+      <Skills locale={locale} projeler />
       <ClosingContact locale={locale} text={t.together} />
     </main>
   );

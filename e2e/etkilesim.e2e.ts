@@ -157,6 +157,25 @@ test("mesajın sonuna önce okunan yazı da yazılır, Gmail aynı metinle açı
   expect(url.searchParams.get("body")).toContain("Yazdığım sayfa: /hizmetler/otomasyon ← /yazilar/kucuk-isletmede-otomasyon");
 });
 
+test("çok uzun mesajda e-posta uygulaması yerine öbür yollar önerilir", async ({ page }) => {
+  await page.goto("/hizmetler/otomasyon#yaz");
+  await page.waitForLoadState("networkidle");
+  const form = page.locator("main:visible form");
+  await form.locator("textarea[name=message]").fill("İşçilik ücretlerini elle giriyoruz. ".repeat(33).trim());
+  await form.getByRole("button", { name: "E-postayı hazırla" }).click();
+  await expect(form.getByRole("alert")).toContainText("Mesajı kopyala");
+});
+
+test("sayfa yolu %200 yazıda dar telefondan taşmaz", async ({ page, isMobile }) => {
+  test.skip(!isMobile);
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto("/projeler/universite-bilgi-sistemi");
+  await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));
+  const nav = page.getByRole("navigation", { name: "Sayfa yolu" });
+  const right = await nav.evaluate((e) => Math.max(...[...e.querySelectorAll("li, a, span, svg")].map((x) => x.getBoundingClientRect().right)));
+  expect(right).toBeLessThanOrEqual(320);
+});
+
 test("telefonda başa dön düğmesi yalnızca yukarı kaydırınca görünür", async ({ page, isMobile }) => {
   test.skip(!isMobile);
   await page.goto("/yazilar/kucuk-isletmede-otomasyon");
@@ -222,7 +241,7 @@ test("rehber yazılarda akış çizimi var", async ({ page }) => {
     ["/en/blog/small-business-automation", 6],
   ] as const) {
     await page.goto(path);
-    await expect(page.locator("main:visible figure li"), path).toHaveCount(steps);
+    await expect(page.locator("main:visible figure:has(.sekil-alti) li"), path).toHaveCount(steps);
   }
 });
 
@@ -508,4 +527,42 @@ test("içindekiler sayfa sonuna yakın tıklanan bölümü işaretler", async ({
   await expect(page.locator("#sorular")).toBeInViewport();
   await page.waitForTimeout(300);
   await expect(link).toHaveAttribute("aria-current", "location");
+});
+
+test("işler üç soruya göre sıralanır ve liste otomasyon formuna taşınır", async ({ page }) => {
+  await page.goto("/araclar#ilkIs");
+  await page.waitForLoadState("networkidle");
+  const tool = page.locator("main:visible #ilkIs");
+  const row = (n: number) => tool.getByRole("group", { name: `İş ${n}`, exact: true });
+  await row(1).getByLabel("Ne yapılıyor").fill("Fatura kesmek");
+  await row(1).getByLabel("Kaç dakika").fill("30");
+  await row(2).getByLabel("Ne yapılıyor").fill("Talebi tabloya yazmak");
+  for (const box of ["Kuralı net", "Bilgisi dijital", "Hatası kolay düzelir"]) await row(2).getByLabel(box).check();
+  const result = tool.locator("ol").last().getByRole("listitem");
+  await expect(result.first()).toContainText("Talebi tabloya yazmak");
+  await expect(result.first()).toContainText("Başlamak için uygun.");
+  await expect(result.last()).toContainText("Hatası pahalı");
+  // Silinen satırdan sonra klavye odağı kaybolmaz
+  await tool.getByRole("button", { name: "İş ekle" }).click();
+  await expect(row(3).getByLabel("Ne yapılıyor")).toBeFocused();
+  await row(3).getByRole("button", { name: /^Sil/ }).click();
+  await expect(tool.getByRole("button", { name: "İş ekle" })).toBeFocused();
+  await tool.getByRole("link", { name: "Bu listeyle bana yaz" }).click();
+  await expect(page).toHaveURL(/\/hizmetler\/otomasyon#talep-automation$/);
+  await expect(page.locator("main:visible form textarea[name=message]")).toHaveValue(/1\. Talebi tabloya yazmak \(haftada 50 dakika\)\n2\. Fatura kesmek/);
+});
+
+test("Hakkımda'da her aracın yanında kullanıldığı projeler yazar", async ({ page }) => {
+  await page.goto("/hakkimda");
+  const skills = page.locator("main:visible #teknolojiler");
+  await skills.getByRole("listitem").filter({ hasText: "n8n" }).getByRole("link", { name: "Axiar One" }).last().click();
+  await expect(page).toHaveURL(/\/projeler\/axiar-one$/);
+});
+
+test("ana sayfadaki hizmetler otomasyon hesabına götürür", async ({ page }) => {
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  await page.locator("#hizmetler").getByRole("link", { name: /Hesapla/ }).click();
+  await expect(page).toHaveURL(/\/araclar#otomasyon$/);
+  await expect(page.locator("main:visible #otomasyon")).toBeInViewport();
 });

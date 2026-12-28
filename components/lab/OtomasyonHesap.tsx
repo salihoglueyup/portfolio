@@ -1,4 +1,4 @@
-import { OtomasyonHesapFormu } from "@/components/lab/OtomasyonHesapFormu";
+import { OtomasyonHesapFormu } from "@/components/lab/gec";
 import { servicesByLocale } from "@/lib/data/services";
 import type { Locale } from "@/lib/i18n";
 import { contactHref } from "@/lib/related";

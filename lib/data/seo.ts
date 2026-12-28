@@ -80,3 +80,15 @@ export const SERVICE_SEARCH: Record<string, Record<Locale, Required<SearchText>>
     },
   },
 };
+
+/** Araçlar sayfası (sonuna site adı eklenir) */
+export const TOOLS_SEARCH: Record<Locale, Required<SearchText>> = {
+  tr: {
+    title: "Otomasyon ve yapay zekâ hesaplayıcıları",
+    description: "Elle yapılan bir işin yılda kaç saat götürdüğünü ve hangi dil modelinin bilgisayarına sığacağını hesapla. Tarayıcında çalışır, yazdıkların bir yere gitmez.",
+  },
+  en: {
+    title: "Automation and local AI calculators",
+    description: "See how many hours a year a manual task takes and which language model fits your computer. Runs in your browser; nothing you enter is sent.",
+  },
+};

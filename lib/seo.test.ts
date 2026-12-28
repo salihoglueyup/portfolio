@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { POST_SEARCH, SERVICE_SEARCH } from "./data/seo";
+import { POST_SEARCH, SERVICE_SEARCH, TOOLS_SEARCH } from "./data/seo";
 import { faqByLocale } from "./data/faq";
 import { servicesByLocale } from "./data/services";
 import { llmsText } from "./llms";
@@ -10,7 +10,7 @@ describe("arama başlıkları", () => {
   it("her yazı ve hizmet iki dilde var; başlık 65, açıklama 160 karakteri geçmez", () => {
     for (const { slug } of getPosts("tr")) expect(POST_SEARCH[slug], slug).toBeDefined();
     for (const { id } of servicesByLocale.tr) expect(SERVICE_SEARCH[id], id).toBeDefined();
-    for (const [id, byLocale] of [...Object.entries(POST_SEARCH), ...Object.entries(SERVICE_SEARCH)])
+    for (const [id, byLocale] of [...Object.entries(POST_SEARCH), ...Object.entries(SERVICE_SEARCH), ["araclar", TOOLS_SEARCH] as const])
       for (const locale of ["tr", "en"] as const) {
         const { title, description } = byLocale[locale];
         expect(title.length, `${id} ${locale}`).toBeLessThanOrEqual(65);
@@ -18,8 +18,8 @@ describe("arama başlıkları", () => {
       }
   });
 
-  it("hizmet başlığı ve site adı birlikte de 65 karakteri geçmez", () => {
-    for (const byLocale of Object.values(SERVICE_SEARCH))
+  it("hizmet ve araç başlığı ve site adı birlikte de 65 karakteri geçmez", () => {
+    for (const byLocale of [...Object.values(SERVICE_SEARCH), TOOLS_SEARCH])
       for (const { title } of Object.values(byLocale)) expect(`${title} | Eyüp Zeki Salihoğlu`.length, title).toBeLessThanOrEqual(65);
   });
 });

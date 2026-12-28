@@ -98,7 +98,7 @@ export function BellekHesap({ locale, duz }: { locale: Locale; duz?: boolean }) 
       <SpokenResult text={`${fmt.format(gb)} GB ${t.need}. ${t.fits} ${t.tiers[tier]}`} />
       <div className="mt-6 grid gap-4 sm:grid-cols-[auto_1fr] sm:gap-10">
         <div>
-          <span className="font-mono text-4xl tracking-tight">~{fmt.format(gb)} GB</span>
+          <span className="text-4xl font-medium tracking-tight">~{fmt.format(gb)} GB</span>
           <span className="mt-1 block text-xs text-muted">{t.need}</span>
         </div>
         <div>

@@ -8,7 +8,7 @@ export interface Brief {
   message: string;
   timeline: string;
   budget: string;
-  /** Formun gönderildiği sayfa ve varsa siteye gelinen kaynak (?ref=); mesajda görünür, gönderen silebilir */
+  /** Formun sayfası, varsa öncesinde okunan sayfa ve siteye gelinen kaynak (?ref=); mesajda görünür, gönderen silebilir */
   source: string;
 }
 
@@ -26,6 +26,9 @@ export const REF_KEY = "gelis";
 /** ?ref= değeri: yalnızca kısa harf, rakam ve tire; başka her şey atılır */
 export const cleanRef = (value: unknown) =>
   typeof value === "string" && /^[a-z0-9-]{1,30}$/i.test(value) ? value.toLowerCase() : "";
+
+/** Windows'ta Chrome 2048 karakterden uzun mailto adresini sessizce yok sayar; Türkçe harfler adreste altı karakter tutar */
+export const MAILTO_LIMIT = 2000;
 
 /** Son okunan yazı, proje ya da araç sayfasının oturumdaki anahtarı */
 export const PAGE_KEY = "son-sayfa";

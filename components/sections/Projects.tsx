@@ -27,7 +27,7 @@ export function Projects({ locale }: { locale: Locale }) {
         <AcilirSatir key={project.slug} icon={projectIcon(project.slug)} title={project.title} note={projectNote(locale, project)} lead={project.summary} open={i === 0}>
           {hubs[project.slug] && (
             <>
-              <Merkez proje={project.slug} locale={locale} />
+              <Merkez proje={project.slug} locale={locale} yalin />
               <ul className="mt-5 list-[square] space-y-1.5 pl-5 marker:text-field">
                 {project.highlights.map((item) => (
                   <li key={item}>{item}</li>
@@ -35,7 +35,7 @@ export function Projects({ locale }: { locale: Locale }) {
               </ul>
             </>
           )}
-          {flows[project.slug] && <Akis proje={project.slug} locale={locale} />}
+          {flows[project.slug] && <Akis proje={project.slug} locale={locale} yalin />}
           {project.note && <p className="mt-5 border-l-2 border-edge pl-3.5 text-[0.9375rem] text-muted">{project.note}</p>}
           {featured?.project === project.slug && (
             <p className="mt-3">

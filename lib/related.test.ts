@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { servicesByLocale } from "./data/services";
 import { getProjects } from "./projects";
-import { neighbours, postsForProject, postsForService, servicesForProject } from "./related";
+import { profiles } from "./data/profile";
+import { neighbours, postsForProject, postsForService, projectsForSkill, servicesForProject } from "./related";
 
 describe("iç bağlantılar", () => {
   it("her etiketin bir hizmeti vardır, her projenin en az bir hizmeti olur", () => {
@@ -18,6 +19,27 @@ describe("iç bağlantılar", () => {
     const list = getProjects("tr");
     expect(neighbours("tr", list[0].slug).prev.slug).toBe(list.at(-1)!.slug);
     expect(neighbours("tr", list.at(-1)!.slug).next.slug).toBe(list[0].slug);
+  });
+});
+
+describe("becerinin kullanıldığı projeler", () => {
+  const slugs = (skill: string) => projectsForSkill("tr", skill).map((p) => p.slug);
+
+  it("adı farklı yazılan araçlar da eşleşir", () => {
+    expect(slugs("Node.js")).toEqual(slugs("Express"));
+    expect(slugs("Python")).toEqual(expect.arrayContaining(slugs("FastAPI")));
+    expect(slugs("PostgreSQL")).toEqual(["ecozyon-tech"]);
+  });
+
+  it("UniverCity RAG'ın yanında LangChain değil Haystack yazar", () => {
+    const rag = projectsForSkill("en", "LangChain / RAG");
+    expect(rag.find((p) => p.slug === "univercity")?.via).toBe("Haystack");
+    expect(rag.filter((p) => p.slug !== "univercity").every((p) => p.via === undefined)).toBe(true);
+  });
+
+  it("projesi olmayan araçlar yalnızca bilinenlerdir", () => {
+    const none = profiles.tr.skillGroups.flatMap((g) => g.items).filter((skill) => !slugs(skill).length);
+    expect(none).toEqual(["Linux", "Git"]);
   });
 });
 

@@ -493,6 +493,29 @@ ul.akis li:not(:last-child)::after {
   }
 }
 
+/* Şema altı açıklaması: numara sayfa başına 1'den başlar (components/ui/SekilAlti.tsx) */
+main {
+  counter-reset: sekil;
+}
+.sekil-alti {
+  counter-increment: sekil;
+  margin-top: 1.1rem;
+  max-width: 41rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+.sekil-alti::before {
+  content: "Şek. " counter(sekil);
+  margin-right: 0.75em;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-fg);
+}
+:lang(en) .sekil-alti::before {
+  content: "Fig. " counter(sekil);
+}
+
 /* Merkez şeması (components/ui/Merkez.tsx): soldaki parçalar ortadaki uygulamada birleşir. Dar alanda alt alta iner. */
 .merkez {
   display: grid;

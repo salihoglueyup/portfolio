@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { flowText, flows, getFlow, getHub, hubs } from "./data/flows";
+import { servicesByLocale } from "./data/services";
 import { markdownFor } from "./markdown";
 import { CONTENT, getProjects } from "./projects";
 
@@ -33,6 +34,16 @@ describe("proje akışları", () => {
     for (const [slug, byLocale] of Object.entries(flows))
       for (const { lanes } of Object.values(byLocale))
         for (const lane of lanes) expect(lane.steps.filter((s) => s.key).length, slug).toBeLessThanOrEqual(1);
+  });
+
+  it.each(["tr", "en"] as const)("%s: her hizmetin akışı vardır, düz metin sürümünde de geçer", (locale) => {
+    for (const service of servicesByLocale[locale]) expect(getFlow(service.flow, locale).lanes.length, service.id).toBeGreaterThan(0);
+    expect(markdownFor("/hizmetler/guvenlik")).toContain("Bu kayıt ona açık mı? (yetki kontrolü) → Yanıt ya da ret");
+  });
+
+  it("çizim altı açıklamaları kısadır", () => {
+    for (const [slug, byLocale] of [...Object.entries(flows), ...Object.entries(hubs)])
+      for (const { label } of Object.values(byLocale)) expect(label.length, `${slug}: ${label}`).toBeLessThanOrEqual(130);
   });
 
   it("bilinmeyen projede durur", () => {

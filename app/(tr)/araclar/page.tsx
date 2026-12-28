@@ -1,13 +1,11 @@
 import { ToolsView } from "@/components/views/ToolsView";
-import { profiles } from "@/lib/data/profile";
+import { TOOLS_SEARCH } from "@/lib/data/seo";
 import { paths } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
-import { ui } from "@/lib/ui";
 
 export const metadata = pageMetadata({
   locale: "tr",
-  title: ui.tr.tools.title,
-  description: `${profiles.tr.name}: ${ui.tr.tools.description}`,
+  ...TOOLS_SEARCH.tr,
   ownImage: true,
   urls: { tr: paths.tr.tools, en: paths.en.tools },
 });

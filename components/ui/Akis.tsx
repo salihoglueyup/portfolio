@@ -1,14 +1,15 @@
 import { getFlow } from "@/lib/data/flows";
+import { SekilAlti } from "@/components/ui/SekilAlti";
 import type { Locale } from "@/lib/i18n";
 
 /**
  * Proje akışı. Gerçek yazıdır: büyütülebilir, seçilebilir, ekran okuyucu sırayla okur.
  * Şeritler yan yana durur; tek şerit geniş alanda soldan sağa akar (globals.css: .akis).
  */
-export function Akis({ proje, locale }: { proje: string; locale: Locale }) {
+export function Akis({ proje, locale, yalin }: { proje: string; locale: Locale; yalin?: boolean }) {
   const { label, lanes, continues } = getFlow(proje, locale);
   return (
-    <figure aria-label={label} className="@container my-7 first:mt-0 last:mb-0">
+    <figure className="@container my-7 first:mt-0 last:mb-0">
       <div className={`grid gap-x-8 gap-y-7 ${lanes.length > 1 ? "@min-[28rem]:grid-cols-2" : ""}`}>
         {lanes.map((lane, i) => {
           const List = lane.unordered ? "ul" : "ol";
@@ -29,6 +30,7 @@ export function Akis({ proje, locale }: { proje: string; locale: Locale }) {
           );
         })}
       </div>
+      <SekilAlti yalin={yalin}>{label}</SekilAlti>
     </figure>
   );
 }

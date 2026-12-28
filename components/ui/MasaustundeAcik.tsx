@@ -14,7 +14,8 @@ export function MasaustundeAcik({ hash, ...props }: React.ComponentProps<"detail
   const ref = useRef<HTMLDetailsElement>(null);
   const settled = useRef(false);
   useLayoutEffect(() => {
-    if (!settled.current && ref.current && matchMedia(DAR).matches) ref.current.open = false;
+    // Betik çalıştıysa dokunma: ziyaretçi sayfa hazır olmadan satırı açmış olabilir
+    if (!settled.current && ref.current && !ref.current.dataset.betik && matchMedia(DAR).matches) ref.current.open = false;
     settled.current = true;
     if (!hash) return;
     const arrive = () => {
@@ -37,7 +38,7 @@ export function MasaustundeAcik({ hash, ...props }: React.ComponentProps<"detail
       <script
         type={typeof window === "undefined" ? "text/javascript" : "text/plain"}
         suppressHydrationWarning
-        dangerouslySetInnerHTML={{ __html: `if(matchMedia("${DAR}").matches${hash ? `&&location.hash!=="${hash}"` : ""})document.currentScript.previousElementSibling.open=false` }}
+        dangerouslySetInnerHTML={{ __html: `{const d=document.currentScript.previousElementSibling;d.dataset.betik=1;if(matchMedia("${DAR}").matches${hash ? `&&location.hash!=="${hash}"` : ""})d.open=false}` }}
       />
     </>
   );

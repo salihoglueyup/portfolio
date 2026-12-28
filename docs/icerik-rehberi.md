@@ -38,7 +38,7 @@ project: "cyberguard-ai"  # isteğe bağlı, ilgili proje
 draft: true               # yayınlanmasın (depoda yine görünür)
 ```
 
-Etkileşimli demo gömmek için bileşeni `mdx-components.tsx` içine ekleyip yazıda `<LeakDemo locale="tr" />` gibi kullanın.
+Etkileşimli demo gömmek için bileşeni `mdx-components.tsx` içine ekleyip yazıda `<LeakDemo locale="tr" />` gibi kullanın. Tarayıcıda çalışan demo `components/lab/gec.tsx` üzerinden alınır; böylece kodunu yalnızca demolu sayfa indirir.
 
 Liste, RSS, site haritası ve llms dosyaları kendiliğinden güncellenir. En az bir yayınlanmış yazı kalmalı, yoksa build durur.
 
@@ -56,6 +56,8 @@ Kapak proje metninin üstünde görünür; yoksa sayfa doğrudan metinle açıl�
 ## Diğer içerikler
 
 - Ad, unvan, başlık, iletişim: `lib/data/profile.ts`
+- Özgeçmişteki projeler: `lib/data/oneCikan.ts` içindeki `RESUME_PROJECTS`. `lines`, projenin "Benim rolüm" maddelerinin sırasıdır; maddelerin yerini değiştirirsen burayı da güncelle
+- Ne aradığın (tek satır): `lib/data/profile.ts` içindeki `availability`; silersen siteden kalkar
 - Özgeçmişin resmî dilli tanıtımı: aynı dosyada `resumeSummary` (sitedeki samimi metin `about`)
 - Hizmetler ve hizmet sayfaları: `lib/data/services.ts`
 - Çalışma adımları: `lib/data/process.ts` (buradaki "Elinize geçen" satırları müşteriye verilmiş sözdür)
@@ -78,7 +80,7 @@ Tablolar ve üstü çizili metin için `remark-gfm` açık.
 
 ## Proje akışları
 
-Akış çizimi resim değil, yazıdır. Adımlar iki dilde `lib/data/flows.ts` dosyasına yazılır, proje metnine `<Akis proje="<ad>" locale="tr" />` satırı eklenir (İngilizce dosyada `locale="en"`). Aynı veri `.md` sürümlerinde ve `llms-full.txt` dosyasında düz yazı olarak çıkar. Birbirini izlemeyen parçalar için şeride `unordered: true` verilir; o zaman aralarına çizgi konmaz.
+Akış çizimi resim değil, yazıdır. Adımlar iki dilde `lib/data/flows.ts` dosyasına yazılır, proje metnine `<Akis proje="<ad>" locale="tr" />` satırı eklenir (İngilizce dosyada `locale="en"`). `label` çizimin altında "Şek. 1" diye görünür: en çok 130 karakter, çizimde yazan adımları tekrarlamaz. Numarayı stil dosyası verir. Hizmet sayfalarındaki örnek akışların adı `lib/data/services.ts` içindeki `flow` alanındadır. Aynı veri `.md` sürümlerinde ve `llms-full.txt` dosyasında düz yazı olarak çıkar. Birbirini izlemeyen parçalar için şeride `unordered: true` verilir; o zaman aralarına çizgi konmaz.
 
 Tek uygulamada toplanan parçalar için `hubs` kullanılır: parçalar solda, uygulama ortada, bağlandığı yerler sağda durur. Metne `<Merkez proje="<ad>" locale="tr" />` eklenir. Bir projede ya akış ya merkez şeması olur.
 

@@ -94,3 +94,14 @@ Aynı profil, her sayfada üç ölçüm, orta değerler:
 | Hizmetler | 98 | 0,95 sn | 170 ms | 190 KB | 87 KB |
 
 Aynı gün yapılan ilk turda ana sayfa 93 çıktı (TBT 305 ms). Eski ve yeni sürüm sırayla ölçülünce eskisi 89–95 (beş ölçüm), yenisi 90–94 (dört ölçüm; biri sonuç vermedi) aldı: aralıklar örtüşüyor, fark ölçüm oynaması kadar. TBT bilgisayarın yüküne çok bağlı, tek tura bakıp karar verilmemeli.
+
+## 28 Aralık 2026 (demo kodunun ayrılması)
+
+`mdx-components.tsx` bütün demoları içe aktardığı için kodları demosuz yazı ve proje sayfalarına da iniyordu. `components/lab/gec.tsx` onları `next/dynamic` ile ayırıyor. Aynı kaynak iki kez derlenip tarayıcının indirdiği JavaScript sayıldı:
+
+| Sayfa | Önce | Sonra |
+|---|---|---|
+| Proje | 193,5 KB | 183,5 KB |
+| Demosuz yazı | 189,8 KB | 180,1 KB |
+| Otomasyon yazısı (iki demo) | 189,8 KB | 187,3 KB |
+| Araçlar (bütün hesaplar) | 196,3 KB | 198,4 KB |

@@ -160,3 +160,9 @@ export const servicesPageGraph = (locale: Locale) =>
     },
     breadcrumbs(locale, [[ui[locale].servicesPage.title, paths[locale].services]]),
   );
+
+export const toolsGraph = (locale: Locale) =>
+  graph(
+    { "@type": "WebPage", name: ui[locale].tools.title, url: url(paths[locale].tools), inLanguage: locale, isPartOf: { "@id": siteId } },
+    breadcrumbs(locale, [[ui[locale].tools.title, paths[locale].tools]]),
+  );

@@ -5,7 +5,7 @@ import { REF_KEY, cleanRef } from "@/lib/brief";
 
 /**
  * Siteye ?ref= ile gelinmişse (ör. LinkedIn profilindeki bağlantı) bu değeri oturum boyunca saklar;
- * iletişim mesajındaki "Geldiğim sayfa" satırına eklenir. Çerez yok, sunucuya gitmez.
+ * iletişim mesajındaki "Yazdığım sayfa" satırına eklenir. Çerez yok, sunucuya gitmez.
  */
 export function RefCapture() {
   useEffect(() => {

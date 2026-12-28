@@ -22,4 +22,4 @@ Değer yalnızca harf, rakam ve tireden oluşabilir (en çok 30 karakter). Oturu
 - **Referrers:** ziyaretçiler nereden geliyor (Google, LinkedIn, GitHub)?
 - **Countries / Devices:** telefondan gelen oranı yüksekse telefon görünümüne öncelik ver.
 
-Bunları "Geldiğim sayfa" satırlarıyla yan yana koy: çok ziyaret alıp mesaj getirmeyen sayfa, ya yanlış kişiye ulaşıyor ya da sonunda yol göstermiyor demektir. Ücretli özel olay ölçümü (track) kullanılmıyor.
+Bunları "Yazdığım sayfa" satırlarıyla yan yana koy: çok ziyaret alıp mesaj getirmeyen sayfa, ya yanlış kişiye ulaşıyor ya da sonunda yol göstermiyor demektir. Ücretli özel olay ölçümü (track) kullanılmıyor.

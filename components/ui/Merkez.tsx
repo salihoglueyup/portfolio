@@ -1,3 +1,4 @@
+import { SekilAlti } from "@/components/ui/SekilAlti";
 import { getHub } from "@/lib/data/flows";
 import type { Locale } from "@/lib/i18n";
 
@@ -18,10 +19,10 @@ function Hat({ ys, sag }: { ys: number[]; sag?: boolean }) {
 }
 
 /** Birçok parçanın tek uygulamada birleştiği proje şeması (lib/data/flows.ts: hubs). Kutular gerçek yazıdır. */
-export function Merkez({ proje, locale }: { proje: string; locale: Locale }) {
+export function Merkez({ proje, locale, yalin }: { proje: string; locale: Locale; yalin?: boolean }) {
   const { label, parts, center, outside } = getHub(proje, locale);
   return (
-    <figure aria-label={label} className="@container my-7 first:mt-0 last:mb-0">
+    <figure className="@container my-7 first:mt-0 last:mb-0">
       <div className="merkez text-[0.9375rem] font-[550] leading-snug">
         <ul role="list" className="merkez-kol">
           {parts.map((part) => (
@@ -43,6 +44,7 @@ export function Merkez({ proje, locale }: { proje: string; locale: Locale }) {
           ))}
         </ul>
       </div>
+      <SekilAlti yalin={yalin}>{label}</SekilAlti>
     </figure>
   );
 }

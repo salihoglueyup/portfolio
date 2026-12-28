@@ -30,6 +30,8 @@ export interface Service {
   tag: "AI" | "Otomasyon" | "Web" | "Güvenlik";
   /** Bu hizmeti en iyi gösteren projenin adı (content/projeler/<ad>.mdx) */
   example: string;
+  /** Sayfadaki örnek akış (lib/data/flows.ts anahtarı) */
+  flow: string;
   signs: string[];
   scope: string[];
   needs: string[];

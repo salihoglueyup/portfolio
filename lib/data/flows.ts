@@ -17,7 +17,7 @@ export interface FlowLane {
 }
 
 export interface Flow {
-  /** Akışın tek cümlelik anlatımı */
+  /** Çizimin altında görünen kısa anlatım; adımlar zaten çizimde yazdığı için onları tekrarlamaz */
   label: string;
   lanes: FlowLane[];
   /** İkinci şerit birincinin devamı; numaralar sürer */
@@ -30,7 +30,7 @@ const key = (name: string, detail: string): FlowStep => ({ name, detail, key: tr
 export const flows: Record<string, Record<Locale, Flow>> = {
   "cyberguard-ai": {
     tr: {
-      label: "Trafik kayıtları ölçeklenip 10 kayıtlık dizilere ayrılır, evrişim ve LSTM katmanlarından geçip normal veya saldırı olarak sınıflanır.",
+      label: "Trafik kayıtları dizilere ayrılır, model her diziyi normal ya da saldırı diye sınıflandırır.",
       continues: true,
       lanes: [
         { title: "Önce veri hazırlanır", steps: [step("Trafik kayıtları", "CICIDS2017"), step("Ölçekleme", "sayısal özellikler"), step("Dizilere ayırma", "10 kayıtlık pencereler")] },
@@ -38,7 +38,7 @@ export const flows: Record<string, Record<Locale, Flow>> = {
       ],
     },
     en: {
-      label: "Traffic records are scaled and cut into sequences of ten, pass through convolution and LSTM layers and are classified as normal or attack.",
+      label: "Traffic records are cut into sequences and the model classifies each one as normal or attack.",
       continues: true,
       lanes: [
         { title: "First the data is prepared", steps: [step("Traffic records", "CICIDS2017"), step("Scaling", "numeric features"), step("Sequencing", "windows of 10")] },
@@ -48,14 +48,14 @@ export const flows: Record<string, Record<Locale, Flow>> = {
   },
   carbontrace: {
     tr: {
-      label: "Emisyon verisi girilir, karbon fiyatı ve yıllık oranla maliyet tahmin edilir, PDF rapor alınır; ayrı kolda mevzuat PDF'leri vektör dizinine eklenip sorular yanıtlanır.",
+      label: "Bir kolda emisyon verisinden maliyet tahmini ve rapor çıkar, öbüründe mevzuat soruları yanıtlanır.",
       lanes: [
         { title: "Maliyet ve rapor", steps: [step("Emisyon verisi", "ekip ve tedarikçiler"), key("Maliyet tahmini", "emisyon × fiyat × oran"), step("PDF rapor", "indirilebilir çıktı")] },
         { title: "Mevzuat yardımcısı", steps: [step("Mevzuat PDF'leri", "yönetici yükler"), step("Vektör dizini", "FAISS"), key("Soruya yanıt", "dil modeli")] },
       ],
     },
     en: {
-      label: "Emission data is entered, cost is estimated from the carbon price and yearly rate and exported as PDF; separately, regulation PDFs are indexed and questions answered.",
+      label: "One branch turns emission data into a cost estimate and a report, the other answers questions about regulation.",
       lanes: [
         { title: "Cost and report", steps: [step("Emission data", "team and suppliers"), key("Cost estimate", "emissions × price × rate"), step("PDF report", "downloadable")] },
         { title: "Regulation assistant", steps: [step("Regulation PDFs", "uploaded by admin"), step("Vector index", "FAISS"), key("Answer", "language model")] },
@@ -80,14 +80,14 @@ export const flows: Record<string, Record<Locale, Flow>> = {
   },
   "ecozyon-tech": {
     tr: {
-      label: "Sayfalar yayın öncesi HTML olarak üretilir; form gönderimi sunucusuz fonksiyonda doğrulanır ve yapılandırılmışsa kaydedilip e-postayla bildirilir.",
+      label: "Sayfalar yayından önce HTML olarak üretilir, form gönderimleri sunucuda doğrulanır.",
       lanes: [
         { title: "Yayın öncesi", steps: [step("React sayfaları", "Türkçe ve İngilizce"), key("Ön üretim", "her adres için HTML"), step("Statik dosyalar", "sitemap ve robots ile")] },
         { title: "Ziyaretçi formu", steps: [step("Bülten ve başvuru formu", "tarayıcıda doğrulama"), key("Sunucusuz fonksiyon", "sunucuda doğrulama"), step("Kayıt ve e-posta", "yapılandırılmışsa")] },
       ],
     },
     en: {
-      label: "Pages are generated as HTML before release; a form submission is validated in a serverless function and, if configured, stored and emailed.",
+      label: "Pages are generated as HTML before release; form submissions are validated on the server.",
       lanes: [
         { title: "Before release", steps: [step("React pages", "Turkish and English"), key("Prerendering", "HTML for every URL"), step("Static files", "with sitemap and robots")] },
         { title: "Visitor form", steps: [step("Newsletter and application forms", "browser validation"), key("Serverless function", "server validation"), step("Storage and email", "if configured")] },
@@ -96,14 +96,14 @@ export const flows: Record<string, Record<Locale, Flow>> = {
   },
   "universite-bilgi-sistemi": {
     tr: {
-      label: "React arayüzü Express API ile konuşur, anlık mesajlar aynı sunucudaki Socket.io bağlantısından gelir, veri MongoDB'de tutulur; önbellek, kuyruk ve arama ayrı servislerdedir.",
+      label: "Her istek API'deki kimlik ve yetki kontrolünden geçer; önbellek, kuyruk ve arama ayrı servislerdedir.",
       lanes: [
         { title: "İstek yolu", steps: [step("React arayüzü", "öğrenci, akademisyen, yönetici"), key("Express API", "kimlik ve yetki kontrolü, Socket.io"), step("MongoDB", "kalıcı veri")] },
         { title: "Yardımcı servisler", unordered: true, steps: [step("Redis", "önbellek"), step("RabbitMQ", "kuyruk"), step("MeiliSearch", "arama")] },
       ],
     },
     en: {
-      label: "The React interface talks to the Express API, live messages use a Socket.io connection on the same server, data lives in MongoDB; cache, queue and search are separate services.",
+      label: "Requests go through the sign-in and permission checks in the API; cache, queue and search are separate services.",
       lanes: [
         { title: "Request path", steps: [step("React interface", "students, faculty, administrators"), key("Express API", "sign-in and permission checks, Socket.io"), step("MongoDB", "persistent data")] },
         { title: "Supporting services", unordered: true, steps: [step("Redis", "cache"), step("RabbitMQ", "queue"), step("MeiliSearch", "search")] },
@@ -112,7 +112,7 @@ export const flows: Record<string, Record<Locale, Flow>> = {
   },
   portfolyo: {
     tr: {
-      label: "Projeler ve yazılar iki dilde dosya olarak yazılır, her gönderimde testler, erişilebilirlik ve hız denetimi çalışır; site Vercel'de yayınlanır; canlı site düzenli olarak yoklanır.",
+      label: "İçerik dosyaları her gönderimde denetlenir, site yayınlanır, canlı hâli düzenli olarak yoklanır.",
       lanes: [
         {
           steps: [
@@ -125,7 +125,7 @@ export const flows: Record<string, Record<Locale, Flow>> = {
       ],
     },
     en: {
-      label: "Projects and posts are written as files in two languages; every push runs tests, accessibility and speed checks; the site is published on Vercel; the live site is checked regularly.",
+      label: "Content files are checked on every push, the site is published, and the live version is checked regularly.",
       lanes: [
         {
           steps: [
@@ -141,7 +141,7 @@ export const flows: Record<string, Record<Locale, Flow>> = {
   // Yazılardaki akışlar: anahtar yazının dosya adıdır.
   "rag-belge-asistani": {
     tr: {
-      label: "Belgeler parçalara ayrılır ve anlamına göre aranabilir hâle getirilir; soru gelince en yakın parçalar bulunur, yanıt yalnızca onlardan ve kaynağıyla yazılır.",
+      label: "Yanıt, belgelerin soruya en yakın parçalarından yazılır ve kaynağını gösterir.",
       lanes: [
         {
           steps: [
@@ -154,7 +154,7 @@ export const flows: Record<string, Record<Locale, Flow>> = {
       ],
     },
     en: {
-      label: "Documents are split into chunks and made searchable by meaning; when a question comes in, the closest chunks are found and the answer is written only from them, with sources.",
+      label: "The answer is written from the parts of the documents closest to the question and shows its sources.",
       lanes: [
         {
           steps: [
@@ -169,18 +169,39 @@ export const flows: Record<string, Record<Locale, Flow>> = {
   },
   "kucuk-isletmede-otomasyon": {
     tr: {
-      label: "Bir tetikleyiciyle başlar, adımlar bilgiyi alıp düzenler ve başka araca yazar, sonuç bir kayıt ya da mesajdır; sessizce bozulmasın diye hata olunca haber verir, geçici hatada yeniden dener ve her çalışmanın kaydını tutar.",
+      label: "Bir olay akışı başlatır, adımlar bilgiyi taşır; bir şey bozulursa akış bunu haber verir.",
       lanes: [
         { title: "Akış", steps: [step("Tetikleyici", "form, saat, e-posta"), key("Adımlar", "al, düzenle, yaz"), step("Sonuç", "yeni satır, ekibe mesaj")] },
         { title: "Sessizce bozulmasın", unordered: true, steps: [step("Haber verir", "hata olunca"), step("Yeniden dener", "geçici hatalarda"), step("Kayıt tutar", "her çalışmada")] },
       ],
     },
     en: {
-      label: "It starts with a trigger, the steps take the information, tidy it and write it to another tool, and the result is a record or a message; so it does not fail silently, it notifies on errors, retries temporary ones and logs every run.",
+      label: "An event starts the workflow, the steps move the information, and it tells you when something breaks.",
       lanes: [
         { title: "Workflow", steps: [step("Trigger", "form, time, email"), key("Steps", "take, tidy, write"), step("Result", "new row, team message")] },
         { title: "So it does not fail silently", unordered: true, steps: [step("Notifies", "on errors"), step("Retries", "on temporary errors"), step("Keeps a log", "every run")] },
       ],
+    },
+  },
+  // Hizmet sayfalarındaki örnek akışlar: hangi hizmette durduğu lib/data/services.ts içinde (`flow`).
+  "web-uygulamasi": {
+    tr: {
+      label: "Herkes kendi hesabıyla girer ve yalnızca rolüne açık olan ekranları görür; kayıtlar tek yerde durur.",
+      lanes: [{ steps: [step("Giriş", "kişiye özel hesap"), step("Rol", "kim neyi yapabilir"), key("Ekran", "o role açık olan işler"), step("Veritabanı", "herkes için tek kayıt")] }],
+    },
+    en: {
+      label: "Everyone signs in with their own account and sees only the screens open to their role; records live in one place.",
+      lanes: [{ steps: [step("Sign-in", "one account per person"), step("Role", "who can do what"), key("Screen", "the tasks open to that role"), step("Database", "one record for everyone")] }],
+    },
+  },
+  "yetki-kontrolu": {
+    tr: {
+      label: "Giriş yapmış olmak yetmez: sunucu her istekte kaydın o kişiye açık olup olmadığına da bakar.",
+      lanes: [{ steps: [step("İstek gelir", "örneğin bir faturayı açma"), step("Kim soruyor?", "oturum kontrolü"), key("Bu kayıt ona açık mı?", "yetki kontrolü"), step("Yanıt ya da ret", "karar sunucuda")] }],
+    },
+    en: {
+      label: "Being signed in is not enough: on every request the server also checks whether that person may see the record.",
+      lanes: [{ steps: [step("A request arrives", "opening an invoice, say"), step("Who is asking?", "session check"), key("May they see this record?", "permission check"), step("Answer or refusal", "decided on the server")] }],
     },
   },
 };
@@ -202,6 +223,7 @@ export function flowText(project: string, locale: Locale) {
 
 /** Birçok parçanın tek uygulamada birleştiği projeler (components/ui/Merkez.tsx) */
 export interface Hub {
+  /** Çizimin altında görünen kısa anlatım */
   label: string;
   parts: string[];
   center: FlowStep;
@@ -211,13 +233,13 @@ export interface Hub {
 export const hubs: Record<string, Record<Locale, Hub>> = {
   "axiar-one": {
     tr: {
-      label: "Beş modül tek uygulamada birleşir; uygulama MongoDB veritabanını kullanır, tekrar eden işler n8n ve webhook ile bağlanır.",
+      label: "Beş modül tek uygulamada ve tek veritabanında birleşir; tekrar eden işler dışarıya n8n ile bağlanır.",
       parts: ["Müşteri", "Stok", "Finans", "İnsan kaynakları", "Proje"],
       center: step("Tek uygulama", "React ve Express"),
       outside: [step("MongoDB", "veritabanı"), step("n8n ve webhook", "tekrar eden işler")],
     },
     en: {
-      label: "Five modules come together in one application; it stores data in MongoDB, and repetitive work is connected through n8n and webhooks.",
+      label: "Five modules come together in one application and one database; repetitive work is connected through n8n.",
       parts: ["Customers", "Stock", "Finance", "HR", "Projects"],
       center: step("One application", "React and Express"),
       outside: [step("MongoDB", "database"), step("n8n and webhooks", "repetitive work")],

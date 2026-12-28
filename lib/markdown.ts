@@ -1,5 +1,6 @@
 import { clientFaqByLocale } from "./data/faq";
 import { profiles } from "./data/profile";
+import { flowText } from "./data/flows";
 import { resume } from "./data/resume";
 import { servicesByLocale } from "./data/services";
 import { paths, type Locale } from "./i18n";
@@ -8,6 +9,7 @@ import { markdownPath } from "./pages";
 import { POSTS_DIR, getPosts } from "./posts";
 import { CONTENT, getProjects } from "./projects";
 import { postsForService } from "./related";
+import { resumeProjects } from "./resumeProjects";
 import { serviceFaq } from "./serviceFaq";
 import { TOOL_LINES } from "./tools/metin";
 import { label, ui } from "./ui";
@@ -84,9 +86,11 @@ export function markdownFor(path: string): string | null {
       ...(path === p.resume ? profile.resumeSummary : profile.about),
       profile.availability,
       "",
+      ...(path === p.resume ? [`## ${t.resume.skills}`, ...profile.skillGroups.map((g) => `- ${g.title}: ${g.items.join(", ")}`), ""] : []),
       `## ${t.about.experience}`,
       ...entries(history.experience),
       "",
+      ...(path === p.resume ? [`## ${t.resume.projects}`, ...resumeProjects(locale).map((pr) => link(locale, pr.title, p.project(pr.slug), pr.text)), ""] : []),
       `## ${t.about.education}`,
       ...entries(history.education),
       "",
@@ -135,6 +139,9 @@ export function markdownFor(path: string): string | null {
       "",
       `> ${service.question} ${service.description}`,
       ...Object.values(faq).flatMap(({ question, items }) => ["", `## ${question}`, ...items.map((item) => `- ${item}`)]),
+      "",
+      `## ${t.service.flow}`,
+      flowText(service.flow, locale),
       ...clientFaqByLocale[locale].flatMap(({ question, answer }) => ["", `## ${question}`, answer]),
       ...(related.length ? ["", `## ${t.service.related}`, ...related.map((pr) => link(locale, pr.title, p.project(pr.slug), pr.summary))] : []),
       ...(posts.length ? ["", `## ${t.service.posts}`, ...posts.map((po) => link(locale, po.title, p.post(po.slug)))] : []),

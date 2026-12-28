@@ -126,7 +126,7 @@ export function LeakDemo({ locale }: { locale: Locale }) {
           <div key={s.label} className="border-t border-line pt-3">
             <dt className="sr-only">{s.label}</dt>
             <dd>
-              <span className={`font-mono text-3xl tracking-tight ${s.value > 0 ? "text-fg" : "text-accent"}`}>{percent(locale, s.value)}</span>
+              <span className={`text-3xl font-medium tracking-tight ${s.value > 0 ? "text-fg" : "text-accent"}`}>{percent(locale, s.value)}</span>
               <span className="mt-1 block text-xs leading-snug text-muted">{s.label}</span>
             </dd>
           </div>

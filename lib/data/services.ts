@@ -9,6 +9,7 @@ const tr: Service[] = [
     slug: "yapay-zeka-ve-rag",
     tag: "AI",
     example: "univercity",
+    flow: "rag-belge-asistani",
     title: "Yapay zekâ ve RAG",
     question: "Aradığın bilgi belgelerin arasında kayboluyor mu?",
     description:
@@ -31,6 +32,7 @@ const tr: Service[] = [
     slug: "otomasyon",
     tag: "Otomasyon",
     example: "axiar-one",
+    flow: "kucuk-isletmede-otomasyon",
     title: "Otomasyon",
     question: "Aynı işi her gün elle mi yapıyorsun?",
     description:
@@ -53,6 +55,7 @@ const tr: Service[] = [
     slug: "web-uygulamasi",
     tag: "Web",
     example: "axiar-one",
+    flow: "web-uygulamasi",
     title: "Web uygulaması",
     question: "İşin tablolara ve mesaj gruplarına sığmıyor mu?",
     description:
@@ -75,6 +78,7 @@ const tr: Service[] = [
     slug: "guvenlik",
     tag: "Güvenlik",
     example: "universite-bilgi-sistemi",
+    flow: "yetki-kontrolu",
     title: "Güvenlik",
     question: "Kim neyi görebiliyor, emin misin?",
     description:

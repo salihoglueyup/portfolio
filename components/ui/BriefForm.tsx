@@ -3,7 +3,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import Script from "next/script";
 import { Check, ChevronDown, Copy, ExternalLink, Send } from "lucide-react";
-import { BRIEF_LIMITS, PAGE_KEY, REF_KEY, briefBody, briefGmail, briefMailto, sourceLine, validateBrief, type Brief } from "@/lib/brief";
+import { BRIEF_LIMITS, MAILTO_LIMIT, PAGE_KEY, REF_KEY, briefBody, briefGmail, briefMailto, sourceLine, validateBrief, type Brief } from "@/lib/brief";
 import { mergeDraft, onDraft, takeDraft } from "@/lib/briefDraft";
 import type { Locale } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
@@ -162,8 +162,14 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
     const { data } = input;
 
     if (!server) {
+      const href = briefMailto(locale, email, data);
+      if (href.length > MAILTO_LIMIT) {
+        setStatus("idle");
+        setError(t.mailTooLong);
+        return;
+      }
       setStatus("sent");
-      window.location.href = briefMailto(locale, email, data);
+      window.location.href = href;
       return;
     }
 

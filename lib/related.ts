@@ -40,3 +40,21 @@ export function neighbours(locale: Locale, slug: string) {
   const i = list.findIndex((p) => p.slug === slug);
   return { prev: list[(i - 1 + list.length) % list.length], next: list[(i + 1) % list.length] };
 }
+
+// Beceri adıyla proje teknolojisinin adı aynı değilse eşleşme burada yazılır. Yalnızca gerçekten aynı şeyi
+// anlatanlar: Express Node.js'te, FastAPI Python'da çalışır.
+const SKILL_STACK: Record<string, string[]> = {
+  "Node.js": ["Express"],
+  Python: ["FastAPI"],
+  PostgreSQL: ["PostgreSQL (Neon)"],
+  "LangChain / RAG": ["LangChain", "Haystack"],
+};
+
+/** Becerinin kullanıldığı projeler. `via`: beceri adında geçmeyen ama işi yapan araç (UniverCity RAG'ı Haystack ile kurdu) */
+export function projectsForSkill(locale: Locale, skill: string): { slug: string; title: string; via?: string }[] {
+  const names = [skill, ...(SKILL_STACK[skill] ?? [])];
+  return getProjects(locale).flatMap(({ slug, title, stack }) => {
+    const tool = names.find((name) => stack.includes(name));
+    return tool ? [{ slug, title, via: tool === "Haystack" ? tool : undefined }] : [];
+  });
+}

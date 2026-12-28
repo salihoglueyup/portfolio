@@ -1,6 +1,6 @@
 import type { MDXComponents } from "mdx/types";
-import { BellekHesap } from "@/components/lab/BellekHesap";
-import { LeakDemo } from "@/components/lab/LeakDemo";
+import { IlkIs } from "@/components/lab/IlkIs";
+import { BellekHesap, LeakDemo } from "@/components/lab/gec";
 import { OtomasyonHesap } from "@/components/lab/OtomasyonHesap";
 import { Akis } from "@/components/ui/Akis";
 import { CodeBlock } from "@/components/ui/CodeBlock";
@@ -11,6 +11,7 @@ const components: MDXComponents = {
   LeakDemo,
   BellekHesap,
   OtomasyonHesap,
+  IlkIs,
   // Proje akışı ve şeması (lib/data/flows.ts)
   Akis,
   Merkez,

@@ -3,6 +3,7 @@ import { OtomasyonHesap } from "@/components/lab/OtomasyonHesap";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { Process } from "@/components/sections/Process";
 import { AcilirSatir } from "@/components/ui/AcilirSatir";
+import { Akis } from "@/components/ui/Akis";
 import { Bolum, Satir } from "@/components/ui/Bolum";
 import { HizmetIzgarasi } from "@/components/ui/HizmetIzgarasi";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -86,6 +87,11 @@ export function ServiceView({ locale, service }: { locale: Locale; service: Serv
           ))}
         </div>
       </div>
+      <Bolum id="ornek-akis" title={t.flow}>
+        <Satir className="py-5">
+          <Akis proje={service.flow} locale={locale} />
+        </Satir>
+      </Bolum>
       <Process locale={locale} title={faq.process.question} />
 
       {service.id === "automation" && (

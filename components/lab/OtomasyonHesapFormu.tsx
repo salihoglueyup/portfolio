@@ -113,7 +113,7 @@ export function OtomasyonHesapFormu({ locale, service, contactHref, duz }: { loc
           <div key={s.label} className="border-t border-line pt-3">
             <dt className="sr-only">{s.label}</dt>
             <dd>
-              <span className="font-mono text-3xl tracking-tight">{fmt.format(s.value)}</span>
+              <span className="text-3xl font-medium tracking-tight">{fmt.format(s.value)}</span>
               <span className="mt-1 block text-xs text-muted">{s.label}</span>
             </dd>
           </div>
