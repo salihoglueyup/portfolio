@@ -14,7 +14,7 @@ const bare = (url: string) => url.replace(/^https?:\/\//, "");
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="print:mt-2">
+    <section className="print:mt-1.5">
       <div aria-hidden="true" className="bant h-4!" />
       <div className="satir">
         <h2 className="ic break-after-avoid py-2 text-xl font-semibold leading-snug tracking-tight print:border-b print:border-line print:py-0 print:pb-1 print:text-sm print:text-accent">{title}</h2>
@@ -77,12 +77,16 @@ export function ResumeView({ locale }: { locale: Locale }) {
       <div className="satir" data-ozet={resumeHash(locale)}>
       <div className="ic py-4 print:py-0">
         <h1 className="text-[min(2.1rem,9vw)] font-[620] leading-tight tracking-tight sm:text-[2.5rem] print:text-2xl">{profile.name}</h1>
+        {/* Kâğıtta konum ve tarih unvanın satırında durur, iletişim tek satıra sığar */}
+        <div className="print:flex print:items-baseline print:justify-between">
         <p className="mt-1 text-accent">{profile.title}</p>
         <p className="mt-1 text-xs text-muted">
+          <span className="hidden print:inline">{profile.location} · </span>
           {t.resume.updated}: {t.months[Number(RESUME_UPDATED.slice(5)) - 1]} {RESUME_UPDATED.slice(0, 4)}
         </p>
-        <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
-          <li>{profile.location}</li>
+        </div>
+        <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted print:mt-1.5 print:gap-x-3">
+          <li className="print:hidden">{profile.location}</li>
           {contacts.map((c) => (
             <li key={c.href} className="min-w-0">
               <a href={c.href} className="wrap-anywhere hover:text-fg">

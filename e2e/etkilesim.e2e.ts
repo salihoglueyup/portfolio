@@ -871,7 +871,8 @@ test.describe("ziyaretçiye karşılık veren efektler", () => {
     await expect(page).toHaveURL(/\/yazilar$/);
     await expect(nav.locator(".menu-cizgi")).toHaveCount(1);
     await expect(nav.getByRole("link", { name: "Yazılar" }).locator(".menu-cizgi")).toBeVisible();
-    expect(await page.evaluate(() => [...(window as unknown as { gecis: Set<string> }).gecis])).toContain("::view-transition-group(menu-cizgi)");
+    // Hareket, yeni sayfa yerleştikten bir an sonra başlayabilir
+    await expect.poll(() => page.evaluate(() => [...(window as unknown as { gecis: Set<string> }).gecis])).toContain("::view-transition-group(menu-cizgi)");
   });
 
   test("içindekilerdeki işaret okunan bölümün yanındadır, yazı büyüyünce de", async ({ page, isMobile }) => {
