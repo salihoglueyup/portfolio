@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { allPages } from "@/lib/pages";
 
-// Sitedeki her sayfa iki dilde: açılıyor mu, dili doğru mu, tek h1 var mı, taşma ve konsol hatası yok mu.
+// Sitedeki her sayfa iki dilde: açılıyor mu, dili doğru mu, tek h1 var mı, taşma, konsol hatası ve uyarısı yok mu.
 const pages = allPages().flatMap((page) => [
   { path: page.tr, lang: "tr" },
   { path: page.en, lang: "en" },
@@ -11,7 +11,7 @@ for (const { path, lang } of pages) {
   test(`sayfa ${path}`, async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
-    page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
+    page.on("console", (message) => ["error", "warning"].includes(message.type()) && errors.push(message.text()));
 
     const response = await page.goto(path);
     expect(response?.status()).toBe(200);
