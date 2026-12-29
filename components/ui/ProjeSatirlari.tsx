@@ -1,6 +1,7 @@
 import { ViewTransition } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { CanliCizim } from "@/components/ui/CanliCizim";
 import { Etiketler } from "@/components/ui/Etiketler";
 import { projectIcon, Simge } from "@/components/ui/Simge";
 import { ILERI } from "@/lib/gecis";
@@ -32,11 +33,13 @@ export function ProjeSatirlari({ locale, projects, stack, figures, heading: Head
                 {stack && <Etiketler items={project.stack} className="mt-3" />}
               </span>
               {figure && (
-                <ViewTransition name={`cizim-${project.slug}`} share="cizim" default="none">
-                  <span aria-hidden="true" className="pafta grafik m-4 hidden w-48 self-center transition-colors group-hover:border-accent md:block">
-                    {figure}
-                  </span>
-                </ViewTransition>
+                <CanliCizim className="m-4 hidden w-48 self-center md:block">
+                  <ViewTransition name={`cizim-${project.slug}`} share="cizim" default="none">
+                    <span aria-hidden="true" className="pafta grafik block transition-colors group-hover:border-accent">
+                      {figure}
+                    </span>
+                  </ViewTransition>
+                </CanliCizim>
               )}
               <ArrowRight
                 className={`mx-[min(1rem,4vw)] mt-5 size-4 text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent ${figure ? "md:hidden" : ""}`}

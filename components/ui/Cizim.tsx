@@ -1,3 +1,4 @@
+import { OlcuImleci } from "@/components/ui/OlcuImleci";
 import { SutunGenisligi } from "@/components/ui/SutunGenisligi";
 import { angle, digits, guides, letters, type Letter } from "@/lib/cizim";
 
@@ -23,15 +24,15 @@ const Harfler = ({ items, tarama }: { items: Letter[]; tarama: string }) =>
   items.map(({ top, sides }, i) => (
     <g key={top} className={`cizim-harf cizim-harf-${items.length - i}`}>
       <path d={sides.join("")} className="fill-bg stroke-edge" />
-      <path d={top} fillRule="evenodd" className="fill-bg" />
+      <path d={top} fillRule="evenodd" className="cizim-yuz fill-bg" />
       <path d={top} fillRule="evenodd" fill={`url(#${tarama})`} className="cizim-tarama stroke-field" strokeWidth="1.1" />
     </g>
   ));
 
-/** Girişteki teknik çizim: eşölçülü EZS harfleri, yardımcı çizgiler ve sütunun gerçek genişliğini yazan ölçü. Oturumda bir kez çizilir (lib/theme.ts, app/globals.css). */
+/** Girişteki teknik çizim: eşölçülü EZS harfleri, yardımcı çizgiler ve sütunun gerçek genişliğini yazan ölçü. Oturumda bir kez çizilir (lib/theme.ts, app/globals.css), fare üstündeyken ölçü verir. */
 export function Cizim({ label }: { label: string }) {
   return (
-    <svg viewBox="0 0 768 424" role="img" aria-label={label} fill="none" className="cizim block w-full print:hidden">
+    <svg viewBox="0 0 768 424" role="img" aria-label={label} fill="none" className="cizim block w-full cursor-crosshair print:hidden">
       <defs>
         <Tarama id="cizim-tarama" />
         <marker id="cizim-ok" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
@@ -50,6 +51,7 @@ export function Cizim({ label }: { label: string }) {
       <text x={angle.x} y={angle.y} className={text}>
         30°
       </text>
+      <OlcuImleci />
     </svg>
   );
 }

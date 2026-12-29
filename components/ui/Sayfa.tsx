@@ -1,9 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, ViewTransition } from "react";
-
-/** Bu ziyarette açılmış adresler. Çizim adres başına bir kezdir; işaretler DOM'da durduğu için sayfa atılıp yeniden kurulunca kaybolurdu. */
-const acilan = new Set<string>();
+import { acildi, altta, ilkKez } from "@/lib/acilis";
 
 const yonlu = { ileri: "ileri", geri: "geri", default: "sayfa" };
 
@@ -23,15 +21,11 @@ export function Sayfa({ className, children }: { className?: string; children: R
       el.querySelectorAll<HTMLElement>("[data-ciz]").forEach((e) => (e.dataset.ciz = "bitti"));
       return;
     }
-    if (!acilan.has(location.pathname)) {
-      // İlk açılışta ziyaretçi sayfayı betikten önce görür: ekrandaki çizgi silinip yeniden çizilmesin. Bağlantıyla
-      // gelince yer sayfanın başına göre ölçülür, kaydırma henüz eski sayfanınki olabilir.
-      const scrolled = acilan.size === 0 ? 0 : scrollY;
-      const below = (e: Element) => e.getBoundingClientRect().top + scrolled >= innerHeight;
-      for (const e of [...el.querySelectorAll<HTMLElement>(".bant"), ...(steps[0] && below(steps[0]) ? steps : [])]) {
-        if (below(e)) e.dataset.ciz = "bekle";
+    if (ilkKez()) {
+      for (const e of [...el.querySelectorAll<HTMLElement>(".bant"), ...(steps[0] && altta(steps[0]) ? steps : [])]) {
+        if (altta(e)) e.dataset.ciz = "bekle";
       }
-      acilan.add(location.pathname);
+      acildi();
     }
 
     const visible = new Set<Element>();

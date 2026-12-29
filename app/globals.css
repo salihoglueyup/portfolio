@@ -251,6 +251,35 @@ html:not(:active-view-transition-type(tema)) .arama {
 ::view-transition-old(ust-menu) {
   display: none;
 }
+/* Menüdeki sayfa işareti (components/layout/NavLinks.tsx) eski bağlantının altından yenisinin altına kayar */
+html:not(:active-view-transition-type(tema)) .menu-cizgi {
+  view-transition-name: menu-cizgi;
+}
+::view-transition-group(menu-cizgi) {
+  animation-duration: var(--sure-uzun);
+  animation-timing-function: var(--yavaslayan);
+}
+::view-transition-old(menu-cizgi) {
+  display: none;
+}
+::view-transition-new(menu-cizgi) {
+  width: 100%;
+  height: 100%;
+  animation: none;
+}
+/* Menüde yeri olmayan sayfadan gelince ya da oraya gidince: yerinde açılır, yerinde kapanır */
+::view-transition-new(menu-cizgi):only-child {
+  animation: menu-cizgi var(--sure-orta) var(--yavaslayan) 80ms both;
+}
+::view-transition-old(menu-cizgi):only-child {
+  display: block;
+  animation: menu-cizgi var(--sure-kisa) ease-out both reverse;
+}
+@keyframes menu-cizgi {
+  from {
+    scale: 0 1;
+  }
+}
 @keyframes page-out {
   to {
     opacity: 0;
@@ -708,6 +737,42 @@ main {
     animation: adim 420ms var(--yavaslayan) var(--bas) backwards;
   }
 }
+/* Kartın çizimi (components/ui/CanliCizim.tsx): fare gelince adımlar bekletmeden ve daha sık oynar */
+.kart-cizimi {
+  position: relative;
+}
+.kart-cizimi [data-adim] {
+  --bas: calc((var(--adim) - 1) * 180ms);
+}
+/* Çizim programında seçilen parça gibi: fare ya da klavye karta gelince dört köşede tutamaç çıkar */
+.kart-cizimi::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--color-accent) 0 0) 0 0,
+    linear-gradient(var(--color-accent) 0 0) 100% 0,
+    linear-gradient(var(--color-accent) 0 0) 0 100%,
+    linear-gradient(var(--color-accent) 0 0) 100% 100%;
+  background-size: 7px 7px;
+  background-repeat: no-repeat;
+  transition:
+    opacity var(--sure-kisa),
+    inset var(--sure-orta) var(--yavaslayan);
+}
+.group:focus-visible .kart-cizimi::after,
+.group:has(:focus-visible) .kart-cizimi::after {
+  inset: -3px;
+  opacity: 1;
+}
+@media (hover: hover) {
+  .group:hover .kart-cizimi::after {
+    inset: -3px;
+    opacity: 1;
+  }
+}
 @keyframes adim {
   from {
     opacity: 0.15;
@@ -749,6 +814,39 @@ main {
   from {
     fill-opacity: 0;
   }
+}
+
+/* Girişteki çizimin üstünde fare: ölçü imleci (components/ui/OlcuImleci.tsx) ve altındaki harfin mavisi */
+.olcu-imleci {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--sure-kisa);
+}
+.olcu-imleci[data-acik] {
+  opacity: 1;
+}
+.olcu-imleci > path {
+  stroke-opacity: 0.45;
+}
+@media (hover: hover) and (pointer: fine) {
+  .cizim-harf path {
+    transition:
+      fill var(--sure-orta),
+      stroke var(--sure-orta);
+  }
+  .cizim-harf:hover .cizim-yuz {
+    fill: var(--color-soft);
+  }
+  .cizim-harf:hover path {
+    stroke: var(--color-accent);
+  }
+}
+
+/* İçindekiler (components/ui/Toc.tsx): işaret okunan bölümün yanına kayar */
+.toc-isareti {
+  transition:
+    translate var(--sure-orta) var(--yavaslayan),
+    height var(--sure-orta) var(--yavaslayan);
 }
 
 /* Kız Kulesi (components/ui/Cizim.tsx): koyu temada feneri ve pencereleri yanar */

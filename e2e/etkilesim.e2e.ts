@@ -737,6 +737,156 @@ test.describe("aşağı inildikçe çizilenler", () => {
   });
 });
 
+test.describe("ziyaretçiye karşılık veren efektler", () => {
+  const cards = (page: Page) => page.locator("main:visible #projeler .kart-cizimi");
+  const states = (page: Page) => cards(page).evaluateAll((all) => all.map((e) => (e as HTMLElement).dataset.durum));
+  const faded = (page: Page) => cards(page).evaluateAll((all) => all.flatMap((e) => [...e.querySelectorAll("[data-adim]")]).filter((x) => getComputedStyle(x).opacity !== "1").length);
+
+  test("fare karta gelince ya da klavyeyle gelinince çizim bir kez oynar", async ({ page, isMobile }) => {
+    test.skip(isMobile);
+    await page.goto("/", { waitUntil: "networkidle" });
+    expect(await states(page)).toEqual(["bitti", "bitti", "bitti"]);
+    expect(await faded(page)).toBe(0);
+    await page.locator("#projeler li.group").first().hover();
+    await expect.poll(() => states(page)).toEqual(["oynuyor", "bitti", "bitti"]);
+    await expect.poll(() => states(page)).toEqual(["bitti", "bitti", "bitti"]);
+    // Fare üstünde dururken baştan başlamaz
+    await page.waitForTimeout(400);
+    expect(await states(page)).toEqual(["bitti", "bitti", "bitti"]);
+    await page.mouse.move(0, 0);
+    await page.locator("#projeler li.group").first().getByRole("link").focus();
+    await page.keyboard.press("Tab");
+    await expect.poll(async () => (await states(page))[1]).toBe("oynuyor");
+  });
+
+  test("geri dönünce duran farenin altındaki kart yeniden oynamaz", async ({ page, isMobile }) => {
+    test.skip(isMobile);
+    await page.goto("/", { waitUntil: "networkidle" });
+    await page.locator("#projeler li.group").first().hover();
+    await expect.poll(async () => (await states(page))[0]).toBe("oynuyor");
+    await expect.poll(async () => (await states(page))[0]).toBe("bitti");
+    await page.mouse.down();
+    await page.mouse.up();
+    await expect(page).toHaveURL(/axiar-one$/);
+    await page.evaluate(() => {
+      const w = window as unknown as { oynayan: number };
+      w.oynayan = 0;
+      new MutationObserver((all) => all.forEach(({ target }) => (target as HTMLElement).matches(".kart-cizimi") && w.oynayan++)).observe(document, { subtree: true, attributeFilter: ["data-durum"] });
+    });
+    await page.goBack();
+    await expect(cards(page).first()).toBeVisible();
+    await page.waitForTimeout(600);
+    expect(await page.evaluate(() => (window as unknown as { oynayan: number }).oynayan)).toBe(0);
+  });
+
+  test("proje sayfası atılıp yeniden kurulunca çizimi kendiliğinden bir daha oynamaz", async ({ page, isMobile }) => {
+    test.skip(isMobile);
+    await page.goto("/projeler/axiar-one", { waitUntil: "networkidle" });
+    const drawing = page.locator("main:visible .oynat:not(.kart-cizimi)");
+    await expect(drawing).toHaveAttribute("data-durum", "bitti");
+    // Next.js en çok üç sayfa saklar
+    for (const [name, path] of [["Hizmetler", "/hizmetler"], ["Yazılar", "/yazilar"], ["Hakkımda", "/hakkimda"], ["Projeler", "/projeler"]]) {
+      await page.getByRole("banner").getByRole("link", { name }).click();
+      await page.waitForURL(`**${path}`);
+    }
+    await page.locator('main:visible a[href="/projeler/axiar-one"]').click();
+    await expect(page).toHaveURL(/axiar-one$/);
+    await expect(drawing).toBeVisible();
+    await page.waitForTimeout(400);
+    await expect(drawing).toHaveAttribute("data-durum", "bitti");
+  });
+
+  test("dokunmatik ekranda çizim görününce bir kez oynar, sayfaya dönünce yeniden başlamaz", async ({ page, isMobile }) => {
+    test.skip(!isMobile);
+    await page.goto("/", { waitUntil: "networkidle" });
+    expect(await states(page)).toEqual(["bekle", "bekle", "bekle"]);
+    for (let i = 0; i < 3; i++) {
+      await cards(page).nth(i).evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
+      await expect.poll(async () => (await states(page))[i]).toBe("bitti");
+    }
+    expect(await faded(page)).toBe(0);
+    await page.locator("#projeler li.group").first().getByRole("link").click();
+    await expect(page).toHaveURL(/axiar-one$/);
+    await page.goBack();
+    await expect(cards(page).first()).toBeVisible();
+    expect(await states(page)).toEqual(["bitti", "bitti", "bitti"]);
+  });
+
+  test("hareket azaltmada ve baskıda karttaki çizim tamdır", async ({ page }) => {
+    await page.goto("/", { waitUntil: "networkidle" });
+    await page.emulateMedia({ media: "print" });
+    expect(await faded(page)).toBe(0);
+    await page.emulateMedia({ media: "screen", reducedMotion: "reduce" });
+    expect(await faded(page)).toBe(0);
+    await page.reload();
+    expect(await states(page)).toEqual(["bitti", "bitti", "bitti"]);
+  });
+
+  test("girişteki çizimin üstünde fare, bulunduğu yerin ölçüsünü yazar", async ({ page, isMobile }) => {
+    await page.goto("/", { waitUntil: "networkidle" });
+    const cursor = page.locator("main:visible .olcu-imleci");
+    await expect(cursor).toHaveCSS("opacity", "0");
+    if (isMobile) return;
+    const box = (await page.locator("main:visible .cizim").boundingBox())!;
+    await page.mouse.move(box.x + 100, box.y + 200);
+    await expect(cursor).toHaveCSS("opacity", "1");
+    await expect(cursor.locator("text")).toHaveText(/^x 100\s+y 200$/);
+    // Kenarda yazı çizimin içinde kalır
+    await page.mouse.move(box.x + box.width - 5, box.y + 5);
+    const label = (await cursor.locator("rect").boundingBox())!;
+    expect(label.x + label.width).toBeLessThanOrEqual(box.x + box.width);
+    expect(label.y).toBeGreaterThanOrEqual(box.y);
+    await page.mouse.move(box.x + 100, box.y + box.height + 150);
+    await expect(cursor).toHaveCSS("opacity", "0");
+    // Çizimin yarısı menünün altındayken yazı menünün arkasında kalmaz; dar pencerede de küçülmez
+    await page.setViewportSize({ width: 400, height: 700 });
+    await page.evaluate(() => scrollTo({ top: 80, behavior: "instant" }));
+    const header = (await page.getByRole("banner").boundingBox())!;
+    await page.mouse.move(200, header.y + header.height + 12);
+    await expect(cursor).toHaveCSS("opacity", "1");
+    const small = (await cursor.locator("rect").boundingBox())!;
+    expect(small.y).toBeGreaterThanOrEqual(header.y + header.height);
+    expect(small.height).toBeGreaterThanOrEqual(21);
+  });
+
+  test("menüdeki işaret eski sayfanın adından yenisine kayar", async ({ page, isMobile }) => {
+    test.skip(isMobile);
+    await page.goto("/projeler", { waitUntil: "networkidle" });
+    await page.evaluate(() => {
+      const names = ((window as unknown as { gecis: Set<string> }).gecis = new Set<string>());
+      const look = () => {
+        for (const a of document.getAnimations()) names.add((a.effect as KeyframeEffect | null)?.pseudoElement ?? "");
+        requestAnimationFrame(look);
+      };
+      look();
+    });
+    const nav = page.getByRole("banner").getByRole("navigation", { name: "Ana menü" });
+    await nav.getByRole("link", { name: "Yazılar" }).click();
+    await expect(page).toHaveURL(/\/yazilar$/);
+    await expect(nav.locator(".menu-cizgi")).toHaveCount(1);
+    await expect(nav.getByRole("link", { name: "Yazılar" }).locator(".menu-cizgi")).toBeVisible();
+    expect(await page.evaluate(() => [...(window as unknown as { gecis: Set<string> }).gecis])).toContain("::view-transition-group(menu-cizgi)");
+  });
+
+  test("içindekilerdeki işaret okunan bölümün yanındadır, yazı büyüyünce de", async ({ page, isMobile }) => {
+    test.skip(isMobile);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/", { waitUntil: "networkidle" });
+    const toc = page.getByRole("navigation", { name: "Bu sayfada" });
+    const gap = () =>
+      toc.evaluate((nav) => {
+        const [mark, link] = [".toc-isareti", "[aria-current]"].map((s) => nav.querySelector(s)!.getBoundingClientRect());
+        return Math.abs(mark.top - link.top) + Math.abs(mark.height - link.height);
+      });
+    await expect.poll(gap).toBeLessThan(1);
+    await page.evaluate(() => document.querySelector("#surec")!.scrollIntoView({ behavior: "instant" }));
+    await expect(toc.locator("[aria-current]")).toHaveText("Nasıl çalışırım");
+    await expect.poll(gap).toBeLessThan(1);
+    await page.evaluate(() => (document.documentElement.style.fontSize = "125%"));
+    await expect.poll(gap).toBeLessThan(1);
+  });
+});
+
 test("kod bağlantısı özetin hemen altında, sınırlar notu ölçüm yazısına bağlı", async ({ page }) => {
   await page.goto("/projeler/cyberguard-ai");
   const code = (await page.getByRole("link", { name: "Kaynak kodu" }).boundingBox())!;
@@ -826,6 +976,8 @@ async function leaveAndGoBack(page: Page, isMobile: boolean) {
   await menu.getByRole("link", { name: "Projeler" }).click();
   await expect(page).toHaveURL(/\/projeler$/);
   await expect(page.getByRole("heading", { level: 1, name: "Projeler" })).toBeVisible();
+  // Yeni sayfa yerine otursun: başa kayma sürerken basılan geri, tarayıcıda konumu kaydırıyor
+  await expect.poll(() => page.evaluate(() => scrollY === 0 && document.getAnimations().every((a) => a.playState !== "running"))).toBe(true);
   await page.goBack();
   await expect(page).toHaveURL(from);
   await expect(page.getByRole("heading", { level: 1, name: "Projeler" })).toBeHidden();

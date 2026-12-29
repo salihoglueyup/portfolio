@@ -24,9 +24,11 @@ function List({ locale, pathname }: { locale: Locale; pathname: string }) {
         href={link.href}
         transitionTypes={menuYonu(pathname, link.href, paths[locale].home)}
         aria-current={active ? "page" : undefined}
-        className="whitespace-nowrap py-1 underline-offset-4 hover:text-fg aria-[current=page]:text-fg aria-[current=page]:underline"
+        className="relative whitespace-nowrap py-1 hover:text-fg aria-[current=page]:text-fg"
       >
         {link.label}
+        {/* Sayfa değişince eski bağlantının altından yenisine kayar (app/globals.css) */}
+        {active && <span className="menu-cizgi absolute inset-x-0 bottom-0 border-b-2 border-accent" />}
       </Link>
     );
   });

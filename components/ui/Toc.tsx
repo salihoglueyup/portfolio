@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 /** Okuma çizgisi: başlığı bu yüksekliğin üstüne çıkan son bölüm okunuyor sayılır (yapışkan üst menü + pay). */
 const READING_LINE = 140;
@@ -8,6 +8,8 @@ const READING_LINE = 140;
 /** Yapışkan içindekiler; ekranda okunan bölümü işaretler. `framed`: satır çizgilerinin üstünde durduğu yerde (ana sayfa) kendi çerçevesi olur. */
 export function Toc({ title, items, framed }: { title: string; items: { id: string; title: string }[]; framed?: boolean }) {
   const [active, setActive] = useState(items[0]?.id);
+  const box = useRef<HTMLDivElement>(null);
+  const marker = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     if (!items.length) return;
@@ -42,23 +44,41 @@ export function Toc({ title, items, framed }: { title: string; items: { id: stri
     };
   }, [items]);
 
+  // İşaret, okunan bölümün yanına kayar; yazı büyüyüp satırlar kayınca yerini yeniden bulur
+  useLayoutEffect(() => {
+    if (!box.current) return;
+    const place = () => {
+      const link = box.current?.querySelector<HTMLElement>("[aria-current]");
+      if (!link || !marker.current) return;
+      marker.current.style.translate = `0 ${link.offsetTop}px`;
+      marker.current.style.height = `${link.offsetHeight}px`;
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(box.current);
+    return () => observer.disconnect();
+  }, [active]);
+
   if (items.length < 2) return null;
   return (
     <nav aria-label={title} className={framed ? "sticky top-22 border border-line bg-bg p-4" : "sticky top-20 pt-7"}>
       <p className="bilgi">{title}</p>
-      <ol className="mt-3 space-y-1.5 border-l border-line text-sm">
-        {items.map((item) => (
-          <li key={item.id}>
-            <a
-              href={`#${item.id}`}
-              aria-current={active === item.id ? "location" : undefined}
-              className="-ml-px block border-l border-transparent py-0.5 pl-4 text-muted hover:text-fg aria-[current=location]:border-accent aria-[current=location]:text-fg forced-colors:border-[Canvas] forced-colors:aria-[current=location]:border-[Highlight]"
-            >
-              {item.title}
-            </a>
-          </li>
-        ))}
-      </ol>
+      <div ref={box} className="relative mt-3 border-l border-line">
+        <span ref={marker} aria-hidden="true" className="toc-isareti absolute -left-px top-0 border-l-2 border-accent forced-colors:border-[Highlight]" />
+        <ol className="space-y-1.5 text-sm">
+          {items.map((item) => (
+            <li key={item.id}>
+              <a
+                href={`#${item.id}`}
+                aria-current={active === item.id ? "location" : undefined}
+                className="block py-0.5 pl-4 text-muted hover:text-fg aria-[current=location]:text-fg"
+              >
+                {item.title}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
     </nav>
   );
 }

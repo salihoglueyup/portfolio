@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run",
+    "test": "vitest run --exclude \".claude/**\"",
     "e2e": "playwright test",
     "lighthouse": "lhci autorun",
     "yollar": "node -e \"process.env.YOLLARI_YAZ='1';require('child_process').execSync('npx vitest run lib/generated.test.ts',{stdio:'inherit'})\""

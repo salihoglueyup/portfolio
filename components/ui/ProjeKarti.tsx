@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { CanliCizim } from "@/components/ui/CanliCizim";
 import { Etiketler } from "@/components/ui/Etiketler";
 import { PaftaCercevesi } from "@/components/ui/Pafta";
 import { ILERI } from "@/lib/gecis";
@@ -8,13 +9,16 @@ import { projectKind, projectLinksNote } from "@/lib/projects";
 import type { Project } from "@/lib/types";
 
 /**
- * Ana sayfadaki çizimli proje. Bağlantı başlıktadır ama kartın tamamına yayılır; çizim, projenin sayfasındaki çizime büyür.
+ * Ana sayfadaki çizimli proje. Bağlantı başlıktadır ama kartın tamamına yayılır; çizim karta gelince oynar, tıklanınca projenin
+ * sayfasındaki çizime büyür.
  * `genis` iki sütunu da kaplar, çizimin bölüm adlarını, araçları ve geniş ekranda projedeki rolümü de yazar.
  */
 export function ProjeKarti({ locale, project, genis }: { locale: Locale; project: Project; genis?: boolean }) {
   return (
     <li className={`ic group relative bg-bg py-5 hover:bg-surface ${genis ? "md:col-span-2" : ""}`}>
-      <PaftaCercevesi proje={project.slug} locale={locale} adsiz={!genis} className="transition-colors group-hover:border-accent" />
+      <CanliCizim>
+        <PaftaCercevesi proje={project.slug} locale={locale} adsiz={!genis} className="transition-colors group-hover:border-accent" />
+      </CanliCizim>
       <div className="mt-4 flex flex-wrap items-start justify-between gap-x-4">
         <h3 className={`font-semibold leading-snug ${genis ? "text-xl tracking-tight" : "text-[1.0625rem]"}`}>
           <Link href={paths[locale].project(project.slug)} transitionTypes={ILERI} className="yayilan group-hover:text-accent">
