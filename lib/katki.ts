@@ -1,5 +1,6 @@
 import { cacheLife } from "next/cache";
 import yedek from "./data/katki.json";
+import { sureli } from "./sureli";
 
 /** GitHub'daki son bir yıl: her gün için 0–4 arası yoğunluk, `start` gününden (pazar) başlayarak sırayla */
 export interface Contributions {
@@ -10,6 +11,7 @@ export interface Contributions {
 
 const URL = "https://github.com/users/salihoglueyup/contributions";
 const DAY = 86_400_000;
+const SURE = 8000;
 
 /** Profildeki katkı takviminin HTML'ini okur. Beklenen biçimde değilse null: eksik ya da kaymış tablo gösterilmez. */
 export function parseContributions(html: string): Contributions | null {
@@ -27,9 +29,11 @@ export function parseContributions(html: string): Contributions | null {
 export const lastDay = ({ start, levels }: Contributions) => new Date(Date.parse(start) + (levels.length - 1) * DAY).toISOString().slice(0, 10);
 
 /** `request` yalnızca testte değişir. */
-export async function fetchContributions(request: typeof fetch = fetch) {
+export const fetchContributions = (request: typeof fetch = fetch) => sureli(readContributions(request), SURE);
+
+async function readContributions(request: typeof fetch) {
   try {
-    const res = await request(URL, { headers: { "User-Agent": "portfolyo-sitesi" }, signal: AbortSignal.timeout(8000) });
+    const res = await request(URL, { headers: { "User-Agent": "portfolyo-sitesi" }, signal: AbortSignal.timeout(SURE) });
     if (!res.ok) return null;
     const data = parseContributions(await res.text());
     if (!data) console.error("GitHub katkı sayfasının biçimi değişmiş olabilir (lib/katki.ts)");

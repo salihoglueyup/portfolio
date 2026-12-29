@@ -1,6 +1,9 @@
 import { cacheLife } from "next/cache";
 import { extraRepos } from "./data/opensource";
 import { getProjects } from "./projects";
+import { sureli } from "./sureli";
+
+const SURE = 8000;
 
 export interface Repo {
   name: string;
@@ -63,10 +66,12 @@ export function fallbackRepos(): Repo[] {
 }
 
 /** GitHub'dan izinli depoları ister; yanıt gelmez ya da boş gelirse null döner. `request` yalnızca testte değişir. */
-export async function fetchRepos(request: typeof fetch = fetch): Promise<Repo[] | null> {
+export const fetchRepos = (request: typeof fetch = fetch): Promise<Repo[] | null> => sureli(readRepos(request), SURE);
+
+async function readRepos(request: typeof fetch): Promise<Repo[] | null> {
   try {
     const res = await request(`https://api.github.com/users/${USER}/repos?per_page=100&sort=pushed`, {
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(SURE),
       headers: {
         Accept: "application/vnd.github+json",
         "User-Agent": "portfolyo-sitesi",
