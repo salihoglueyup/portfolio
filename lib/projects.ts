@@ -3,6 +3,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import { headings, updatedField } from "./headings";
 import type { Locale } from "./i18n";
+import { terimler } from "./terimler";
 import { PROJECT_STATUSES, PROJECT_TAGS, PROJECT_TYPES, type Project } from "./types";
 import { label, ui } from "./ui";
 
@@ -58,6 +59,7 @@ function read(root: string, locale: Locale, file: string): Project | null {
     note: data.note || undefined,
     highlights: roleItems(content),
     toc: headings(content),
+    terms: terimler(`${data.summary}\n${content}`),
     updated: updatedField(data.updated, fail),
   };
 }

@@ -52,6 +52,8 @@ Ana sayfada öne çıkan yazı (`lib/data/oneCikan.ts`) özetiyle başta durur, 
 | Kapak | `public/projeler/<ad>/kapak.webp` | 16:9, yaklaşık 1600×900 |
 | Yazı içi | `public/projeler/<ad>/` | genişlik en az 1200 |
 
+Görüntüde yazı varsa İngilizcesi `kapak-en.webp` adıyla kaydedilir ve `content/projects/<ad>.mdx` içinde `cover` olarak yazılır; ikisi birlikte yenilenir.
+
 Kapak proje metninin üstünde görünür; yoksa sayfa sistem çizimiyle açılır. Ekran görüntüsünü örnek verilerle al.
 
 ## Diğer içerikler

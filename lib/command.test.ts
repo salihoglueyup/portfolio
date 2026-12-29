@@ -17,4 +17,8 @@ describe("hızlı geçiş araması", () => {
     expect(filterCommands(items, "guvenlik cyber").map((i) => i.href)).toEqual(["/projeler/cyberguard-ai"]);
     expect(filterCommands(items, "  ")).toHaveLength(3);
   });
+
+  it("adında geçen, yalnızca içeriğinde geçenden önce gelir", () => {
+    expect(filterCommands([...items].reverse(), "guvenlik").map((i) => i.href)).toEqual(["/hizmetler/guvenlik", "/projeler/cyberguard-ai"]);
+  });
 });

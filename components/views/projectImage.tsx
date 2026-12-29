@@ -76,7 +76,7 @@ export function pageImage(locale: Locale, page: SharedPage) {
   const t = ui[locale];
   const person = profiles[locale];
   const texts: Record<SharedPage, { eyebrow: string; title: string; subtitle: string }> = {
-    home: { eyebrow: person.title, title: person.headline, subtitle: person.tagline },
+    home: { eyebrow: person.title, title: person.headline, subtitle: person.intro },
     services: { eyebrow: t.servicesPage.title, title: t.servicesPage.heading, subtitle: t.servicesPage.lead },
     about: { eyebrow: t.about.title, title: `${t.about.hello} ${person.name}`, subtitle: `${person.title} · ${person.location}` },
     resume: { eyebrow: person.title, title: t.resume.title, subtitle: capital(t.resume.description) },

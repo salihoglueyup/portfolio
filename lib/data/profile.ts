@@ -8,7 +8,6 @@ const tr: Profile = {
   headline: "Yapay zekâyla çalışan sistemler kuruyorum.",
   intro:
     "Otomasyonu, web uygulamasını ve güvenliği bir araya getirip günlük işini kolaylaştırıyorum.",
-  tagline: "Otomasyon, web uygulamaları ve güvenlik: sorundan yayına kadar uçtan uca.",
   about: [
     "Yönetim Bilişim Sistemleri mezunuyum. Yapay zekâ, veri, bilgi teknolojileri ve güvenlik tarafında stajlar yaptım. AFAD'da da gönüllü bir ekibe liderlik ediyorum.",
     "Bana bir iş anlatıldığında aklıma önce teknoloji gelmez. Seni neyin yorduğunu, zamanını neyin yediğini sorarım. Sonra o derdi çözecek kadarını kurarım, fazlasını değil.",
@@ -38,7 +37,6 @@ const en: Profile = {
   roles: ["AI Systems Analyst", "Full-Stack Developer"],
   headline: "I build systems that run on AI.",
   intro: "I bring automation, web applications and security together to make your daily work easier.",
-  tagline: "Automation, web applications and security: from the problem to production.",
   about: [
     "I have a degree in Management Information Systems and did internships in AI, data, IT and security. I also lead a volunteer team at AFAD, Türkiye's disaster and emergency authority.",
     "When someone describes a job to me, technology isn't the first thing I think of. I ask what slows you down and where your time goes. Then I build enough to fix that, and no more.",

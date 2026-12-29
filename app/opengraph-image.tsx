@@ -6,5 +6,5 @@ export { size };
 export const contentType = "image/png";
 
 export default function Image() {
-  return shareImage({ eyebrow: profile.title, title: profile.headline, subtitle: profile.tagline });
+  return shareImage({ eyebrow: profile.title, title: profile.headline, subtitle: profile.intro });
 }

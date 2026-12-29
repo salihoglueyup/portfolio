@@ -103,11 +103,11 @@ export function ResumeView({ locale }: { locale: Locale }) {
         <dl className="grid gap-x-6 gap-y-2 text-sm print:mt-1 print:grid-cols-2 print:gap-y-0.5">
           {profile.skillGroups.map((g) => (
             <div key={g.title} className="grid gap-x-4 sm:grid-cols-[12.5rem_minmax(0,1fr)] print:flex print:gap-2">
-              <dt className="font-medium">
+              <dt className="font-medium print:shrink-0 print:whitespace-nowrap">
                 {g.title}
                 <span className="hidden print:inline">:</span>
               </dt>
-              <dd className="text-muted">{g.items.join(", ")}</dd>
+              <dd className="text-muted">{g.items.map((item) => item.replaceAll(" ", "\u00a0")).join(", ")}</dd>
             </div>
           ))}
         </dl>
@@ -128,7 +128,7 @@ export function ResumeView({ locale }: { locale: Locale }) {
                   </Link>{" "}
                   <span className="font-normal text-muted">· {p.stack.slice(0, 4).join(", ")}</span>
                   {/* Kâğıtta tıklanamaz: kısa adres aynı satırda yazar */}
-                  {(p.liveUrl ?? p.repoUrl) && <span className="hidden font-normal text-muted print:inline"> · {bare((p.liveUrl ?? p.repoUrl)!)}</span>}
+                  {(p.liveUrl ?? p.repoUrl) && <span className="hidden font-normal text-muted print:inline"> <span className="whitespace-nowrap">· {bare((p.liveUrl ?? p.repoUrl)!)}</span></span>}
                 </p>
                 <p className="bilgi flex shrink-0 gap-x-3 print:hidden">
                   {[

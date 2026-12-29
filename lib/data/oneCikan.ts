@@ -16,6 +16,6 @@ export const RESUME_PROJECTS: { slug: string; lines: number[]; title?: Record<Lo
     lines: [],
     // Sitedeki ad ve özet ziyaretçiye seslenir; özgeçmişte kendi başına anlaşılmalı ve dili resmî
     title: { tr: "Kişisel portfolyo sitesi", en: "Personal portfolio site" },
-    text: { tr: "İki dilli, testli ve kendini izleyen bir Next.js sitesi. Kodu açık.", en: "A bilingual, tested and self-monitoring Next.js site. The code is open." },
+    text: { tr: "İki dilli, testli ve kendini izleyen bir Next.js sitesi. Kodu açık.", en: "A bilingual, tested and self-monitoring Next.js site. The code is public." },
   },
 ];

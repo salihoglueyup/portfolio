@@ -348,7 +348,7 @@ const en: typeof tr = {
     glance: "At a glance",
     area: "Area",
     isLive: "live",
-    isOpen: "open code",
+    isOpen: "public code",
     updated: "Last updated",
     services: "Related services",
     posts: "Related posts",

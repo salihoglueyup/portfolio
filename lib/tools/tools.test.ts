@@ -48,7 +48,7 @@ describe("mesaja eklenen hesap", () => {
 
   it("maliyeti yalnızca istenirse yazar", () => {
     expect(savingsNote("tr", input, false)).toBe("Haftada 5 kez yaptığımız bir iş var. Her seferinde 20 dakika alıyor. Yılda yaklaşık 77 saatimiz (9,6 iş günü) buna gidiyor.");
-    expect(savingsNote("tr", input, true)).toContain("yaklaşık 7.667 ediyor");
+    expect(savingsNote("tr", input, true)).toContain("yaklaşık 7.667 TL ediyor");
     expect(savingsNote("tr", { ...input, hourlyCost: undefined }, true)).not.toContain("maliyet");
   });
 

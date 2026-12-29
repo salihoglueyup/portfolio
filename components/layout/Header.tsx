@@ -33,10 +33,15 @@ function commandItems(locale: Locale): CommandItem[] {
     ...getProjects(locale).map((pr) => ({
       group: c.projects,
       label: pr.title,
-      hint: [...pr.tags.map((tag) => label(locale, tag)), ...pr.stack].join(" "),
+      hint: [...new Set([...pr.tags.map((tag) => label(locale, tag)), ...pr.stack, ...pr.terms])].join(" "),
       href: p.project(pr.slug),
     })),
-    ...getPosts(locale).map((post) => ({ group: c.posts, label: post.title, href: p.post(post.slug) })),
+    ...getPosts(locale).map((post) => ({
+      group: c.posts,
+      label: post.title,
+      hint: [...post.tags.map((tag) => label(locale, tag)), ...post.terms].join(" "),
+      href: p.post(post.slug),
+    })),
     { group: c.actions, label: c.language, action: "language" },
     { group: c.actions, label: c.theme, action: "theme" },
   ];

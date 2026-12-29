@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { headings, updatedField, type Heading } from "./headings";
+import { terimler } from "./terimler";
 import type { Locale } from "./i18n";
 import { PROJECT_TAGS, type ProjectTag } from "./types";
 
@@ -18,6 +19,8 @@ export interface Post {
   /** Konu etiketleri; projelerle aynı küme (AI, Otomasyon, Web, Güvenlik) */
   tags: ProjectTag[];
   toc: Heading[];
+  /** Özette ve gövdede geçen teknik adlar (arama için) */
+  terms: string[];
   updated?: string;
   draft: boolean;
 }
@@ -54,6 +57,7 @@ export function getPosts(locale: Locale = "tr", root = process.cwd()): Post[] {
         tags: data.tags,
         minutes: Math.max(1, Math.round(content.split(/\s+/).length / 200)),
         toc: headings(content),
+        terms: terimler(`${data.summary}\n${content}`),
         updated: updatedField(data.updated, fail),
         draft: data.draft === true,
       };

@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import Script from "next/script";
-import { Check, ChevronDown, Copy, ExternalLink, Send } from "lucide-react";
+import { Check, ChevronDown, Copy, ExternalLink, Mail, Send } from "lucide-react";
 import { BRIEF_LIMITS, MAILTO_LIMIT, PAGE_KEY, REF_KEY, briefBody, briefGmail, briefMailto, sourceLine, validateBrief, type Brief } from "@/lib/brief";
 import { mergeDraft, onDraft, takeDraft, type BriefDraft } from "@/lib/briefDraft";
 import type { Locale } from "@/lib/i18n";
@@ -352,7 +352,7 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
             </>
           ) : (
             <>
-              <Send className="size-4" /> {server ? (status === "sending" ? t.sending : t.send) : t.submit}
+              {server ? <Send className="size-4" /> : <Mail className="size-4" />} {server ? (status === "sending" ? t.sending : t.send) : t.submit}
             </>
           )}
         </button>

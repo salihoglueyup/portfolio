@@ -55,7 +55,12 @@ test.describe("yalnızca masaüstü", () => {
     // Kısayol, sayfa etkileşime hazır olunca dinlenmeye başlar.
     await page.waitForLoadState("networkidle");
     await page.keyboard.press("Control+k");
-    await page.getByRole("dialog").getByRole("combobox").fill("guv");
+    const menu = page.getByRole("dialog");
+    // Yalnızca metninde geçen terim de bulunur
+    await menu.getByRole("combobox").fill("lstm");
+    await expect(menu.getByRole("option")).toHaveText([/CyberGuard AI/]);
+    // Adında geçen (Güvenlik hizmeti) önce, içeriğinde geçen sonra
+    await menu.getByRole("combobox").fill("guvenlik");
     await page.keyboard.press("ArrowDown");
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/\/projeler\/cyberguard-ai$/);
@@ -434,7 +439,7 @@ test("hesaplayıcı sonucu aynı sayfadaki mesaja eklenir, yazılanı silmez", a
 test("hesap başka sayfadan forma taşınır, maliyet yalnızca istenirse eklenir", async ({ page }) => {
   await page.goto("/araclar");
   await page.waitForLoadState("networkidle");
-  await page.getByLabel(/Saatlik maliyet/).fill("100");
+  await page.getByLabel(/saatlik maliyeti/).fill("100");
   await page.getByRole("link", { name: "Bu hesapla bana yaz" }).click();
   await expect(page).toHaveURL(/\/hizmetler\/otomasyon#talep-automation$/);
   const message = page.locator("#talep-automation [name=message]");

@@ -38,7 +38,7 @@ export function savingsNote(locale: Locale, input: AutomationInput, includeCost:
     return (
       `Haftada ${perWeek} kez yaptığımız bir iş var. Her seferinde ${people > 1 ? `${people} kişinin kişi başı ${minutes} dakikasını` : `${minutes} dakika`} alıyor. ` +
       `Yılda yaklaşık ${n(yearlyHours)} saatimiz (${n(yearlyDays)} iş günü) buna gidiyor.` +
-      (cost ? ` Saatlik maliyetimize göre bu, kendi para birimimizle yılda yaklaşık ${cost} ediyor.` : "")
+      (cost ? ` Saatlik maliyetimize göre bu, yılda yaklaşık ${cost} TL ediyor.` : "")
     );
   }
   const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? "" : "s"}`;

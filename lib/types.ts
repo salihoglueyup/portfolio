@@ -5,8 +5,6 @@ export interface Profile {
   roles: string[];
   headline: string;
   intro: string;
-  /** Giriş başlığının altındaki kısa satır */
-  tagline: string;
   about: string[];
   /** Ne aradığı, tek satır. Silinirse sitenin hiçbir yerinde görünmez. */
   availability?: string;
@@ -74,6 +72,8 @@ export interface Project {
   highlights: string[];
   /** Gövdedeki "##" başlıkları (içindekiler) */
   toc: { id: string; title: string }[];
+  /** Özette ve gövdede geçen teknik adlar (arama için) */
+  terms: string[];
   /** Son anlamlı güncelleme, YYYY-AA-GG */
   updated?: string;
 }
