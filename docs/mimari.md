@@ -121,6 +121,7 @@ Sayfa açılırken kendiliğinden başlayan en çok bir hareket olur; aşağı i
 - `npm test`: birim testleri (Vitest).
 - `npm run build && npm run e2e`: uçtan uca testler (Playwright), iki dilde tüm sayfalar, etkileşimler, anahtarsız API davranışı ve kırık bağlantı taraması. Telefon ve masaüstü profilinde çalışır.
 - `npm run lighthouse`: Lighthouse bütçesi (`lighthouserc.json`).
+- Özgeçmiş bilgisi değişince indirilen PDF yenilenir: `npm run build`, `npm run start`, sonra `npm run ozgecmis`; unutulursa birim testi hata verir.
 - İçerik eklenince `npm run yollar` (proxy.ts için bilinen adres listesi); unutulursa birim testi hata verir.
 - Hepsi her pushta
 ## Canlı izleme

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { FileText, Mail } from "lucide-react";
 import { ClosingContact } from "@/components/sections/ClosingContact";
+import { Isveren } from "@/components/sections/Isveren";
 import { Education, Experience, Skills, Volunteering } from "@/components/sections/Gecmis";
 import { Bogaz } from "@/components/ui/Bogaz";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
@@ -44,6 +45,7 @@ export function AboutView({ locale }: { locale: Locale }) {
           </a>
         </div>
       </PageHead>
+      <Isveren locale={locale} />
       <Experience locale={locale} />
       <Volunteering locale={locale} />
       <Education locale={locale} />

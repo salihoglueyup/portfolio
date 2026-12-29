@@ -1,10 +1,10 @@
 // Hesaplayıcıdan forma geçen taslak. Yalnızca sayfanın belleğinde durur: adrese yazılmaz, tarayıcıda saklanmaz.
 
 export interface BriefDraft {
-  /** Notu alacak formun kimliği; başka sayfadaki form yanlışlıkla almasın */
-  target: string;
+  /** Notu alacak formun kimliği (ana sayfadakinin kimliği yok); başka sayfadaki form yanlışlıkla almasın */
+  target?: string;
   /** Notu gönderen araç: yeni not yalnızca aynı aracın eski notunun yerine geçer */
-  source: "hesap" | "liste";
+  source: "hesap" | "liste" | "is";
   /** Formdaki konu seçeneği */
   service: string;
   /** Mesaja eklenecek cümle */
@@ -42,5 +42,8 @@ export function onDraft(listener: () => void) {
  */
 export function mergeDraft(message: string, { note, prompt }: Pick<BriefDraft, "note" | "prompt">, previous?: string) {
   if (previous && message.includes(previous)) return message.replace(previous, () => note);
-  return message.trim() ? `${message.trimEnd()}\n\n${note}` : `${note}\n\n${prompt} `;
+  // Aynı cümle hazır cümlelerden de eklenmiş olabilir: ikinci kez yazılmaz
+  const rest = message.trim() === note ? "" : message.trim();
+  if (rest.includes(note)) return message;
+  return rest ? `${message.trimEnd()}\n\n${note}` : `${note}\n\n${prompt} `;
 }

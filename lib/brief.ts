@@ -1,5 +1,8 @@
 import type { Locale } from "./i18n";
 
+/** Formdaki işveren konusu; seçilince e-postanın başlığı "Proje talebi" olmaz */
+export const HIRING: Record<Locale, string> = { tr: "İş teklifi ya da görüşme", en: "Job offer or interview" };
+
 export interface Brief {
   service: string;
   name: string;
@@ -67,7 +70,7 @@ export function validateBrief(input: Partial<Record<keyof Brief, unknown>>, requ
 
 export function briefSubject(locale: Locale, brief: Brief) {
   const l = LABELS[locale];
-  return [l.subject, brief.service, brief.company || brief.name].filter(Boolean).join(" · ");
+  return [brief.service === HIRING[locale] ? "" : l.subject, brief.service, brief.company || brief.name].filter(Boolean).join(" · ");
 }
 
 export function briefBody(locale: Locale, brief: Brief) {
@@ -75,7 +78,8 @@ export function briefBody(locale: Locale, brief: Brief) {
   const lines = (["service", "name", "email", "company", "timeline", "budget"] as const)
     .filter((key) => brief[key])
     .map((key) => `${l[key]}: ${brief[key]}`);
-  return [...lines, "", `${l.message}:`, brief.message, ...(brief.source ? ["", `${l.source}: ${brief.source}`] : [])].join("\n");
+  const message = brief.service === HIRING[locale] ? { tr: "Mesaj", en: "Message" }[locale] : l.message;
+  return [...lines, "", `${message}:`, brief.message, ...(brief.source ? ["", `${l.source}: ${brief.source}`] : [])].join("\n");
 }
 
 /** Formdaki bilgilerden hazır e-posta adresi üretir. Veri hiçbir sunucuya gitmez. */

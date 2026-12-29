@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { briefBody, briefGmail, briefMailto, cleanRef, cleanSource, sourceLine, validateBrief } from "./brief";
+import { HIRING, briefBody, briefGmail, briefMailto, cleanRef, cleanSource, sourceLine, validateBrief } from "./brief";
 
 const brief = { service: "Otomasyon", name: "Ayşe", email: "", company: "", message: "Faturaları elle giriyoruz & çok sürüyor.", timeline: "", budget: "" };
 
@@ -12,6 +12,13 @@ describe("teklif e-postası", () => {
     expect(body).toContain("Konu: Otomasyon");
     expect(body).toContain("& çok sürüyor.");
     expect(body).not.toContain("Bütçe");
+  });
+
+  it("işveren konusunda proje talebi yazmaz", () => {
+    const mail = new URL(briefMailto("tr", "a@b.co", { ...brief, service: HIRING.tr })).searchParams;
+    expect(mail.get("subject")).toBe("İş teklifi ya da görüşme · Ayşe");
+    expect(mail.get("body")).toContain("Mesaj:\nFaturaları");
+    expect(new URL(briefMailto("en", "a@b.co", { ...brief, service: HIRING.en })).searchParams.get("subject")).toBe("Job offer or interview · Ayşe");
   });
 
   it("Gmail bağlantısı aynı konu ve metni taşır", () => {

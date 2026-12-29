@@ -8,9 +8,9 @@ export const FEATURED_POST = "cyberguard-olcum-hatasi";
  * boşsa `text`, o da yoksa projenin özeti yazılır (UniverCity'nin örnek veriyle çalıştığı özette geçiyor).
  */
 export const RESUME_PROJECTS: { slug: string; lines: number[]; title?: Record<Locale, string>; text?: Record<Locale, string> }[] = [
-  { slug: "axiar-one", lines: [0, 1] },
   { slug: "universite-bilgi-sistemi", lines: [0, 1] },
   { slug: "univercity", lines: [] },
+  { slug: "axiar-one", lines: [0, 1] },
   {
     slug: "portfolyo",
     lines: [],

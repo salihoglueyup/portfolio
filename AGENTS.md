@@ -14,7 +14,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - `npm run lint`, `npm test` ve `npm run build` geçmeden commit atma.
 - Commit mesajı Türkçe ve `feat:`, `fix:`, `docs:` veya `chore:` ile başlar.
 - Zorla push (`--force`) yapma, geçmişi yeniden yazma.
-- Depo herkese açık: CV, telefon, anahtar, `.env` ve müşteri bilgisi asla eklenmez.
+- Depo herkese açık: CV, telefon, anahtar, `.env` ve müşteri bilgisi asla eklenmez. Tek istisna: `npm run ozgecmis` ile sitedeki bilgilerden üretilen, telefonsuz `public/ozgecmis/` PDF'leri.
 - Şirket işlerinde iç sistem adı, ekran görüntüsü ve depo linki koyma.
 - `main` dalına her push siteyi yayınlar. `lint`, `test` ve `build` geçtiyse ayrıca sorulmaz.
 - Şunlar yine onay ister: domain ve Vercel ayarları, hesap veya ücret gerektiren hizmetler, başka depolardaki değişiklikler, kullanıcı adına yeni iddia (deneyim, sertifika, müşteri, rakam) ve gizlilik konusu olan içerik.

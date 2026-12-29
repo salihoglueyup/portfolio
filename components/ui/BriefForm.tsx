@@ -3,7 +3,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import Script from "next/script";
 import { Check, ChevronDown, Copy, ExternalLink, Mail, Send } from "lucide-react";
-import { BRIEF_LIMITS, MAILTO_LIMIT, PAGE_KEY, REF_KEY, briefBody, briefGmail, briefMailto, sourceLine, validateBrief, type Brief } from "@/lib/brief";
+import { BRIEF_LIMITS, HIRING, MAILTO_LIMIT, PAGE_KEY, REF_KEY, briefBody, briefGmail, briefMailto, sourceLine, validateBrief, type Brief } from "@/lib/brief";
 import { mergeDraft, onDraft, takeDraft, type BriefDraft } from "@/lib/briefDraft";
 import type { Locale } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
@@ -269,13 +269,13 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
           </div>
         )}
         <label className="text-sm @md:col-span-2">
-          {t.message}
+          {topic === HIRING[locale] ? t.titleHere : t.message}
           <textarea
             name="message"
             required
             rows={5}
             maxLength={BRIEF_LIMITS.max}
-            placeholder={t.messageHint}
+            placeholder={topic === HIRING[locale] ? ui[locale].hiring.hint : t.messageHint}
             aria-invalid={messageError || undefined}
             aria-describedby={messageError ? errorId : undefined}
             className={`${field} field-sizing-content min-h-32`}

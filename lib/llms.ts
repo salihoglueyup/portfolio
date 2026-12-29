@@ -34,7 +34,7 @@ export function body(dir: string, slug: string, demote = true) {
 }
 
 export const entries = (list: Entry[]) =>
-  list.map((e) => `- ${e.role}, ${e.place} (${e.period})${e.summary ? `: ${e.summary}` : ""}`);
+  list.map((e) => `- ${e.role}, ${e.place}${e.mode ? `, ${e.mode}` : ""} (${e.period})${e.summary ? `: ${e.summary}` : ""}`);
 
 /**
  * Yapay zekâ araçları için düz metin. `full` proje metinlerini ve özgeçmişi de ekler.
@@ -54,6 +54,9 @@ export function llmsText(locale: Locale, full: boolean) {
     "",
     ...profile.about,
     ...(profile.availability ? [profile.availability] : []),
+    "",
+    `## ${t.hiring.title}`,
+    ...profile.hiring.map(([name, value]) => `- ${name}: ${value}`),
     "",
     `## ${t.nav.services}`,
     ...servicesByLocale[locale].map((s) => `- [${s.title}](${base}${markdownPath(paths[locale].service(s.slug))}): ${s.description}`),

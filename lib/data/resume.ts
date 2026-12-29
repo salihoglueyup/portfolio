@@ -5,10 +5,18 @@ import type { Locale } from "../i18n";
 /** Özgeçmişin son güncellendiği ay (YYYY-AA). Bilgiler değişince güncelle. */
 export const RESUME_UPDATED = "2026-12";
 
+/** `npm run ozgecmis` üretir; bilgiler değişince yenilenmesini lib/ozgecmisPdf.test.ts denetler */
+export const RESUME_PDF: Record<Locale, string> = {
+  tr: "/ozgecmis/Eyup-Zeki-Salihoglu-Ozgecmis.pdf",
+  en: "/ozgecmis/Eyup-Zeki-Salihoglu-Resume.pdf",
+};
+
 export interface Entry {
   place: string;
   role: string;
   period: string;
+  /** Uzaktan, hibrit ya da ofiste; kurum adının yanında yazar */
+  mode?: string;
   summary?: string;
 }
 
@@ -24,30 +32,35 @@ const experience: Entry[] = [
     place: "Metazon",
     role: "Yapay Zekâ Stajyeri",
     period: "Ara 2025 – Mar 2026",
-    summary: "Üretken yapay zekâ ile içerik üretim akışları ve otomasyon entegrasyonları üzerinde çalıştım.",
+    mode: "hibrit",
+    summary: "Metinden ve görselden video üreten akışlar tasarladım. Yerel modelleri (Ollama, ComfyUI) kurdum, n8n ile otomasyona bağladım.",
   },
   {
     place: "Bluesense",
     role: "Yapay Zekâ Mühendisi Stajyeri",
     period: "Eyl 2025 – Kas 2025",
-    summary: "Model eğitimi için veri toplama ve ön işleme yaptım.",
+    mode: "uzaktan",
+    summary: "Python ile web'den model eğitimi için veri topladım, analize hazır hâle getirdim.",
   },
   {
     place: "Techbros",
     role: "Veri Analizi Stajyeri",
     period: "Tem 2025 – Ağu 2025",
-    summary: "Veri temizleme, analiz ve gösterge paneli çalışmalarında görev aldım.",
+    mode: "uzaktan",
+    summary: "Python ve SQL ile veri temizledim ve dönüştürdüm, Power BI'da gösterge panelleri tasarladım.",
   },
   {
     place: "Öztiryakiler Savunma Ekipmanları Sanayi",
     role: "Bilgi Teknolojileri Stajyeri",
     period: "Mar 2025 – Haz 2025",
-    summary: "Bilgi güvenliği, otomasyon ve veritabanı işlerinde görev aldım.",
+    mode: "ofiste",
+    summary: "Python ile otomasyon betikleri yazdım; SQL veritabanı ve bilgi güvenliği işlerinde görev aldım.",
   },
   {
     place: "İlkay Denizcilik ve İstanbul Aydın Üniversitesi Bilgi İşlem",
     role: "Bilgi Teknolojileri Stajyeri",
     period: "Eki 2024 – Ara 2025",
+    mode: "ofiste",
     summary: "Kısa süreli görevlerde BT altyapısı ve kullanıcı desteği sağladım.",
   },
 ];
@@ -80,11 +93,11 @@ const volunteering: Entry[] = [
 
 const en: Resume = {
   experience: [
-    { place: "Metazon", role: "AI Intern", period: "Dec 2025 – Mar 2026", summary: "Worked on generative AI content pipelines and automation integrations." },
-    { place: "Bluesense", role: "AI Engineer Intern", period: "Sep 2025 – Nov 2025", summary: "Collected and preprocessed data for model training." },
-    { place: "Techbros", role: "Data Analysis Intern", period: "Jul 2025 – Aug 2025", summary: "Data cleaning, analysis and dashboards." },
-    { place: "Öztiryakiler Savunma Ekipmanları Sanayi", role: "IT Intern", period: "Mar 2025 – Jun 2025", summary: "Information security, automation and database tasks." },
-    { place: "İlkay Denizcilik and Istanbul Aydın University IT", role: "IT Intern", period: "Oct 2024 – Dec 2025", summary: "IT infrastructure and user support in short assignments." },
+    { place: "Metazon", role: "AI Intern", period: "Dec 2025 – Mar 2026", mode: "hybrid", summary: "Designed pipelines that turn text and images into video. Set up local models (Ollama, ComfyUI) and connected them to automation with n8n." },
+    { place: "Bluesense", role: "AI Engineer Intern", period: "Sep 2025 – Nov 2025", mode: "remote", summary: "Collected data from the web with Python for model training and prepared it for analysis." },
+    { place: "Techbros", role: "Data Analysis Intern", period: "Jul 2025 – Aug 2025", mode: "remote", summary: "Cleaned and transformed data with Python and SQL, and designed dashboards in Power BI." },
+    { place: "Öztiryakiler Savunma Ekipmanları Sanayi", role: "IT Intern", period: "Mar 2025 – Jun 2025", mode: "on site", summary: "Wrote automation scripts in Python and worked on SQL database and information security tasks." },
+    { place: "İlkay Denizcilik and Istanbul Aydın University IT", role: "IT Intern", period: "Oct 2024 – Dec 2025", mode: "on site", summary: "IT infrastructure and user support in short assignments." },
   ],
   education: [{ place: "Istanbul Aydın University", role: "BSc, Management Information Systems", period: "2022 – 2026" }],
   certificates: [

@@ -12,6 +12,11 @@ describe("form taslağı", () => {
     expect(mergeDraft("Fatura giriyoruz.\n", draft)).toBe("Fatura giriyoruz.\n\nYılda 77 saat.");
   });
 
+  it("mesajda zaten olan cümleyi ikinci kez yazmaz", () => {
+    expect(mergeDraft("Yılda 77 saat. ", draft)).toBe("Yılda 77 saat.\n\nYapılan iş: ");
+    expect(mergeDraft("Merhaba. Yılda 77 saat. Fatura.", draft)).toBe("Merhaba. Yılda 77 saat. Fatura.");
+  });
+
   it("yeni hesap eski notun yerine geçer, yazılan devam eder", () => {
     const first = `${mergeDraft("", draft)}fatura`;
     expect(mergeDraft(first, { ...draft, note: "Yılda 90 saat, $& değil." }, draft.note)).toBe("Yılda 90 saat, $& değil.\n\nYapılan iş: fatura");

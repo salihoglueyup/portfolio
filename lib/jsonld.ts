@@ -28,7 +28,7 @@ export function siteGraph(locale: Locale) {
       address: { "@type": "PostalAddress", addressLocality: "İstanbul", addressCountry: "TR" },
       alumniOf: resume[locale].education.map((e) => ({ "@type": "CollegeOrUniversity", name: e.place })),
       knowsAbout: [...servicesByLocale[locale].map((s) => s.title), ...profile.featuredSkills],
-      knowsLanguage: "tr",
+      knowsLanguage: ["tr", "en"],
       hasCredential: resume[locale].certificates.map((c) => ({
         "@type": "EducationalOccupationalCredential",
         name: c.role,

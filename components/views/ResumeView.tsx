@@ -1,10 +1,12 @@
 import Link from "next/link";
+import { Download } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { PrintButton } from "@/components/ui/PrintButton";
 import { Sayfa } from "@/components/ui/Sayfa";
 import { profiles } from "@/lib/data/profile";
-import { RESUME_UPDATED, resume, type Entry } from "@/lib/data/resume";
+import { RESUME_PDF, RESUME_UPDATED, resume, type Entry } from "@/lib/data/resume";
 import { paths, type Locale } from "@/lib/i18n";
+import { resumeHash } from "@/lib/ozgecmisOzeti";
 import { resumeProjects } from "@/lib/resumeProjects";
 import { ui } from "@/lib/ui";
 
@@ -31,7 +33,7 @@ function Entries({ entries }: { entries: Entry[] }) {
         <li key={`${e.place}-${e.role}`} className="break-inside-avoid">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 sm:flex-nowrap print:flex-nowrap">
             <p className="font-medium">
-              {e.role} <span className="font-normal text-muted">· {e.place}</span>
+              {e.role} <span className="font-normal text-muted">· {e.place}{e.mode && `, ${e.mode}`}</span>
             </p>
             <p className="bilgi sm:shrink-0 print:shrink-0 print:font-sans print:text-[9pt]">{e.period}</p>
           </div>
@@ -64,13 +66,15 @@ export function ResumeView({ locale }: { locale: Locale }) {
       </div>
       <div className="satir no-print">
         <div className="ic flex flex-wrap items-center gap-x-4 gap-y-2 py-3">
+          <a href={RESUME_PDF[locale]} download className="dugme dugme-dolu">
+            <Download className="size-4" /> {t.resume.download}
+          </a>
           <PrintButton label={t.resume.print} />
-          <p className="text-sm text-muted">{t.resume.hint}</p>
         </div>
       </div>
       <div aria-hidden="true" className="bant" />
 
-      <div className="satir">
+      <div className="satir" data-ozet={resumeHash(locale)}>
       <div className="ic py-4 print:py-0">
         <h1 className="text-[min(2.1rem,9vw)] font-[620] leading-tight tracking-tight sm:text-[2.5rem] print:text-2xl">{profile.name}</h1>
         <p className="mt-1 text-accent">{profile.title}</p>
@@ -87,7 +91,9 @@ export function ResumeView({ locale }: { locale: Locale }) {
             </li>
           ))}
         </ul>
-        {profile.availability && <p className="mt-2 text-sm print:mt-1">{profile.availability}</p>}
+        <p className="mt-2 text-sm print:mt-1">
+          {profile.availability} {profile.workMode}.
+        </p>
       </div>
       </div>
 
@@ -101,7 +107,7 @@ export function ResumeView({ locale }: { locale: Locale }) {
 
       <Block title={t.resume.skills}>
         <dl className="grid gap-x-6 gap-y-2 text-sm print:mt-1 print:grid-cols-2 print:gap-y-0.5">
-          {profile.skillGroups.map((g) => (
+          {[...profile.skillGroups, { title: t.resume.languages, items: [profile.languages] }].map((g) => (
             <div key={g.title} className="grid gap-x-4 sm:grid-cols-[12.5rem_minmax(0,1fr)] print:flex print:gap-2">
               <dt className="font-medium print:shrink-0 print:whitespace-nowrap">
                 {g.title}
@@ -128,7 +134,7 @@ export function ResumeView({ locale }: { locale: Locale }) {
                   </Link>{" "}
                   <span className="font-normal text-muted">· {p.stack.slice(0, 4).join(", ")}</span>
                   {/* Kâğıtta tıklanamaz: kısa adres aynı satırda yazar */}
-                  {(p.liveUrl ?? p.repoUrl) && <span className="hidden font-normal text-muted print:inline"> <span className="whitespace-nowrap">· {bare((p.liveUrl ?? p.repoUrl)!)}</span></span>}
+                  {(p.liveUrl ?? p.repoUrl) && <span className="hidden font-normal text-muted print:inline">{"\u00a0·"} <span className="whitespace-nowrap">{bare((p.liveUrl ?? p.repoUrl)!)}</span></span>}
                 </p>
                 <p className="bilgi flex shrink-0 gap-x-3 print:hidden">
                   {[

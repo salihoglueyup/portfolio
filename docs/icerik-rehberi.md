@@ -60,7 +60,7 @@ Kapak proje metninin üstünde görünür; yoksa sayfa sistem çizimiyle açıl�
 
 - Ad, unvan, başlık, iletişim: `lib/data/profile.ts`
 - Özgeçmişteki projeler: `lib/data/oneCikan.ts` içindeki `RESUME_PROJECTS`. `lines`, projenin "Benim rolüm" maddelerinin sırasıdır; maddelerin yerini değiştirirsen burayı da güncelle
-- Ne aradığın (tek satır): `lib/data/profile.ts` içindeki `availability`; silersen siteden kalkar
+- Ne aradığın (tek satır): `lib/data/profile.ts` içindeki `availability`; silersen siteden kalkar. Askerlik dönüşünde `hiring` satırları ve `lib/data/faq.ts` içindeki destek yanıtı da yenilenir
 - Özgeçmişin resmî dilli tanıtımı: aynı dosyada `resumeSummary` (sitedeki samimi metin `about`)
 - Hizmetler ve hizmet sayfaları: `lib/data/services.ts`
 - Çalışma adımları: `lib/data/process.ts` (buradaki "Elinize geçen" satırları müşteriye verilmiş sözdür)
@@ -73,7 +73,7 @@ Kapak proje metninin üstünde görünür; yoksa sayfa sistem çizimiyle açıl�
 - [ ] Şirket işiyse yazılı izin var; iç ekran ve iç sistem adı yok
 - [ ] Rakamlar gerçek ve gösterilebilir; tahminse "yaklaşık" yazıyor
 - [ ] Her görselin alt metni var
-- [ ] Depo herkese açık: CV, anahtar ve `.env` eklenmedi
+- [ ] Depo herkese açık: CV (siteden üretilen telefonsuz `public/ozgecmis/` PDF'leri dışında), anahtar ve `.env` eklenmedi
 
 ## Taslaklar
 

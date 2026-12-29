@@ -59,11 +59,11 @@ test.describe("yalnızca masaüstü", () => {
     // Yalnızca metninde geçen terim de bulunur
     await menu.getByRole("combobox").fill("lstm");
     await expect(menu.getByRole("option")).toHaveText([/CyberGuard AI/]);
-    // Adında geçen (Güvenlik hizmeti) önce, içeriğinde geçen sonra
+    // Adında geçen (Güvenlik hizmeti) önce, etiketinde ya da içeriğinde geçenler proje sırasıyla sonra
     await menu.getByRole("combobox").fill("guvenlik");
     await page.keyboard.press("ArrowDown");
     await page.keyboard.press("Enter");
-    await expect(page).toHaveURL(/\/projeler\/cyberguard-ai$/);
+    await expect(page).toHaveURL(/\/projeler\/universite-bilgi-sistemi$/);
   });
 
   test("site aydınlık açılır, seçilen tema sayfa değişince korunur", async ({ page }) => {
@@ -130,7 +130,8 @@ test("ana sayfada seçilen konunun hazır cümleleri çıkar", async ({ page }) 
   await page.waitForLoadState("networkidle");
   const form = page.locator("#iletisim form");
   const chips = form.getByRole("group", { name: "Şunlardan biri gibi mi?" }).getByRole("button");
-  await expect(chips).toHaveCount(4);
+  // Dört hizmetin ve iş teklifinin ilk cümlesi
+  await expect(chips).toHaveCount(5);
   const first = await chips.first().textContent();
   await form.locator("select[name=service]").selectOption("Güvenlik");
   await expect(chips).toHaveCount(3);
@@ -496,7 +497,7 @@ test("proje çizimi metinden önce gelir; listede geniş ekranda çizim, telefon
   await expect(rows.locator(".pafta:visible")).toHaveCount(isMobile ? 0 : 7);
   await expect(rows.locator(".lucide-arrow-right:visible")).toHaveCount(isMobile ? 7 : 0);
   await rows.first().getByRole("link").click();
-  await expect(page).toHaveURL(/\/projeler\/axiar-one$/);
+  await expect(page).toHaveURL(/\/projeler\/universite-bilgi-sistemi$/);
   const drawing = (await page.locator("main:visible .pafta").boundingBox())!;
   const problem = (await page.getByRole("heading", { name: "Problem" }).boundingBox())!;
   expect(drawing.y + drawing.height).toBeLessThan(problem.y);
@@ -772,7 +773,7 @@ test.describe("ziyaretçiye karşılık veren efektler", () => {
     await expect.poll(async () => (await states(page))[0]).toBe("bitti");
     await page.mouse.down();
     await page.mouse.up();
-    await expect(page).toHaveURL(/axiar-one$/);
+    await expect(page).toHaveURL(/universite-bilgi-sistemi$/);
     await page.evaluate(() => {
       const w = window as unknown as { oynayan: number };
       w.oynayan = 0;
@@ -811,7 +812,7 @@ test.describe("ziyaretçiye karşılık veren efektler", () => {
     }
     expect(await faded(page)).toBe(0);
     await page.locator("#projeler li.group").first().getByRole("link").click();
-    await expect(page).toHaveURL(/axiar-one$/);
+    await expect(page).toHaveURL(/universite-bilgi-sistemi$/);
     await page.goBack();
     await expect(cards(page).first()).toBeVisible();
     expect(await states(page)).toEqual(["bitti", "bitti", "bitti"]);
@@ -920,7 +921,7 @@ test("ana sayfada son üç iş durur, hepsi Hakkımda'dadır; eski /#egitim adre
 
 test("ne aradığım tanıtım cümlesinin altında, düğmelerin üstünde yazar", async ({ page }) => {
   await page.goto("/");
-  const text = (await page.getByText("Tam zamanlı işe ve serbest projelere açığım").first().boundingBox())!;
+  const text = (await page.getByText("2028'den itibaren tam zamanlı işe açığım").first().boundingBox())!;
   const intro = (await page.getByText("Otomasyonu, web uygulamasını ve güvenliği").first().boundingBox())!;
   const button = (await page.locator('main a[href="#iletisim"]').first().boundingBox())!;
   expect(intro.y + intro.height).toBeLessThanOrEqual(text.y);
@@ -1228,4 +1229,29 @@ test("belge demosu: başlık yokken yanlış kaynak, başlıkla doğrusu, cevab�
   await expect(demo).not.toContainText("Yanlış belge.");
   await demo.getByRole("radio", { name: "Kreş yardımı var mı?" }).check();
   await expect(demo).toContainText("Belgelerde bu sorunun cevabı yok.");
+});
+
+test("işveren girişteki bağlantıyla kendi bölümüne, oradan konusu hazır forma gider", async ({ page }) => {
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  await page.locator("main:visible section").first().getByRole("link", { name: "İşe alım yapıyorsan buradan devam et" }).click();
+  await expect(page).toHaveURL(/\/hakkimda#ise-alim$/);
+  const section = page.locator("main:visible #ise-alim");
+  await expect(section).toBeInViewport();
+  await expect(section).toContainText("İngilizce (B1)");
+  await section.getByRole("link", { name: "İş teklifi yaz" }).click();
+  await expect(page).toHaveURL(/\/#iletisim$/);
+  const form = page.locator("main:visible #iletisim form");
+  await expect(form.locator("select[name=service]")).toHaveValue("İş teklifi ya da görüşme");
+  await expect(form.locator("textarea[name=message]")).toHaveValue("Bir pozisyon için görüşmek istiyorum.\n\nPozisyon: ");
+});
+
+test("özgeçmiş tek tıkla PDF olarak iner", async ({ page }) => {
+  for (const [path, name, file] of [["/ozgecmis", "PDF indir", "Eyup-Zeki-Salihoglu-Ozgecmis.pdf"], ["/en/resume", "Download PDF", "Eyup-Zeki-Salihoglu-Resume.pdf"]]) {
+    await page.goto(path);
+    const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("link", { name }).click()]);
+    expect(download.suggestedFilename()).toBe(file);
+    const res = await page.request.get(new URL(download.url()).pathname);
+    expect(res.headers()["content-type"]).toContain("application/pdf");
+  }
 });

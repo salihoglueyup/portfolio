@@ -39,7 +39,8 @@ describe("becerinin kullanıldığı projeler", () => {
 
   it("projesi olmayan araçlar yalnızca bilinenlerdir", () => {
     const none = profiles.tr.skillGroups.flatMap((g) => g.items).filter((skill) => !slugs(skill).length);
-    expect(none).toEqual(["Linux", "Git"]);
+    // SQL ve Power BI stajlarda kullanıldı (lib/data/resume.ts)
+    expect(none).toEqual(["SQL", "Power BI", "Linux", "Git"]);
   });
 });
 

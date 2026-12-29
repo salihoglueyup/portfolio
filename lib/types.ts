@@ -8,6 +8,12 @@ export interface Profile {
   about: string[];
   /** Ne aradığı, tek satır. Silinirse sitenin hiçbir yerinde görünmez. */
   availability?: string;
+  /** Uzaktan, hibrit; işe alım bölümünde ve özgeçmişte */
+  workMode: string;
+  /** Hakkımda'daki işe alım bölümünün satırları: ad ve değer */
+  hiring: [string, string][];
+  /** Özgeçmişte beceri gruplarının sonunda durur */
+  languages: string;
   location: string;
   email: string;
   github: string;

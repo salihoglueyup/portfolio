@@ -13,13 +13,13 @@ export const clientFaqByLocale: Record<Locale, Question[]> = {
   tr: [
     { question: "İlk görüşme ücretli mi?", answer: "Hayır. Önce derdini dinler, bana uygun bir iş olup olmadığını söylerim." },
     { question: "Kod ve hesaplar kimin oluyor?", answer: "Senin. İş bitince kod, alan adı ve hesaplar sende kalır." },
-    { question: "Yayından sonra bir şey bozulursa?", answer: "Bana yaz, bakarım. Teslimden sonra da destek veriyorum." },
+    { question: "Yayından sonra bir şey bozulursa?", answer: "Bana yaz, bakarım. Teslimden sonra da destek veriyorum. Şubat 2027 ile 2028 arasında askerde olacağım için o dönemde yanıtım gecikebilir." },
     { question: "Fatura kesiyor musun?", answer: "Evet, fatura kesebiliyorum." },
   ],
   en: [
     { question: "Is the first conversation paid?", answer: "No. I listen to the problem first and tell you whether it is a good fit for me." },
     { question: "Who owns the code and the accounts?", answer: "You do. When the work is done, the code, the domain and the accounts stay with you." },
-    { question: "What if something breaks after launch?", answer: "Write to me and I'll look into it. I also provide support after handover." },
+    { question: "What if something breaks after launch?", answer: "Write to me and I'll look into it. I also provide support after handover. I'll be doing my military service between February 2027 and 2028, so my reply may take longer in that period." },
     { question: "Do you issue invoices?", answer: "Yes, I can issue an invoice." },
   ],
 };

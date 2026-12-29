@@ -14,7 +14,7 @@ export function Kayitlar({ icon, entries }: { icon: LucideIcon; entries: Entry[]
               {/* Tarihler geniş ekranda sağda alt alta gelir, telefonda kurumun altındadır */}
               <div className="grid grid-cols-[minmax(0,1fr)] items-baseline gap-x-5 md:grid-cols-[minmax(0,1fr)_auto]">
                 <h3 className="text-[1.0625rem] font-semibold leading-snug">{entry.role}</h3>
-                <p className="mt-0.5 text-[0.9375rem] text-muted md:col-span-2">{entry.place}</p>
+                <p className="mt-0.5 text-[0.9375rem] text-muted md:col-span-2">{entry.place}{entry.mode && ` · ${entry.mode}`}</p>
                 <p className="bilgi md:col-start-2 md:row-start-1">{entry.period}</p>
               </div>
               {entry.summary && <p className="mt-1.5">{entry.summary}</p>}

@@ -7,7 +7,7 @@ export function PrintButton({ label }: { label: string }) {
     <button
       type="button"
       onClick={() => window.print()}
-      className="dugme dugme-dolu"
+      className="dugme"
     >
       <Printer className="size-4" /> {label}
     </button>
