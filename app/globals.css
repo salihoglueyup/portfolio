@@ -1003,6 +1003,54 @@ main {
   }
 }
 
+/* Özgeçmişteki deneyim çizgisi (components/views/ResumeView.tsx): duraklar akıştakilerle aynı. Yalnızca ekranda; kâğıtta sayfa düzeni değişmez. */
+@media screen {
+  .deneyim > li {
+    position: relative;
+    padding-left: 1.6rem;
+  }
+  .deneyim > li::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.4rem;
+    width: 11px;
+    height: 11px;
+    border: 1px solid var(--color-field);
+    background: var(--color-bg);
+  }
+  /* 1rem: satır arası (space-y-4). Çizgi sonraki durağa dayanır. */
+  .deneyim > li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: calc(0.4rem + 11px);
+    bottom: -1.4rem;
+    border-left: 1px solid var(--color-field);
+  }
+}
+
+/* Senaryoda "Bugün"den "Sonrasında"ya giden ok (components/ui/Senaryo.tsx): sütun arasındaki boşluğu da geçer */
+.senaryo-hat {
+  position: relative;
+  flex: 1;
+  height: 9px;
+  margin-right: -1.25rem;
+  background: linear-gradient(var(--color-field) 0 0) 0 50% / 100% 1px no-repeat;
+  print-color-adjust: exact;
+}
+.senaryo-hat::after {
+  content: "";
+  position: absolute;
+  right: 1px;
+  top: 1px;
+  width: 7px;
+  height: 7px;
+  border: solid var(--color-field);
+  border-width: 1px 1px 0 0;
+  rotate: 45deg;
+}
+
 /* Aşağı inildikçe çizilenler (components/ui/Sayfa.tsx): taralı şerit ve başlığın çizgisi soldan sağa, adımların çizgisi 1'den 4'e.
    Yalnızca çizgiler bekler, yazılar hep yerindedir. */
 @media screen and (prefers-reduced-motion: no-preference) {
@@ -1020,23 +1068,59 @@ main {
     background: linear-gradient(var(--color-line) 0 0) 0 100% / 100% 1px no-repeat border-box;
     animation: cizgi 480ms var(--yavaslayan) 120ms backwards;
   }
-  .adimlar > li[data-ciz]::before {
+  :is(.adimlar, .deneyim) > li[data-ciz]::before {
     transform-origin: top;
   }
-  .adimlar > li[data-ciz="bekle"]::before {
+  :is(.adimlar, .deneyim) > li[data-ciz="bekle"]::before {
     scale: 1 0;
   }
-  .adimlar > li[data-ciz="oynuyor"]::before {
+  :is(.adimlar, .deneyim) > li[data-ciz="oynuyor"]::before {
     animation: adim-cizgi 360ms linear backwards;
   }
-  .adimlar > li[data-ciz="oynuyor"] > span {
+  .adimlar > li[data-ciz="oynuyor"] > span,
+  .deneyim > li[data-ciz="oynuyor"]::after {
     animation: adim-durak 360ms ease-out backwards;
+  }
+  /* Senaryo oku soldan sağa; merkez şemasında önce parçalar uygulamaya, sonra uygulama dışarıya bağlanır */
+  .cizilir[data-ciz="bekle"] {
+    visibility: hidden;
+  }
+  .cizilir[data-ciz="oynuyor"] {
+    animation: serit 700ms var(--yavaslayan) backwards;
+  }
+  .merkez-hat[data-ciz="oynuyor"] {
+    animation-name: hat-asagi;
+  }
+  @container (width >= 40rem) {
+    .merkez-hat[data-ciz="oynuyor"] {
+      animation-name: hat-saga;
+    }
+    .merkez-hat ~ .merkez-hat[data-ciz="oynuyor"] {
+      animation-delay: 450ms;
+    }
   }
 }
 /* Bitişi de yazılı: `none` ile ara değer üretilemez, şerit açılmaz da bir anda belirir */
 @keyframes serit {
   from {
     clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+/* Çizgi kutusunun kenarından taşar: kırpma payı 1 px dışarıdan başlar */
+@keyframes hat-saga {
+  from {
+    clip-path: inset(-1px 100% -1px 0);
+  }
+  to {
+    clip-path: inset(-1px 0);
+  }
+}
+@keyframes hat-asagi {
+  from {
+    clip-path: inset(0 0 100% 0);
   }
   to {
     clip-path: inset(0);
@@ -1231,6 +1315,7 @@ main {
   width: 1px;
   margin-inline: auto;
   background: var(--color-field);
+  print-color-adjust: exact;
 }
 .merkez-hat svg {
   display: none;

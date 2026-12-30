@@ -4,8 +4,11 @@ import type { Locale } from "@/lib/i18n";
 import type { Service } from "@/lib/types";
 import { ui } from "@/lib/ui";
 
-/** Örnek senaryo: bugünkü durum ve kurulunca değişen yan yana. Bağlantı `formHref`teki formu konusu ve ilk cümlesiyle açar. */
-export function Senaryo({ locale, service, formHref }: { locale: Locale; service: Service; formHref: string }) {
+/**
+ * Örnek senaryo: bugünkü durum ve kurulunca değişen yan yana, aralarında ok. Bağlantı `formHref`teki formu konusu ve ilk cümlesiyle açar.
+ * `cizilir`: ok ekrana gelince bir kez çizilir (components/ui/Sayfa.tsx). Hizmetin kendi sayfasında durağandır, hemen altındaki akış zaten çizilir.
+ */
+export function Senaryo({ locale, service, formHref, cizilir }: { locale: Locale; service: Service; formHref: string; cizilir?: boolean }) {
   const t = ui[locale].scenario;
   const { title, today, after, note } = service.scenario;
   return (
@@ -23,9 +26,12 @@ export function Senaryo({ locale, service, formHref }: { locale: Locale; service
           {[
             [t.today, today],
             [t.after, after],
-          ].map(([name, text]) => (
+          ].map(([name, text], i) => (
             <div key={name}>
-              <dt className="bilgi">{name}</dt>
+              <dt className="bilgi flex items-center gap-x-3">
+                {name}
+                {i === 0 && <span aria-hidden="true" className={`senaryo-hat hidden md:block ${cizilir ? "cizilir" : ""}`} />}
+              </dt>
               <dd className="mt-0.5">{text}</dd>
             </div>
           ))}

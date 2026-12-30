@@ -10,7 +10,7 @@ function Hat({ ys, sag }: { ys: number[]; sag?: boolean }) {
   const arms = ys.map((y) => (sag ? `M50 ${y}H100` : `M0 ${y}H50`)).join("");
   const trunk = `M50 ${Math.min(...ys)}V${Math.max(...ys)}`;
   return (
-    <span aria-hidden="true" className="merkez-hat">
+    <span aria-hidden="true" className="merkez-hat cizilir">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="var(--color-field)">
         <path d={`${arms}${trunk}${sag ? "M0 50H50" : "M50 50H100"}`} vectorEffect="non-scaling-stroke" />
       </svg>
@@ -18,7 +18,7 @@ function Hat({ ys, sag }: { ys: number[]; sag?: boolean }) {
   );
 }
 
-/** Birçok parçanın tek uygulamada birleştiği proje şeması (lib/data/flows.ts: hubs). Kutular gerçek yazıdır. */
+/** Birçok parçanın tek uygulamada birleştiği proje şeması (lib/data/flows.ts: hubs). Kutular gerçek yazıdır; bağlantılar ekrana gelince bir kez çizilir. */
 export function Merkez({ proje, locale }: { proje: string; locale: Locale }) {
   const { label, parts, center, outside } = getHub(proje, locale);
   return (

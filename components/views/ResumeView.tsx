@@ -27,9 +27,10 @@ function Block({ title, children }: { title: string; children: React.ReactNode }
   );
 }
 
-function Entries({ entries }: { entries: Entry[] }) {
+/** `cizgili`: kayıtları solda duraklı bir çizgi bağlar (app/globals.css, `.deneyim`). Yalnızca sırayı gösterir, süreyi değil; kâğıtta yoktur. */
+function Entries({ entries, cizgili }: { entries: Entry[]; cizgili?: boolean }) {
   return (
-    <ul className="space-y-4 print:mt-1 print:space-y-1">
+    <ul className={`space-y-4 print:mt-1 print:space-y-1 ${cizgili ? "deneyim" : ""}`}>
       {entries.map((e) => (
         <li key={`${e.place}-${e.role}`} className="break-inside-avoid">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 sm:flex-nowrap print:flex-nowrap">
@@ -125,7 +126,7 @@ export function ResumeView({ locale }: { locale: Locale }) {
       </Block>
 
       <Block title={t.about.experience}>
-        <Entries entries={history.experience} />
+        <Entries entries={history.experience} cizgili />
       </Block>
 
       <Block title={t.resume.projects}>

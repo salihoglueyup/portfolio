@@ -34,7 +34,7 @@ export function ServicesView({ locale }: { locale: Locale }) {
         </Satir>
         {servicesByLocale[locale].map((service) => (
           <Satir key={service.id}>
-            <Senaryo locale={locale} service={service} formHref={`${paths[locale].services}#talep-hizmetler`} />
+            <Senaryo locale={locale} service={service} formHref={`${paths[locale].services}#talep-hizmetler`} cizilir />
           </Satir>
         ))}
       </Bolum>

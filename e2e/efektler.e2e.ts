@@ -563,3 +563,120 @@ test.describe("yaptığına karşılık", () => {
     await expect(form.locator(".sonuc-isareti path")).toHaveCSS("stroke-dasharray", "none");
   });
 });
+
+test.describe("kendini çizen parçalar", () => {
+  const durumlar = (page: Page, sel: string) => page.locator(`main:visible ${sel}`).evaluateAll((all) => all.map((e) => (e as HTMLElement).dataset.ciz));
+
+  test("senaryo oku görününce bir kez çizilir, dönünce yeniden oynamaz; hizmetin kendi sayfasında durağandır", async ({ page, isMobile }) => {
+    await ac(page, "/hizmetler");
+    const ok = page.locator("main:visible .senaryo-hat");
+    await expect(ok).toHaveCount(4);
+    if (isMobile) {
+      // Yazılar alt alta: ok yok, gizli öğe de beklemede kalmaz
+      await expect(ok.first()).toBeHidden();
+      expect(await durumlar(page, ".senaryo-hat")).toEqual([undefined, undefined, undefined, undefined]);
+      return;
+    }
+    expect(await durumlar(page, ".senaryo-hat")).toEqual(["bekle", "bekle", "bekle", "bekle"]);
+    await expect(page.locator("main:visible #senaryolar dt").first()).toHaveCSS("visibility", "visible");
+    await goster(page, "main:visible .senaryo-hat");
+    await expect.poll(() => durumlar(page, ".senaryo-hat").then((d) => d[0])).toBe("bitti");
+    await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+    await expect.poll(() => durumlar(page, ".senaryo-hat")).toEqual(["bitti", "bitti", "bitti", "bitti"]);
+    // Ok "Bugün"ün bitiminden "Sonrasında"nın hemen önüne uzanır
+    const [bas, son, hedef] = await ok.first().evaluate((e) => {
+      const kutu = e.getBoundingClientRect();
+      const sonraki = e.closest("dl")!.querySelectorAll("dt")[1].getBoundingClientRect();
+      return [kutu.left, kutu.right, sonraki.left];
+    });
+    expect(son - bas).toBeGreaterThan(100);
+    expect(hedef - son).toBeGreaterThan(4);
+    expect(hedef - son).toBeLessThan(24);
+    await page.getByRole("banner").getByRole("link", { name: "Projeler" }).click();
+    await page.waitForURL("**/projeler");
+    await page.goBack();
+    await expect(ok.first()).toBeVisible();
+    expect(await durumlar(page, ".senaryo-hat")).toEqual(["bitti", "bitti", "bitti", "bitti"]);
+    await page.goto("/hizmetler/otomasyon", { waitUntil: "networkidle" });
+    await expect(page.locator("main:visible .senaryo-hat")).toHaveCount(1);
+    await expect(page.locator("main:visible .senaryo-hat[data-ciz]")).toHaveCount(0);
+  });
+
+  test("merkez şemasında önce parçalar uygulamaya, sonra uygulama dışarıya bağlanır", async ({ page, isMobile }) => {
+    await ac(page, "/projeler/axiar-one");
+    expect(await durumlar(page, ".merkez-hat")).toEqual(["bekle", "bekle"]);
+    const biten = page.evaluate(
+      () =>
+        new Promise<[number, number][]>((coz) => {
+          const log: [number, number][] = [];
+          const main = [...document.querySelectorAll("main")].find((m) => m.getClientRects().length)!;
+          const hatlar = [...main.querySelectorAll<HTMLElement>(".merkez-hat")];
+          main.addEventListener("animationend", (e) => {
+            const i = hatlar.indexOf(e.target as HTMLElement);
+            if (i >= 0) log.push([i, e.elapsedTime * 1000 + (parseFloat(getComputedStyle(hatlar[i]).animationDelay) || 0) * 1000]);
+            if (log.length === 2) coz(log);
+          }, true);
+          hatlar[0].scrollIntoView({ block: "center", behavior: "instant" });
+        }),
+    );
+    const log = await biten;
+    expect(log.map(([i]) => i)).toEqual([0, 1]);
+    if (!isMobile) expect(log[1][1]).toBeGreaterThan(1000); // gecikmesi yarıda sıfırlanmaz, çizgi sona atlamaz
+    await expect.poll(() => durumlar(page, ".merkez-hat")).toEqual(["bitti", "bitti"]);
+    await expect(page.locator("main:visible .merkez-hat").first()).toHaveCSS("clip-path", "none");
+  });
+
+  test("öne çıkan yazının şekli satıra gelince oynar, süzünce ve telefonda sorun çıkarmaz", async ({ page, isMobile }) => {
+    await ac(page, "/yazilar");
+    const sekil = page.locator("main:visible .kart-cizimi");
+    await expect(sekil).toHaveCount(1);
+    if (isMobile) return void (await expect(sekil).toBeHidden());
+    await expect(sekil).toHaveAttribute("data-durum", "bitti");
+    const satir = page.locator('main:visible a[href="/yazilar/cyberguard-olcum-hatasi"]').first();
+    const kutu = (await satir.boundingBox())!;
+    await page.mouse.move(kutu.x + 40, kutu.y + 20);
+    await page.mouse.move(kutu.x + 60, kutu.y + 30, { steps: 4 });
+    await expect(sekil).toHaveAttribute("data-durum", "oynuyor");
+    // Yazılar beklemez, adımların içinde değildir
+    await expect(sekil.locator("text[data-adim], [data-adim] text")).toHaveCount(0);
+    await expect(sekil).toHaveAttribute("data-durum", "bitti");
+    expect(await sekil.locator("[data-adim]").evaluateAll((all) => all.map((e) => getComputedStyle(e).opacity))).toEqual(["1", "1", "1"]);
+  });
+
+  test("deneyim çizgisi kayıt kayıt iner, uzun ekranda görünmeyen kayıttan başlar", async ({ page, isMobile }) => {
+    await ac(page, "/ozgecmis");
+    expect(await durumlar(page, ".deneyim > li")).toEqual(Array(5).fill("bekle"));
+    await page.evaluate(() => {
+      const w = window as unknown as { sira: number[] };
+      w.sira = [];
+      const main = [...document.querySelectorAll("main")].find((m) => m.getClientRects().length)!;
+      main.querySelectorAll<HTMLElement>(".deneyim > li").forEach((e, i) => new MutationObserver(() => e.dataset.ciz === "oynuyor" && w.sira.push(i)).observe(e, { attributeFilter: ["data-ciz"] }));
+    });
+    for (const i of [0, 2, 4]) await page.locator("main:visible .deneyim > li").nth(i).evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
+    await expect.poll(() => durumlar(page, ".deneyim > li")).toEqual(Array(5).fill("bitti"));
+    expect(await page.evaluate(() => (window as unknown as { sira: number[] }).sira)).toEqual([0, 1, 2, 3, 4]);
+    if (isMobile) return;
+    const ust = await page.locator("main:visible .deneyim > li").nth(1).evaluate((e) => e.getBoundingClientRect().top + scrollY);
+    await page.setViewportSize({ width: 1280, height: Math.round(ust) + 30 });
+    // `networkidle` değil: yerel sunucuda ikinci yüklemede önbellekten gelen istekler bitmiş sayılmaz
+    await page.goto("/ozgecmis");
+    await expect.poll(() => durumlar(page, ".deneyim > li")).toEqual([undefined, undefined, "bekle", "bekle", "bekle"]);
+  });
+
+  test("baskıda ve hareket azaltmada hepsi tamdır, kâğıtta deneyim çizgisi yoktur", async ({ page }) => {
+    await ac(page, "/ozgecmis");
+    await page.emulateMedia({ media: "print" });
+    const kayit = page.locator("main:visible .deneyim > li").first();
+    await expect(kayit).toHaveCSS("padding-left", "0px");
+    expect(await kayit.evaluate((e) => [getComputedStyle(e, "::before").content, getComputedStyle(e, "::after").content])).toEqual(["none", "none"]);
+    await ac(page, "/projeler/axiar-one");
+    await expect(page.locator("main:visible .merkez-hat").first()).toHaveCSS("visibility", "visible");
+    await page.emulateMedia({ media: "screen", reducedMotion: "reduce" });
+    for (const [yol, sel] of [["/hizmetler", ".senaryo-hat"], ["/projeler/axiar-one", ".merkez-hat"], ["/ozgecmis", ".deneyim > li"]]) {
+      await page.goto(yol);
+      await page.waitForTimeout(600);
+      expect((await durumlar(page, sel)).filter((d) => d === "bekle" || d === "oynuyor"), yol).toEqual([]);
+      await expect(page.locator(`main:visible ${sel}`).first()).toHaveCSS("visibility", "visible");
+    }
+  });
+});

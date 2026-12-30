@@ -8,7 +8,7 @@ const yonlu = { ileri: "ileri", geri: "geri", default: "sayfa" };
 /**
  * Sayfanın gövdesi. İki işi var, hareketlerin kendisi app/globals.css'te:
  * - Sayfa geçişi. Düzende değil sayfada durur; böylece eski ve yeni sayfa ayrı ayrı oynar ve kaydırılmış sayfa yerinden uçmaz.
- * - Ekranın altında kalan bölüm şeritlerini, proje akışlarını, katkı tablosunu ve "Nasıl çalışırım" çizgisini, görününce bir kez çizdirir. Durum `data-ciz`dedir:
+ * - Ekranın altında kalan bölüm şeritlerini, proje akışlarını, katkı tablosunu, senaryo oklarını, merkez şemasının bağlantılarını, "Nasıl çalışırım" ve deneyim çizgisini, görününce bir kez çizdirir. Durum `data-ciz`dedir:
  *   bekle → oynuyor → bitti. Yazılar hiç beklemez; işaret yoksa (JavaScript kapalı, hareket azaltma) her şey çizilmiş görünür.
  */
 export function Sayfa({ className, children }: { className?: string; children: React.ReactNode }) {
@@ -16,13 +16,14 @@ export function Sayfa({ className, children }: { className?: string; children: R
 
   useLayoutEffect(() => {
     const el = main.current!;
-    const steps = [...el.querySelectorAll<HTMLElement>(".adimlar > li")];
+    const steps = [...el.querySelectorAll<HTMLElement>(".adimlar > li, .deneyim > li")];
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
       el.querySelectorAll<HTMLElement>("[data-ciz]").forEach((e) => (e.dataset.ciz = "bitti"));
       return;
     }
     if (ilkKez()) {
-      for (const e of [...el.querySelectorAll<HTMLElement>(".bant, ol.akis, .katki-kaydir"), ...(steps[0] && altta(steps[0]) ? steps : [])]) {
+      // Çalışma adımları ya hep ya hiç çizilir (yan yana dururlar); deneyim çizgisi uzun ekranda görünmeyen kayıttan başlar
+      for (const e of [...el.querySelectorAll<HTMLElement>(".bant, ol.akis, .katki-kaydir, .cizilir"), ...(steps[0] && (altta(steps[0]) || steps[0].matches(".deneyim > *")) ? steps : [])]) {
         if (altta(e)) e.dataset.ciz = "bekle";
       }
       acildi();

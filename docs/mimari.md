@@ -89,6 +89,8 @@ Sayfa açılırken kendiliğinden başlayan en çok bir hareket olur; aşağı i
 - **Proje çizimi:** `components/ui/Oynat.tsx` çizim görününce `data-adim` adımlarını sırayla bir kez oynatır. Next.js eski sayfayı gizleyip sakladığı için "bir kez" kuralı `data-durum` ile tutulur.
 - **Düğmeler:** basınca 1 px iner. Kopyalama düğmeleri `components/ui/Kopyala.tsx` kullanır: sonuç 2,5 saniye (hata 5) durur, her kopyalamada süre baştan başlar. Düğmenin genişliği değişmez; kod bloğunda yalnızca hata yazısı genişletir. Formdaki "Mesajı kopyala" kendi uzun mesajını kullanır.
 - **Aşağı inildikçe:** ekranın altında kalan taralı şeritler, bölüm başlıklarının çizgisi ve "Nasıl çalışırım" adımlarının çizgisi görününce bir kez çizilir. Durum `data-ciz`dedir, `components/ui/Sayfa.tsx` yönetir.
+- **Senaryo oku, merkez şeması, deneyim çizgisi:** aynı `data-ciz` yolunu kullanır. `cizilir` sınıfı olan her parça ekrana gelince bir kez açılır; özgeçmişteki çizgi (`.deneyim`) çalışma adımları gibi kayıt kayıt iner. Ok, hizmetin kendi sayfasında durağandır; telefonda yoktur. Deneyim çizgisi kâğıtta ve PDF'te yoktur.
+- **Öne çıkan yazının şekli:** `OrtakKayitlar.tsx`, `CanliCizim` ile satıra gelince oynar. Telefonda şekil gösterilmez.
 - **Listeden ve ana sayfadan projeye:** iki çizim aynı `<ViewTransition name="cizim-…">` adını taşır. Tarayıcının geri düğmesinde oynamaz.
 - **Karttaki çizim:** `components/ui/CanliCizim.tsx`. Fare karta gelince ya da klavyeyle gelinince sistemi bir kez oynatır, köşelerde seçim tutamaçları çıkar. Dokunmatik ekranda, sayfa ilk kez açıldıysa, görününce oynar.
 - **Girişte fare:** `components/ui/OlcuImleci.tsx` çizimin üstünde iki ince çizgi ve o noktanın ölçüsünü gösterir, altındaki harf mavileşir.
