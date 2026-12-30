@@ -13,11 +13,18 @@ const field =
 
 declare global {
   interface Window {
-    turnstile?: { render: (el: HTMLElement, options: Record<string, unknown>) => string; reset: (id?: string) => void };
+    turnstile?: { render: (el: HTMLElement, options: Record<string, unknown>) => string; reset: (id?: string) => void; remove: (id?: string) => void };
   }
 }
 
-type Status = "idle" | "sending" | "sent";
+/** "sent": sunucudan gitti; "opened": e-posta uygulamasına bırakıldı */
+type Status = "idle" | "sending" | "sent" | "opened";
+type FormInput = Brief & { website?: string };
+
+/** "Gönder"den sonra bot kontrolü bu kadar sürede yanıt vermezse e-posta uygulamasına dönülür. */
+const CHECK_TIMEOUT = 15_000;
+/** Sunucu, Cloudflare ve Resend'i en çok 18 sn bekler; bundan uzun sürerse gönderilemedi sayılır. */
+const SEND_TIMEOUT = 25_000;
 
 export interface BriefFormProps {
   locale: Locale;
@@ -36,10 +43,14 @@ export interface BriefFormProps {
 /**
  * Teklif formu. `siteKey` varsa (Turnstile ve Resend anahtarları tanımlıysa) sunucudan e-posta
  * gönderir; yoksa bilgileri hazır bir e-postaya dönüştürür (mailto) ve hiçbir yere veri göndermez.
+ * Bot kontrolü yüklenemezse (reklam engelleyici, yanlış ayar) form kendiliğinden ikinci yola geçer.
  */
 export function BriefForm({ locale, email, services, siteKey, defaultService, title, examples = [], id }: BriefFormProps) {
   const t = ui[locale].brief;
-  const server = Boolean(siteKey);
+  const [blocked, setBlocked] = useState(false);
+  /** Son gönderim başarısız: Gmail ve kopyala düğmeleri de çıkar */
+  const [failed, setFailed] = useState(false);
+  const server = Boolean(siteKey) && !blocked;
   const [error, setError] = useState("");
   const [topic, setTopic] = useState(defaultService ?? t.other);
   const [status, setStatus] = useState<Status>("idle");
@@ -52,17 +63,98 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
   const lastNotes = useRef<Partial<Record<BriefDraft["source"], string>>>({});
   const widget = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string>(undefined);
+  /** "Gönder"e basıldı, bot kontrolü bekleniyor. Onay gelince o anki bilgiler gider, ziyaretçi başka sayfaya geçse bile. */
+  const waiting = useRef<{ form: HTMLFormElement; data: FormInput }>(undefined);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  /** Kutucuk ziyaretçiden bir şey istiyor: bu sırada süre tutulmaz */
+  const interactive = useRef(false);
+  const errors = useRef(0);
+
+  /** Bot kontrolü çalışmıyor: yazılanlar kalır, e-posta uygulaması, Gmail ve kopyala düğmeleri çıkar. */
+  function block() {
+    clearTimeout(timer.current);
+    waiting.current = undefined;
+    if (widgetId.current) window.turnstile?.remove(widgetId.current);
+    widgetId.current = undefined;
+    setBlocked(true);
+    setStatus((current) => (current === "sending" ? "idle" : current));
+  }
+
+  function startTimer() {
+    clearTimeout(timer.current);
+    if (waiting.current && !interactive.current) timer.current = setTimeout(block, CHECK_TIMEOUT);
+  }
+
+  async function post(form: HTMLFormElement, data: FormInput, approval: string) {
+    setMailto(briefMailto(locale, email, data));
+    let problem = t.failed;
+    try {
+      const res = await fetch("/api/iletisim", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...data, locale, token: approval }),
+        signal: AbortSignal.timeout(SEND_TIMEOUT),
+      });
+      if (res.ok) {
+        problem = "";
+        form.reset();
+        setTopic(defaultService ?? t.other);
+        lastNotes.current = {};
+      } else {
+        const { error: code } = (await res.json().catch(() => ({}))) as { error?: string };
+        if (code === "sinir") problem = t.limit;
+        else if (code === "dogrulanamadi") problem = t.robot;
+        else if (code === "dogrulama") problem = t.tooLong;
+      }
+    } catch {}
+    setError(problem);
+    setFailed(Boolean(problem));
+    setStatus(problem ? "idle" : "sent");
+    // Onay tek kullanımlıktır, sıradaki mesaj için yenisi istenir.
+    setToken("");
+    if (widgetId.current) window.turnstile?.reset(widgetId.current);
+  }
 
   function renderWidget() {
     if (!siteKey || !widget.current || !window.turnstile || widgetId.current) return;
     widgetId.current = window.turnstile.render(widget.current, {
       sitekey: siteKey,
       language: locale,
-      callback: setToken,
+      theme: document.documentElement.dataset.theme === "dark" ? "dark" : "light",
+      size: widget.current.clientWidth < 300 ? "compact" : "flexible",
+      callback: (approval: string) => {
+        errors.current = 0;
+        interactive.current = false;
+        clearTimeout(timer.current);
+        setToken(approval);
+        const ready = waiting.current;
+        waiting.current = undefined;
+        if (ready) void post(ready.form, ready.data, approval);
+      },
       "expired-callback": () => setToken(""),
+      "before-interactive-callback": () => {
+        interactive.current = true;
+        clearTimeout(timer.current);
+      },
+      "after-interactive-callback": () => {
+        interactive.current = false;
+        startTimer();
+      },
+      "error-callback": (code: string) => {
+        // 110: anahtar ya da alan adı yanlış, tekrar denemek düzeltmez. Öbürlerini Turnstile bir kez daha dener.
+        errors.current++;
+        if (String(code).startsWith("110") || errors.current > 1) block();
+        return true;
+      },
     });
   }
   useEffect(renderWidget);
+
+  /** Betik önceki sayfada yüklenemediyse Next burada da "yüklendi" der; ortada Turnstile yoksa ikinci yola geçilir. */
+  function scriptReady() {
+    if (window.turnstile) renderWidget();
+    else block();
+  }
 
   // Doğrulama betiği yalnızca forma yaklaşan ziyaretçide yüklenir.
   useEffect(() => {
@@ -112,7 +204,7 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
 
   /** Alanları okur; eksik varsa hatayı gösterip ilgili alana götürür. */
   function read(form: HTMLFormElement, requireEmail: boolean) {
-    const data = Object.fromEntries(new FormData(form)) as unknown as Brief & { website?: string };
+    const data = Object.fromEntries(new FormData(form)) as unknown as FormInput;
     // Mesaja formun bulunduğu sayfa, öncesinde okunan yazı ya da proje ve siteye gelinen kaynak eklenir (formun altındaki not bunu söyler).
     let from = "";
     let ref = "";
@@ -168,36 +260,15 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
         setError(t.mailTooLong);
         return;
       }
-      setStatus("sent");
+      setStatus("opened");
       window.location.href = href;
       return;
     }
 
     setStatus("sending");
-    setMailto(briefMailto(locale, email, data));
-    try {
-      const res = await fetch("/api/iletisim", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, locale, token }),
-      });
-      if (res.ok) {
-        setStatus("sent");
-        form.reset();
-        setTopic(defaultService ?? t.other);
-        lastNotes.current = {};
-        setToken("");
-        window.turnstile?.reset(widgetId.current);
-        return;
-      }
-      const { error: code } = (await res.json().catch(() => ({}))) as { error?: string };
-      setError(code === "sinir" ? t.limit : code === "dogrulanamadi" ? t.robot : code === "dogrulama" ? t.tooLong : t.failed);
-    } catch {
-      setError(t.failed);
-    }
-    setStatus("idle");
-    setToken("");
-    window.turnstile?.reset(widgetId.current);
+    if (token) return post(form, data, token);
+    waiting.current = { form, data };
+    startTimer();
   }
 
   /** Hazır cümle: konu seçilir, cümle mesajın sonuna eklenir, yazmaya kalınan yerden devam edilir. */
@@ -211,7 +282,7 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
     message.setSelectionRange(message.value.length, message.value.length);
     setError("");
     setCopy("idle");
-    if (status === "sent") setStatus("idle");
+    if (status === "sent" || status === "opened") setStatus("idle");
   }
 
   // Diğer alanları tarayıcı sınırlar; "çok uzun" hatası hep mesajdandır (hesap notu eklenince aşılabilir).
@@ -231,16 +302,17 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
   return (
     <form ref={formRef} id={id} onSubmit={submit} onInput={() => {
         setCopy("idle");
-        if (status === "sent") setStatus("idle");
+        if (status === "sent" || status === "opened") setStatus("idle");
         if (error === t.mailTooLong) setError("");
       }} noValidate className="@container scroll-mt-4 text-left">
       {server && near && (
-        <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="lazyOnload" onLoad={renderWidget} onReady={renderWidget} />
+        <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="lazyOnload" onLoad={scriptReady} onReady={scriptReady} onError={block} />
       )}
       <h3 className="font-semibold">{title ?? t.title}</h3>
       <p className="mt-1 text-sm text-muted">{server ? t.leadServer : t.lead}</p>
 
-      <div className="mt-6 grid gap-4 @md:grid-cols-2">
+      {/* Gönderilirken alanlar kilitli: giden metinle ekrandaki aynı kalsın */}
+      <div inert={status === "sending"} className="mt-6 grid gap-4 @md:grid-cols-2">
         <label className="text-sm @md:col-span-2">
           {t.service}
           <select name="service" className={field} value={topic} onChange={(event) => setTopic(event.target.value)}>
@@ -333,17 +405,22 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
       {error && !messageError && !emailError && (
         <p id={errorId} role="alert" className="belir mt-3 text-sm text-red-700 dark:text-red-300">
           {error}
-          {error === t.failed && mailto && (
+          {(error === t.failed || error === t.robot || error === t.limit) && mailto && (
             <a href={mailto} className="ml-2 underline">
               {t.fallback}
             </a>
           )}
         </p>
       )}
+      {blocked && status !== "sent" && (
+        <p role="status" className="belir mt-5 text-sm">
+          {t.blocked}
+        </p>
+      )}
       <div className="mt-6 flex flex-wrap gap-3">
         <button
           type="submit"
-          disabled={status === "sending" || (server && !token)}
+          disabled={status === "sending"}
           className="dugme dugme-dolu disabled:cursor-not-allowed disabled:opacity-60"
         >
           {server && status === "sent" ? (
@@ -356,8 +433,8 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
             </>
           )}
         </button>
-        {/* E-posta uygulaması olmayanlar için; sunucudan gönderimde gerek kalmaz. */}
-        {!server && (
+        {/* E-posta uygulaması olmayanlar için; sunucudan gönderim çalışıyorsa gerek kalmaz. */}
+        {(!server || failed) && (
           <>
             <button type="button" onClick={openGmail} className="dugme">
               <ExternalLink className="size-4" /> {t.gmail}
@@ -370,7 +447,7 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
       </div>
       {!server && <p className="mt-3 text-xs text-muted">{t.sourceNote}</p>}
       <p role="status" className="mt-3 min-h-5 text-sm text-muted">
-        {(copy === "copied" ? t.copied : copy === "failed" ? t.copyFailed : status === "sent" ? (server ? t.sent : t.opened) : "").replace("{email}", email)}
+        {(copy === "copied" ? t.copied : copy === "failed" ? t.copyFailed : status === "sent" ? t.sent : status === "opened" ? t.opened : server && status === "sending" && !token ? t.checking : "").replace("{email}", email)}
       </p>
     </form>
   );

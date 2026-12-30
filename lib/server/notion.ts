@@ -6,6 +6,7 @@ const text = (content: string) => ({ rich_text: content ? [{ text: { content: co
 
 export async function saveBrief(locale: Locale, brief: Brief) {
   const res = await fetch("https://api.notion.com/v1/pages", {
+    signal: AbortSignal.timeout(10_000),
     method: "POST",
     headers: {
       Authorization: `Bearer ${process.env.NOTION_TOKEN}`,

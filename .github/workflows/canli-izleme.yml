@@ -52,6 +52,9 @@ jobs:
             kod=$(kontrol -X POST -H 'Content-Type: application/json' --data '{}' "$SITE/api/$api")
             case "$kod" in 400|503) ;; *) sorunlar+="- /api/$api $kod döndü\n" ;; esac
           done
+          # Geçerli ama onayı sahte bir mesaj: e-posta gitmez. 502, Turnstile gizli anahtarının çalışmadığını gösterir.
+          kod=$(kontrol -X POST -H 'Content-Type: application/json' --data '{"service":"Diğer","email":"izleme@example.com","message":"Canlı izleme denemesi, gönderilmez.","token":"sahte","locale":"tr"}' "$SITE/api/iletisim")
+          case "$kod" in 400|429|503) ;; *) sorunlar+="- iletişim formunun bot kontrolü $kod döndü\n" ;; esac
           sayi=$(echo "$sayfalar" | grep -c . || true)
           echo "Yoklanan sayfa: $sayi"
           printf "%b" "$sorunlar" > sorunlar.txt

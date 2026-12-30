@@ -19,6 +19,16 @@ açık olup olmadığı yayın sırasında okunur. Anahtarlar depoya hiçbir zam
 
 Resend'in deneme adresiyle e-posta yalnızca Resend hesabının e-postasına gönderilebilir; hesabı sitedeki adresle açın.
 
+**Yayından sonra bir deneme mesajı gönderin** ve gelen kutusuna, yoksa spam klasörüne bakın. Gelmediyse nedeni Vercel → Logs altında (`/api/iletisim`) ve Resend → Emails sayfasında yazar:
+
+| Log | Anlamı |
+|---|---|
+| `Turnstile doğrulaması çalışmadı: invalid-input-secret` | `TURNSTILE_SECRET_KEY` yanlış |
+| `İletişim e-postası gönderilemedi: 401` | `RESEND_API_KEY` yanlış ya da silinmiş |
+| `İletişim e-postası gönderilemedi: 403` | Resend hesabı sitedeki e-posta adresiyle açılmamış |
+
+Yanlış bir ayar formu kilitlemez. Bot kontrolü yüklenemezse (reklam engelleyici, yanlış site anahtarı ya da alan adı) form anahtarsız hâline döner. Gönderim başarısız olursa mesaj yerinde kalır; e-posta bağlantısı, Gmail ve kopyala düğmeleri çıkar.
+
 Korumalar: Turnstile doğrulaması, görünmeyen bot tuzağı alanı, kişi başı saatte 5 mesaj, alan uzunluk sınırları.
 
 ## 2. Okuma sayısı ve istek sınırı (Upstash Redis)
@@ -58,3 +68,12 @@ Yaklaşık maliyet (soru başına, site metni önbellekten okunduğunda): Opus 5
 `.claude/launch.json` içindeki `deneme-anahtarli` yapılandırması Cloudflare'in resmi test anahtarlarıyla
 (her zaman reddeden gizli anahtar) ve sahte değerlerle çalışır; dışarıya gerçek e-posta veya model isteği gitmez.
 Bu özellikler build sırasında okunduğu için aynı değişkenlerle `npm run build` yapılması gerekir.
+
+Formun anahtarlı hâlinin testleri (`e2e/form-sunucu.e2e.ts`) Cloudflare'i ve e-postayı taklit eder:
+
+```powershell
+$env:NEXT_PUBLIC_TURNSTILE_SITE_KEY="1x00000000000000000000AA"; $env:TURNSTILE_SECRET_KEY="2x0000000000000000000000000000000AA"; $env:RESEND_API_KEY="deneme"; $env:FORM_DENEME="1"
+npm run build; npx playwright test form-sunucu
+```
+
+Sonra bu pencereyi kapatıp anahtarsız `npm run build` yap; yoksa öbür testler anahtarlı derlemeyle çalışır.

@@ -5,14 +5,20 @@ import { features } from "@/lib/server/env";
 import { saveBrief } from "@/lib/server/notion";
 import { allow, json, visitorId } from "@/lib/server/redis";
 
-/** Turnstile: isteğin bir insandan geldiğini Cloudflare'e sorar. */
+/** Kodun kendisi ya da Cloudflare sorunlu: ziyaretçiye "tekrar dene" demek işe yaramaz. */
+const SETUP_ERRORS = ["missing-input-secret", "invalid-input-secret", "bad-request", "internal-error"];
+
+/** Turnstile: isteğin bir insandan geldiğini Cloudflare'e sorar. Yanıt alınamazsa ya da gizli anahtar yanlışsa hata verir. */
 async function human(token: string, ip: string | null) {
   const form = new FormData();
   form.append("secret", process.env.TURNSTILE_SECRET_KEY!);
   form.append("response", token);
   if (ip) form.append("remoteip", ip);
-  const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: form });
-  return res.ok && ((await res.json()) as { success?: boolean }).success === true;
+  const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: form, signal: AbortSignal.timeout(8000) });
+  const result = (await res.json()) as { success?: boolean; "error-codes"?: string[] };
+  const codes = result["error-codes"] ?? [];
+  if (codes.some((code) => SETUP_ERRORS.includes(code))) throw new Error(codes.join(", "));
+  return result.success === true;
 }
 
 export async function POST(request: Request) {
@@ -34,7 +40,12 @@ export async function POST(request: Request) {
   if (!(await allow(`iletisim:${await visitorId(request)}`, 5, 3600))) return json({ error: "sinir" }, 429);
 
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null;
-  if (typeof input.token !== "string" || !(await human(input.token, ip))) return json({ error: "dogrulanamadi" }, 400);
+  try {
+    if (typeof input.token !== "string" || !(await human(input.token, ip))) return json({ error: "dogrulanamadi" }, 400);
+  } catch (error) {
+    console.error("Turnstile doğrulaması çalışmadı:", error instanceof Error ? error.message : "bilinmiyor");
+    return json({ error: "gonderilemedi" }, 502);
+  }
 
   // Hedefler bağımsız: biri başarılıysa talep kaybolmamıştır.
   const [email, notion] = await Promise.allSettled([
@@ -60,10 +71,12 @@ async function sendEmail(locale: Locale, brief: ReturnType<typeof validateBrief>
       subject: briefSubject(locale, brief),
       text: briefBody(locale, brief),
     }),
+    signal: AbortSignal.timeout(10_000),
   });
-  // Hata ayrıntısı loglanır ama formdaki kişisel bilgi loglanmaz.
+  // Hatanın kodu ve adı loglanır; açıklaması adres içerebildiği için loglanmaz.
   if (!res.ok) {
-    console.error("İletişim e-postası gönderilemedi:", res.status);
+    const { name } = (await res.json().catch(() => ({}))) as { name?: string };
+    console.error("İletişim e-postası gönderilemedi:", res.status, name ?? "");
     throw new Error("resend");
   }
 }
