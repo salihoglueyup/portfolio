@@ -162,9 +162,14 @@ test.describe("Boğaz'daki vapur", () => {
     }).toPass();
     // 768 birimlik çizimin %70'i, vapurun durduğu yerin ortası 237
     await expect.poll(async () => Math.round((await x(page)) / 5), { timeout: 10_000 }).toBe(Math.round((768 * 0.7 - 237) / 5));
-    await page.waitForTimeout(600);
-    const son = await x(page);
-    await page.waitForTimeout(200);
+    // Yavaşlayarak yanaşır: iki bakış arasında yeri değişmeyene kadar beklenir, sonra da yerinde kaldığına bakılır
+    let son = NaN;
+    await expect(async () => {
+      const once = son;
+      son = await x(page);
+      expect(son).toBe(once);
+    }).toPass({ intervals: [300], timeout: 10_000 });
+    await page.waitForTimeout(500);
     expect(await x(page)).toBe(son);
   });
 
