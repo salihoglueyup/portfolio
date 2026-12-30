@@ -132,7 +132,7 @@ export function ProjectView({ locale, project, children }: { locale: Locale; pro
         prev={{ href: paths[locale].project(prev.slug), title: prev.title, label: t.prev }}
         next={{ href: paths[locale].project(next.slug), title: next.title, label: t.next }}
       />
-      <ClosingContact locale={locale} text={t.cta} service={serviceForTags(locale, project.tags)} />
+      <ClosingContact locale={locale} text={t.cta} service={serviceForTags(locale, project.tags)} ileri />
       <BackToTop label={ui[locale].blog.top} />
     </Sayfa>
   );

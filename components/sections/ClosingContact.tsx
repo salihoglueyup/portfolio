@@ -8,8 +8,8 @@ import type { Locale } from "@/lib/i18n";
 import type { Service } from "@/lib/types";
 import { ui } from "@/lib/ui";
 
-/** Sayfa sonundaki kısa davet. Hizmet verilirse konusu seçili forma götürür, yoksa ana sayfadaki iletişim bölümüne. */
-export function ClosingContact({ locale, text, service }: { locale: Locale; text: string; service?: Service }) {
+/** Sayfa sonundaki kısa davet. Hizmet verilirse konusu seçili forma götürür, yoksa ana sayfadaki iletişim bölümüne. `ileri`: hizmetler menüde bulunulan sayfanın sağındadır. */
+export function ClosingContact({ locale, text, service, ileri }: { locale: Locale; text: string; service?: Service; ileri?: boolean }) {
   return (
     <>
       <div aria-hidden="true" className="bant" />
@@ -17,7 +17,7 @@ export function ClosingContact({ locale, text, service }: { locale: Locale; text
         <div className="ic py-6">
           <p className="text-xl font-semibold leading-snug tracking-tight">{text}</p>
           <div className="mt-4 flex flex-wrap gap-2.5">
-            <Link href={contactHref(locale, service)} transitionTypes={service ? ILERI : GERI} className="dugme dugme-dolu">
+            <Link href={contactHref(locale, service)} transitionTypes={ileri && service ? ILERI : GERI} className="dugme dugme-dolu">
               <Mail className="size-4" /> {ui[locale].hero.contact}
             </Link>
             <CopyEmailButton locale={locale} email={profile.email} />

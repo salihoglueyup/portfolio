@@ -300,6 +300,44 @@ test.describe("sayfadan sayfaya", () => {
     await expect.poll(() => page.evaluate(() => (window as unknown as { cizim?: string }).cizim)).toBe("sayfa-gir");
   });
 
+  test("yeni sayfada görünen eşi olmayan başlık birden kaybolmaz, sayfasıyla birlikte çıkar", async ({ page, isMobile }) => {
+    test.skip(isMobile);
+    await izle(page);
+    await ac(page, "/yazilar/kucuk-isletmede-otomasyon");
+    await page.locator("main:visible").getByRole("link", { name: "Ana sayfa" }).click();
+    await expect.poll(() => yonler(page)).toEqual(["geri"]);
+    expect((await gecisler(page))[0].oynayan).toContain("old(yazi-kucuk-isletmede-otomasyon)");
+  });
+
+  test("telefon menüsünden ve aramadan gidilince geçiş yarıda kesilmez", async ({ page, isMobile }) => {
+    await page.addInitScript(() => {
+      const w = window as unknown as { sure?: number };
+      const start = document.startViewTransition?.bind(document) as (o: unknown) => ViewTransition;
+      if (!start) return;
+      document.startViewTransition = ((o: unknown) => {
+        const transition = start(o);
+        transition.ready.then(async () => {
+          const t = performance.now();
+          await transition.finished;
+          w.sure = performance.now() - t;
+        });
+        return transition;
+      }) as typeof document.startViewTransition;
+    });
+    await ac(page, "/yazilar/kucuk-isletmede-otomasyon");
+    if (isMobile) {
+      await page.getByRole("button", { name: "Menüyü aç" }).click();
+      await page.getByRole("dialog").getByRole("link", { name: "Yazılar", exact: true }).click();
+    } else {
+      await aramaAc(page);
+      await page.getByRole("dialog").getByRole("combobox").fill("Yazılar");
+      await page.keyboard.press("Enter");
+    }
+    await expect(page).toHaveURL(/\/yazilar$/);
+    // Gelen sayfa 400 ms sürer
+    await expect.poll(() => page.evaluate(() => (window as unknown as { sure?: number }).sure ?? 0)).toBeGreaterThan(380);
+  });
+
   test("hareket azaltmada hiçbir parça oynamaz", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await izle(page);

@@ -239,6 +239,21 @@ body {
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
+    types: dil;
+  }
+}
+/* Önce eskisi söner, sonra yenisi gelir: iki dilin yazısı üst üste binmez */
+html:active-view-transition-type(dil)::view-transition-old(root) {
+  mix-blend-mode: normal;
+  animation: 100ms ease-out both page-out;
+}
+html:active-view-transition-type(dil)::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: var(--sure-orta) ease-out 100ms both dil-gir;
+}
+@keyframes dil-gir {
+  from {
+    opacity: 0;
   }
 }
 /* Üst menü yerinde durur, kayan sayfa altından geçer. Tema dairesi menüyü de boyadığı için orada ayrılmaz. */
@@ -259,8 +274,19 @@ html:not(:active-view-transition-type(tema)) .arama {
 ::view-transition-old(ust-menu) {
   display: none;
 }
+/* Gelen sayfa kaydırılmış açılırsa da menünün altından geçer; menü çizgisi ve kapanan pencere menünün önündedir */
+::view-transition-group(ust-menu) {
+  z-index: 1;
+}
+::view-transition-group(menu-cizgi) {
+  z-index: 2;
+}
+::view-transition-group(yan-menu),
+::view-transition-group(arama) {
+  z-index: 3;
+}
 /* Menüdeki sayfa işareti (components/layout/NavLinks.tsx) eski bağlantının altından yenisinin altına kayar */
-html:not(:active-view-transition-type(tema)) .menu-cizgi {
+html:not(:active-view-transition-type(tema, dil)) .menu-cizgi {
   view-transition-name: menu-cizgi;
 }
 ::view-transition-group(menu-cizgi) {
@@ -327,8 +353,18 @@ html:not(:active-view-transition-type(tema)) .menu-cizgi {
   --kayma: 4rem;
   animation: var(--sure-gecis) var(--yavaslayan) 80ms both sayfa-gir;
 }
-::view-transition-old(.cizim):only-child {
-  --kayma: 4rem;
+/* Yeni sayfada görünen eşi yoksa sayfasıyla birlikte, onun gittiği yöne çıkar */
+html {
+  --cikis: 4rem;
+}
+html:active-view-transition-type(ileri) {
+  --cikis: -4rem;
+}
+::view-transition-old(.cizim):only-child,
+::view-transition-old(.tasin):only-child,
+::view-transition-old(.tasinan-baslik):only-child {
+  --kayma: var(--cikis);
+  display: block;
   animation: var(--sure-kisa) ease-out both sayfa-cik;
 }
 
@@ -529,14 +565,16 @@ article h2:is(#sınırlar, #limitations, #veri-hakkında, #about-the-data) + p {
 
 /* Açılan pencereler (arama, telefon menüsü) ve arkalarındaki perde yerine kayarak gelir.
    Desteklemeyen tarayıcıda bugünkü gibi anında açılır; hareket azaltmada geçiş yoktur. */
+/* Kapanan pencere görünmez olduktan sonra da bir süre durur: sayfa geçişi sürerken kaldırılırsa tarayıcı geçişi yarıda keser */
 .acilir-pencere {
   transition:
     opacity var(--sure-kisa) ease-out,
     translate var(--sure-orta) var(--yavaslayan),
-    overlay var(--sure-orta) allow-discrete,
-    display var(--sure-orta) allow-discrete;
+    overlay 800ms allow-discrete,
+    display 800ms allow-discrete;
 }
 .acilir-pencere:not([open]) {
+  pointer-events: none;
   opacity: 0;
   translate: var(--gelis, 0 8px);
 }
