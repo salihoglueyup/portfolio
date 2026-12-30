@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { Kaydirici } from "@/components/lab/Kaydirici";
 import { SpokenResult } from "@/components/ui/SpokenResult";
 import { sendDraft } from "@/lib/briefDraft";
+import { GERI } from "@/lib/gecis";
 import type { Locale } from "@/lib/i18n";
 import { TOOL_TITLES } from "@/lib/tools/basliklar";
 import { WORK_WEEKS, automationSavings, savingsNote } from "@/lib/tools/otomasyon";
@@ -138,6 +139,7 @@ export function OtomasyonHesapFormu({ locale, service, contactHref, duz }: { loc
         )}
         <Link
           href={contactHref}
+          transitionTypes={GERI}
           onNavigate={() => sendDraft({ source: "hesap", target: contactHref.split("#")[1], service, note: savingsNote(locale, input, withCost), prompt: t.prompt })}
           className="dugme"
         >

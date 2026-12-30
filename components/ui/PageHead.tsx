@@ -8,6 +8,7 @@ export function PageHead({
   locale,
   crumbs,
   icon,
+  gecis,
   kicker,
   title,
   lead,
@@ -17,8 +18,10 @@ export function PageHead({
   locale: Locale;
   crumbs?: [name: string, path: string][];
   icon?: LucideIcon;
+  /** Simgenin geçiş adı (Simge.tsx) */
+  gecis?: string;
   kicker?: React.ReactNode;
-  title: string;
+  title: React.ReactNode;
   lead?: string;
   /** Cümle uzunluğundaki başlık (yazılar) bir boy küçük durur */
   long?: boolean;
@@ -36,7 +39,7 @@ export function PageHead({
       {!crumbs && <div aria-hidden="true" className="bant" />}
       <div className="satir">
         <div className="ic flex items-center gap-3.5 pb-2 pt-7">
-          {icon && <Simge icon={icon} className="mt-1 size-9! [&>svg]:size-5" />}
+          {icon && <Simge icon={icon} className="mt-1 size-9! [&>svg]:size-5" gecis={gecis} />}
           <h1
             className={`min-w-0 text-balance font-[620] tracking-tight ${long ? "text-[min(1.75rem,7.6vw)] leading-tight sm:text-[2.125rem] sm:leading-tight" : "text-[min(2.1rem,9vw)] leading-tight sm:text-[2.5rem]"}`}
           >

@@ -5,6 +5,7 @@ import { PrintButton } from "@/components/ui/PrintButton";
 import { Sayfa } from "@/components/ui/Sayfa";
 import { profiles } from "@/lib/data/profile";
 import { RESUME_PDF, RESUME_UPDATED, resume, type Entry } from "@/lib/data/resume";
+import { GERI } from "@/lib/gecis";
 import { paths, type Locale } from "@/lib/i18n";
 import { resumeHash } from "@/lib/ozgecmisOzeti";
 import { resumeProjects } from "@/lib/resumeProjects";
@@ -133,7 +134,7 @@ export function ResumeView({ locale }: { locale: Locale }) {
             <li key={p.slug} className="break-inside-avoid">
               <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                 <p className="font-medium">
-                  <Link href={paths[locale].project(p.slug)} className="underline decoration-line underline-offset-4 hover:text-accent print:no-underline">
+                  <Link href={paths[locale].project(p.slug)} transitionTypes={GERI} className="underline decoration-line underline-offset-4 hover:text-accent print:no-underline">
                     {p.title}
                   </Link>{" "}
                   <span className="font-normal text-muted">· {p.stack.slice(0, 4).join(", ")}</span>

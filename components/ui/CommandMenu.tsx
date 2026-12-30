@@ -6,6 +6,7 @@ import { ArrowLeft, Search, Sparkles } from "lucide-react";
 import { AskAnswer } from "@/components/ui/AskAnswer";
 import { filterCommands, type CommandItem } from "@/lib/command";
 import { OPEN_COMMAND_MENU } from "@/lib/events";
+import { menuYonu } from "@/lib/gecis";
 import { switchPath, type Locale } from "@/lib/i18n";
 import { toggleTheme } from "@/lib/theme";
 import { ui } from "@/lib/ui";
@@ -80,7 +81,7 @@ export function CommandMenu({
     const other: Locale = locale === "tr" ? "en" : "tr";
     // Diller ayrı kök düzenler olduğu için tam sayfa yüklenir.
     if (item.action === "language") return void (window.location.href = switchPath(window.location.pathname, other));
-    if (item.href) router.push(item.href);
+    if (item.href) router.push(item.href, { transitionTypes: menuYonu(window.location.pathname, item.href, locale) });
   }
 
   function onInputKey(event: React.KeyboardEvent) {

@@ -22,7 +22,7 @@ function List({ locale, pathname }: { locale: Locale; pathname: string }) {
       <Link
         key={link.href}
         href={link.href}
-        transitionTypes={menuYonu(pathname, link.href, paths[locale].home)}
+        transitionTypes={menuYonu(pathname, link.href, locale)}
         aria-current={active ? "page" : undefined}
         className="relative whitespace-nowrap py-1 hover:text-fg aria-[current=page]:text-fg"
       >
@@ -41,6 +41,31 @@ export function NavLinks({ locale }: { locale: Locale }) {
 /** Adres henüz bilinmezken (ön üretim) gösterilen, işaretsiz menü. */
 export function NavLinksFallback({ locale }: { locale: Locale }) {
   return <List locale={locale} pathname="" />;
+}
+
+const altLinks = (locale: Locale) => [...links(locale), { href: paths[locale].tools, label: ui[locale].tools.title }];
+
+/** Sayfanın altındaki bağlantılar: üst menüdekiler ve Araçlar, aynı yönle */
+export function AltMenu({ locale }: { locale: Locale }) {
+  return <AltListe locale={locale} pathname={usePathname()} />;
+}
+
+export function AltMenuFallback({ locale }: { locale: Locale }) {
+  return <AltListe locale={locale} pathname="" />;
+}
+
+function AltListe({ locale, pathname }: { locale: Locale; pathname: string }) {
+  return (
+    <ul className="flex flex-wrap gap-x-5">
+      {altLinks(locale).map(({ href, label }) => (
+        <li key={href}>
+          <Link href={href} transitionTypes={menuYonu(pathname, href, locale)} className="inline-block py-1 hover:text-fg">
+            {label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 function Switch({ locale, pathname }: { locale: Locale; pathname: string }) {

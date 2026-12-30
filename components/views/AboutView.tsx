@@ -9,6 +9,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHead } from "@/components/ui/PageHead";
 import { Sayfa } from "@/components/ui/Sayfa";
 import { profiles } from "@/lib/data/profile";
+import { GERI, ILERI } from "@/lib/gecis";
 import { paths, type Locale } from "@/lib/i18n";
 import { aboutGraph } from "@/lib/jsonld";
 import { ui } from "@/lib/ui";
@@ -31,10 +32,10 @@ export function AboutView({ locale }: { locale: Locale }) {
           {profile.availability && <p>{profile.availability}</p>}
         </div>
         <div className="mt-5 flex flex-wrap gap-2.5">
-          <Link href={paths[locale].section("iletisim")} className="dugme dugme-dolu">
+          <Link href={paths[locale].section("iletisim")} transitionTypes={GERI} className="dugme dugme-dolu">
             <Mail className="size-4" /> {ui[locale].hero.contact}
           </Link>
-          <Link href={paths[locale].resume} className="dugme">
+          <Link href={paths[locale].resume} transitionTypes={ILERI} className="dugme">
             <FileText className="size-4" /> {t.resume}
           </Link>
           <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="dugme">

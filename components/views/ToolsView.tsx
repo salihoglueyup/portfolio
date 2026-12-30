@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHead } from "@/components/ui/PageHead";
 import { Sayfa } from "@/components/ui/Sayfa";
 import { SayfaIzi } from "@/components/ui/SayfaIzi";
+import { GERI } from "@/lib/gecis";
 import { paths, type Locale } from "@/lib/i18n";
 import { toolsGraph } from "@/lib/jsonld";
 import { getPosts } from "@/lib/posts";
@@ -37,7 +38,7 @@ export function ToolsView({ locale }: { locale: Locale }) {
             <Satir>
               <Tool locale={locale} duz />
               {post && (
-                <Link href={paths[locale].post(post.slug)} className="mt-6 inline-block max-w-full py-1 text-accent underline underline-offset-4 hover:text-fg">
+                <Link href={paths[locale].post(post.slug)} transitionTypes={GERI} className="mt-6 inline-block max-w-full py-1 text-accent underline underline-offset-4 hover:text-fg">
                   {t.related}: {post.title} <ArrowRight className="inline size-4" />
                 </Link>
               )}

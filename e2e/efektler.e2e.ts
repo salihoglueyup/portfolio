@@ -235,3 +235,128 @@ test("JavaScript kapalıyken ve baskıda tablo, akış ve çizim tamdır", async
   await expect(page.locator(".katki-kaydir[data-ciz]")).toHaveCount(0);
   await context.close();
 });
+
+test.describe("sayfadan sayfaya", () => {
+  /** Her geçişin yönünü ve oynayan parçalarını yazar */
+  const izle = (page: Page) =>
+    page.addInitScript(() => {
+      const w = window as unknown as { gecis: { yon: string; oynayan: string[]; hata?: string }[] };
+      w.gecis = [];
+      const start = document.startViewTransition?.bind(document) as (o: unknown) => ViewTransition;
+      if (!start) return;
+      document.startViewTransition = ((o: { types?: string[] }) => {
+        const transition = start(o);
+        const yon = o.types?.join() || "yok";
+        transition.ready.then(
+          () => w.gecis.push({ yon, oynayan: document.getAnimations().flatMap((a) => (a.effect as KeyframeEffect).pseudoElement?.match(/view-transition-(.+)/)?.[1] ?? []) }),
+          (e) => w.gecis.push({ yon, oynayan: [], hata: String(e) }),
+        );
+        return transition;
+      }) as typeof document.startViewTransition;
+    });
+  const gecisler = (page: Page) => page.evaluate(() => (window as unknown as { gecis: { yon: string; oynayan: string[]; hata?: string }[] }).gecis);
+  /** Kısayol sayfa hazır olunca dinlenir, o yüzden açılana kadar basılır */
+  const aramaAc = (page: Page) =>
+    expect(async () => {
+      await page.keyboard.press("Control+k");
+      await expect(page.getByRole("dialog")).toBeVisible({ timeout: 500 });
+    }).toPass();
+  const yonler = async (page: Page) => (await gecisler(page)).map((g) => g.yon);
+
+  for (const [from, to, parca] of [
+    ["/hizmetler", "/hizmetler/guvenlik", "simge-hizmet-security"],
+    ["/en/services", "/en/services/security", "simge-hizmet-security"],
+    ["/projeler", "/projeler/univercity", "simge-proje-univercity"],
+    ["/yazilar", "/yazilar/kucuk-isletmede-otomasyon", "yazi-kucuk-isletmede-otomasyon"],
+    ["/", "/yazilar/kucuk-isletmede-otomasyon", "yazi-kucuk-isletmede-otomasyon"],
+  ]) {
+    test(`${from} sayfasında tıklanan satırın parçası ${to} sayfasına taşınır, yalnızca o`, async ({ page }) => {
+      await izle(page);
+      await ac(page, from);
+      await page.locator(`main:visible a[href="${to}"]`).first().click();
+      await expect(page).toHaveURL(new RegExp(`${to}$`));
+      await expect.poll(async () => (await gecisler(page)).length).toBe(1);
+      const [{ yon, oynayan, hata }] = await gecisler(page);
+      expect(hata).toBeUndefined();
+      expect(yon).toBe("ileri");
+      expect(oynayan.filter((n) => /^group\((simge|yazi)-/.test(n))).toEqual([`group(${parca})`]);
+    });
+  }
+
+  test("telefonda listede olmayan çizim sayfayla birlikte kayar", async ({ page, isMobile }) => {
+    test.skip(!isMobile);
+    await izle(page);
+    await ac(page, "/projeler");
+    await page.evaluate(() => {
+      const w = window as unknown as { cizim?: string };
+      const bak = () => {
+        const a = document.getAnimations().find((a) => (a.effect as KeyframeEffect).pseudoElement === "::view-transition-new(cizim-univercity)");
+        if (a) w.cizim = (a as CSSAnimation).animationName;
+        else requestAnimationFrame(bak);
+      };
+      bak();
+    });
+    await page.locator('main:visible a[href="/projeler/univercity"]').first().click();
+    await expect.poll(() => page.evaluate(() => (window as unknown as { cizim?: string }).cizim)).toBe("sayfa-gir");
+  });
+
+  test("hareket azaltmada hiçbir parça oynamaz", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await izle(page);
+    await ac(page, "/hizmetler");
+    await page.locator('main:visible a[href="/hizmetler/guvenlik"]').first().click();
+    await expect(page).toHaveURL(/guvenlik$/);
+    await expect.poll(async () => (await gecisler(page)).length).toBe(1);
+    // Kökü React kendisi gizler, görünen bir hareket değildir
+    expect((await gecisler(page))[0].oynayan.filter((n) => !n.endsWith("(root)"))).toEqual([]);
+  });
+
+  test("arama ve alt menü de menüdeki sıraya göre kayar, sayfanın kendi bölümüne giderken kaymaz", async ({ page }) => {
+    await izle(page);
+    await ac(page, "/hakkimda");
+    await page.getByRole("contentinfo").getByRole("link", { name: "Araçlar" }).click();
+    await expect(page).toHaveURL(/araclar$/);
+    await expect.poll(() => yonler(page)).toEqual(["ileri"]);
+    await aramaAc(page);
+    await page.getByRole("dialog").getByRole("combobox").fill("Hizmetler");
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/hizmetler$/);
+    await expect.poll(() => yonler(page)).toEqual(["ileri", "geri"]);
+
+    await ac(page, "/");
+    await aramaAc(page);
+    await page.getByRole("dialog").getByRole("combobox").fill("İletişim");
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/#iletisim$/);
+    await page.waitForTimeout(400);
+    expect((await gecisler(page)).flatMap((g) => g.oynayan).filter((n) => !n.endsWith("(root)"))).toEqual([]);
+  });
+
+  test("telefon menüsünde sağdaki sayfaya ileri, soldakine geri gidilir", async ({ page, isMobile }) => {
+    test.skip(!isMobile);
+    await izle(page);
+    await ac(page, "/projeler");
+    for (const name of ["Yazılar", "Hizmetler"]) {
+      await page.getByRole("button", { name: "Menüyü aç" }).click();
+      await page.getByRole("dialog").getByRole("link", { name, exact: true }).click();
+      await expect(page.getByRole("heading", { level: 1 }).filter({ visible: true })).toBeVisible();
+      await expect(page.getByRole("dialog")).toBeHidden();
+      await page.waitForTimeout(700);
+    }
+    expect(await yonler(page)).toEqual(["ileri", "geri"]);
+  });
+
+  for (const reducedMotion of ["no-preference", "reduce"] as const) {
+    test(`dil değişince sayfa ${reducedMotion === "reduce" ? "hareket azaltmada doğrudan açılır" : "yumuşayarak döner"}`, async ({ page, isMobile }) => {
+      test.skip(isMobile);
+      await page.emulateMedia({ reducedMotion });
+      await page.addInitScript(() => addEventListener("pagereveal", (e) => ((window as unknown as { yumusak: boolean }).yumusak = !!e.viewTransition)));
+      await ac(page, "/hizmetler");
+      test.skip(!(await page.evaluate(() => "onpagereveal" in window)), "tarayıcı desteklemiyor");
+      await page.getByRole("banner").getByRole("link", { name: /EN$/ }).click();
+      await expect(page).toHaveURL(/\/en\/services$/);
+      await expect.poll(() => page.evaluate(() => (window as unknown as { yumusak?: boolean }).yumusak)).toBe(reducedMotion !== "reduce");
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    });
+  }
+});

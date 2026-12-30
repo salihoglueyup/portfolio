@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { Suspense } from "react";
-import { LanguageSwitch, LanguageSwitchFallback } from "@/components/layout/NavLinks";
+import { AltMenu, AltMenuFallback, LanguageSwitch, LanguageSwitchFallback } from "@/components/layout/NavLinks";
 import { profiles } from "@/lib/data/profile";
 import { paths, type Locale } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
@@ -11,14 +10,6 @@ export function Footer({ locale }: { locale: Locale }) {
   const profile = profiles[locale];
   const t = ui[locale];
   const p = paths[locale];
-  const pages = [
-    { href: p.projects, label: t.nav.projects },
-    { href: p.services, label: t.nav.services },
-    { href: p.blog, label: t.nav.blog },
-    { href: p.about, label: t.nav.about },
-    { href: p.resume, label: t.command.resume },
-    { href: p.tools, label: t.tools.title },
-  ];
   // GitHub, LinkedIn ve e-posta; ardından takip için RSS ve yapay zekâ araçları için düz metin
   const others = [
     { href: `mailto:${profile.email}`, label: t.footer.email },
@@ -33,15 +24,9 @@ export function Footer({ locale }: { locale: Locale }) {
       <div aria-hidden="true" className="bant" />
       <div className="satir">
         <nav aria-label={t.footer.label} className="ic py-4">
-          <ul className="flex flex-wrap gap-x-5">
-            {pages.map(({ href, label }) => (
-              <li key={href}>
-                <Link href={href} className={link}>
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <Suspense fallback={<AltMenuFallback locale={locale} />}>
+            <AltMenu locale={locale} />
+          </Suspense>
           <ul className="flex flex-wrap gap-x-5">
             {others.map(({ href, label, external }) => (
               <li key={label}>

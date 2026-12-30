@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Mail } from "lucide-react";
 import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
 import { profile } from "@/lib/data/profile";
+import { GERI, ILERI } from "@/lib/gecis";
 import { contactHref } from "@/lib/related";
 import type { Locale } from "@/lib/i18n";
 import type { Service } from "@/lib/types";
@@ -16,7 +17,7 @@ export function ClosingContact({ locale, text, service }: { locale: Locale; text
         <div className="ic py-6">
           <p className="text-xl font-semibold leading-snug tracking-tight">{text}</p>
           <div className="mt-4 flex flex-wrap gap-2.5">
-            <Link href={contactHref(locale, service)} className="dugme dugme-dolu">
+            <Link href={contactHref(locale, service)} transitionTypes={service ? ILERI : GERI} className="dugme dugme-dolu">
               <Mail className="size-4" /> {ui[locale].hero.contact}
             </Link>
             <CopyEmailButton locale={locale} email={profile.email} />

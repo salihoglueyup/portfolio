@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Plus, X } from "lucide-react";
 import { SpokenResult } from "@/components/ui/SpokenResult";
 import { sendDraft } from "@/lib/briefDraft";
+import { GERI } from "@/lib/gecis";
 import type { Locale } from "@/lib/i18n";
 import { TOOL_TITLES } from "@/lib/tools/basliklar";
 import { CHECKS, MAX_TASKS, NAME_LIMIT, rankTasks, reasonFor, tasksNote, weeklyTime, type Check, type Task } from "@/lib/tools/ilkIs";
@@ -179,6 +180,7 @@ export function IlkIsFormu({ locale, service, contactHref, duz }: { locale: Loca
             </ol>
             <Link
               href={contactHref}
+              transitionTypes={GERI}
               onNavigate={() => sendDraft({ source: "liste", target: contactHref.split("#")[1], service, note: tasksNote(locale, ranked), prompt: t.prompt })}
               className="dugme mt-5"
             >

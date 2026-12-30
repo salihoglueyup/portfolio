@@ -4,6 +4,7 @@ import { IsTeklifiBaglantisi } from "@/components/sections/IsTeklifiBaglantisi";
 import { Bilgi } from "@/components/ui/Bilgi";
 import { Bolum, Satir } from "@/components/ui/Bolum";
 import { profiles } from "@/lib/data/profile";
+import { ILERI } from "@/lib/gecis";
 import { paths, type Locale } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
 
@@ -22,7 +23,7 @@ export function Isveren({ locale }: { locale: Locale }) {
         </dl>
         <div className="mt-5 flex flex-wrap gap-2.5">
           <IsTeklifiBaglantisi locale={locale} />
-          <Link href={paths[locale].resume} className="dugme">
+          <Link href={paths[locale].resume} transitionTypes={ILERI} className="dugme">
             <FileText className="size-4" /> {t.resume.title}
           </Link>
         </div>

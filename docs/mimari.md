@@ -68,7 +68,7 @@ Sayfa 48rem genişliğinde tek sütundur ve satırlardan kurulur:
 
 Yeni bölüm `Bolum` bileşeniyle açılır (bant, başlık, içerik). Köşeler düzdür, gölge ve kart yoktur. Bant yeni bir konuya geçildiğini söyler: sayfa sonundaki yardımcı bölümler (`kucuk`) küçük başlık alır, art arda gelenler yalnızca çizgiyle ayrılır (`bant={false}`).
 
-Hareket süreleri üç değişkendedir: `--sure-kisa` (dokunma, renk), `--sure-orta` (yer değiştirme), `--sure-uzun` (açılış, sayfa geçişi). `prefers-reduced-motion` açıkken hareket kapanır. Sürekli çalışan animasyon eklenmez; bunu `e2e/etkilesim.e2e.ts` denetler.
+Hareket süreleri değişkenlerdedir: `--sure-kisa` (dokunma, renk), `--sure-orta` (yer değiştirme), `--sure-uzun` (açılış). Sayfa geçişinin iki süresi ayrıdır: `--sure-gecis` (yeni sayfanın gelişi) ve `--sure-tasima` (listeden sayfaya taşınan parça). `prefers-reduced-motion` açıkken hareket kapanır. Sürekli çalışan animasyon eklenmez; bunu `e2e/etkilesim.e2e.ts` denetler.
 
 Sayfa açılırken kendiliğinden başlayan en çok bir hareket olur; aşağı inildikçe yalnızca çizgiler çizilir. Ad, tanıtım, düğme ve gerçek yazı hiç beklemez. Çizimin bitmiş hâli varsayılandır, gizli hâli yalnızca `@keyframes` içinde durur; baskıda, hareket azaltmada ve JavaScript kapalıyken çizim tam görünür.
 
@@ -113,7 +113,8 @@ Sayfa açılırken kendiliğinden başlayan en çok bir hareket olur; aşağı i
 - Seçim `localStorage` (`tema`) içinde tutulur. Seçim yoksa site aydınlık açılır, sistem ayarına bakılmaz (`lib/theme.ts`). Betik `<body>` başında çalışır; yanlış temanın bir an görünmesini önler.
 - Ctrl+K / ⌘K menüsü (`components/ui/CommandMenu.tsx`) öğelerini build sırasında `Header.tsx` içindeki `commandItems` üretir: sayfalar, hizmetler, projeler, yazılar, dil ve tema.
 
-- Sayfa geçişleri React `<ViewTransition>` ile kısa bir yumuşamadır; hareket azaltma ayarında kapanır. Her sayfanın gövdesi `components/ui/Sayfa.tsx`tir: geçiş düzende dursaydı kaydırılmış sayfa yerinden uçardı. Yön bağlantıdaki `transitionTypes`tan gelir (`lib/gecis.ts`): içeri girerken sağdan, listeye dönerken soldan. Tarayıcının geri düğmesinde oynamaz.
+- Sayfa geçişleri React `<ViewTransition>` ile kısa bir yumuşamadır; hareket azaltma ayarında kapanır. Her sayfanın gövdesi `components/ui/Sayfa.tsx`tir: geçiş düzende dursaydı kaydırılmış sayfa yerinden uçardı. Yön bağlantıdaki `transitionTypes`tan gelir (`lib/gecis.ts`): içeri girerken ve menüde sağa gidince sağdan, listeye dönerken ve sola gidince soldan. Tıklanan satırın çizimi (`Pafta.tsx`), simgesi (`Simge.tsx`, `gecis`) ya da yazı başlığı (`TasinanBaslik.tsx`) yeni sayfadaki yerine taşınır; bir geçiş adı sayfada bir kez geçer. Tarayıcının geri düğmesinde oynamaz.
+- Diller ayrı kök düzenler olduğu için dil değişince sayfa baştan yüklenir; oradaki yumuşama CSS'teki `@view-transition` kuralıdır, desteklemeyen tarayıcı doğrudan açar.
 
 ## IndexNow
 

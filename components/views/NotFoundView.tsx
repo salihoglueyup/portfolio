@@ -5,6 +5,7 @@ import { Cizim404 } from "@/components/ui/Cizim";
 import { PageHead } from "@/components/ui/PageHead";
 import { Sayfa } from "@/components/ui/Sayfa";
 import { SearchButton } from "@/components/ui/SearchButton";
+import { GERI, ILERI } from "@/lib/gecis";
 import { paths, type Locale } from "@/lib/i18n";
 import { getPosts } from "@/lib/posts";
 import { features } from "@/lib/server/env";
@@ -29,7 +30,7 @@ export function NotFoundView({ locale, english }: { locale: Locale; english?: bo
       </div>
       <PageHead locale={locale} title={t.notFound.title} lead={t.notFound.lead}>
         <div className="mt-4 flex flex-wrap gap-2.5">
-          <Link href={p.home} className="dugme dugme-dolu">
+          <Link href={p.home} transitionTypes={GERI} className="dugme dugme-dolu">
             {t.notFound.home}
           </Link>
           <SearchButton label={features.assistant() ? t.menu.searchAsk : t.menu.search} />
@@ -46,7 +47,7 @@ export function NotFoundView({ locale, english }: { locale: Locale; english?: bo
           <ul>
             {suggestions.map((link) => (
               <li key={link.href} className="satir">
-                <Link href={link.href} className="ic flex items-center justify-between py-3 font-[550] hover:bg-surface">
+                <Link href={link.href} transitionTypes={link.href.includes("#") ? GERI : ILERI} className="ic flex items-center justify-between py-3 font-[550] hover:bg-surface">
                   {link.label} <ArrowRight className="size-4 text-muted" />
                 </Link>
               </li>
@@ -60,7 +61,7 @@ export function NotFoundView({ locale, english }: { locale: Locale; english?: bo
             .slice(0, 2)
             .map((post) => (
               <li key={post.slug} className="satir">
-                <Link href={p.post(post.slug)} className={satirBaglantisi}>
+                <Link href={p.post(post.slug)} transitionTypes={ILERI} className={satirBaglantisi}>
                   {post.title}
                 </Link>
               </li>

@@ -6,7 +6,7 @@ import { Katki } from "@/components/ui/Katki";
 import { Kayitlar } from "@/components/ui/Kayitlar";
 import { profiles } from "@/lib/data/profile";
 import { resume } from "@/lib/data/resume";
-import { ILERI } from "@/lib/gecis";
+import { GERI, ILERI } from "@/lib/gecis";
 import { paths, type Locale } from "@/lib/i18n";
 import { projectsForSkill } from "@/lib/related";
 import { ui } from "@/lib/ui";
@@ -69,7 +69,7 @@ function UsedIn({ locale, items }: Props & { items: string[] }) {
               {projects.map(({ slug, title, via }, i) => (
                 <span key={slug}>
                   {i > 0 && ", "}
-                  <Link href={paths[locale].project(slug)} className="underline decoration-line underline-offset-4 hover:text-accent">
+                  <Link href={paths[locale].project(slug)} transitionTypes={GERI} className="underline decoration-line underline-offset-4 hover:text-accent">
                     {title}
                   </Link>
                   {via && ` (${via})`}

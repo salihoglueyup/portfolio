@@ -61,6 +61,7 @@ export function ProjectView({ locale, project, children }: { locale: Locale; pro
           [project.title, paths[locale].project(project.slug)],
         ]}
         icon={projectIcon(project.slug)}
+        gecis={`proje-${project.slug}`}
         title={project.title}
         lead={project.summary}
       >

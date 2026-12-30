@@ -11,6 +11,7 @@ import { Metin } from "@/components/ui/Metin";
 import { PageHead } from "@/components/ui/PageHead";
 import { PrevNext } from "@/components/ui/PrevNext";
 import { ProjeSatirlari } from "@/components/ui/ProjeSatirlari";
+import { TasinanBaslik } from "@/components/ui/TasinanBaslik";
 import { ViewCount } from "@/components/ui/ViewCount";
 import { SayfaIzi } from "@/components/ui/SayfaIzi";
 import { features } from "@/lib/server/env";
@@ -47,7 +48,7 @@ export function PostView({ locale, post, children }: { locale: Locale; post: Pos
             </p>
           </>
         }
-        title={post.title}
+        title={<TasinanBaslik slug={post.slug}>{post.title}</TasinanBaslik>}
         lead={post.summary}
       />
 

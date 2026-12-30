@@ -64,6 +64,7 @@ export function ServiceView({ locale, service }: { locale: Locale; service: Serv
           [service.title, paths[locale].service(service.slug)],
         ]}
         icon={serviceIcon(service.id)}
+        gecis={`hizmet-${service.id}`}
         kicker={service.title}
         title={service.question}
         lead={service.description}

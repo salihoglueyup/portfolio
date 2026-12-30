@@ -43,7 +43,7 @@ export function Hero({ locale }: { locale: Locale }) {
             <a href="#iletisim" className="dugme dugme-dolu">
               <Mail className="size-4" /> {t.contact}
             </a>
-            <Link href={paths[locale].resume} className="dugme">
+            <Link href={paths[locale].resume} transitionTypes={ILERI} className="dugme">
               <FileText className="size-4" /> {ui[locale].resume.title}
             </Link>
             <a href={profile.github} target="_blank" rel="noopener noreferrer" className="dugme">

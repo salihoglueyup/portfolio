@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Bolum, satirBaglantisi } from "@/components/ui/Bolum";
+import { TasinanBaslik } from "@/components/ui/TasinanBaslik";
 import { postDate } from "@/components/views/postDate";
 import { FEATURED_POST } from "@/lib/data/oneCikan";
 import { ILERI } from "@/lib/gecis";
@@ -24,7 +25,7 @@ export function LatestPosts({ locale }: { locale: Locale }) {
           <li key={post.slug} className="satir">
             <Link href={paths[locale].post(post.slug)} transitionTypes={ILERI} className={satirBaglantisi}>
               <span>
-                {post.title}
+                <TasinanBaslik slug={post.slug}>{post.title}</TasinanBaslik>
                 {post === featured && <span className="mt-1 block text-[0.9375rem] font-normal text-muted">{post.summary}</span>}
               </span>
               <time dateTime={post.date} className="bilgi shrink-0 font-normal">

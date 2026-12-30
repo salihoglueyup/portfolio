@@ -9,6 +9,7 @@ import { PageHead } from "@/components/ui/PageHead";
 import { Senaryo } from "@/components/ui/Senaryo";
 import { Sayfa } from "@/components/ui/Sayfa";
 import { servicesByLocale } from "@/lib/data/services";
+import { ILERI } from "@/lib/gecis";
 import { paths, type Locale } from "@/lib/i18n";
 import { servicesPageGraph } from "@/lib/jsonld";
 import { ui } from "@/lib/ui";
@@ -42,7 +43,7 @@ export function ServicesView({ locale }: { locale: Locale }) {
         <Satir>
           <p>
             {t.tools}{" "}
-            <Link href={paths[locale].tools} className="inline-flex items-center gap-1.5 text-accent underline underline-offset-4 hover:text-fg">
+            <Link href={paths[locale].tools} transitionTypes={ILERI} className="inline-flex items-center gap-1.5 text-accent underline underline-offset-4 hover:text-fg">
               {ui[locale].tools.title} <ArrowRight className="size-4" />
             </Link>
           </p>

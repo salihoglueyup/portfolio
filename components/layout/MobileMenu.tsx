@@ -68,7 +68,7 @@ function Panel({ locale, pathname, ask }: { locale: Locale; pathname: string; as
                   <li key={link.href} className="border-b border-line">
                     <Link
                       href={link.href}
-                      transitionTypes={menuYonu(pathname, link.href, p.home)}
+                      transitionTypes={menuYonu(pathname, link.href, locale)}
                       onClick={close}
                       aria-current={active ? "page" : undefined}
                       className="block px-4 py-3 font-[550] hover:bg-surface aria-[current=page]:text-accent"
@@ -84,6 +84,7 @@ function Panel({ locale, pathname, ask }: { locale: Locale; pathname: string; as
           <div className="mt-auto grid gap-2.5 p-4 pt-8">
             <Link
               href={p.section("iletisim")}
+              transitionTypes={menuYonu(pathname, p.home, locale)}
               onClick={close}
               className="dugme dugme-dolu justify-center"
             >
@@ -91,6 +92,7 @@ function Panel({ locale, pathname, ask }: { locale: Locale; pathname: string; as
             </Link>
             <Link
               href={p.resume}
+              transitionTypes={menuYonu(pathname, p.resume, locale)}
               onClick={close}
               className="dugme justify-center"
             >

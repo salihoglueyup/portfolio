@@ -32,10 +32,12 @@
 
 :root {
   color-scheme: light;
-  /* Hareket süreleri tek yerde. Kısa: dokunma ve renk. Orta: yer değiştirme. Uzun: açılış ve sayfa geçişi. */
+  /* Hareket süreleri tek yerde. Kısa: dokunma ve renk. Orta: yer değiştirme. Uzun: açılış. Geçiş: yeni sayfanın gelişi. Taşıma: listeden sayfaya giden parça. */
   --sure-kisa: 160ms;
   --sure-orta: 240ms;
   --sure-uzun: 400ms;
+  --sure-gecis: 320ms;
+  --sure-tasima: 520ms;
   --yavaslayan: cubic-bezier(0.16, 1, 0.3, 1);
   /* Ortadaki 48rem'lik sütunun iki yanında kalan boşluk */
   --kenar: max(0.5rem, 50% - 24rem);
@@ -203,15 +205,15 @@ body {
   animation: var(--sure-kisa) ease-out both page-out;
 }
 ::view-transition-new(.sayfa) {
-  animation: var(--sure-orta) ease-out 80ms both page-in;
+  animation: var(--sure-gecis) ease-out 80ms both page-in;
 }
 ::view-transition-old(.ileri),
 ::view-transition-new(.geri) {
-  --kayma: -2.5rem;
+  --kayma: -4rem;
 }
 ::view-transition-new(.ileri),
 ::view-transition-old(.geri) {
-  --kayma: 2.5rem;
+  --kayma: 4rem;
 }
 ::view-transition-old(.ileri),
 ::view-transition-old(.geri) {
@@ -219,7 +221,7 @@ body {
 }
 ::view-transition-new(.ileri),
 ::view-transition-new(.geri) {
-  animation: var(--sure-orta) var(--yavaslayan) 80ms both sayfa-gir;
+  animation: var(--sure-gecis) var(--yavaslayan) 80ms both sayfa-gir;
 }
 @keyframes sayfa-cik {
   to {
@@ -231,6 +233,12 @@ body {
   from {
     opacity: 0;
     translate: var(--kayma);
+  }
+}
+/* Dil değişince sayfa baştan yüklenir (iki ayrı kök düzen): menü yerinde kalır, eski sayfa yenisine yumuşayarak döner */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
   }
 }
 /* Üst menü yerinde durur, kayan sayfa altından geçer. Tema dairesi menüyü de boyadığı için orada ayrılmaz. */
@@ -299,10 +307,29 @@ html:not(:active-view-transition-type(tema)) .menu-cizgi {
   }
 }
 
-/* Ana sayfadaki ve projeler listesindeki çizim, projenin sayfasındaki çizime büyür */
-::view-transition-group(.cizim) {
-  animation-duration: var(--sure-uzun);
+/* Tıklanan satırın çizimi, simgesi (Simge.tsx) ya da başlığı (TasinanBaslik.tsx) sayfanın başındaki yerine gider */
+::view-transition-group(.cizim),
+::view-transition-group(.tasin),
+::view-transition-group(.tasinan-baslik) {
+  animation-duration: var(--sure-tasima);
   animation-timing-function: var(--yavaslayan);
+}
+/* Başlık iki yerde farklı yerden kırılır: üst üste binmesin diye yalnızca yenisi taşınır, eni kadar büyür, harfleri uzamaz */
+::view-transition-old(.tasinan-baslik) {
+  display: none;
+}
+::view-transition-new(.tasinan-baslik) {
+  height: auto;
+  animation: none;
+}
+/* Telefondaki listede çizim yoktur: projenin çizimi sayfayla birlikte gelir, onunla birlikte gider */
+::view-transition-new(.cizim):only-child {
+  --kayma: 4rem;
+  animation: var(--sure-gecis) var(--yavaslayan) 80ms both sayfa-gir;
+}
+::view-transition-old(.cizim):only-child {
+  --kayma: 4rem;
+  animation: var(--sure-kisa) ease-out both sayfa-cik;
 }
 
 /* Kod renklendirme (rehype-pretty-code): iki temanın rengi de satırda hazır gelir */

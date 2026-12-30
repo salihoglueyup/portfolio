@@ -607,7 +607,7 @@ for (const from of ["/projeler", "/"]) {
   });
 }
 
-test("içeri girerken sayfa ileri, listeye dönerken geri kayar; yan yana sayfalarda yön yoktur", async ({ page, isMobile }) => {
+test("içeri girerken sayfa ileri, listeye dönerken geri kayar; yan yana sayfalarda yön menüdeki sıradadır", async ({ page, isMobile }) => {
   test.skip(isMobile);
   await page.goto("/projeler", { waitUntil: "networkidle" });
   await page.evaluate(() => {
@@ -638,7 +638,10 @@ test("içeri girerken sayfa ileri, listeye dönerken geri kayar; yan yana sayfal
   await expect.poll(seen).toEqual(["ileri true 0", "geri true 0"]);
   await page.getByRole("banner").getByRole("link", { name: "Hizmetler" }).click();
   await expect(page).toHaveURL(/\/hizmetler$/);
-  await expect.poll(seen).toEqual(["ileri true 0", "geri true 0", "yok false 0"]);
+  await expect.poll(seen).toEqual(["ileri true 0", "geri true 0", "ileri true 0"]);
+  await page.getByRole("banner").getByRole("link", { name: "Projeler" }).click();
+  await expect(page).toHaveURL(/\/projeler$/);
+  await expect.poll(seen).toEqual(["ileri true 0", "geri true 0", "ileri true 0", "geri true 0"]);
 });
 
 test.describe("aşağı inildikçe çizilenler", () => {

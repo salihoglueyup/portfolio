@@ -25,7 +25,7 @@ export function ProjeSatirlari({ locale, projects, stack, figures, heading: Head
         return (
           <li key={project.slug} className="satir">
             <Link href={paths[locale].project(project.slug)} transitionTypes={ILERI} className="group grid grid-cols-[auto_minmax(0,1fr)_auto] hover:bg-surface">
-              <Simge icon={projectIcon(project.slug)} className="mx-[min(1rem,4vw)] mt-4" />
+              <Simge icon={projectIcon(project.slug)} className="mx-[min(1rem,4vw)] mt-4" gecis={`proje-${project.slug}`} />
               <span className="block border-l border-dashed border-line py-3.5 pl-[min(1rem,4vw)]">
                 <Heading className="text-[1.0625rem] font-semibold leading-snug group-hover:text-accent">{project.title}</Heading>
                 <span className="bilgi block">{project.note}</span>
