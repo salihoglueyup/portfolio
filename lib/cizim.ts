@@ -5,6 +5,7 @@ type Point = [number, number];
 
 const COS30 = Math.cos(Math.PI / 6);
 const UNIT = 41;
+/** Harfin kalınlığı; app/globals.css'teki yükselme (`--uzama`) buna göre hesaplanır */
 const DEPTH = 24;
 const GAP = 1.1;
 
@@ -20,7 +21,10 @@ const ZERO: Point[] = [[0, 0], [3, 0], [3, 5], [0, 5]];
 const ZERO_HOLE: Point[] = [[1, 1], [2, 1], [2, 4], [1, 4]];
 const S: Point[] = [[0, 0], [3, 0], [3, 1], [1, 1], [1, 2], [3, 2], [3, 5], [0, 5], [0, 4], [2, 4], [2, 3], [0, 3]];
 
-export type Letter = { top: string; sides: string[] };
+/** Yan yüz: `foot` alt kenarının sol ucu, `slope` o kenarın eğimi (derece); harf yükselirken yüz bu kenardan yukarı uzar */
+export type Side = { d: string; foot: Point; slope: number };
+export type Letter = { top: string; sides: Side[] };
+
 
 /**
  * Harfin üst yüzü ve öne bakan yan yüzleri; yan yüzler arkadan öne sıralı çizilir. Deliğin (0) içinde yalnızca
@@ -36,7 +40,11 @@ function letter(shape: Point[], shift: number, hole?: Point[]): Letter {
       return edges.filter(([a, b]) => front * (a[0] - b[0]) > 1e-6);
     })
     .sort(([a, b], [c, d]) => a[1] + b[1] - c[1] - d[1])
-    .map(([a, b]) => `M${at(a)}V${n(a[1] + DEPTH)}L${n(b[0])} ${n(b[1] + DEPTH)}V${n(b[1])}Z`);
+    .map(([a, b]) => ({
+      d: `M${at(a)}V${n(a[1] + DEPTH)}L${n(b[0])} ${n(b[1] + DEPTH)}V${n(b[1])}Z`,
+      foot: [a[0], a[1] + DEPTH] as Point,
+      slope: (Math.atan((b[1] - a[1]) / (b[0] - a[0])) * 180) / Math.PI,
+    }));
   return { top: contours.map((points) => `M${points.map(at).join("L")}Z`).join(""), sides };
 }
 

@@ -825,6 +825,11 @@ main {
 .olcu-imleci[data-acik] {
   opacity: 1;
 }
+@media print {
+  .olcu-imleci {
+    display: none;
+  }
+}
 .olcu-imleci > path {
   stroke-opacity: 0.45;
 }
@@ -839,6 +844,42 @@ main {
   }
   .cizim-harf:hover path {
     stroke: var(--color-accent);
+  }
+}
+/* Harf fareyle yükselir, basınca (telefonda dokununca) tuş gibi iner. Üst yüz `--yukselme` kadar kayar, yan yüzler o kadar uzar;
+   24, harfin kalınlığıdır (lib/cizim.ts). */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .cizim-harf {
+    --uzama: calc(1 + var(--yukselme, 0) / 24);
+  }
+  .cizim-harf > path {
+    translate: 0 calc(var(--yukselme, 0) * -1px);
+  }
+  .cizim-harf > path,
+  .cizim-yan > path {
+    transition:
+      translate var(--sure-uzun) var(--yavaslayan),
+      transform var(--sure-uzun) var(--yavaslayan),
+      fill var(--sure-orta),
+      stroke var(--sure-orta);
+  }
+  .cizim-aci {
+    transition: opacity var(--sure-orta);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .cizim-harf:hover {
+      --yukselme: 14;
+    }
+    /* Açı işareti S'nin köşesine dayanır, harf yükselince boşta kalırdı */
+    .cizim:has(.cizim-harf-3:hover) .cizim-aci {
+      opacity: 0;
+    }
+  }
+  .cizim-harf:active {
+    --yukselme: -12;
+  }
+  .cizim-harf:active :is(.cizim-yuz, .cizim-yan > path) {
+    transition-duration: var(--sure-kisa);
   }
 }
 
@@ -957,6 +998,154 @@ main {
 @media print {
   .adimlar > li::before {
     display: none;
+  }
+}
+
+/* Fareye yakın yerde tarama mavileşir (components/ui/Isik.tsx). Şeridin deseniyle aynı, üstüne tam oturur. */
+@media screen and (hover: hover) and (pointer: fine) {
+  .bant {
+    position: relative;
+  }
+  .bant::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(135deg, var(--color-accent) 0 1px, transparent 1px 8px);
+    mask-image: radial-gradient(circle 150px at var(--isik-x, 50%) var(--isik-y, 50%), #000, transparent);
+    transition: opacity var(--sure-uzun);
+  }
+  .bant[data-isik]::after {
+    opacity: 1;
+    transition-duration: var(--sure-kisa);
+  }
+}
+
+/* Simge (components/ui/Simge.tsx): fare ya da klavye satıra gelince çizgileri bir kez yeniden çizilir. Kesik çizgi sondan başa
+   açıldığı için uzun dış çizgi önce gelir, kısa ayrıntı (kalkanın onayı, pencerenin noktaları) sonda belirir. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .group:focus-visible .simge svg > *,
+  .group:has(:focus-visible) .simge svg > * {
+    animation: simge 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @media (hover: hover) {
+    .group:hover .simge svg > * {
+      animation: simge 600ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  }
+}
+@keyframes simge {
+  from {
+    stroke-dasharray: 90;
+    stroke-dashoffset: -90;
+  }
+  to {
+    stroke-dasharray: 90;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Proje akışı (components/ui/Akis.tsx): ekrana gelince çizgi durak durak ilerler; fare bir adıma gelince o adıma kadarki yol mavileşir */
+.akis li::before,
+.akis li::after {
+  transition:
+    border-color var(--sure-kisa),
+    background-color var(--sure-kisa);
+}
+@media (hover: hover) {
+  ol.akis li:is(:hover, :has(~ li:hover))::before {
+    border-color: var(--color-accent);
+  }
+  ol.akis li:hover::before,
+  ol.akis li:has(~ li:hover)::after {
+    background: var(--color-accent);
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .akis[data-ciz] li::after {
+    transform-origin: 0 0;
+  }
+  .akis[data-ciz="bekle"] li::after {
+    scale: var(--kapali, 1 0);
+  }
+  /* Listenin kendi animasyonu yalnızca süreyi tutar: bitince işaret "bitti" olur (components/ui/Sayfa.tsx) */
+  .akis[data-ciz="oynuyor"] {
+    animation: akis-sure calc(var(--adet) * 260ms + 240ms);
+  }
+  .akis[data-ciz="oynuyor"] li::after {
+    animation: akis-cizgi 260ms linear calc(var(--sira) * 260ms) backwards;
+  }
+  .akis[data-ciz="oynuyor"] li::before {
+    animation: akis-durak 500ms ease-out calc(var(--sira) * 260ms);
+  }
+  @container (width >= 36rem) {
+    .akis-yatay li::after {
+      --kapali: 0 1;
+    }
+  }
+}
+@keyframes akis-sure {
+  from {
+    --akis: 0;
+  }
+}
+@keyframes akis-cizgi {
+  from {
+    scale: var(--kapali, 1 0);
+  }
+}
+@keyframes akis-durak {
+  from {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    scale: 1.35;
+  }
+}
+
+/* Katkı tablosu (components/ui/Katki.tsx): katkı olan günler ekrana gelince hafta hafta dolar. Boş kareler hep yerindedir. */
+@property --dolum {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 100%;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .katki-kaydir[data-ciz="bekle"] {
+    --dolum: 0%;
+  }
+  .katki-kaydir[data-ciz="oynuyor"] {
+    animation: dolum 1100ms steps(53) backwards;
+  }
+  .katki-kaydir:is([data-ciz="bekle"], [data-ciz="oynuyor"]) .katki-dolu {
+    clip-path: inset(0 calc(100% - var(--dolum)) 0 0);
+  }
+}
+@keyframes dolum {
+  from {
+    --dolum: 0%;
+  }
+}
+
+/* Boğaz'ın martıları (components/ui/Bogaz.tsx): fare çizime girince birkaç kez kanat çırpar */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .marti {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+  .bogaz:is(:hover, :active) .marti {
+    animation: marti 260ms ease-in-out 6 alternate;
+  }
+  .marti:nth-child(2) {
+    animation-delay: 90ms !important;
+  }
+  .marti:nth-child(3) {
+    animation-delay: 180ms !important;
+  }
+}
+@keyframes marti {
+  to {
+    scale: 1.06 -0.35;
+    translate: 0 -3px;
   }
 }
 

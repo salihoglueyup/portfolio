@@ -830,7 +830,7 @@ test.describe("ziyaretçiye karşılık veren efektler", () => {
 
   test("girişteki çizimin üstünde fare, bulunduğu yerin ölçüsünü yazar", async ({ page, isMobile }) => {
     await page.goto("/", { waitUntil: "networkidle" });
-    const cursor = page.locator("main:visible .olcu-imleci");
+    const cursor = page.locator("main:visible .cizim .olcu-imleci");
     await expect(cursor).toHaveCSS("opacity", "0");
     if (isMobile) return;
     const box = (await page.locator("main:visible .cizim").boundingBox())!;

@@ -1,4 +1,5 @@
 import { postDate } from "@/components/views/postDate";
+import { KatkiImleci } from "@/components/ui/KatkiImleci";
 import { profile } from "@/lib/data/profile";
 import type { Locale } from "@/lib/i18n";
 import { contributionGrid, getContributions, lastDay } from "@/lib/katki";
@@ -27,7 +28,14 @@ export async function Katki({ locale }: { locale: Locale }) {
               {t.months[month].slice(0, 3)}
             </text>
           ))}
-          {squares.map((d, level) => d && <path key={level} d={d} className={fills[level]} />)}
+          {/* Altta bütün günler soluk durur; katkı olanlar ekrana gelince soldan sağa, hafta hafta dolar (app/globals.css) */}
+          <path d={squares.join("")} className={fills[0]} />
+          <g className="katki-dolu">
+            {/* Görünmez çerçeve: dolma bütün tabloya göre, sütun sütun ilerlesin */}
+            <rect width={width + 2} height={height} fill="none" />
+            {squares.map((d, level) => level > 0 && d && <path key={level} d={d} className={fills[level]} />)}
+          </g>
+          <KatkiImleci start={data.start} levels={data.levels} width={width} height={height} names={t.contributions.levels} months={t.months} />
         </svg>
       </div>
       <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm text-muted">

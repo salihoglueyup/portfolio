@@ -8,7 +8,7 @@ const yonlu = { ileri: "ileri", geri: "geri", default: "sayfa" };
 /**
  * Sayfanın gövdesi. İki işi var, hareketlerin kendisi app/globals.css'te:
  * - Sayfa geçişi. Düzende değil sayfada durur; böylece eski ve yeni sayfa ayrı ayrı oynar ve kaydırılmış sayfa yerinden uçmaz.
- * - Ekranın altında kalan bölüm şeritlerini ve "Nasıl çalışırım" çizgisini, görününce bir kez çizdirir. Durum `data-ciz`dedir:
+ * - Ekranın altında kalan bölüm şeritlerini, proje akışlarını, katkı tablosunu ve "Nasıl çalışırım" çizgisini, görününce bir kez çizdirir. Durum `data-ciz`dedir:
  *   bekle → oynuyor → bitti. Yazılar hiç beklemez; işaret yoksa (JavaScript kapalı, hareket azaltma) her şey çizilmiş görünür.
  */
 export function Sayfa({ className, children }: { className?: string; children: React.ReactNode }) {
@@ -22,7 +22,7 @@ export function Sayfa({ className, children }: { className?: string; children: R
       return;
     }
     if (ilkKez()) {
-      for (const e of [...el.querySelectorAll<HTMLElement>(".bant"), ...(steps[0] && altta(steps[0]) ? steps : [])]) {
+      for (const e of [...el.querySelectorAll<HTMLElement>(".bant, ol.akis, .katki-kaydir"), ...(steps[0] && altta(steps[0]) ? steps : [])]) {
         if (altta(e)) e.dataset.ciz = "bekle";
       }
       acildi();

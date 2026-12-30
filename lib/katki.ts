@@ -1,5 +1,6 @@
 import { cacheLife } from "next/cache";
 import yedek from "./data/katki.json";
+import { CELL, TOP } from "./katki-gun";
 import { sureli } from "./sureli";
 
 /** GitHub'daki son bir yıl: her gün için 0–4 arası yoğunluk, `start` gününden (pazar) başlayarak sırayla */
@@ -54,9 +55,6 @@ export async function getContributions(): Promise<Contributions> {
   cacheLife("minutes");
   return yedek;
 }
-
-const CELL = 14;
-const TOP = 20;
 
 /** Çizim için: her yoğunluğun karelerini tek yolda toplar, ay adlarının yerini bulur. */
 export function contributionGrid({ start, levels }: Contributions) {

@@ -72,6 +72,15 @@ Hareket süreleri üç değişkendedir: `--sure-kisa` (dokunma, renk), `--sure-o
 
 Sayfa açılırken kendiliğinden başlayan en çok bir hareket olur; aşağı inildikçe yalnızca çizgiler çizilir. Ad, tanıtım, düğme ve gerçek yazı hiç beklemez. Çizimin bitmiş hâli varsayılandır, gizli hâli yalnızca `@keyframes` içinde durur; baskıda, hareket azaltmada ve JavaScript kapalıyken çizim tam görünür.
 
+Öbür hareketler ziyaretçiye karşılık verir; `e2e/efektler.e2e.ts` denetler:
+
+- Girişteki ve 404'teki harfler fareyle yükselir, basınca iner (`--yukselme`, `Cizim.tsx`).
+- Taralı şeritler fareye yakınken aydınlanır (`Isik.tsx`, bütün site için tek dinleyici).
+- Katkı tablosu ekrana gelince bir kez dolar; gelinen ya da dokunulan günün tarihi ve yoğunluğu yazar (`KatkiImleci.tsx`, `lib/katki-gun.ts`).
+- Satır simgeleri fareyle ya da klavyeyle gelince yeniden çizilir (`Simge.tsx`).
+- Hakkımda'daki vapur fareyi ya da dokunulan yeri izler, varınca durur; siteden bağlantıyla ilk gelişte bir kez yanaşır (`Vapur.tsx`).
+- Akış listesi ekrana gelince durak durak çizilir; bir adıma gelince o adıma kadarki yol mavileşir (`Akis.tsx`).
+
 - **Giriş:** `cizimScript` (`lib/theme.ts`) ana sayfa oturumda ilk kez açılırken `<html>`e `data-cizim` koyar, 1,6 saniye sonra kaldırır.
 - **Proje çizimi:** `components/ui/Oynat.tsx` çizim görününce `data-adim` adımlarını sırayla bir kez oynatır. Next.js eski sayfayı gizleyip sakladığı için "bir kez" kuralı `data-durum` ile tutulur.
 - **Düğmeler:** basınca 1 px iner. Kopyalama düğmeleri `components/ui/Kopyala.tsx` kullanır: sonuç 2,5 saniye (hata 5) durur, her kopyalamada süre baştan başlar. Düğmenin genişliği değişmez; kod bloğunda yalnızca hata yazısı genişletir. Formdaki "Mesajı kopyala" kendi uzun mesajını kullanır.

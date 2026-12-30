@@ -3,7 +3,7 @@ import { AppWindow, BuildingComplex, Globe, Leaf, type LucideIcon, PanelTop, Sch
 /** Çerçeveli küçük simge: bilgi satırlarının ve listelerin solunda durur */
 export function Simge({ icon: Icon, className = "" }: { icon: LucideIcon; className?: string }) {
   return (
-    <span aria-hidden="true" className={`grid size-[1.6rem] shrink-0 place-items-center border border-edge bg-bg ${className}`}>
+    <span aria-hidden="true" className={`simge grid size-[1.6rem] shrink-0 place-items-center border border-edge bg-bg ${className}`}>
       <Icon className="size-[0.9rem]" />
     </span>
   );

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import yedek from "./data/katki.json";
 import { contributionGrid, fetchContributions, lastDay, parseContributions } from "./katki";
+import { dayAt } from "./katki-gun";
 
 const DAY = 86_400_000;
 const START = Date.parse("2025-12-21");
@@ -33,5 +34,20 @@ describe("GitHub katkı tablosu", () => {
     expect(squares.join("").match(/M/g)).toHaveLength(yedek.levels.length);
     expect(months.length).toBeGreaterThanOrEqual(11);
     expect(width).toBe(740);
+  });
+});
+
+describe("katkı tablosunda noktanın günü", () => {
+  const levels = yedek.levels;
+  it("kareyi, tarihi ve yoğunluğu bulur", () => {
+    const day = dayAt("2025-12-21", "0123401234", 14 + 3, 20 + 2 * 14 + 5)!;
+    expect(day).toMatchObject({ x: 14, y: 48, level: 4 });
+    expect(day.date.toISOString().slice(0, 10)).toBe("2025-12-30");
+  });
+  it("ay adlarının üstünde, tablonun dışında ve henüz gelmemiş günde null döner", () => {
+    expect(dayAt(yedek.start, levels, 5, 10)).toBeNull();
+    expect(dayAt(yedek.start, levels, -1, 30)).toBeNull();
+    expect(dayAt(yedek.start, levels, 5, 20 + 7 * 14)).toBeNull();
+    expect(dayAt("2025-12-21", "0123401", 15, 25)).toBeNull();
   });
 });

@@ -1,4 +1,5 @@
 import { Tarama } from "@/components/ui/Cizim";
+import { Vapur } from "@/components/ui/Vapur";
 
 /** Su, köprünün döşemesi, ayakların tepesi; ayakların ve kıyının yeri */
 const SU = 132;
@@ -13,10 +14,10 @@ const ORTA = (SOL + SAG) / 2;
 const kablo = (x: number) => (86 - ((x - ORTA) / (SAG - ORTA)) ** 2 * (86 - TEPE)).toFixed(1);
 const aski = Array.from({ length: 16 }, (_, i) => SOL + (i + 1) * 14);
 
-/** Hakkımda'nın başındaki Boğaz: Kız Kulesi, vapur ve köprü. Süstür, ekran okuyucudan gizlidir. */
+/** Hakkımda'nın başındaki Boğaz: Kız Kulesi, vapur ve köprü. Vapur fareyi izler, martılar kanat çırpar. Süstür, ekran okuyucudan gizlidir. */
 export function Bogaz() {
   return (
-    <svg viewBox="0 0 768 160" aria-hidden="true" fill="none" strokeLinejoin="round" className="cizim block w-full print:hidden">
+    <svg viewBox="0 0 768 160" aria-hidden="true" fill="none" strokeLinejoin="round" className="cizim bogaz block w-full print:hidden">
       <defs>
         <Tarama id="bogaz-tarama" />
       </defs>
@@ -41,18 +42,22 @@ export function Bogaz() {
         <path d="M82 25V19H88V25Z" className="kule-fener" />
         <path d="M80 49V56M90 49V56M79 71V80M91 71V80M52 97V103M62 97V103M110 101V106" className="kule-pencere" />
       </g>
-      {/* Vapur */}
-      <g transform="translate(-20)">
-        <g className="fill-bg stroke-accent">
+      {/* Kıyıdan önde, biraz aşağıda yüzer: kıyı ayağının önünden geçerken karaya çıkmış gibi durmasın */}
+      <Vapur>
+        <g transform="translate(-20 7)" className="fill-bg stroke-accent">
           <path d="M284 108V88" />
           <path d="M190 120H304L296 133H200ZM200 120V108H288L292 120M208 108V97H276V108" />
           <path d="M236 97L238 80H250L252 97ZM237 86H251M262 97V89H272V97" />
         </g>
-        <path d={`${[...Array(10)].map((_, i) => `M${207 + i * 8} 114h4`).join("")}M214 102.5h4m4 0h4m4 0h4m22 0h4m4 0h4`} className="kule-pencere stroke-accent" />
-      </g>
-      <path d="M142 140h28M188 145h60M384 143h34M520 144h58M44 147h40M640 139h30" className="stroke-edge" />
+        <path transform="translate(-20 7)" d={`${[...Array(10)].map((_, i) => `M${207 + i * 8} 114h4`).join("")}M214 102.5h4m4 0h4m4 0h4m22 0h4m4 0h4`} className="kule-pencere stroke-accent" />
+      </Vapur>
+      <path d="M142 140h28M188 151h60M384 143h34M520 144h58M44 147h40M640 147h30" className="stroke-edge" />
       {/* Martılar */}
-      <path d="M176 44q5 -5 9 0q4 -5 9 0M206 60q4 -4 7 0q3 -4 7 0M330 38q4 -4 7 0q3 -4 7 0" className="stroke-edge" />
+      <g className="stroke-edge">
+        {["M176 44q5 -5 9 0q4 -5 9 0", "M206 60q4 -4 7 0q3 -4 7 0", "M330 38q4 -4 7 0q3 -4 7 0"].map((d) => (
+          <path key={d} d={d} className="marti" />
+        ))}
+      </g>
     </svg>
   );
 }

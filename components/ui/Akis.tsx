@@ -4,7 +4,7 @@ import type { Locale } from "@/lib/i18n";
 
 /**
  * Proje akışı. Gerçek yazıdır: büyütülebilir, seçilebilir, ekran okuyucu sırayla okur.
- * Şeritler yan yana durur; tek şerit geniş alanda soldan sağa akar (globals.css: .akis).
+ * Şeritler yan yana durur; tek şerit geniş alanda soldan sağa akar (globals.css: .akis). Çizgisi ekrana gelince durak durak ilerler.
  */
 export function Akis({ proje, locale }: { proje: string; locale: Locale }) {
   const { label, lanes, continues } = getFlow(proje, locale);
@@ -18,9 +18,9 @@ export function Akis({ proje, locale }: { proje: string; locale: Locale }) {
             <div key={lane.title ?? i}>
               {lane.title && <p className="mb-3 text-[0.9375rem] font-semibold">{lane.title}</p>}
               {/* Madde işareti kapalı olduğu için liste rolü açıkça yazılır */}
-              <List role="list" {...(before > 0 && { start: before + 1 })} className={`akis ${lanes.length === 1 ? "akis-yatay" : ""}`}>
-                {lane.steps.map((step) => (
-                  <li key={step.name} className={step.key ? "ana" : undefined}>
+              <List role="list" {...(before > 0 && { start: before + 1 })} className={`akis ${lanes.length === 1 ? "akis-yatay" : ""}`} style={{ "--adet": lane.steps.length } as React.CSSProperties}>
+                {lane.steps.map((step, sira) => (
+                  <li key={step.name} className={step.key ? "ana" : undefined} style={{ "--sira": sira } as React.CSSProperties}>
                     <span className="block">{step.name}</span>
                     <span className="block text-sm font-normal text-muted">{step.detail}</span>
                   </li>

@@ -1,6 +1,6 @@
 import { OlcuImleci } from "@/components/ui/OlcuImleci";
 import { SutunGenisligi } from "@/components/ui/SutunGenisligi";
-import { angle, digits, guides, letters, type Letter } from "@/lib/cizim";
+import { angle, digits, guides, letters, type Letter, type Side } from "@/lib/cizim";
 
 const text = "fill-muted font-mono text-[20px] sm:text-[12px]";
 const arrows = { markerStart: "url(#cizim-ok)", markerEnd: "url(#cizim-ok)" };
@@ -19,17 +19,27 @@ const Kilavuz = () => (
   </g>
 );
 
+/** Yan yüz alt kenarından uzar: kenar düzleştirilir, dikey büyütülür, eğimi geri verilir (`--uzama`, app/globals.css) */
+const uzayan = ({ foot: [x, y], slope }: Side) => {
+  const [px, py, deg] = [x, y, slope].map((v) => v.toFixed(2));
+  return { transform: `translate(${px}px, ${py}px) skewY(${deg}deg) scaleY(var(--uzama, 1)) skewY(calc(-1 * ${deg}deg)) translate(calc(-1 * ${px}px), calc(-1 * ${py}px))` };
+};
+
 /** Arkadaki harf önce çizilir ama girişte okuma sırasıyla belirir: E, Z, S */
 const Harfler = ({ items, tarama }: { items: Letter[]; tarama: string }) =>
   items.map(({ top, sides }, i) => (
     <g key={top} className={`cizim-harf cizim-harf-${items.length - i}`}>
-      <path d={sides.join("")} className="fill-bg stroke-edge" />
+      <g className="cizim-yan fill-bg stroke-edge">
+        {sides.map((side) => (
+          <path key={side.d} d={side.d} style={uzayan(side)} />
+        ))}
+      </g>
       <path d={top} fillRule="evenodd" className="cizim-yuz fill-bg" />
       <path d={top} fillRule="evenodd" fill={`url(#${tarama})`} className="cizim-tarama stroke-field" strokeWidth="1.1" />
     </g>
   ));
 
-/** Girişteki teknik çizim: eşölçülü EZS harfleri, yardımcı çizgiler ve sütunun gerçek genişliğini yazan ölçü. Oturumda bir kez çizilir (lib/theme.ts, app/globals.css), fare üstündeyken ölçü verir. */
+/** Girişteki teknik çizim: eşölçülü EZS harfleri, yardımcı çizgiler ve sütunun gerçek genişliğini yazan ölçü. Oturumda bir kez çizilir (lib/theme.ts, app/globals.css), fare üstündeyken ölçü verir ve altındaki harf yükselir, basınca iner. */
 export function Cizim({ label }: { label: string }) {
   return (
     <svg viewBox="0 0 768 424" role="img" aria-label={label} fill="none" className="cizim block w-full cursor-crosshair print:hidden">
@@ -46,11 +56,13 @@ export function Cizim({ label }: { label: string }) {
       <text x="384" y="26.5" textAnchor="middle" className={text}>
         <SutunGenisligi />
       </text>
-      <path d={angle.arm} className="stroke-line" />
-      <path d={angle.arc} className="stroke-edge" {...arrows} />
-      <text x={angle.x} y={angle.y} className={text}>
-        30°
-      </text>
+      <g className="cizim-aci">
+        <path d={angle.arm} className="stroke-line" />
+        <path d={angle.arc} className="stroke-edge" {...arrows} />
+        <text x={angle.x} y={angle.y} className={text}>
+          30°
+        </text>
+      </g>
       <OlcuImleci />
     </svg>
   );

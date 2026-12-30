@@ -98,6 +98,7 @@ const tr = {
     caption: "Son bir yılda GitHub'da {n} katkı ({date})",
     less: "Az",
     more: "Çok",
+    levels: ["katkı yok", "az", "orta", "çok", "en çok"],
   },
   projects: {
     replay: "Çizimi yeniden oynat",
@@ -338,6 +339,7 @@ const en: typeof tr = {
     caption: "{n} contributions on GitHub in the last year ({date})",
     less: "Less",
     more: "More",
+    levels: ["none", "low", "medium", "high", "highest"],
   },
   projects: {
     replay: "Replay the drawing",
