@@ -18,18 +18,25 @@ export function useKayma<T extends HTMLElement>(zemin = "var(--color-bg)") {
     if (!once || !liste.current || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const satirlar = [...liste.current.children];
     for (const e of [liste.current, ...satirlar]) e.getAnimations().forEach((a) => a.id === HAREKET.id && a.cancel());
-    const ust = liste.current.getBoundingClientRect().top;
+    const { top: ust, height: boy } = liste.current.getBoundingClientRect();
     const yeni = satirlar.map((e) => e.getBoundingClientRect());
     let kaydi = false;
-    satirlar.forEach((e, i) => {
+    // Kısalan listede satır yeni alt kenarın altından gelirdi ve liste bir an boş kalırdı: en az yarısı, bir sonrakinin üstünde görünür başlar
+    let sinir = boy;
+    for (let i = satirlar.length - 1; i >= 0; i--) {
+      const e = satirlar[i];
       const { top, height } = yeni[i];
-      const fark = (once.get(e) ?? top - ust) - (top - ust);
+      const yer = top - ust;
+      const eskiYer = once.get(e) ?? yer;
+      const enAlt = sinir - height / 2;
+      if (eskiYer > yer && eskiYer > enAlt) sinir = enAlt;
+      const fark = eskiYer > yer ? Math.min(eskiYer, enAlt) - yer : eskiYer - yer;
       const gorunmez = (y: number) => y > innerHeight || y + height < 0;
-      if (Math.abs(fark) < 1 || (gorunmez(top) && gorunmez(top + fark))) return;
+      if (Math.abs(fark) < 1 || (gorunmez(top) && gorunmez(top + fark))) continue;
       e.animate([{ translate: `0 ${fark}px`, backgroundColor: zemin }, { translate: "0 0", backgroundColor: zemin }], HAREKET);
       kaydi = true;
-    });
-    // Kısalan listede satır aşağıdan gelir: listenin altındaki bölümün üstünden değil, kenarından girsin
+    }
+    // Aşağıdan gelen satır, listenin altındaki bölümün üstünden değil, kenarından girsin
     if (kaydi) liste.current.animate({ overflow: ["clip", "clip"] }, HAREKET);
   });
 

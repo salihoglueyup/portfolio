@@ -478,6 +478,7 @@ test.describe("yaptığına karşılık", () => {
     await isler.nth(2).fill("Fatura");
     await expect(arac.locator("ol").last().locator("li")).toHaveCount(3);
     await expect.poll(() => adlar(page, "^kayma$")).toBe(0);
+    await arac.locator("ol").last().scrollIntoViewIfNeeded(); // ekran dışındaki satır zaten oynatılmaz
     const oynayan = await arac.getByRole("button", { name: /Sil/ }).last().evaluate(async (e: HTMLElement) => {
       e.click();
       await new Promise(requestAnimationFrame);
@@ -485,6 +486,18 @@ test.describe("yaptığına karşılık", () => {
     });
     expect(oynayan).toBe(0);
     await expect(arac.locator("ol").last().locator("li")).toHaveCount(2);
+    // Baştaki iş silinince kalan satır kısalan listenin altından gelir ama ilk karede de görünür
+    const gorunen = await arac.getByRole("button", { name: /Sil/ }).first().evaluate(async (e: HTMLElement) => {
+      e.click();
+      await new Promise(requestAnimationFrame);
+      for (const a of document.getAnimations()) if (a.id === "kayma") a.currentTime = 0;
+      const listeler = [...document.querySelectorAll("#ilkIs ol")].filter((l) => l.getClientRects().length);
+      const liste = listeler[listeler.length - 1];
+      const [l, s] = [liste, liste.children[0]].map((x) => x.getBoundingClientRect());
+      return { satir: liste.children.length, oran: (Math.min(l.bottom, s.bottom) - Math.max(l.top, s.top)) / s.height };
+    });
+    expect(gorunen.satir).toBe(1);
+    expect(gorunen.oran).toBeGreaterThan(0.45);
   });
 
   test("belge demosu açılışta durur, soru seçince iz bir kez çizilir, geri gelince yeniden oynamaz", async ({ page }) => {
@@ -498,6 +511,10 @@ test.describe("yaptığına karşılık", () => {
     const son = await page.evaluate(() => Math.max(...document.getAnimations().filter((a) => /^iz/.test((a as CSSAnimation).animationName)).map((a) => Number(a.effect!.getComputedTiming().endTime))));
     expect(son).toBeLessThanOrEqual(800);
     await expect.poll(() => adlar(page, "^iz")).toBe(0);
+    // Seçer seçmez basılırsa kâğıda yarım çizim çıkmaz
+    await page.emulateMedia({ media: "print" });
+    expect(await demo.locator(".iz-secilen").evaluate((e) => getComputedStyle(e, "::before").animationDuration)).toBe("0s");
+    await page.emulateMedia({ media: "screen" });
     // Sayfa içi bağlantıyla: `goto` sayfayı baştan yükler, saklanan sayfa hiç denenmemiş olur
     await page.locator('main:visible a[href="/hizmetler"]').first().click();
     await page.waitForURL(/\/hizmetler$/);

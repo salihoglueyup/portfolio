@@ -122,7 +122,7 @@ export function BellekHesap({ locale, duz }: { locale: Locale; duz?: boolean }) 
               className={`absolute flex -translate-x-1/2 whitespace-nowrap flex-col items-center gap-0.5 transition-colors ${name === tier ? "font-medium text-fg" : "text-muted"}`}
               style={{ left: `${(size / BAR_GB) * 100}%` }}
             >
-              <span className={`h-2 w-px ${name === tier ? "bg-fg" : "bg-field"}`} />
+              <span className={`h-2 w-px [print-color-adjust:exact] ${name === tier ? "bg-fg" : "bg-field"}`} />
               <span className={size === 12 || size === 16 ? "@max-[12rem]:invisible" : ""}>{size === 48 ? "48 GB" : size}</span>
             </span>
           ))}

@@ -1319,6 +1319,13 @@ main {
   .iz {
     text-decoration: underline;
   }
+  /* Çizim sürerken basılırsa kâğıda bitmiş hâli çıksın */
+  [data-iz] .iz,
+  [data-iz] .iz-secilen::before,
+  .sonuc-isareti path {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
 }
 @keyframes iz {
   from {
