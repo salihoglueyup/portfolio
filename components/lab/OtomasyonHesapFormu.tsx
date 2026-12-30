@@ -9,11 +9,11 @@ import { sendDraft } from "@/lib/briefDraft";
 import { GERI } from "@/lib/gecis";
 import type { Locale } from "@/lib/i18n";
 import { TOOL_TITLES } from "@/lib/tools/basliklar";
-import { WORK_WEEKS, automationSavings, savingsNote } from "@/lib/tools/otomasyon";
+import { WORK_DAYS, WORK_WEEKS, automationSavings, savingsNote } from "@/lib/tools/otomasyon";
 
 const text = {
   tr: {
-    note: `Yılda ${WORK_WEEKS} çalışma haftası varsayılır. Otomasyonu kurma ve bakım süresi bu hesaba dahil değil.`,
+    note: `Yılda ${WORK_WEEKS} çalışma haftası, haftada ${WORK_DAYS} iş günü varsayılır. Otomasyonu kurma ve bakım süresi bu hesaba dahil değil.`,
     perWeek: "Haftada kaç kez yapılıyor",
     minutes: "Her seferinde kaç dakika",
     people: "Kaç kişi yapıyor",
@@ -22,13 +22,16 @@ const text = {
     weekly: "saat / hafta",
     yearly: "saat / yıl",
     days: "iş günü / yıl",
+    share: (n: string) => `Bir kişinin çalışma yılından ${n} hafta`,
+    over: "Bir kişinin çalışma yılından fazla",
+    full: `${WORK_WEEKS} hafta`,
     money: "yıllık karşılık (TL)",
     toMessage: "Bu hesapla bana yaz",
     withCost: "Maliyeti de ekle",
     prompt: "Yapılan iş:",
   },
   en: {
-    note: `Assumes ${WORK_WEEKS} working weeks a year. Time to build and maintain the automation is not included.`,
+    note: `Assumes ${WORK_WEEKS} working weeks a year and ${WORK_DAYS} working days a week. Time to build and maintain the automation is not included.`,
     perWeek: "Times per week",
     minutes: "Minutes each time",
     people: "People doing it",
@@ -37,6 +40,9 @@ const text = {
     weekly: "hours / week",
     yearly: "hours / year",
     days: "working days / year",
+    share: (n: string) => `${n} ${n === "1" ? "week" : "weeks"} of one person's working year`,
+    over: "More than one person's working year",
+    full: `${WORK_WEEKS} weeks`,
     money: "yearly equivalent",
     toMessage: "Write to me with this result",
     withCost: "Include the cost",
@@ -55,6 +61,9 @@ export function OtomasyonHesapFormu({ locale, service, contactHref, duz }: { loc
   const input = { perWeek, minutes, people, hourlyCost: Number(cost) || undefined };
   const r = automationSavings(input);
   const fmt = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
+
+  const over = r.yearlyWeeks > WORK_WEEKS;
+  const share = over ? t.over : t.share(fmt.format(r.yearlyWeeks));
 
   const sliders = [
     { key: "perWeek", label: t.perWeek, value: perWeek, set: setPerWeek, min: 1, max: 50 },
@@ -105,6 +114,7 @@ export function OtomasyonHesapFormu({ locale, service, contactHref, duz }: { loc
       <SpokenResult
         text={[
           ...stats.map((s) => `${fmt.format(s.value)} ${s.label}`),
+          share,
           ...(r.yearlyCost === undefined ? [] : [`${t.money} ${fmt.format(r.yearlyCost)}`]),
         ].join(", ")}
       />
@@ -119,6 +129,24 @@ export function OtomasyonHesapFormu({ locale, service, contactHref, duz }: { loc
           </div>
         ))}
       </dl>
+      {/* Aynı sonuç cetvelde: her aralık bir çalışma haftası. Sayılar hemen değişir, yalnızca dolan kısım akar. */}
+      <div className="grafik mt-5">
+        <div aria-hidden="true" className="relative h-4 overflow-hidden border border-line bg-bg">
+          <div
+            className={`hafta-dolgu absolute inset-y-0 left-0 w-full origin-left transition-transform duration-(--sure-uzun) ease-(--yavaslayan) ${over ? "iki-kume" : "bg-accent"}`}
+            style={{ transform: `scaleX(${Math.min(r.yearlyWeeks / WORK_WEEKS, 1)})` }}
+          />
+        </div>
+        <svg aria-hidden="true" viewBox={`0 0 ${WORK_WEEKS} 1`} preserveAspectRatio="none" className="block h-1.5 w-full overflow-visible stroke-field">
+          <path d={Array.from({ length: WORK_WEEKS + 1 }, (_, i) => `M${i} 0V1`).join("")} vectorEffect="non-scaling-stroke" />
+        </svg>
+        <p className="mt-1.5 flex justify-between gap-4 text-xs">
+          <span>{share}</span>
+          <span aria-hidden="true" className="shrink-0 text-muted">
+            {t.full}
+          </span>
+        </p>
+      </div>
       {r.yearlyCost !== undefined && (
         <p className="mt-4 text-sm">
           {t.money}: <span className="font-medium">{fmt.format(r.yearlyCost)}</span>

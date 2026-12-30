@@ -1,0 +1,41 @@
+import { useLayoutEffect, useRef } from "react";
+
+/** Sayfa geçişiyle aynı süre ve eğri: app/globals.css, `--sure-gecis` ve `--yavaslayan` */
+const HAREKET = { id: "kayma", duration: 320, easing: "cubic-bezier(0.16, 1, 0.3, 1)" };
+
+/**
+ * Sırası değişen ya da süzülen listenin kalan satırlarını eski yerinden yenisine kaydırır. `olc` durum değişmeden hemen önce
+ * çağrılır; hareket sürerken yeniden çağrılırsa satırlar o an göründükleri yerden devam eder. Yeni gelen satır beklemeden yerinde
+ * çıkar. `zemin`: kayan satır altından geçtiği yazıyı örtsün diye yalnızca hareket boyunca verilen renk.
+ */
+export function useKayma<T extends HTMLElement>(zemin = "var(--color-bg)") {
+  const liste = useRef<T>(null);
+  const eski = useRef<Map<Element, number>>(undefined);
+
+  useLayoutEffect(() => {
+    const once = eski.current;
+    eski.current = undefined;
+    if (!once || !liste.current || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const satirlar = [...liste.current.children];
+    for (const e of [liste.current, ...satirlar]) e.getAnimations().forEach((a) => a.id === HAREKET.id && a.cancel());
+    const yeni = satirlar.map((e) => e.getBoundingClientRect());
+    let kaydi = false;
+    satirlar.forEach((e, i) => {
+      const { top, height } = yeni[i];
+      const fark = (once.get(e) ?? top) - top;
+      const gorunmez = (y: number) => y > innerHeight || y + height < 0;
+      if (Math.abs(fark) < 1 || (gorunmez(top) && gorunmez(top + fark))) return;
+      e.animate([{ translate: `0 ${fark}px`, backgroundColor: zemin }, { translate: "0 0", backgroundColor: zemin }], HAREKET);
+      kaydi = true;
+    });
+    // Kısalan listede satır aşağıdan gelir: listenin altındaki bölümün üstünden değil, kenarından girsin
+    if (kaydi) liste.current.animate({ overflow: ["clip", "clip"] }, HAREKET);
+  });
+
+  return {
+    liste,
+    olc: () => {
+      eski.current = new Map([...(liste.current?.children ?? [])].map((e) => [e, e.getBoundingClientRect().top]));
+    },
+  };
+}

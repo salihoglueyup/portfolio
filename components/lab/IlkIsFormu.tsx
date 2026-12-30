@@ -4,6 +4,7 @@ import { useId, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Plus, X } from "lucide-react";
 import { SpokenResult } from "@/components/ui/SpokenResult";
+import { useKayma } from "@/components/ui/useKayma";
 import { sendDraft } from "@/lib/briefDraft";
 import { GERI } from "@/lib/gecis";
 import type { Locale } from "@/lib/i18n";
@@ -66,11 +67,15 @@ export function IlkIsFormu({ locale, service, contactHref, duz }: { locale: Loca
   const [tasks, setTasks] = useState<Row[]>([blank(0), blank(1)]);
   const nextId = useRef(2);
   const list = useRef<HTMLOListElement>(null);
+  const { liste: siraListesi, olc } = useKayma<HTMLOListElement>(duz ? undefined : "var(--color-surface)");
   const addButton = useRef<HTMLButtonElement>(null);
   const ranked = rankTasks(tasks.map(toTask));
   const unfinished = tasks.filter((row) => row.name.trim() && !(amount(row, "perWeek") && amount(row, "minutes"))).map((row) => row.name.trim());
 
-  const change = (task: Row, patch: Partial<Row>) => setTasks((all) => all.map((x) => (x.id === task.id ? { ...x, ...patch } : x)));
+  const change = (task: Row, patch: Partial<Row>) => {
+    olc();
+    setTasks((all) => all.map((x) => (x.id === task.id ? { ...x, ...patch } : x)));
+  };
 
   function add() {
     setTasks((all) => [...all, blank(nextId.current++)]);
@@ -79,6 +84,7 @@ export function IlkIsFormu({ locale, service, contactHref, duz }: { locale: Loca
   }
 
   function remove(task: Row) {
+    olc();
     setTasks((all) => all.filter((x) => x.id !== task.id));
     // Silinen satırla birlikte odak kaybolmasın
     requestAnimationFrame(() => addButton.current?.focus());
@@ -167,7 +173,7 @@ export function IlkIsFormu({ locale, service, contactHref, duz }: { locale: Loca
         <p className="font-semibold">{t.result}</p>
         {ranked.length ? (
           <>
-            <ol className="mt-3 space-y-3">
+            <ol ref={siraListesi} className="mt-3 space-y-3">
               {ranked.map((task, i) => (
                 <li key={task.id} className="grid grid-cols-[1.75rem_minmax(0,1fr)] items-baseline">
                   <span className={`bilgi ${!task.small && !task.missing.length ? "text-accent" : ""}`}>{i + 1}</span>

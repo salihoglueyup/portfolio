@@ -35,7 +35,12 @@ describe("otomasyon kazancı", () => {
     expect(r.weeklyHours).toBe(5);
     expect(r.yearlyHours).toBe(5 * WORK_WEEKS);
     expect(r.yearlyDays).toBeCloseTo((5 * WORK_WEEKS) / 8);
+    expect(r.yearlyWeeks).toBeCloseTo(WORK_WEEKS / 8); // haftada 5 saat, 40 saatlik haftanın sekizde biri
     expect(r.yearlyCost).toBeUndefined();
+  });
+
+  it("haftada 40 saat, bir kişinin bütün yılıdır", () => {
+    expect(automationSavings({ perWeek: 40, minutes: 60, people: 1 }).yearlyWeeks).toBe(WORK_WEEKS);
   });
 
   it("saatlik maliyet verilirse yıllık karşılığı ekler", () => {

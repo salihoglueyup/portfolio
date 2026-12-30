@@ -1,9 +1,10 @@
 // Tekrarlayan bir işin yıllık zaman (ve isteğe bağlı maliyet) karşılığı.
-// Yılda 46 çalışma haftası varsayılır (tatil ve izinler düşülmüş). Kurulum ve bakım süresi dahil değildir.
+// Yılda 46 çalışma haftası (tatil ve izinler düşülmüş), haftada 5 iş günü ve günde 8 saat varsayılır. Kurulum ve bakım süresi dahil değildir.
 
 import type { Locale } from "../i18n";
 
 export const WORK_WEEKS = 46;
+export const WORK_DAYS = 5;
 
 export interface AutomationInput {
   /** Haftada kaç kez yapılıyor */
@@ -24,6 +25,8 @@ export function automationSavings({ perWeek, minutes, people, hourlyCost }: Auto
     yearlyHours,
     /** 8 saatlik iş günü olarak */
     yearlyDays: yearlyHours / 8,
+    /** Bir kişinin tam zamanlı çalışma haftası olarak; 46'yı aşarsa bir kişinin yılından fazladır */
+    yearlyWeeks: yearlyHours / 8 / WORK_DAYS,
     yearlyCost: hourlyCost && hourlyCost > 0 ? yearlyHours * hourlyCost : undefined,
   };
 }

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { TagFilter } from "@/components/ui/TagFilter";
 import { TasinanBaslik } from "@/components/ui/TasinanBaslik";
+import { useKayma } from "@/components/ui/useKayma";
 import { postDate } from "@/components/views/postDate";
 import { ILERI } from "@/lib/gecis";
 import { paths, type Locale } from "@/lib/i18n";
@@ -17,20 +18,27 @@ type Props = { locale: Locale; posts: Post[]; featured?: string; figure?: React.
 export function PostList({ locale, posts, featured, figure }: Props) {
   const t = ui[locale].blog;
   const [active, setActive] = useState<ProjectTag | "">("");
+  const { liste, olc } = useKayma<HTMLUListElement>();
   const first = active ? undefined : posts.find((p) => p.slug === featured);
   const shown = active ? posts.filter((p) => p.tags.includes(active)) : [...(first ? [first] : []), ...posts.filter((p) => p !== first)];
+
+  function choose(tag: ProjectTag | "") {
+    if (tag === active) return;
+    olc();
+    setActive(tag);
+  }
 
   return (
     <>
       <div className="satir">
         <div className="ic py-3">
-          <TagFilter locale={locale} title={t.filter} items={posts} active={active} onChange={setActive} />
+          <TagFilter locale={locale} title={t.filter} items={posts} active={active} onChange={choose} />
           <p className="sr-only" aria-live="polite">
             {shown.length} {t.shown}
           </p>
         </div>
       </div>
-      <ul>
+      <ul ref={liste}>
         {shown.map((post) => (
           <li key={post.slug} className="satir">
             <Link href={paths[locale].post(post.slug)} transitionTypes={ILERI} className={`ic group hover:bg-surface ${post === first ? "grid items-center gap-x-8 py-6 md:grid-cols-[minmax(0,1fr)_auto]" : "block py-4"}`}>

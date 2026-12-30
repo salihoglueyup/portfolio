@@ -398,3 +398,112 @@ test.describe("sayfadan sayfaya", () => {
     });
   }
 });
+
+test.describe("yaptığına karşılık", () => {
+  const adlar = (page: Page, desen: string) =>
+    page.evaluate((d) => document.getAnimations().filter((a) => new RegExp(d).test(a.id || (a as CSSAnimation).animationName)).length, desen);
+
+  test("hesabın cetveli bir kişinin yılını gösterir, aşınca taralı olur; sayılar beklemez", async ({ page }) => {
+    await ac(page, "/araclar");
+    const arac = page.locator("main:visible #otomasyon");
+    const dolu = () => arac.locator(".hafta-dolgu").evaluate((e) => new DOMMatrix(e.style.transform).a);
+    await expect(arac).toContainText("Bir kişinin çalışma yılından 1,9 hafta");
+    expect(await dolu()).toBeCloseTo(9.583 / 5 / 46, 3);
+    const [kez, dakika, kisi] = await arac.getByRole("slider").all();
+    await kez.fill("30");
+    await dakika.fill("40");
+    await expect(arac).toContainText("Bir kişinin çalışma yılından 23 hafta");
+    expect(await dolu()).toBeCloseTo(0.5, 5);
+    await kisi.fill("3");
+    await expect(arac).toContainText("Bir kişinin çalışma yılından fazla");
+    expect(await dolu()).toBe(1);
+    await expect(arac.locator(".hafta-dolgu")).toHaveClass(/iki-kume/);
+  });
+
+  test("konu seçince kalan satırlar yerine kayar, art arda seçilince yerinde biter", async ({ page }) => {
+    await ac(page, "/projeler");
+    const konu = (name: RegExp) => page.locator("main:visible").getByRole("group").getByRole("button", { name });
+    // İlk karede satır, seçimden önce göründüğü yerdedir
+    const fark = await page.evaluate(async () => {
+      const main = [...document.querySelectorAll("main")].find((m) => m.getClientRects().length)!;
+      const satir = main.querySelector('a[href="/projeler/univercity"]')!.closest("li")!;
+      const once = satir.getBoundingClientRect().top;
+      const dugme = [...main.querySelectorAll<HTMLElement>("[role=group] button")].find((b) => b.textContent!.startsWith("Yapay"))!;
+      dugme.click();
+      await new Promise(requestAnimationFrame);
+      const hareket = satir.getAnimations().find((a) => a.id === "kayma")!;
+      hareket.currentTime = 0;
+      const ilk = satir.getBoundingClientRect().top;
+      hareket.play();
+      return Math.abs(ilk - once);
+    });
+    expect(fark).toBeLessThan(2);
+    await konu(/^Web/).click();
+    await konu(/^Tümü/).click();
+    await expect.poll(() => adlar(page, "^kayma$")).toBe(0);
+    await expect(page.locator('main:visible li.satir:has(a[href^="/projeler/"])')).toHaveCount(7);
+    const ust = await page.locator('main:visible li.satir:has(a[href^="/projeler/"])').evaluateAll((l) => l.map((e) => Math.round(e.getBoundingClientRect().top)));
+    expect(ust).toEqual([...ust].sort((a, b) => a - b));
+    expect(await page.locator('main:visible li.satir:has(a[href^="/projeler/"])').evaluateAll((l) => l.every((e) => getComputedStyle(e).translate === "none"))).toBe(true);
+  });
+
+  test("işlerin sırası değişince satırlar yer değiştirir", async ({ page }) => {
+    await ac(page, "/araclar");
+    const arac = page.locator("main:visible #ilkIs");
+    const isler = arac.getByLabel("Ne yapılıyor");
+    await isler.nth(0).fill("Rapor");
+    await isler.nth(1).fill("Stok");
+    await expect(arac.locator("ol").last().locator("li").first()).toContainText("Rapor");
+    await arac.getByLabel("Haftada kaç kez").nth(1).fill("50");
+    await expect(arac.locator("ol").last().locator("li").first()).toContainText("Stok");
+    await expect.poll(() => adlar(page, "^kayma$")).toBe(0);
+  });
+
+  test("belge demosu açılışta durur, soru seçince iz bir kez çizilir, geri gelince yeniden oynamaz", async ({ page }) => {
+    await ac(page, "/hizmetler/yapay-zeka-ve-rag");
+    const demo = page.locator("main:visible #kaynak");
+    await expect(demo.locator(".iz").first()).toHaveCSS("background-size", /^100% 2px/);
+    await expect(page.locator("main:visible [data-iz]")).toHaveCount(0);
+    await demo.getByRole("radio", { name: "Yıllık izin kaç gün?" }).check();
+    await expect(demo.locator(".bilgi").first()).toContainText("İzin yönetmeliği");
+    expect(await adlar(page, "^iz")).toBeGreaterThan(3);
+    const son = await page.evaluate(() => Math.max(...document.getAnimations().filter((a) => /^iz/.test((a as CSSAnimation).animationName)).map((a) => Number(a.effect!.getComputedTiming().endTime))));
+    expect(son).toBeLessThanOrEqual(800);
+    await expect.poll(() => adlar(page, "^iz")).toBe(0);
+    await page.goto("/hizmetler");
+    await page.goBack();
+    await expect(demo).toBeVisible();
+    expect(await adlar(page, "^iz")).toBe(0);
+  });
+
+  test("hazır cümle dolan alanı gösterir, iz kalmaz; e-postaya bırakılınca zarf çizilir", async ({ page }) => {
+    await page.addInitScript(() => addEventListener("animationstart", (e) => ((window as unknown as { dolan: string[] }).dolan ??= []).push(`${e.animationName} ${(e.target as HTMLInputElement).name ?? ""}`)));
+    await ac(page, "/hizmetler");
+    const form = page.locator("main:visible form");
+    await form.getByRole("group").first().getByRole("button").first().click();
+    const dolan = () => page.evaluate(() => ((window as unknown as { dolan?: string[] }).dolan ?? []).filter((a) => /^(doldu|sonuc)/.test(a)));
+    await expect.poll(dolan).toContain("doldu message");
+    expect(await dolan()).toContain("doldu service");
+    await expect(form.locator("[data-doldu]")).toHaveCount(0);
+    await expect(form.locator(".sonuc-isareti")).toHaveCount(0);
+    // Aynı cümle ikinci kez basılınca değişen bir şey yoktur
+    await form.getByRole("group").first().getByRole("button").first().click();
+    await page.waitForTimeout(300);
+    expect((await dolan()).length).toBe(2);
+    await form.getByRole("textbox", { name: "Ne yapmak istiyorsun?" }).fill("Haftalık raporu elle hazırlıyoruz, bunu otomatikleştirmek istiyoruz.");
+    await form.evaluate((f: HTMLFormElement) => f.requestSubmit());
+    await expect(form.locator(".sonuc-isareti")).toBeVisible();
+    await expect.poll(async () => (await dolan()).filter((a) => a.startsWith("sonuc")).length).toBe(1);
+  });
+
+  test("hareket azaltmada satır kaymaz, iz ve işaret tam görünür", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await ac(page, "/projeler");
+    await page.locator("main:visible").getByRole("group").getByRole("button", { name: /^Yapay/ }).click();
+    expect(await adlar(page, "^kayma$")).toBe(0);
+    await ac(page, "/hizmetler/yapay-zeka-ve-rag");
+    await page.locator("main:visible #kaynak").getByRole("radio", { name: "Yıllık izin kaç gün?" }).check();
+    expect(await adlar(page, "^iz")).toBe(0);
+    await expect(page.locator("main:visible #kaynak .iz").first()).toHaveCSS("background-size", /^100% 2px/);
+  });
+});

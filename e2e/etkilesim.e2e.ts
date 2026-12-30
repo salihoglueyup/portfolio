@@ -244,13 +244,15 @@ test("sızıntı demosu yönteme göre sonucu değiştirir", async ({ page }) =>
 });
 
 test.describe("hareket", () => {
-  test("ana sayfada durmadan çalışan animasyon yok", async ({ page }) => {
-    await page.goto("/");
-    const endless = await page.evaluate(() =>
-      document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations === Infinity).map((a) => (a as CSSAnimation).animationName),
-    );
-    expect(endless).toEqual([]);
-  });
+  for (const path of ["/", "/hizmetler", "/hizmetler/yapay-zeka-ve-rag", "/yazilar", "/araclar", "/ozgecmis"]) {
+    test(`${path} sayfasında durmadan çalışan animasyon yok`, async ({ page }) => {
+      await page.goto(path);
+      const endless = await page.evaluate(() =>
+        document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations === Infinity).map((a) => (a as CSSAnimation).animationName),
+      );
+      expect(endless).toEqual([]);
+    });
+  }
 });
 
 test("kopyala düğmesi aynı genişlikte kalır, art arda basınca mesaj erken kapanmaz", async ({ page, context, browserName }) => {

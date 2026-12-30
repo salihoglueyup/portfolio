@@ -14,12 +14,12 @@ export type ProjectLine = Pick<Project, "slug" | "title" | "summary" | "tags" | 
 /** Proje adı → hazır çizim (sunucuda üretilir) */
 export type Figures = Record<string, React.ReactNode>;
 
-type Props = { locale: Locale; projects: ProjectLine[]; stack?: boolean; figures?: Figures; heading?: "h2" | "h3" };
+type Props = { locale: Locale; projects: ProjectLine[]; stack?: boolean; figures?: Figures; heading?: "h2" | "h3"; liste?: React.Ref<HTMLUListElement> };
 
 /** Projeler, her satır kendi sayfasına götürür. `stack` kullanılan araçları ekler; `figures` geniş ekranda okun yerine projenin çizimini koyar. */
-export function ProjeSatirlari({ locale, projects, stack, figures, heading: Heading = "h3" }: Props) {
+export function ProjeSatirlari({ locale, projects, stack, figures, heading: Heading = "h3", liste }: Props) {
   return (
-    <ul>
+    <ul ref={liste}>
       {projects.map((project) => {
         const figure = figures?.[project.slug];
         return (

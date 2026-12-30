@@ -17,6 +17,34 @@ declare global {
   }
 }
 
+/** Kendiliğinden doldurulan alanlar görünür olunca kısa süre renklenir (`[data-doldu]`, app/globals.css). Dönen işlev izi siler. */
+function isaretle(fields: HTMLElement[]) {
+  const clear = (field: EventTarget | null) => (field as HTMLElement).removeAttribute("data-doldu");
+  const ended = (event: Event) => clear(event.currentTarget);
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(target);
+        target.setAttribute("data-doldu", "");
+      }
+    },
+    { threshold: 0.3 },
+  );
+  for (const field of fields) {
+    clear(field);
+    field.addEventListener("animationend", ended);
+    observer.observe(field);
+  }
+  return () => {
+    observer.disconnect();
+    for (const field of fields) {
+      clear(field);
+      field.removeEventListener("animationend", ended);
+    }
+  };
+}
+
 /** "sent": sunucudan gitti; "opened": e-posta uygulamasına bırakıldı */
 type Status = "idle" | "sending" | "sent" | "opened";
 type FormInput = Brief & { website?: string };
@@ -69,6 +97,19 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
   /** Kutucuk ziyaretçiden bir şey istiyor: bu sırada süre tutulmaz */
   const interactive = useRef(false);
   const errors = useRef(0);
+  const izler = useRef<() => void>(undefined);
+
+  /** Konuyu ve mesajı doldurur, değişen alanı gösterir. */
+  function fill(form: HTMLFormElement, service: string, text: string) {
+    const message = form.elements.namedItem("message") as HTMLTextAreaElement;
+    const select = form.elements.namedItem("service") as HTMLSelectElement;
+    const changed = [...(select.value === service ? [] : [select]), ...(message.value === text ? [] : [message])];
+    setTopic(service);
+    message.value = text;
+    izler.current?.();
+    izler.current = isaretle(changed);
+    return message;
+  }
 
   /** Bot kontrolü çalışmıyor: yazılanlar kalır, e-posta uygulaması, Gmail ve kopyala düğmeleri çıkar. */
   function block() {
@@ -174,9 +215,8 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
         const draft = form && takeDraft(id);
         if (!draft) return;
         const message = form.elements.namedItem("message") as HTMLTextAreaElement;
-        message.value = mergeDraft(message.value, draft, lastNotes.current[draft.source]);
+        fill(form, draft.service, mergeDraft(message.value, draft, lastNotes.current[draft.source]));
         lastNotes.current[draft.source] = draft.note;
-        setTopic(draft.service);
         message.focus({ preventScroll: true });
         message.setSelectionRange(message.value.length, message.value.length);
         message.scrollTop = message.scrollHeight;
@@ -195,6 +235,7 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
   // Sayfadan çıkılınca yazılanlar kalır, eski sonuç mesajları kalmaz.
   useLayoutEffect(
     () => () => {
+      izler.current?.();
       setError("");
       setCopy("idle");
       setStatus((current) => (current === "sending" ? current : "idle"));
@@ -275,9 +316,9 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
   function applyExample(example: { service: string; text: string }) {
     const form = formRef.current;
     if (!form) return;
-    const message = form.elements.namedItem("message") as HTMLTextAreaElement;
-    setTopic(example.service);
-    if (!message.value.includes(example.text)) message.value = message.value.trim() ? `${message.value.trimEnd()}\n${example.text} ` : `${example.text} `;
+    const { value } = form.elements.namedItem("message") as HTMLTextAreaElement;
+    const text = value.includes(example.text) ? value : value.trim() ? `${value.trimEnd()}\n${example.text} ` : `${example.text} `;
+    const message = fill(form, example.service, text);
     message.focus();
     message.setSelectionRange(message.value.length, message.value.length);
     setError("");
@@ -447,6 +488,12 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
       </div>
       {!server && <p className="mt-3 text-xs text-muted">{t.sourceNote}</p>}
       <p role="status" className="mt-3 min-h-5 text-sm text-muted">
+        {/* Mesaj gidince onay, e-posta uygulamasına bırakılınca açılan zarf çizilir */}
+        {copy === "idle" && (status === "sent" || status === "opened") && (
+          <svg aria-hidden="true" viewBox="0 0 16 16" className="sonuc-isareti mr-1.5 inline size-4 -translate-y-px fill-none stroke-accent stroke-[1.5]">
+            {status === "sent" ? <path pathLength={1} d="M2.5 8.5 6.5 12.5 13.5 4" /> : <path pathLength={1} d="M2 6.5V14H14V6.5L8 2 2 6.5 8 10.5 14 6.5" />}
+          </svg>
+        )}
         {(copy === "copied" ? t.copied : copy === "failed" ? t.copyFailed : status === "sent" ? t.sent : status === "opened" ? t.opened : server && status === "sending" && !token ? t.checking : "").replace("{email}", email)}
       </p>
     </form>

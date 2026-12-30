@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { FileText } from "lucide-react";
 import { RadioPills } from "@/components/ui/RadioPills";
 import { SpokenResult } from "@/components/ui/SpokenResult";
@@ -44,13 +44,18 @@ export function KaynakDemo({ locale, duz }: { locale: Locale; duz?: boolean }) {
   const questions = QUESTIONS[locale];
   const [index, setIndex] = useState(0);
   const [withTitle, setWithTitle] = useState(false);
+  /** Kaçıncı seçim. İlk açılışta her şey çizili durur; seçince kelimelerin altı, ardından seçilen parçanın kenarı bir kez çizilir. */
+  const [run, setRun] = useState(0);
+  // Next.js sayfayı saklar: geri gelince çizim baştan oynamasın
+  useLayoutEffect(() => () => setRun(0), []);
   const { text: question, source } = questions[index];
   const { stems, parts, best } = findSource(question, locale, withTitle);
   const wrong = best !== undefined && best.document !== source;
-  const marked = (value: string) =>
+  /** `order`: belgenin sırası; kelimelerin altı belge belge, soldan sağa çizilir */
+  const marked = (value: string, order = 0) =>
     markWords(value, stems, locale).map(({ piece, match }, i) =>
       match ? (
-        <mark key={i} className="bg-soft text-fg underline decoration-accent decoration-2 underline-offset-3">
+        <mark key={i} className="iz" style={{ "--gecikme": `${order * 100 + Math.min(i, 20) * 10}ms` } as React.CSSProperties}>
           {piece}
         </mark>
       ) : (
@@ -64,9 +69,15 @@ export function KaynakDemo({ locale, duz }: { locale: Locale; duz?: boolean }) {
       <figcaption className={duz ? "sr-only" : "mb-2 text-lg font-semibold leading-snug"}>{TOOL_TITLES.kaynak[locale]}</figcaption>
       <p className="max-w-[41rem] text-sm text-muted">{t.note}</p>
 
-      <RadioPills label={t.ask} options={questions.map((q, i) => ({ value: i, label: q.text }))} value={index} onChange={setIndex} />
+      <RadioPills label={t.ask} options={questions.map((q, i) => ({ value: i, label: q.text }))} value={index} onChange={(i) => {
+          setIndex(i);
+          setRun(run + 1);
+        }} />
       <label className="mt-4 inline-flex cursor-pointer items-center gap-2.5 py-1 text-sm">
-        <input type="checkbox" checked={withTitle} onChange={(e) => setWithTitle(e.target.checked)} className="size-4 accent-[var(--color-accent)]" />
+        <input type="checkbox" checked={withTitle} onChange={(e) => {
+            setWithTitle(e.target.checked);
+            setRun(run + 1);
+          }} className="size-4 accent-[var(--color-accent)]" />
         {t.withTitle}
       </label>
 
@@ -78,7 +89,9 @@ export function KaynakDemo({ locale, duz }: { locale: Locale; duz?: boolean }) {
             <p className="bilgi">
               {t.found}: {documents[best.document].title}
             </p>
-            <p className="mt-1.5 text-[1.0625rem] font-[550] leading-snug">“{best.text}”</p>
+            <p key={run} data-iz={run > 0 || undefined} className="mt-1.5 text-[1.0625rem] font-[550] leading-snug">
+              “{marked(best.text)}”
+            </p>
             {wrong && source !== undefined && (
               <p className="mt-2.5 text-sm">
                 <strong className="font-semibold">{t.wrong}</strong> {t.wrongNote(documents[source].title)}
@@ -94,7 +107,7 @@ export function KaynakDemo({ locale, duz }: { locale: Locale; duz?: boolean }) {
       </div>
 
       <p className="mt-6 text-sm font-semibold">{t.documents}</p>
-      <div className="mt-2.5 grid gap-3 md:grid-cols-3">
+      <div key={run} data-iz={run > 0 || undefined} className="mt-2.5 grid gap-3 md:grid-cols-3">
         {documents.map((document, d) => (
           <div key={document.title} className="border border-line bg-bg">
             <p className="flex items-center gap-2 border-b border-line px-3 py-2 text-sm font-semibold">
@@ -106,9 +119,9 @@ export function KaynakDemo({ locale, duz }: { locale: Locale; duz?: boolean }) {
                 .map((p) => {
                   const chosen = p === best;
                   return (
-                    <li key={p.part} className={`border-l-2 px-3 py-2.5 text-sm leading-relaxed not-first:border-t not-first:border-t-line ${chosen ? "border-l-accent bg-soft" : "border-l-transparent"}`}>
-                      {withTitle && <span className="block text-muted">{marked(`${document.title}:`)}</span>}
-                      <span className="block">{marked(p.text)}</span>
+                    <li key={p.part} className={`px-3 py-2.5 pl-3.5 text-sm leading-relaxed not-first:border-t not-first:border-line ${chosen ? "iz-secilen relative bg-soft" : ""}`}>
+                      {withTitle && <span className="block text-muted">{marked(`${document.title}:`, d)}</span>}
+                      <span className="block">{marked(p.text, d)}</span>
                       <span className="bilgi mt-1 block">
                         {t.score(p.score)}
                         {chosen && ` · ${t.chosen}`}

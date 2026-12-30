@@ -80,6 +80,10 @@ Sayfa açılırken kendiliğinden başlayan en çok bir hareket olur; aşağı i
 - Satır simgeleri fareyle ya da klavyeyle gelince yeniden çizilir (`Simge.tsx`).
 - Hakkımda'daki vapur fareyi ya da dokunulan yeri izler, varınca durur; siteden bağlantıyla ilk gelişte bir kez yanaşır (`Vapur.tsx`).
 - Akış listesi ekrana gelince durak durak çizilir; bir adıma gelince o adıma kadarki yol mavileşir (`Akis.tsx`).
+- Konu seçince ya da işlerin sırası değişince kalan satırlar eski yerinden yenisine kayar (`useKayma.ts`). Kendisi CSS animasyonu olmadığı için hareket azaltma ayarına da kendisi bakar.
+- Belge demosunda soru seçince eşleşen kelimelerin altı, ardından seçilen parçanın kenarı çizilir (`KaynakDemo.tsx`, `data-iz`).
+- Otomasyon hesabının cetveli sonuçla birlikte dolar; sayılar beklemez (`OtomasyonHesapFormu.tsx`).
+- Formda kendiliğinden dolan alan kısa süre renklenir (`BriefForm.tsx`, `data-doldu`). Mesaj gidince onay işareti, e-posta uygulamasına bırakılınca zarf çizilir.
 
 - **Giriş:** `cizimScript` (`lib/theme.ts`) ana sayfa oturumda ilk kez açılırken `<html>`e `data-cizim` koyar, 1,6 saniye sonra kaldırır.
 - **Proje çizimi:** `components/ui/Oynat.tsx` çizim görününce `data-adim` adımlarını sırayla bir kez oynatır. Next.js eski sayfayı gizleyip sakladığı için "bir kez" kuralı `data-durum` ile tutulur.
