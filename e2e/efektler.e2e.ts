@@ -82,7 +82,8 @@ test.describe("katkı tablosu", () => {
         await expect(imlec).toHaveAttribute("data-acik", "", { timeout: 500 });
       }).toPass();
       await expect(imlec.locator("text")).toHaveText(pattern);
-      await (isMobile ? page.touchscreen.tap(box.x + 40, box.y - 60) : page.mouse.move(x, box.y - 60));
+      // Telefonda hemen üstte özgeçmiş bağlantısı var: boş yere dokunulur, yoksa sayfa değişir
+      await (isMobile ? page.touchscreen.tap(box.x + 40, box.y - 125) : page.mouse.move(x, box.y - 60));
       await expect(imlec).not.toHaveAttribute("data-acik");
     }
   });
@@ -505,11 +506,15 @@ test.describe("yaptığına karşılık", () => {
     const demo = page.locator("main:visible #kaynak");
     await expect(demo.locator(".iz").first()).toHaveCSS("background-size", /^100% 2px/);
     await expect(page.locator("main:visible [data-iz]")).toHaveCount(0);
-    await demo.getByRole("radio", { name: "Yıllık izin kaç gün?" }).check();
+    // Tıklamayla aynı anda sayılır: yüklü bilgisayarda kısa çizgiler sonraki adıma kadar bitebilir
+    const izler = await demo.getByRole("radio", { name: "Yıllık izin kaç gün?" }).evaluate(async (e: HTMLElement) => {
+      e.click();
+      await new Promise(requestAnimationFrame);
+      return document.getAnimations().filter((a) => /^iz/.test((a as CSSAnimation).animationName)).map((a) => Number(a.effect!.getComputedTiming().endTime));
+    });
+    expect(izler.length).toBeGreaterThan(3);
+    expect(Math.max(...izler)).toBeLessThanOrEqual(800);
     await expect(demo.locator(".bilgi").first()).toContainText("İzin yönetmeliği");
-    expect(await adlar(page, "^iz")).toBeGreaterThan(3);
-    const son = await page.evaluate(() => Math.max(...document.getAnimations().filter((a) => /^iz/.test((a as CSSAnimation).animationName)).map((a) => Number(a.effect!.getComputedTiming().endTime))));
-    expect(son).toBeLessThanOrEqual(800);
     await expect.poll(() => adlar(page, "^iz")).toBe(0);
     // Seçer seçmez basılırsa kâğıda yarım çizim çıkmaz
     await page.emulateMedia({ media: "print" });
@@ -607,7 +612,7 @@ test.describe("kendini çizen parçalar", () => {
     await expect(page.locator("main:visible .senaryo-hat[data-ciz]")).toHaveCount(0);
   });
 
-  test("merkez şemasında önce parçalar uygulamaya, sonra uygulama dışarıya bağlanır", async ({ page }) => {
+  test("merkez şemasında önce parçalar uygulamaya, sonra uygulama dışarıya bağlanır", async ({ page, isMobile }) => {
     await ac(page, "/projeler/axiar-one");
     expect(await durumlar(page, ".merkez-hat")).toEqual(["bekle", "bekle"]);
     await expect(page.locator("main:visible .merkez-hat").first()).toHaveCSS("visibility", "hidden");
@@ -630,6 +635,9 @@ test.describe("kendini çizen parçalar", () => {
     expect(log[1][1]).toBeGreaterThan(1000); // gecikmesi yarıda sıfırlanmaz, çizgi sona atlamaz
     await expect.poll(() => durumlar(page, ".merkez-hat")).toEqual(["bitti", "bitti"]);
     await expect(page.locator("main:visible .merkez-hat").first()).toHaveCSS("clip-path", "none");
+    // Alt alta dizilişte çizgi kenarlıktır, yüksek karşıtlıkta kaybolmaz; genişte SVG çizer
+    await page.emulateMedia({ forcedColors: "active" });
+    await expect(page.locator("main:visible .merkez-hat").first()).toHaveCSS("border-left-width", isMobile ? "1px" : "0px");
   });
 
   test("öne çıkan yazının şekli satıra gelince sırayla oynar, telefonda gösterilmez", async ({ page, isMobile }) => {
@@ -640,10 +648,17 @@ test.describe("kendini çizen parçalar", () => {
     await expect(sekil).toHaveAttribute("data-durum", "bitti");
     const satir = page.locator('main:visible a[href="/yazilar/cyberguard-olcum-hatasi"]').first();
     const kutu = (await satir.boundingBox())!;
+    // Çizim başladığı anda okunur: yüklü bilgisayarda ilk adım sonraki okumaya kadar bitebilir
+    await sekil.evaluate((e: HTMLElement) => {
+      new MutationObserver((_, o) => {
+        if (e.dataset.durum !== "oynuyor") return;
+        o.disconnect();
+        (window as unknown as { gecikme: number[] }).gecikme = [...e.querySelectorAll("[data-adim]")].map((x) => Number(x.getAnimations()[0]?.effect?.getTiming().delay ?? -1));
+      }).observe(e, { attributeFilter: ["data-durum"] });
+    });
     await page.mouse.move(kutu.x + 40, kutu.y + 20);
     await page.mouse.move(kutu.x + 60, kutu.y + 30, { steps: 4 });
-    await expect(sekil).toHaveAttribute("data-durum", "oynuyor");
-    const gecikme = await sekil.locator("[data-adim]").evaluateAll((all) => all.map((e) => Number(e.getAnimations()[0]?.effect?.getTiming().delay ?? -1)));
+    const gecikme = (await (await page.waitForFunction(() => (window as unknown as { gecikme?: number[] }).gecikme)).jsonValue())!;
     expect(gecikme[0]).toBeGreaterThanOrEqual(0);
     expect(gecikme[1]).toBeGreaterThan(gecikme[0]);
     expect(gecikme[2]).toBeGreaterThan(gecikme[1]);
