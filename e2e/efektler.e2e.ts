@@ -578,11 +578,16 @@ test.describe("kendini çizen parçalar", () => {
       return;
     }
     expect(await durumlar(page, ".senaryo-hat")).toEqual(["bekle", "bekle", "bekle", "bekle"]);
+    await expect(ok.first()).toHaveCSS("visibility", "hidden");
     await expect(page.locator("main:visible #senaryolar dt").first()).toHaveCSS("visibility", "visible");
     await goster(page, "main:visible .senaryo-hat");
     await expect.poll(() => durumlar(page, ".senaryo-hat").then((d) => d[0])).toBe("bitti");
     await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
     await expect.poll(() => durumlar(page, ".senaryo-hat")).toEqual(["bitti", "bitti", "bitti", "bitti"]);
+    // Yüksek karşıtlıkta zemin düşer, okun gövdesi kenarlık olduğu için kalır
+    await page.emulateMedia({ forcedColors: "active" });
+    expect(await ok.first().evaluate((e) => getComputedStyle(e, "::before").borderTopWidth)).toBe("1px");
+    await page.emulateMedia({ forcedColors: "none" });
     // Ok "Bugün"ün bitiminden "Sonrasında"nın hemen önüne uzanır
     const [bas, son, hedef] = await ok.first().evaluate((e) => {
       const kutu = e.getBoundingClientRect();
@@ -602,9 +607,10 @@ test.describe("kendini çizen parçalar", () => {
     await expect(page.locator("main:visible .senaryo-hat[data-ciz]")).toHaveCount(0);
   });
 
-  test("merkez şemasında önce parçalar uygulamaya, sonra uygulama dışarıya bağlanır", async ({ page, isMobile }) => {
+  test("merkez şemasında önce parçalar uygulamaya, sonra uygulama dışarıya bağlanır", async ({ page }) => {
     await ac(page, "/projeler/axiar-one");
     expect(await durumlar(page, ".merkez-hat")).toEqual(["bekle", "bekle"]);
+    await expect(page.locator("main:visible .merkez-hat").first()).toHaveCSS("visibility", "hidden");
     const biten = page.evaluate(
       () =>
         new Promise<[number, number][]>((coz) => {
@@ -621,12 +627,12 @@ test.describe("kendini çizen parçalar", () => {
     );
     const log = await biten;
     expect(log.map(([i]) => i)).toEqual([0, 1]);
-    if (!isMobile) expect(log[1][1]).toBeGreaterThan(1000); // gecikmesi yarıda sıfırlanmaz, çizgi sona atlamaz
+    expect(log[1][1]).toBeGreaterThan(1000); // gecikmesi yarıda sıfırlanmaz, çizgi sona atlamaz
     await expect.poll(() => durumlar(page, ".merkez-hat")).toEqual(["bitti", "bitti"]);
     await expect(page.locator("main:visible .merkez-hat").first()).toHaveCSS("clip-path", "none");
   });
 
-  test("öne çıkan yazının şekli satıra gelince oynar, süzünce ve telefonda sorun çıkarmaz", async ({ page, isMobile }) => {
+  test("öne çıkan yazının şekli satıra gelince sırayla oynar, telefonda gösterilmez", async ({ page, isMobile }) => {
     await ac(page, "/yazilar");
     const sekil = page.locator("main:visible .kart-cizimi");
     await expect(sekil).toHaveCount(1);
@@ -637,6 +643,10 @@ test.describe("kendini çizen parçalar", () => {
     await page.mouse.move(kutu.x + 40, kutu.y + 20);
     await page.mouse.move(kutu.x + 60, kutu.y + 30, { steps: 4 });
     await expect(sekil).toHaveAttribute("data-durum", "oynuyor");
+    const gecikme = await sekil.locator("[data-adim]").evaluateAll((all) => all.map((e) => Number(e.getAnimations()[0]?.effect?.getTiming().delay ?? -1)));
+    expect(gecikme[0]).toBeGreaterThanOrEqual(0);
+    expect(gecikme[1]).toBeGreaterThan(gecikme[0]);
+    expect(gecikme[2]).toBeGreaterThan(gecikme[1]);
     // Yazılar beklemez, adımların içinde değildir
     await expect(sekil.locator("text[data-adim], [data-adim] text")).toHaveCount(0);
     await expect(sekil).toHaveAttribute("data-durum", "bitti");
@@ -646,13 +656,19 @@ test.describe("kendini çizen parçalar", () => {
   test("deneyim çizgisi kayıt kayıt iner, uzun ekranda görünmeyen kayıttan başlar", async ({ page, isMobile }) => {
     await ac(page, "/ozgecmis");
     expect(await durumlar(page, ".deneyim > li")).toEqual(Array(5).fill("bekle"));
+    const kayitlar = page.locator("main:visible .deneyim > li");
+    expect(await kayitlar.first().evaluate((e) => getComputedStyle(e, "::before").scale)).toBe("1 0");
     await page.evaluate(() => {
       const w = window as unknown as { sira: number[] };
       w.sira = [];
       const main = [...document.querySelectorAll("main")].find((m) => m.getClientRects().length)!;
       main.querySelectorAll<HTMLElement>(".deneyim > li").forEach((e, i) => new MutationObserver(() => e.dataset.ciz === "oynuyor" && w.sira.push(i)).observe(e, { attributeFilter: ["data-ciz"] }));
     });
-    for (const i of [0, 2, 4]) await page.locator("main:visible .deneyim > li").nth(i).evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
+    for (const i of [0, 2, 4]) {
+      await kayitlar.nth(i).evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
+      // Telefonda son kayda inince ilki ekrandan çıkar: çizilmeye başlaması beklenir
+      if (i === 0) await expect.poll(() => durumlar(page, ".deneyim > li").then((d) => d[0])).not.toBe("bekle");
+    }
     await expect.poll(() => durumlar(page, ".deneyim > li")).toEqual(Array(5).fill("bitti"));
     expect(await page.evaluate(() => (window as unknown as { sira: number[] }).sira)).toEqual([0, 1, 2, 3, 4]);
     if (isMobile) return;
