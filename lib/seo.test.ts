@@ -24,8 +24,8 @@ describe("arama başlıkları", () => {
   });
 });
 
-it.each(["tr", "en"] as const)("%s: ana sayfada beş soru, kalanı Hizmetler'de; hiçbiri kaybolmaz", (locale) => {
-  expect(homeFaq(locale)).toHaveLength(5);
+it.each(["tr", "en"] as const)("%s: ana sayfada altı soru, kalanı Hizmetler'de; hiçbiri kaybolmaz", (locale) => {
+  expect(homeFaq(locale)).toHaveLength(6);
   expect(homeFaq(locale).length + servicesFaq(locale).length).toBe(faqByLocale[locale].length);
 });
 

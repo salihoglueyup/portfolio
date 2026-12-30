@@ -4,7 +4,7 @@ export interface BriefDraft {
   /** Notu alacak formun kimliği (ana sayfadakinin kimliği yok); başka sayfadaki form yanlışlıkla almasın */
   target?: string;
   /** Notu gönderen araç: yeni not yalnızca aynı aracın eski notunun yerine geçer */
-  source: "hesap" | "liste" | "is";
+  source: "hesap" | "liste" | "is" | "senaryo";
   /** Formdaki konu seçeneği */
   service: string;
   /** Mesaja eklenecek cümle */

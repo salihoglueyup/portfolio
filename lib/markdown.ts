@@ -12,6 +12,7 @@ import { postsForService } from "./related";
 import { resumeProjects } from "./resumeProjects";
 import { serviceFaq } from "./serviceFaq";
 import { TOOL_LINES } from "./tools/metin";
+import type { Service } from "./types";
 import { label, ui } from "./ui";
 
 // Sayfaların yapay zekâ araçları için düz Markdown sürümü (/<adres>.md).
@@ -29,6 +30,8 @@ function page(locale: Locale, path: string, lines: (string | false | undefined)[
 
 const link = (locale: Locale, title: string, path: string, note?: string) =>
   `- [${title}](${profiles[locale].siteUrl}${markdownPath(path)})${note ? `: ${note}` : ""}`;
+
+const scenarioLines = (locale: Locale, { scenario }: Service) => [`- ${ui[locale].scenario.today}: ${scenario.today}`, `- ${ui[locale].scenario.after}: ${scenario.after}`];
 
 /** Adresin Markdown sürümü; sayfa yoksa null. */
 export function markdownFor(path: string): string | null {
@@ -65,6 +68,10 @@ export function markdownFor(path: string): string | null {
       t.servicesPage.lead,
       "",
       ...servicesByLocale[locale].map((s) => link(locale, s.title, p.service(s.slug), `${s.question} ${s.description}`)),
+      "",
+      `## ${t.scenario.title}`,
+      t.scenario.lead,
+      ...servicesByLocale[locale].flatMap((s) => ["", `### ${s.scenario.title}`, ...scenarioLines(locale, s)]),
       ...servicesFaq(locale).flatMap(({ question, answer }) => ["", `## ${question}`, answer]),
     ]);
 
@@ -144,6 +151,11 @@ export function markdownFor(path: string): string | null {
       ...Object.values(faq).flatMap(({ question, items }) => ["", `## ${question}`, ...items.map((item) => `- ${item}`)]),
       "",
       `## ${t.service.flow}`,
+      t.scenario.single,
+      "",
+      `### ${service.scenario.title}`,
+      ...scenarioLines(locale, service),
+      "",
       flowText(service.flow, locale),
       ...clientFaqByLocale[locale].flatMap(({ question, answer }) => ["", `## ${question}`, answer]),
       ...(related.length ? ["", `## ${t.service.related}`, ...related.map((pr) => link(locale, pr.title, p.project(pr.slug), pr.summary))] : []),

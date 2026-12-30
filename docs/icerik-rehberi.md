@@ -60,12 +60,12 @@ Kapak proje metninin üstünde görünür; yoksa sayfa sistem çizimiyle açıl�
 
 - Ad, unvan, başlık, iletişim: `lib/data/profile.ts`
 - Özgeçmişteki projeler: `lib/data/oneCikan.ts` içindeki `RESUME_PROJECTS`. `lines`, projenin "Benim rolüm" maddelerinin sırasıdır; maddelerin yerini değiştirirsen burayı da güncelle
-- Ne aradığın (tek satır): `lib/data/profile.ts` içindeki `availability`; silersen siteden kalkar. Askerlik dönüşünde `hiring` satırları ve `lib/data/faq.ts` içindeki destek yanıtı da yenilenir
+- Ne aradığın (tek satır): `lib/data/profile.ts` içindeki `availability`; silersen siteden kalkar. Askerlik dönüşünde `hiring` satırları ve `lib/data/faq.ts` içindeki destek ve küçük iş yanıtları da yenilenir
 - Özgeçmişin resmî dilli tanıtımı: aynı dosyada `resumeSummary` (sitedeki samimi metin `about`)
-- Hizmetler ve hizmet sayfaları: `lib/data/services.ts`
+- Hizmetler ve hizmet sayfaları: `lib/data/services.ts`. Her hizmetin `scenario` alanı örnek senaryodur; Hizmetler sayfasında ve kendi sayfasında "yapılmış iş değil" notuyla görünür. Müşteri adı, rakam ya da sonuç iddiası yazma; `flow` akışıyla aynı şeyi anlatsın. `note`, formda hazır gelen cümledir
 - Çalışma adımları: `lib/data/process.ts` (buradaki "Elinize geçen" satırları müşteriye verilmiş sözdür)
 - Deneyim, eğitim, sertifika: `lib/data/resume.ts`
-- Sık sorulan sorular: `lib/data/faq.ts` (her yanıt tek başına anlaşılmalı; fiyat veya süre sözü yazma). `HOME` listesindekiler ana sayfada, kalanlar Hizmetler sayfasında durur
+- Sık sorulan sorular: `lib/data/faq.ts` (her yanıt tek başına anlaşılmalı; rakam veya süre sözü yazma; fiyat ve ödeme yöntemi Eyüp'ün 30 Aralık 2026'daki cevabıdır). `HOME` listesindekiler ana sayfada, kalanlar Hizmetler sayfasında durur
 
 ## Yayından önce kontrol
 

@@ -6,6 +6,7 @@ import { Bolum, Satir } from "@/components/ui/Bolum";
 import { HizmetIzgarasi } from "@/components/ui/HizmetIzgarasi";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHead } from "@/components/ui/PageHead";
+import { Senaryo } from "@/components/ui/Senaryo";
 import { Sayfa } from "@/components/ui/Sayfa";
 import { servicesByLocale } from "@/lib/data/services";
 import { paths, type Locale } from "@/lib/i18n";
@@ -24,6 +25,18 @@ export function ServicesView({ locale }: { locale: Locale }) {
         </a>
       </PageHead>
       <HizmetIzgarasi locale={locale} services={servicesByLocale[locale]} heading="h2" full />
+      <Bolum id="senaryolar" title={ui[locale].scenario.title}>
+        <Satir>
+          <p className="text-muted">
+            {ui[locale].scenario.lead} {ui[locale].scenario.how}
+          </p>
+        </Satir>
+        {servicesByLocale[locale].map((service) => (
+          <Satir key={service.id}>
+            <Senaryo locale={locale} service={service} formHref={`${paths[locale].services}#talep-hizmetler`} />
+          </Satir>
+        ))}
+      </Bolum>
       <Faq locale={locale} />
       <Bolum id="yaz" title={t.cta}>
         <Satir>

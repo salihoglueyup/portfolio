@@ -39,6 +39,14 @@ export interface Service {
   signs: string[];
   scope: string[];
   needs: string[];
+  /** Örnek senaryo: yapılmış bir iş değil, sayfada da öyle yazar. `flow` akışını anlatır. */
+  scenario: {
+    title: string;
+    today: string;
+    after: string;
+    /** Senaryodan forma geçince mesaja yazılan cümle */
+    note: string;
+  };
   title: string;
   question: string;
   description: string;

@@ -9,7 +9,7 @@ import { paths, type Locale } from "@/lib/i18n";
 import { faqGraph } from "@/lib/jsonld";
 import { ui } from "@/lib/ui";
 
-/** Sorular iki sayfaya bölünür, hiçbiri iki yerde durmaz: `kisa` (ana sayfa) ilk beşi ve kalanların bağlantısı, yoksa (Hizmetler) kalanlar. */
+/** Sorular iki sayfaya bölünür, hiçbiri iki yerde durmaz: `kisa` (ana sayfa) faq.ts'teki HOME listesi ve kalanların bağlantısı, yoksa (Hizmetler) kalanlar. */
 export function Faq({ locale, kisa }: { locale: Locale; kisa?: boolean }) {
   const t = ui[locale].faq;
   const faq = kisa ? homeFaq(locale) : servicesFaq(locale);

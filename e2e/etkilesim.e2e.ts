@@ -1098,7 +1098,8 @@ test("sorular ana sayfa ile Hizmetler arasında bölünür, hiçbiri iki yerde d
   const questions = () => page.locator("main:visible #sorular summary").allInnerTexts();
   await page.goto("/");
   const home = await questions();
-  expect(home).toHaveLength(5);
+  expect(home).toHaveLength(6);
+  expect(home).toContain("Fiyatı nasıl belirliyorsun?");
   await page.locator("#sorular").getByRole("link", { name: "Diğer sorular" }).click();
   await expect(page).toHaveURL(/\/hizmetler#sorular$/);
   await expect(page.locator("main:visible #sorular")).toBeInViewport();
@@ -1230,6 +1231,33 @@ test("belge demosu: başlık yokken yanlış kaynak, başlıkla doğrusu, cevab�
   await expect(demo).not.toContainText("Yanlış belge.");
   await demo.getByRole("radio", { name: "Kreş yardımı var mı?" }).check();
   await expect(demo).toContainText("Belgelerde bu sorunun cevabı yok.");
+});
+
+test("örnek senaryo örnek olduğunu söyler, seçilince form konusu ve cümlesiyle açılır; ikinci seçim ilkinin yerine geçer", async ({ page }) => {
+  await page.goto("/hizmetler");
+  await page.waitForLoadState("networkidle");
+  const section = page.locator("main:visible #senaryolar");
+  await expect(section).toContainText("Bunlar yapılmış işler değil");
+  await expect(section.getByRole("heading", { level: 3 })).toHaveCount(4);
+  const form = page.locator("main:visible #talep-hizmetler");
+  const message = form.locator("textarea[name=message]");
+  await section.getByRole("link", { name: "Bende de böyle: Tablodan panele" }).click();
+  await expect(form.locator("select[name=service]")).toHaveValue("Web uygulaması");
+  await expect(message).toHaveValue("Tabloda yürüttüğümüz işi bir panele taşımak istiyorum.\n\nBizde durum şöyle: ");
+  await expect(message).toBeInViewport();
+  await message.fill(`${await message.inputValue()}siparişler tabloda.`);
+  await section.getByRole("link", { name: /Her hafta elle hazırlanan rapor/ }).click();
+  await expect(form.locator("select[name=service]")).toHaveValue("Otomasyon");
+  await expect(message).toHaveValue("Elle hazırladığımız raporun kendiliğinden çıkmasını istiyorum.\n\nBizde durum şöyle: siparişler tabloda.");
+});
+
+test("hizmet sayfasındaki senaryo kendi formunu doldurur", async ({ page }) => {
+  await page.goto("/en/services/security");
+  await page.waitForLoadState("networkidle");
+  const section = page.locator("main:visible #ornek-akis");
+  await expect(section).toContainText("A made-up example");
+  await section.getByRole("link", { name: /Mine is similar/ }).click();
+  await expect(page.locator("main:visible #talep-security textarea[name=message]")).toHaveValue(/^I'd like to have someone check who can see what in our system\./);
 });
 
 test("işveren girişteki bağlantıyla kendi bölümüne, oradan konusu hazır forma gider", async ({ page }) => {

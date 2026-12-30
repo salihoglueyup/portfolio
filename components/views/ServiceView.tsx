@@ -12,6 +12,7 @@ import { PageHead } from "@/components/ui/PageHead";
 import { ProjeSatirlari } from "@/components/ui/ProjeSatirlari";
 import { RelatedLinks } from "@/components/ui/RelatedLinks";
 import { Sayfa } from "@/components/ui/Sayfa";
+import { Senaryo } from "@/components/ui/Senaryo";
 import { serviceIcon } from "@/components/ui/Simge";
 import { clientFaqByLocale } from "@/lib/data/faq";
 import { profile } from "@/lib/data/profile";
@@ -19,7 +20,7 @@ import { servicesByLocale } from "@/lib/data/services";
 import { paths, type Locale } from "@/lib/i18n";
 import { faqGraph, serviceGraph } from "@/lib/jsonld";
 import { getProjects, projectLine } from "@/lib/projects";
-import { contactFormId, postsForService } from "@/lib/related";
+import { contactFormId, contactHref, postsForService } from "@/lib/related";
 import { faqItems, serviceFaq } from "@/lib/serviceFaq";
 import { TOOL_TITLES } from "@/lib/tools/basliklar";
 import type { Service } from "@/lib/types";
@@ -90,6 +91,10 @@ export function ServiceView({ locale, service }: { locale: Locale; service: Serv
         </div>
       </div>
       <Bolum id="ornek-akis" title={t.flow}>
+        <Satir>
+          <p className="mb-4 text-muted">{ui[locale].scenario.single}</p>
+          <Senaryo locale={locale} service={service} formHref={contactHref(locale, service)} />
+        </Satir>
         <Satir className="py-5">
           <Akis proje={service.flow} locale={locale} />
         </Satir>

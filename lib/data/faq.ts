@@ -8,16 +8,20 @@ interface Question {
   answer: string;
 }
 
-/** Müşterinin işe başlamadan sorduğu dört soru; hizmet sayfalarında da durur. Yanıtlar Eyüp'ün kendi cevabı: değiştirmeden önce sor. */
+/** Müşterinin işe başlamadan sorduğu sorular; hizmet sayfalarında da durur. Yanıtlar Eyüp'ün kendi cevabı: değiştirmeden önce sor. */
 export const clientFaqByLocale: Record<Locale, Question[]> = {
   tr: [
     { question: "İlk görüşme ücretli mi?", answer: "Hayır. Önce derdini dinler, bana uygun bir iş olup olmadığını söylerim." },
+    { question: "Fiyatı nasıl belirliyorsun?", answer: "İşe göre değişiyor. Kapsamı belli işe sabit fiyat veririm, ucu açık işte harcadığım süreye göre ücret alırım. Ödemenin yarısını genelde işe başlarken, kalanını teslimde alırım." },
+    { question: "Küçük işler için de yazabilir miyim?", answer: "Evet. Tek bir form, küçük bir düzeltme ya da tek bir otomasyon için de yazabilirsin. Şubat 2027'ye kadar kısa projelere açığım. Sonra askere gidiyorum, 2028'e kadar yeni iş alamayacağım." },
     { question: "Kod ve hesaplar kimin oluyor?", answer: "Senin. İş bitince kod, alan adı ve hesaplar sende kalır." },
     { question: "Yayından sonra bir şey bozulursa?", answer: "Bana yaz, bakarım. Teslimden sonra da destek veriyorum. Şubat 2027 ile 2028 arasında askerde olacağım için o dönemde yanıtım gecikebilir." },
     { question: "Fatura kesiyor musun?", answer: "Evet, fatura kesebiliyorum." },
   ],
   en: [
     { question: "Is the first conversation paid?", answer: "No. I listen to the problem first and tell you whether it is a good fit for me." },
+    { question: "How do you set the price?", answer: "It depends on the work. If the scope is clear, I give a fixed price; if it is open-ended, I charge for the time I spend. I usually take half of the payment at the start and the rest at handover." },
+    { question: "Can I write to you about a small job?", answer: "Yes. A single form, a small fix or one automation is fine. I'm open to short projects until February 2027. Then I start my military service and can't take on new work until 2028." },
     { question: "Who owns the code and the accounts?", answer: "You do. When the work is done, the code, the domain and the accounts stay with you." },
     { question: "What if something breaks after launch?", answer: "Write to me and I'll look into it. I also provide support after handover. I'll be doing my military service between February 2027 and 2028, so my reply may take longer in that period." },
     { question: "Do you issue invoices?", answer: "Yes, I can issue an invoice." },
@@ -25,9 +29,9 @@ export const clientFaqByLocale: Record<Locale, Question[]> = {
 };
 
 // Ziyaretçinin ve yapay zekâ aramalarının sorduğu sorular.
-// Yanıtlar tek başına okununca anlaşılmalı; fiyat veya süre sözü yazma.
+// Yanıtlar tek başına okununca anlaşılmalı; rakam veya süre sözü yazma.
 function build(locale: Locale): Question[] {
-  const [first, ...rest] = clientFaqByLocale[locale];
+  const [first, price, ...rest] = clientFaqByLocale[locale];
   const profile = profiles[locale];
   // Cümle içinde küçük harfle başlar; RAG gibi kısaltmalar olduğu gibi kalır.
   const names = (list: { title: string }[]) => list.map((i) => i.title.replace(/^\p{Lu}(?=\p{Ll})/u, (c) => c.toLocaleLowerCase(locale))).join(", ");
@@ -42,6 +46,7 @@ function build(locale: Locale): Question[] {
         answer: "Yes. Tell me how you do the work today and what you would like to change; that is enough to start.",
       },
       first,
+      price,
       {
         question: "How does a project run?",
         answer: `In ${steps.length} steps: ${names(steps)}. At the start we put in writing what will and will not be done.`,
@@ -69,6 +74,7 @@ function build(locale: Locale): Question[] {
       answer: "Evet. Bugün işi nasıl yaptığını ve neyin değişmesini istediğini yazman yeter.",
     },
     first,
+    price,
     {
       question: "Bir proje nasıl ilerliyor?",
       answer: `${steps.length} adımda: ${names(steps)}. Ne yapacağımızı ve ne yapmayacağımızı işin başında yazıya dökeriz.`,
@@ -94,8 +100,8 @@ export const faqByLocale: Record<Locale, Question[]> = { tr: build("tr"), en: bu
 
 /** Ana sayfada duran sorular: yazmadan önce akla gelenler. Bir kısmı hizmet sayfalarında da var. */
 const HOME: Record<Locale, string[]> = {
-  tr: ["Teknik bilgim yok, yine de yazabilir miyim?", "İlk görüşme ücretli mi?", "İşin sonunda elimde ne kalıyor?", "Kod ve hesaplar kimin oluyor?", "Yayından sonra bir şey bozulursa?"],
-  en: ["I'm not technical. Can I still write to you?", "Is the first conversation paid?", "What do I have at the end?", "Who owns the code and the accounts?", "What if something breaks after launch?"],
+  tr: ["Teknik bilgim yok, yine de yazabilir miyim?", "İlk görüşme ücretli mi?", "Fiyatı nasıl belirliyorsun?", "İşin sonunda elimde ne kalıyor?", "Kod ve hesaplar kimin oluyor?", "Yayından sonra bir şey bozulursa?"],
+  en: ["I'm not technical. Can I still write to you?", "Is the first conversation paid?", "How do you set the price?", "What do I have at the end?", "Who owns the code and the accounts?", "What if something breaks after launch?"],
 };
 export const homeFaq = (locale: Locale) => faqByLocale[locale].filter(({ question }) => HOME[locale].includes(question));
 /** Kalanlar Hizmetler sayfasında */
