@@ -111,7 +111,7 @@ export function BellekHesap({ locale, duz }: { locale: Locale; duz?: boolean }) 
       <div aria-hidden="true" className="grafik @container mt-6">
         <div className="relative h-4 overflow-hidden border border-line bg-bg">
           <div
-            className={`absolute inset-y-0 left-0 w-full origin-left transition-transform duration-(--sure-uzun) ease-(--yavaslayan) ${over ? "iki-kume" : "bg-accent"}`}
+            className={`absolute [print-color-adjust:exact] inset-y-0 left-0 w-full origin-left transition-transform duration-(--sure-uzun) ease-(--yavaslayan) ${over ? "iki-kume" : "bg-accent"}`}
             style={{ transform: `scaleX(${Math.min(gb / BAR_GB, 1)})` }}
           />
         </div>
@@ -127,7 +127,7 @@ export function BellekHesap({ locale, duz }: { locale: Locale; duz?: boolean }) 
             </span>
           ))}
         </div>
-        {over && <p className="text-right text-xs">{t.over}</p>}
+        {over && <p className="text-right text-xs text-fg">{t.over}</p>}
       </div>
     </figure>
   );

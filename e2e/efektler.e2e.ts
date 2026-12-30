@@ -420,6 +420,22 @@ test.describe("yaptığına karşılık", () => {
     await expect(arac.locator(".hafta-dolgu")).toHaveClass(/iki-kume/);
   });
 
+  test("cetvel baskıda dolu çıkar, yüksek karşıtlıkta cümlesi okunur", async ({ page }) => {
+    await page.emulateMedia({ media: "print" });
+    await ac(page, "/araclar");
+    const arac = page.locator("main:visible #otomasyon");
+    await expect(arac.locator(".hafta-dolgu")).toHaveCSS("print-color-adjust", "exact");
+    await page.emulateMedia({ media: "screen", forcedColors: "active", colorScheme: "dark" });
+    const cumle = arac.getByText("Bir kişinin çalışma yılından").filter({ visible: true }).last();
+    const zemin = await page.evaluate(() => {
+      const e = document.body.appendChild(Object.assign(document.createElement("i"), { style: "color:CanvasText" }));
+      const renk = getComputedStyle(e).color;
+      e.remove();
+      return renk;
+    });
+    await expect(cumle).toHaveCSS("color", zemin);
+  });
+
   test("konu seçince kalan satırlar yerine kayar, art arda seçilince yerinde biter", async ({ page }) => {
     await ac(page, "/projeler");
     const konu = (name: RegExp) => page.locator("main:visible").getByRole("group").getByRole("button", { name });
@@ -457,6 +473,18 @@ test.describe("yaptığına karşılık", () => {
     await arac.getByLabel("Haftada kaç kez").nth(1).fill("50");
     await expect(arac.locator("ol").last().locator("li").first()).toContainText("Stok");
     await expect.poll(() => adlar(page, "^kayma$")).toBe(0);
+    // Son iş silinince liste sayfada yukarı kayar ama kalanların sırası aynıdır: satır oynamaz, yazı bir an bile kaybolmaz
+    await arac.getByRole("button", { name: "İş ekle" }).click();
+    await isler.nth(2).fill("Fatura");
+    await expect(arac.locator("ol").last().locator("li")).toHaveCount(3);
+    await expect.poll(() => adlar(page, "^kayma$")).toBe(0);
+    const oynayan = await arac.getByRole("button", { name: /Sil/ }).last().evaluate(async (e: HTMLElement) => {
+      e.click();
+      await new Promise(requestAnimationFrame);
+      return document.getAnimations().filter((a) => a.id === "kayma").length;
+    });
+    expect(oynayan).toBe(0);
+    await expect(arac.locator("ol").last().locator("li")).toHaveCount(2);
   });
 
   test("belge demosu açılışta durur, soru seçince iz bir kez çizilir, geri gelince yeniden oynamaz", async ({ page }) => {
@@ -470,9 +498,12 @@ test.describe("yaptığına karşılık", () => {
     const son = await page.evaluate(() => Math.max(...document.getAnimations().filter((a) => /^iz/.test((a as CSSAnimation).animationName)).map((a) => Number(a.effect!.getComputedTiming().endTime))));
     expect(son).toBeLessThanOrEqual(800);
     await expect.poll(() => adlar(page, "^iz")).toBe(0);
-    await page.goto("/hizmetler");
+    // Sayfa içi bağlantıyla: `goto` sayfayı baştan yükler, saklanan sayfa hiç denenmemiş olur
+    await page.locator('main:visible a[href="/hizmetler"]').first().click();
+    await page.waitForURL(/\/hizmetler$/);
     await page.goBack();
     await expect(demo).toBeVisible();
+    await expect(page.locator("main:visible [data-iz]")).toHaveCount(0);
     expect(await adlar(page, "^iz")).toBe(0);
   });
 
@@ -505,5 +536,13 @@ test.describe("yaptığına karşılık", () => {
     await page.locator("main:visible #kaynak").getByRole("radio", { name: "Yıllık izin kaç gün?" }).check();
     expect(await adlar(page, "^iz")).toBe(0);
     await expect(page.locator("main:visible #kaynak .iz").first()).toHaveCSS("background-size", /^100% 2px/);
+    await ac(page, "/hizmetler");
+    const form = page.locator("main:visible form");
+    await form.getByRole("group").first().getByRole("button").first().click();
+    await page.waitForTimeout(300);
+    await expect(form.locator("[data-doldu]")).toHaveCount(0);
+    await form.evaluate((f: HTMLFormElement) => f.requestSubmit());
+    await expect(form.locator(".sonuc-isareti path")).toHaveCSS("animation-name", "none");
+    await expect(form.locator(".sonuc-isareti path")).toHaveCSS("stroke-dasharray", "none");
   });
 });

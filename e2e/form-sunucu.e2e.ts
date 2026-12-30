@@ -36,6 +36,7 @@ test("onay gecikse de tek basışta gönderilir", async ({ page }) => {
   const form = await yaz(page);
   await form.getByRole("button", { name: "Gönder", exact: true }).click();
   await expect(form.getByRole("status")).toContainText("Mesajın geldi");
+  await expect(form.locator(".sonuc-isareti path")).toHaveAttribute("d", /^M2\.5 8\.5/); // zarf değil, onay işareti
   expect(sent).toHaveLength(1);
   expect(sent[0]).toMatchObject({ token: "onay", email: "deneme@example.com" });
   await expect(form.locator("[name=message]")).toHaveValue("");

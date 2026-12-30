@@ -26,7 +26,7 @@ function isaretle(fields: HTMLElement[]) {
       for (const { isIntersecting, target } of entries) {
         if (!isIntersecting) continue;
         observer.unobserve(target);
-        target.setAttribute("data-doldu", "");
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) target.setAttribute("data-doldu", "");
       }
     },
     { threshold: 0.3 },

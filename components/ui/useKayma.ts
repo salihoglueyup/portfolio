@@ -6,7 +6,7 @@ const HAREKET = { id: "kayma", duration: 320, easing: "cubic-bezier(0.16, 1, 0.3
 /**
  * Sırası değişen ya da süzülen listenin kalan satırlarını eski yerinden yenisine kaydırır. `olc` durum değişmeden hemen önce
  * çağrılır; hareket sürerken yeniden çağrılırsa satırlar o an göründükleri yerden devam eder. Yeni gelen satır beklemeden yerinde
- * çıkar. `zemin`: kayan satır altından geçtiği yazıyı örtsün diye yalnızca hareket boyunca verilen renk.
+ * çıkar. Yerler listenin kendi üst kenarına göre ölçülür: liste sayfada kayarsa, sırası değişmeyen satır oynamaz. `zemin`: kayan satır altından geçtiği yazıyı örtsün diye yalnızca hareket boyunca verilen renk.
  */
 export function useKayma<T extends HTMLElement>(zemin = "var(--color-bg)") {
   const liste = useRef<T>(null);
@@ -18,11 +18,12 @@ export function useKayma<T extends HTMLElement>(zemin = "var(--color-bg)") {
     if (!once || !liste.current || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const satirlar = [...liste.current.children];
     for (const e of [liste.current, ...satirlar]) e.getAnimations().forEach((a) => a.id === HAREKET.id && a.cancel());
+    const ust = liste.current.getBoundingClientRect().top;
     const yeni = satirlar.map((e) => e.getBoundingClientRect());
     let kaydi = false;
     satirlar.forEach((e, i) => {
       const { top, height } = yeni[i];
-      const fark = (once.get(e) ?? top) - top;
+      const fark = (once.get(e) ?? top - ust) - (top - ust);
       const gorunmez = (y: number) => y > innerHeight || y + height < 0;
       if (Math.abs(fark) < 1 || (gorunmez(top) && gorunmez(top + fark))) return;
       e.animate([{ translate: `0 ${fark}px`, backgroundColor: zemin }, { translate: "0 0", backgroundColor: zemin }], HAREKET);
@@ -35,7 +36,8 @@ export function useKayma<T extends HTMLElement>(zemin = "var(--color-bg)") {
   return {
     liste,
     olc: () => {
-      eski.current = new Map([...(liste.current?.children ?? [])].map((e) => [e, e.getBoundingClientRect().top]));
+      const ust = liste.current?.getBoundingClientRect().top ?? 0;
+      eski.current = new Map([...(liste.current?.children ?? [])].map((e) => [e, e.getBoundingClientRect().top - ust]));
     },
   };
 }

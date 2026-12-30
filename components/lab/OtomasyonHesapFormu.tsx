@@ -133,14 +133,14 @@ export function OtomasyonHesapFormu({ locale, service, contactHref, duz }: { loc
       <div className="grafik mt-5">
         <div aria-hidden="true" className="relative h-4 overflow-hidden border border-line bg-bg">
           <div
-            className={`hafta-dolgu absolute inset-y-0 left-0 w-full origin-left transition-transform duration-(--sure-uzun) ease-(--yavaslayan) ${over ? "iki-kume" : "bg-accent"}`}
+            className={`hafta-dolgu absolute [print-color-adjust:exact] inset-y-0 left-0 w-full origin-left transition-transform duration-(--sure-uzun) ease-(--yavaslayan) ${over ? "iki-kume" : "bg-accent"}`}
             style={{ transform: `scaleX(${Math.min(r.yearlyWeeks / WORK_WEEKS, 1)})` }}
           />
         </div>
         <svg aria-hidden="true" viewBox={`0 0 ${WORK_WEEKS} 1`} preserveAspectRatio="none" className="block h-1.5 w-full overflow-visible stroke-field">
           <path d={Array.from({ length: WORK_WEEKS + 1 }, (_, i) => `M${i} 0V1`).join("")} vectorEffect="non-scaling-stroke" />
         </svg>
-        <p className="mt-1.5 flex justify-between gap-4 text-xs">
+        <p className="mt-1.5 flex justify-between gap-4 text-xs text-fg">
           <span>{share}</span>
           <span aria-hidden="true" className="shrink-0 text-muted">
             {t.full}
