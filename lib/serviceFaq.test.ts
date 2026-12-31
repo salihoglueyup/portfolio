@@ -10,6 +10,8 @@ describe("hizmet SSS", () => {
     const items = faqItems(faq);
     expect(items).toHaveLength(4);
     expect(items[0].answer).toBe(service.signs.join(" "));
+    const en = servicesByLocale.en.map((s) => serviceFaq("en", s).signs.question);
+    expect(en).toEqual(["AI and RAG", "automation", "web applications", "security"].map((name) => `When do you need help with ${name}?`));
     expect(items.every((i) => i.question.endsWith("?") && i.answer.length > 20)).toBe(true);
   });
 });

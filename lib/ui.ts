@@ -462,7 +462,7 @@ const en: typeof tr = {
   },
   service: {
     others: "Other topics",
-    signs: "When is {title} useful?",
+    signs: "When do you need help with {title}?",
     scope: "What does {title} work include?",
     flow: "An example scenario",
     needs: "What do I need from you to start?",

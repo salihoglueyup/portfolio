@@ -22,9 +22,13 @@ export const serviceForTags = (locale: Locale, tags: string[]) =>
 
 export const postsForProject = (locale: Locale, slug: string) => getPosts(locale).filter((post) => post.project === slug);
 
+/** Etiketi hizmetle aynı olan yazılar. Projesi üzerinden dolaylı bağlananlar yalnızca bunlar yetmezse eklenir: güvenlik sayfasında donanım yazısı çıkmasın. */
 export function postsForService(locale: Locale, service: Service) {
+  const posts = getPosts(locale);
+  const direct = posts.filter((post) => post.tags.includes(service.tag));
+  if (direct.length > 1) return direct;
   const slugs = new Set(getProjects(locale).filter((p) => p.tags.includes(service.tag)).map((p) => p.slug));
-  return getPosts(locale).filter((post) => post.tags.includes(service.tag) || (post.project && slugs.has(post.project)));
+  return [...direct, ...posts.filter((post) => !direct.includes(post) && post.project && slugs.has(post.project))];
 }
 
 /** Bir yazının kronolojik komşuları: önceki = daha eski, sonraki = daha yeni (uçlarda yok). */

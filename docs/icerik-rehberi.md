@@ -18,7 +18,7 @@ Proje veya yazı anlamlı biçimde değiştiğinde üst bilgiye `updated: "YYYY-
 
 ## İlgili içerik
 
-Hizmet, proje ve yazı bağlantıları elle yazılmaz: projelerin etiketlerinden ve yazının `project` alanından üretilir (`lib/related.ts`).
+Hizmet, proje ve yazı bağlantıları elle yazılmaz: projelerin etiketlerinden ve yazının `project` alanından üretilir (`lib/related.ts`). Hizmet sayfasında etiketi hizmetle aynı olan yazılar çıkar; bunlar ikiden azsa projesi üzerinden bağlananlar da eklenir.
 
 ## İki dil
 

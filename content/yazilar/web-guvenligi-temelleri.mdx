@@ -1,16 +1,17 @@
 ---
 title: "Web uygulamalarında en sık açıklar ve her ekibin uygulayabileceği önlemler"
-summary: "OWASP listesinde yıllardır üst sıralarda olan açık türleri ve bunlara karşı büyük bütçe gerektirmeyen, uygulanabilir önlemler."
+summary: "OWASP'ın 2025 listesindeki yaygın açık türleri ve bunlara karşı büyük bütçe gerektirmeyen, uygulanabilir önlemler."
 tags: ["Güvenlik","Web"]
 date: "2026-12-14"
+updated: "2026-12-31"
 project: "universite-bilgi-sistemi"
 ---
 
-Web uygulamalarındaki açıkların büyük kısmı karmaşık saldırılardan değil, gözden kaçan temel kontrollerden kaynaklanır. OWASP'ın (Open Worldwide Application Security Project) düzenli yayımladığı Top 10 listesi bunu iyi gösterir: aynı açık türleri yıllardır listenin üst sıralarında. Bu yazı bu türlerin en yaygınlarını ve her ekibin uygulayabileceği önlemleri özetliyor.
+Web uygulamalarındaki açıkların büyük kısmı karmaşık saldırılardan değil, gözden kaçan temel kontrollerden kaynaklanır. OWASP'ın (Open Worldwide Application Security Project) [2025 Top 10 listesi](https://owasp.org/Top10/2025/) bunu iyi gösterir: ilk sırada yine erişim kontrolü var, yanlış yapılandırma ikinciliğe çıktı, yazılım tedarik zinciri de üçüncü sırada. Uzun yıllar listenin başında duran enjeksiyon artık beşinci. Bu yazı listeden küçük bir ekibin hemen önlem alabileceği türleri özetliyor.
 
 ## Erişim kontrolü hataları
 
-Listenin en üstündeki tür bu: kullanıcı, görmemesi gereken bir kaydı görebiliyor ya da yapmaması gereken bir işlemi yapabiliyor. Klasik örnek, adresteki numarayı değiştirerek başkasının faturasını açabilmek (`/fatura/1042` yerine `/fatura/1043`).
+Listenin birinci sırasındaki tür bu: kullanıcı, görmemesi gereken bir kaydı görebiliyor ya da yapmaması gereken bir işlemi yapabiliyor. Klasik örnek, adresteki numarayı değiştirerek başkasının faturasını açabilmek (`/fatura/1042` yerine `/fatura/1043`).
 
 | İstek | Kim | Kontrolsüz | Kontrollü |
 |---|---|---|---|
@@ -19,6 +20,18 @@ Listenin en üstündeki tür bu: kullanıcı, görmemesi gereken bir kaydı gör
 | `/fatura/1043` | giriş yapmamış | **açılır** | reddedilir |
 
 **Önlem:** Yetki kontrolü her istekte sunucuda yapılmalı. Düğmeyi arayüzde gizlemek koruma değildir. "Bu kullanıcı bu kayda erişebilir mi?" sorusu veri katmanına en yakın yerde, tek bir fonksiyonla sorulursa unutulması zorlaşır.
+
+## Yanlış yapılandırma
+
+Açık bırakılmış yönetim panelleri, üretimde görünen ayrıntılı hata mesajları, varsayılan şifreler, eksik güvenlik başlıkları.
+
+**Önlem:** Üretim ayarlarını bir kontrol listesine bağla. Tarayıcı güvenlik başlıkları ucuz ama etkili bir katmandır: sitenin başka bir sitenin içine gömülmesini engelleyen başlık, formların yalnızca kendi sitene gönderilmesini sağlayan kural ve gereksiz tarayıcı izinlerini kapatan politika birkaç satırla eklenir.
+
+## Yazılım tedarik zinciri
+
+Modern bir web uygulaması yüzlerce açık kaynak paket kullanır; bunlardan birinde çıkan açık senin uygulamanın da açığıdır. Pakete sonradan eklenen zararlı kod ya da adı bilinen bir pakete benzetilmiş sahte paketler de aynı kapıdan girer.
+
+**Önlem:** Bağımlılık güncellemelerini otomatik öneren bir araç (ör. GitHub Dependabot) aç ve önerileri bekletme. Sürümleri kilit dosyasıyla sabitle, derlemede yalnızca onu kullan (npm'de `npm ci`). Yeni bir paketi kurmadan önce adını ve kaynağını kontrol et, kullanmadıklarını kaldır.
 
 ## Enjeksiyon
 
@@ -32,21 +45,9 @@ Sınırsız şifre denemesine izin veren giriş sayfaları, tahmin edilebilir ş
 
 **Önlem:** Giriş ve şifre sıfırlamada deneme sınırı koy, oturumların süresi dolsun, mümkünse iki adımlı doğrulama sun. Şifreleri kendin saklamak yerine yerleşik bir kimlik doğrulama çözümü kullanmak çoğu zaman daha güvenlidir.
 
-## Yanlış yapılandırma
-
-Açık bırakılmış yönetim panelleri, üretimde görünen ayrıntılı hata mesajları, varsayılan şifreler, eksik güvenlik başlıkları.
-
-**Önlem:** Üretim ayarlarını bir kontrol listesine bağla. Tarayıcı güvenlik başlıkları ucuz ama etkili bir katmandır: sitenin başka bir sitenin içine gömülmesini engelleyen başlık, formların yalnızca kendi sitene gönderilmesini sağlayan kural ve gereksiz tarayıcı izinlerini kapatan politika birkaç satırla eklenir.
-
-## Güncellenmeyen bağımlılıklar
-
-Modern bir web uygulaması yüzlerce açık kaynak paket kullanır; bunlardan birinde çıkan açık senin uygulamanın da açığıdır.
-
-**Önlem:** Bağımlılık güncellemelerini otomatik öneren bir araç (ör. GitHub Dependabot) aç ve önerileri bekletme. Kullanmadığın paketleri kaldır.
-
 ## Sızan gizli bilgiler
 
-API anahtarlarının koda gömülmesi ya da yanlışlıkla herkese açık bir depoya gönderilmesi.
+Listede kendi başlığı yok ama sonucu ağır: API anahtarlarının koda gömülmesi ya da yanlışlıkla herkese açık bir depoya gönderilmesi.
 
 **Önlem:** Anahtarları ortam değişkenlerinde tut, `.env` dosyalarını sürüm kontrolüne ekleme, sızdığını fark ettiğin anahtarı silmekle yetinme, hemen yenile. Depoya gönderilmeden önce gizli bilgi tarayan araçlar bu hatayı baştan yakalar.
 
@@ -60,4 +61,4 @@ Hepsini bir anda yapmak gerekmiyor. Kısa bir sıralama:
 4. Giriş sayfasına deneme sınırı koy.
 5. Güvenlik başlıklarını ekle.
 
-Bu beş adım, en sık görülen açıkların önemli bir kısmını kapatır.
+Bu beş adım her şeyi çözmez ama küçük bir ekip için iyi bir başlangıçtır.

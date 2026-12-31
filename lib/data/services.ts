@@ -66,7 +66,7 @@ const tr: Service[] = [
     id: "web",
     slug: "web-uygulamasi",
     tag: "Web",
-    example: "axiar-one",
+    example: "universite-bilgi-sistemi",
     flow: "web-uygulamasi",
     scenario: {
       title: "Tablodan panele",

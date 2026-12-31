@@ -3,6 +3,7 @@ title: "Running an AI model on your own computer: what hardware is enough?"
 summary: "A rough way to estimate memory for a local language model, the difference between a GPU and a CPU, and what to watch when you start."
 tags: ["AI"]
 date: "2026-12-14"
+updated: "2026-12-31"
 project: "cyberguard-ai"
 ---
 
@@ -18,15 +19,15 @@ Bytes per weight depend on the precision the model is stored in:
 
 | Precision | Per weight | 8 billion parameters | 14 billion | 32 billion | 70 billion |
 |---|---|---|---|---|---|
-| 16-bit | 2 bytes | ~16 GB | ~28 GB | ~64 GB | ~140 GB |
-| 8-bit | 1 byte | ~8 GB | ~14 GB | ~32 GB | ~70 GB |
+| 16-bit | 2 bytes | ~18 GB | ~32 GB | ~74 GB | ~161 GB |
+| 8-bit | 1 byte | ~9 GB | ~16 GB | ~37 GB | ~81 GB |
 | 4-bit | ~0.5 bytes | ~5 GB | ~8 GB | ~18 GB | ~40 GB |
 
-These figures cover the weights and a little headroom; working with long texts needs extra memory for the context. For local use, 4-bit compressed (quantized) versions are the most common choice: the loss in quality is small for most tasks and memory needs drop to a quarter.
+These figures cover the weights and 15% headroom; working with long texts needs extra memory for the context. For local use, 4-bit compressed (quantized) versions are the most common choice: the loss in quality is small for most tasks and memory needs drop to a quarter.
 
 ## GPU, CPU and unified memory
 
-- **Graphics card (GPU):** The fastest option. If the whole model fits in the card's memory (VRAM), answers come fluently. Roughly: 8 GB of VRAM is enough for 7–8 billion parameter models, 12–16 GB for models up to 14 billion, and 24 GB for models around 30 billion.
+- **Graphics card (GPU):** The fastest option. If the whole model fits in the card's memory (VRAM), answers come fluently. Roughly, with 4-bit versions: 8 GB of VRAM is enough for 7–8 billion parameter models, 12–16 GB for models up to 14 billion, and 24 GB for models around 30 billion.
 - **CPU only:** It works, but noticeably slower. Fine for trying out small models; daily use takes patience.
 - **Unified memory computers:** On systems where the processor and graphics share the same memory, such as Apple Silicon, a large amount of memory makes bigger models possible.
 - **Mixed use:** If the model does not fit on the GPU, part of it can be left to the CPU. It works, but speed drops quickly as the part that does not fit grows.

@@ -103,3 +103,16 @@ describe("özgeçmişteki projeler", () => {
     }
   });
 });
+
+describe("sınırlar kutusu", () => {
+  it.each(["projeler", "projects"])("%s: bölüm tek paragraftır, yoksa uyarının devamı vurgulu kutunun dışında kalır", (dir) => {
+    const files = fs.readdirSync(`content/${dir}`).filter((f) => f.endsWith(".mdx") && !f.startsWith("_"));
+    const sections = files.flatMap((f) => {
+      const text = fs.readFileSync(`content/${dir}/${f}`, "utf8").replace(/\r\n/g, "\n");
+      const body = text.match(/^## (?:Sınırlar|Limitations)\n+([\s\S]*?)(?=\n## |$(?![\s\S]))/m)?.[1].trim();
+      return body ? [{ f, body }] : [];
+    });
+    expect(sections.length).toBeGreaterThan(0);
+    for (const { f, body } of sections) expect(body, f).not.toContain("\n\n");
+  });
+});

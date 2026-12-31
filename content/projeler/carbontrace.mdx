@@ -7,6 +7,7 @@ order: 40
 start: "2026-01"
 end: "2026-02"
 note: "Geliştirme projesi; resmî beyan için kullanılmaz, karbon fiyatı gösterge değerdir."
+updated: "2026-12-31"
 draft: false
 ---
 
@@ -24,7 +25,9 @@ draft: false
 
 <Akis proje="carbontrace" locale="tr" />
 
-Maliyet tahmini basit bir formüle dayanıyor: **emisyon × karbon fiyatı × o yılın uygulama oranı** (2026 için %2,5).
+Maliyet tahmini şu formüle dayanıyor: **emisyon × karbon fiyatı × o yılın uygulama oranı** (2026 için %2,5).
+
+Bu basit bir tahmin. [AB kuralında](https://eur-lex.europa.eu/eli/reg_impl/2025/2620/oj/eng) yılın oranı bütün emisyona uygulanmıyor; ödenecek miktardan, ürünün ölçüt değerine (benchmark) göre hesaplanan bir pay düşülüyor. Emisyonu bu ölçütün üstünde kalan bir üründe gerçek yük, uygulamanın gösterdiğinden çok daha yüksek çıkabilir.
 
 ## Teknik tercihler
 
@@ -34,4 +37,4 @@ Maliyet tahmini basit bir formüle dayanıyor: **emisyon × karbon fiyatı × o 
 
 ## Sınırlar
 
-Bu bir geliştirme projesi; resmî beyan için kullanılmaz. Yapay zekâ yardımcısı henüz hangi belgeden yararlandığını göstermiyor.
+Bu bir geliştirme projesi; resmî beyan için kullanılmaz. Maliyet hesabı ürünün ölçüt değerini hesaba katmıyor, gerçek yük çok daha yüksek çıkabilir. Yapay zekâ yardımcısı henüz hangi belgeden yararlandığını göstermiyor.

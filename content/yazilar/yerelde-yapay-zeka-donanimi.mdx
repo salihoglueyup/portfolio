@@ -3,6 +3,7 @@ title: "Yapay zekâ modelini kendi bilgisayarında çalıştırmak: hangi donan�
 summary: "Yerel bir dil modeli için bellek ihtiyacını kabaca hesaplamak, ekran kartı ile işlemcinin farkı ve başlarken dikkat edilecekler."
 tags: ["AI"]
 date: "2026-12-14"
+updated: "2026-12-31"
 project: "cyberguard-ai"
 ---
 
@@ -18,15 +19,15 @@ Ağırlık başına bayt, modelin hangi hassasiyette saklandığına bağlı:
 
 | Hassasiyet | Ağırlık başına | 8 milyar parametre | 14 milyar | 32 milyar | 70 milyar |
 |---|---|---|---|---|---|
-| 16 bit | 2 bayt | ~16 GB | ~28 GB | ~64 GB | ~140 GB |
-| 8 bit | 1 bayt | ~8 GB | ~14 GB | ~32 GB | ~70 GB |
+| 16 bit | 2 bayt | ~18 GB | ~32 GB | ~74 GB | ~161 GB |
+| 8 bit | 1 bayt | ~9 GB | ~16 GB | ~37 GB | ~81 GB |
 | 4 bit | ~0,5 bayt | ~5 GB | ~8 GB | ~18 GB | ~40 GB |
 
-Değerler yalnızca ağırlıklar ve küçük bir pay içindir; uzun metinlerle çalışırken bağlam için ayrıca bellek gerekir. Yerel kullanımda en yaygın tercih 4 bitlik sıkıştırılmış (quantized) sürümlerdir: kalite kaybı çoğu iş için küçüktür, bellek ihtiyacı dörtte birine iner.
+Değerler ağırlıkları ve %15 payı içerir; uzun metinlerle çalışırken bağlam için ayrıca bellek gerekir. Yerel kullanımda en yaygın tercih 4 bitlik sıkıştırılmış (quantized) sürümlerdir: kalite kaybı çoğu iş için küçüktür, bellek ihtiyacı dörtte birine iner.
 
 ## Ekran kartı, işlemci ve birleşik bellek
 
-- **Ekran kartı (GPU):** En hızlı seçenek. Modelin tamamı ekran kartının belleğine (VRAM) sığarsa cevaplar akıcı gelir. Kabaca: 8 GB VRAM 7–8 milyar parametreli modellere, 12–16 GB 14 milyara kadar olanlara, 24 GB 30 milyar civarındakilere yeter.
+- **Ekran kartı (GPU):** En hızlı seçenek. Modelin tamamı ekran kartının belleğine (VRAM) sığarsa cevaplar akıcı gelir. Kabaca, 4 bitlik sürümlerle: 8 GB VRAM 7–8 milyar parametreli modellere, 12–16 GB 14 milyara kadar olanlara, 24 GB 30 milyar civarındakilere yeter.
 - **Yalnızca işlemci (CPU):** Çalışır ama belirgin şekilde yavaştır. Küçük modellerle denemek için uygundur; günlük kullanımda sabır ister.
 - **Birleşik bellekli bilgisayarlar:** Apple Silicon gibi işlemci ve grafik biriminin aynı belleği paylaştığı sistemlerde büyük bir bellek, daha büyük modelleri çalıştırmayı mümkün kılar.
 - **Karma kullanım:** Model ekran kartına sığmazsa bir kısmı işlemciye bırakılabilir. Çalışır ama hız, sığmayan kısım arttıkça hızla düşer.

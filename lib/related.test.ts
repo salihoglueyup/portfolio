@@ -15,6 +15,18 @@ describe("iç bağlantılar", () => {
     expect(postsForService("en", security).map((p) => p.slug)).toContain("cyberguard-olcum-hatasi");
   });
 
+  it("hizmet sayfasında konuyla ilgisiz yazı çıkmaz", () => {
+    for (const locale of ["tr", "en"] as const)
+      for (const service of servicesByLocale[locale]) {
+        const posts = postsForService(locale, service);
+        expect(posts.length, service.id).toBeGreaterThan(0);
+        expect(new Set(posts.map((p) => p.slug)).size, service.id).toBe(posts.length);
+        expect(posts[0].tags, service.id).toContain(service.tag);
+      }
+    const security = servicesByLocale.tr.find((s) => s.tag === "Güvenlik")!;
+    expect(postsForService("tr", security).map((p) => p.slug).sort()).toEqual(["cyberguard-olcum-hatasi", "web-guvenligi-temelleri"]);
+  });
+
   it("önceki ve sonraki proje uçlarda başa sarar", () => {
     const list = getProjects("tr");
     expect(neighbours("tr", list[0].slug).prev.slug).toBe(list.at(-1)!.slug);

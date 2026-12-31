@@ -7,6 +7,7 @@ order: 40
 start: "2026-01"
 end: "2026-02"
 note: "A development project; not for official declarations, and the carbon price is only indicative."
+updated: "2026-12-31"
 draft: false
 ---
 
@@ -24,7 +25,9 @@ Exporters who run emission calculations and reports in spreadsheets are prone to
 
 <Akis proje="carbontrace" locale="en" />
 
-The cost estimate uses a simple formula: **emissions × carbon price × the rate for that year** (2.5% for 2026).
+The cost estimate uses this formula: **emissions × carbon price × the rate for that year** (2.5% for 2026).
+
+This is a simple estimate. Under the [EU rules](https://eur-lex.europa.eu/eli/reg_impl/2025/2620/oj/eng), the yearly rate is not applied to all emissions; instead, an allowance based on the product's benchmark is deducted from what has to be paid for. For a product with emissions above that benchmark, the real cost can be much higher than the app shows.
 
 ## Technical choices
 
@@ -34,4 +37,4 @@ The cost estimate uses a simple formula: **emissions × carbon price × the rate
 
 ## Limitations
 
-This is a development project and must not be used for official declarations. The AI assistant does not yet show which document it used.
+This is a development project and must not be used for official declarations. The cost estimate ignores the product's benchmark, so the real cost can be much higher. The AI assistant does not yet show which document it used.

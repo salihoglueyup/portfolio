@@ -1,5 +1,5 @@
 // Yerel dil modeli için kaba bellek hesabı. Donanım yazısındaki tabloyla aynı formül:
-// gereken bellek ≈ parametre sayısı × ağırlık başına bayt + %15 pay (bağlam ve çalışma alanı).
+// gereken bellek ≈ parametre sayısı × ağırlık başına bayt + %15 pay (çalışma alanı; uzun bağlam ayrıca bellek ister).
 
 export const PRECISIONS = { 16: 2, 8: 1, 4: 0.5 } as const;
 export type Precision = keyof typeof PRECISIONS;
