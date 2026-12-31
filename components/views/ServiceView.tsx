@@ -14,7 +14,8 @@ import { RelatedLinks } from "@/components/ui/RelatedLinks";
 import { Sayfa } from "@/components/ui/Sayfa";
 import { Senaryo } from "@/components/ui/Senaryo";
 import { serviceIcon } from "@/components/ui/Simge";
-import { clientFaqByLocale } from "@/lib/data/faq";
+import { getDonem } from "@/lib/bugun";
+import { clientFaq } from "@/lib/data/faq";
 import { profile } from "@/lib/data/profile";
 import { servicesByLocale } from "@/lib/data/services";
 import { paths, type Locale } from "@/lib/i18n";
@@ -44,7 +45,7 @@ function Checks({ items, kutu }: { items: string[]; kutu?: boolean }) {
   );
 }
 
-export function ServiceView({ locale, service }: { locale: Locale; service: Service }) {
+export async function ServiceView({ locale, service }: { locale: Locale; service: Service }) {
   const t = ui[locale].service;
   // Hizmeti en iyi gösteren proje başta, sonra canlısı açılabilenler, sonra aynı etiketi taşıyan öbürleri
   const projects = getProjects(locale).filter((p) => p.slug === service.example || p.tags.includes(service.tag));
@@ -52,11 +53,13 @@ export function ServiceView({ locale, service }: { locale: Locale; service: Serv
   const related = projects.toSorted((a, b) => rank(a) - rank(b)).slice(0, 3);
   const posts = postsForService(locale, service);
   const faq = serviceFaq(locale, service);
+  const donem = await getDonem();
+  const client = clientFaq(locale, donem);
 
   return (
     <Sayfa>
       <JsonLd data={serviceGraph(locale, service)} />
-      <JsonLd data={faqGraph([...faqItems(faq), ...clientFaqByLocale[locale]])} />
+      <JsonLd data={faqGraph([...faqItems(faq), ...client])} />
       <PageHead
         locale={locale}
         crumbs={[
@@ -125,7 +128,7 @@ export function ServiceView({ locale, service }: { locale: Locale; service: Serv
       )}
 
       <Bolum id="sorular" title={ui[locale].faq.title}>
-        {clientFaqByLocale[locale].map((item) => (
+        {client.map((item) => (
           <AcilirSatir key={item.question} title={item.question}>
             <p>{item.answer}</p>
           </AcilirSatir>
@@ -133,7 +136,7 @@ export function ServiceView({ locale, service }: { locale: Locale; service: Serv
       </Bolum>
 
       {/* Ne gerektiği, yazmaya başlanan yerin hemen üstünde durur. */}
-      <Bolum id="yaz" title={t.cta}>
+      <Bolum id="yaz" title={donem === "askerde" ? t.ctaAskerde : t.cta}>
         <Satir>
           <h3 className="mb-3 font-semibold">{faq.needs.question}</h3>
           <Checks items={faq.needs.items} kutu />

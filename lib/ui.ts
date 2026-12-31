@@ -96,6 +96,7 @@ const tr = {
   contributions: {
     label: "GitHub katkı tablosu",
     caption: "Son bir yılda GitHub'da {n} katkı ({date})",
+    captionPaused: "Askerlikten önceki bir yılda GitHub'da {n} katkı ({date})",
     less: "Az",
     more: "Çok",
     levels: ["katkı yok", "az", "orta", "çok", "en çok"],
@@ -213,6 +214,7 @@ const tr = {
     lead: "Dört konuda çalışıyorum. Hangisine yakın olduğundan emin değilsen de yaz, birlikte bakarız.",
     tools: "İşe ne kadar zaman gittiğini ya da hangi modelin bilgisayarına sığacağını önce kendin hesaplamak istersen:",
     cta: "Birkaç cümleyle anlat, birlikte bakalım.",
+    ctaAskerde: "Birkaç cümleyle anlat, 2028'de birlikte bakalım.",
   },
   service: {
     others: "Diğer konular",
@@ -224,6 +226,7 @@ const tr = {
     related: "İlgili çalışmalar",
     posts: "İlgili yazılar",
     cta: "Tanıdık geldiyse birkaç cümleyle anlat, birlikte bakalım.",
+    ctaAskerde: "Tanıdık geldiyse birkaç cümleyle anlat, 2028'de birlikte bakalım.",
     needsNote: "Bunlar işe başlarken lazım olacak. Şimdilik birkaç cümle yeter.",
     direct: "Doğrudan yazmak istersen",
   },
@@ -337,6 +340,7 @@ const en: typeof tr = {
   contributions: {
     label: "GitHub contribution graph",
     caption: "{n} contributions on GitHub in the last year ({date})",
+    captionPaused: "{n} contributions on GitHub in the year before my military service ({date})",
     less: "Less",
     more: "More",
     levels: ["none", "low", "medium", "high", "highest"],
@@ -454,6 +458,7 @@ const en: typeof tr = {
     lead: "I work on four kinds of problems. If you are not sure which one yours is, write anyway and we will figure it out.",
     tools: "Prefer to run the numbers yourself first? See how much time a task eats up, or which model fits your computer:",
     cta: "Tell me about it in a few sentences.",
+    ctaAskerde: "Tell me in a few sentences and we can look at it in 2028.",
   },
   service: {
     others: "Other topics",
@@ -465,6 +470,7 @@ const en: typeof tr = {
     related: "Related work",
     posts: "Related posts",
     cta: "If this sounds like your situation, tell me about it in a few sentences.",
+    ctaAskerde: "If this sounds like your situation, tell me in a few sentences and we can look at it in 2028.",
     needsNote: "These are for when the work starts. For now, a few sentences are enough.",
     direct: "If you prefer to write directly",
   },

@@ -1,6 +1,0 @@
-# Bu sitede bir güvenlik açığı bulduysan bana yaz, teşekkür ederim.
-# Found a security issue on this site? Please write to me. Thank you.
-Contact: mailto:eyupzekisalihoglu@gmail.com
-Expires: 2027-12-15T00:00:00.000Z
-Preferred-Languages: tr, en
-Canonical: https://salihoglueyup.vercel.app/.well-known/security.txt

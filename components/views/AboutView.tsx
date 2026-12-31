@@ -8,13 +8,15 @@ import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHead } from "@/components/ui/PageHead";
 import { Sayfa } from "@/components/ui/Sayfa";
+import { getDonem } from "@/lib/bugun";
 import { profiles } from "@/lib/data/profile";
+import { metin } from "@/lib/donem";
 import { GERI, ILERI } from "@/lib/gecis";
 import { paths, type Locale } from "@/lib/i18n";
 import { aboutGraph } from "@/lib/jsonld";
 import { ui } from "@/lib/ui";
 
-export function AboutView({ locale }: { locale: Locale }) {
+export async function AboutView({ locale }: { locale: Locale }) {
   const profile = profiles[locale];
   const t = ui[locale].about;
 
@@ -29,7 +31,7 @@ export function AboutView({ locale }: { locale: Locale }) {
           {profile.about.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
-          {profile.availability && <p>{profile.availability}</p>}
+          <p>{metin(profile.availability, await getDonem())}</p>
         </div>
         <div className="mt-5 flex flex-wrap gap-2.5">
           <Link href={paths[locale].section("iletisim")} transitionTypes={GERI} className="dugme dugme-dolu">

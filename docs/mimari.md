@@ -49,7 +49,9 @@ Build şu durumlarda **bilerek** hata verir:
 
 Ana sayfanın girişi `Hero` bileşenidir. EZS harflerinin eşölçülü çizimi `lib/cizim.ts` içindeki ölçülerden, Kız Kulesi `Cizim.tsx` içindeki çizgilerden SVG olarak üretilir; görsel dosyası inmez. Bulunamayan sayfadaki 404 aynı ölçülerle çizilir. Hakkımda'nın başındaki Boğaz çizimi `components/ui/Bogaz.tsx` içindedir. Kulenin feneri koyu temada yanar. Ana sayfada ilk üç proje çizimiyle (`ProjeKarti`), kalanlar kısa satırla (`ProjeSatirlari`) gelir. Son üç iş, GitHub katkıları ve en çok kullanılan araçlar arka arkaya durur; hepsi, eğitim ve sertifikalar Hakkımda sayfasındadır.
 
-GitHub katkı tablosu (`components/ui/Katki.tsx`) herkese açık katkı sayfasından günde bir kez okunur (`lib/katki.ts`). Sayfa okunamazsa `lib/data/katki.json` içindeki son kayıt kendi tarihiyle gösterilir.
+GitHub katkı tablosu (`components/ui/Katki.tsx`) herkese açık katkı sayfasından günde bir kez okunur (`lib/katki.ts`). Sayfa okunamazsa `lib/data/katki.json` içindeki son kayıt kendi tarihiyle gösterilir; askerlik boyunca da o kayıt durur (`npm run katki` yeniler).
+
+Müsaitlik cümleleri tarihe bağlıdır: `lib/donem.ts` dönemi (`once`, `askerde`, `sonra`) belirler, `lib/bugun.ts` bunu günde bir önbelleğe alır, metinler `lib/data/profile.ts` ve `lib/data/faq.ts` içindedir. Dönemi okuyan sayfalar yayın olmadan günde bir yeniden üretilir. `/.well-known/security.txt` da aynı yolla haftada bir yenilenir.
 
 ## Görünüm
 

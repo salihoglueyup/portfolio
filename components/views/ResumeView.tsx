@@ -98,7 +98,7 @@ export function ResumeView({ locale }: { locale: Locale }) {
           ))}
         </ul>
         <p className="mt-2 text-sm print:mt-1">
-          {profile.availability} {profile.workMode}.
+          {profile.resumeAvailability} {profile.workMode}.
         </p>
       </div>
       </div>

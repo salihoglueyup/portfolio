@@ -27,7 +27,7 @@ describe("proje akışları", () => {
   it("düz metinde sıra okla, bağımsız servisler noktalı virgülle yazılır", () => {
     expect(flowText("cyberguard-ai", "tr")).toContain("Dizilere ayırma (10 kayıtlık pencereler) → Evrişim katmanı");
     expect(flowText("universite-bilgi-sistemi", "tr")).toContain("Yardımcı servisler: Redis (önbellek); RabbitMQ");
-    expect(markdownFor("/projeler/univercity")).toContain("En yakın 5 parça (benzerlik araması) → Gemini yanıt yazar");
+    expect(markdownFor("/projeler/univercity", "once")).toContain("En yakın 5 parça (benzerlik araması) → Gemini yanıt yazar");
   });
 
   it("şerit başına en fazla bir adım vurgulanır", () => {
@@ -38,7 +38,7 @@ describe("proje akışları", () => {
 
   it.each(["tr", "en"] as const)("%s: her hizmetin akışı vardır, düz metin sürümünde de geçer", (locale) => {
     for (const service of servicesByLocale[locale]) expect(getFlow(service.flow, locale).lanes.length, service.id).toBeGreaterThan(0);
-    expect(markdownFor("/hizmetler/guvenlik")).toContain("Bu kayıt ona açık mı? (yetki kontrolü) → Yanıt ya da ret");
+    expect(markdownFor("/hizmetler/guvenlik", "once")).toContain("Bu kayıt ona açık mı? (yetki kontrolü) → Yanıt ya da ret");
   });
 
   it("çizim altı açıklamaları kısadır", () => {
@@ -64,6 +64,6 @@ describe("merkez şemaları", () => {
 
   it("iki dilde aynı sayıda parça vardır, düz metinde cümle olarak geçer", () => {
     for (const { tr, en } of Object.values(hubs)) expect([en.parts.length, en.outside.length]).toEqual([tr.parts.length, tr.outside.length]);
-    expect(markdownFor("/projeler/axiar-one")).toContain(getHub("axiar-one", "tr").label);
+    expect(markdownFor("/projeler/axiar-one", "once")).toContain(getHub("axiar-one", "tr").label);
   });
 });

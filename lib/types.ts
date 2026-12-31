@@ -1,3 +1,5 @@
+import type { Donemli } from "./donem";
+
 export interface Profile {
   name: string;
   title: string;
@@ -6,12 +8,16 @@ export interface Profile {
   headline: string;
   intro: string;
   about: string[];
-  /** Ne aradığı, tek satır. Silinirse sitenin hiçbir yerinde görünmez. */
-  availability?: string;
+  /** Ne aradığı, tek satır; tarihe göre değişir (lib/donem.ts) */
+  availability: Donemli;
+  /** Formun başlığının altındaki kısa satır: yazan kişi ne bekleyeceğini bilsin */
+  formNote: Donemli;
+  /** Özgeçmişteki satır. İndirilen PDF sonradan değişmez: her dönemde doğru kalmalı, "şu an" gibi söz içermemeli. */
+  resumeAvailability: string;
   /** Uzaktan, hibrit; işe alım bölümünde ve özgeçmişte */
   workMode: string;
   /** Hakkımda'daki işe alım bölümünün satırları: ad ve değer */
-  hiring: [string, string][];
+  hiring: [string, Donemli][];
   /** Özgeçmişte beceri gruplarının sonunda durur */
   languages: string;
   location: string;

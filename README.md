@@ -54,6 +54,7 @@ docs/             belgeler
 - [Mimari](docs/mimari.md)
 - [İçerik rehberi](docs/icerik-rehberi.md)
 - [Yayına alma](docs/yayin.md)
+- [Gitmeden önce](docs/gitmeden-once.md)
 - [Yol haritası](docs/yol-haritasi.md)
 
 ## Haklar

@@ -1,3 +1,4 @@
+import { donemOf } from "@/lib/donem";
 import type { Locale } from "@/lib/i18n";
 import { assistantModel, assistantStream, costMicroUsd } from "@/lib/server/assistant";
 import { features } from "@/lib/server/env";
@@ -27,7 +28,7 @@ export async function POST(request: Request) {
     return json({ error: "kapali" }, 503);
   }
 
-  const stream = assistantStream(locale, question);
+  const stream = assistantStream(locale, question, donemOf(new Date()));
   const encoder = new TextEncoder();
   const body = new ReadableStream<Uint8Array>({
     async start(controller) {

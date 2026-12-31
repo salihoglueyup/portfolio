@@ -1,5 +1,6 @@
 import { cacheLife } from "next/cache";
 import yedek from "./data/katki.json";
+import type { Donem } from "./donem";
 import { CELL, TOP } from "./katki-gun";
 import { sureli } from "./sureli";
 
@@ -21,7 +22,7 @@ export function parseContributions(html: string): Contributions | null {
     .map(([, date, level]) => ({ date, level }))
     .sort((a, b) => a.date.localeCompare(b.date));
   const start = days[0]?.date;
-  if (!total || days.length < 360 || new Date(start).getUTCDay() !== 0) return null;
+  if (Number.isNaN(total) || days.length < 360 || new Date(start).getUTCDay() !== 0) return null;
   if (days.some(({ date }, i) => Date.parse(date) !== Date.parse(start) + i * DAY)) return null;
   return { start, total, levels: days.map(({ level }) => level).join("") };
 }
@@ -44,9 +45,13 @@ async function readContributions(request: typeof fetch) {
   }
 }
 
-/** Günde bir yenilenir. GitHub'a ulaşılamazsa depodaki son kayıt kendi tarihiyle gösterilir, birkaç dakika sonra yeniden denenir. */
-export async function getContributions(): Promise<Contributions> {
+/** Günde bir yenilenir; gidiş gününden sonra depodaki son kayıt durur (`npm run katki` yeniler), dönüşte bu koşul elle kaldırılır. GitHub'a ulaşılamazsa depodaki son kayıt kendi tarihiyle gösterilir, birkaç dakika sonra yeniden denenir. */
+export async function getContributions(donem: Donem): Promise<Contributions> {
   "use cache";
+  if (donem !== "once") {
+    cacheLife("days");
+    return yedek;
+  }
   const live = await fetchContributions();
   if (live) {
     cacheLife("days");

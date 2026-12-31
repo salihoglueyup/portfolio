@@ -3,21 +3,24 @@ import { FileText } from "lucide-react";
 import { IsTeklifiBaglantisi } from "@/components/sections/IsTeklifiBaglantisi";
 import { Bilgi } from "@/components/ui/Bilgi";
 import { Bolum, Satir } from "@/components/ui/Bolum";
+import { getDonem } from "@/lib/bugun";
 import { profiles } from "@/lib/data/profile";
+import { metin } from "@/lib/donem";
 import { ILERI } from "@/lib/gecis";
 import { paths, type Locale } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
 
 /** Hakkımda'daki işe alım bölümü: pozisyon, başlangıç, çalışma şekli, diller. Satırlar lib/data/profile.ts'teki `hiring`. */
-export function Isveren({ locale }: { locale: Locale }) {
+export async function Isveren({ locale }: { locale: Locale }) {
   const t = ui[locale];
+  const donem = await getDonem();
   return (
     <Bolum id="ise-alim" title={t.hiring.title}>
       <Satir>
         <dl className="space-y-2.5">
           {profiles[locale].hiring.map(([name, value]) => (
             <Bilgi key={name} name={name}>
-              {value}
+              {metin(value, donem)}
             </Bilgi>
           ))}
         </dl>

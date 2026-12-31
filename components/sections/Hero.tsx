@@ -2,13 +2,15 @@ import Link from "next/link";
 import { FileText, Mail } from "lucide-react";
 import { Cizim, Kule } from "@/components/ui/Cizim";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
+import { getDonem } from "@/lib/bugun";
 import { profiles } from "@/lib/data/profile";
+import { metin } from "@/lib/donem";
 import { ILERI } from "@/lib/gecis";
 import { paths, type Locale } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
 
 /** Giriş: teknik çizim, ad, tanıtım cümlesi ve düğmeler */
-export function Hero({ locale }: { locale: Locale }) {
+export async function Hero({ locale }: { locale: Locale }) {
   const profile = profiles[locale];
   const t = ui[locale].hero;
 
@@ -31,14 +33,12 @@ export function Hero({ locale }: { locale: Locale }) {
       <div className="satir">
         <div className="ic py-4">
           <p className="text-[1.0625rem]">{profile.intro}</p>
-          {profile.availability && (
-            <p className="mt-1 text-[0.9375rem] text-muted">
-              {profile.availability}{" "}
-              <Link href={`${paths[locale].about}#ise-alim`} transitionTypes={ILERI} className="inline-block text-accent underline underline-offset-4 hover:text-fg">
-                {ui[locale].hiring.link}
-              </Link>
-            </p>
-          )}
+          <p className="mt-1 text-[0.9375rem] text-muted">
+            {metin(profile.availability, await getDonem())}{" "}
+            <Link href={`${paths[locale].about}#ise-alim`} transitionTypes={ILERI} className="inline-block text-accent underline underline-offset-4 hover:text-fg">
+              {ui[locale].hiring.link}
+            </Link>
+          </p>
           <div className="mt-3.5 flex flex-wrap gap-2.5">
             <a href="#iletisim" className="dugme dugme-dolu">
               <Mail className="size-4" /> {t.contact}

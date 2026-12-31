@@ -1,5 +1,6 @@
 import { postDate } from "@/components/views/postDate";
 import { KatkiImleci } from "@/components/ui/KatkiImleci";
+import { getDonem } from "@/lib/bugun";
 import { profile } from "@/lib/data/profile";
 import type { Locale } from "@/lib/i18n";
 import { contributionGrid, getContributions, lastDay } from "@/lib/katki";
@@ -11,9 +12,10 @@ const swatches = ["bg-line", "bg-heat-1", "bg-heat-2", "bg-heat-3", "bg-heat-4"]
 /** GitHub'daki son bir yılın katkı tablosu (lib/katki.ts) */
 export async function Katki({ locale }: { locale: Locale }) {
   const t = ui[locale];
-  const data = await getContributions();
+  const donem = await getDonem();
+  const data = await getContributions(donem);
   const { squares, months, width, height } = contributionGrid(data);
-  const caption = t.contributions.caption
+  const caption = (donem === "once" ? t.contributions.caption : t.contributions.captionPaused)
     .replace("{n}", new Intl.NumberFormat(locale).format(data.total))
     .replace("{date}", postDate(locale, lastDay(data)))
     .split("GitHub");

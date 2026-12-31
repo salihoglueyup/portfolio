@@ -1,5 +1,6 @@
+import { getDonem } from "@/lib/bugun";
 import { llmsText, plainText } from "@/lib/llms";
 
-export function GET() {
-  return plainText(llmsText("tr", true));
+export async function GET() {
+  return plainText(llmsText("tr", true, await getDonem()));
 }

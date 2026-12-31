@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { POST_SEARCH, SERVICE_SEARCH, TOOLS_SEARCH } from "./data/seo";
-import { faqByLocale, homeFaq, servicesFaq } from "./data/faq";
+import { allFaq, homeFaq, servicesFaq } from "./data/faq";
 import { servicesByLocale } from "./data/services";
 import { llmsText } from "./llms";
 import { getPosts } from "./posts";
@@ -25,8 +25,8 @@ describe("arama başlıkları", () => {
 });
 
 it.each(["tr", "en"] as const)("%s: ana sayfada altı soru, kalanı Hizmetler'de; hiçbiri kaybolmaz", (locale) => {
-  expect(homeFaq(locale)).toHaveLength(6);
-  expect(homeFaq(locale).length + servicesFaq(locale).length).toBe(faqByLocale[locale].length);
+  expect(homeFaq(locale, "once")).toHaveLength(6);
+  expect(homeFaq(locale, "once").length + servicesFaq(locale, "once").length).toBe(allFaq(locale, "once").length);
 });
 
 describe("düz metin cümleleri", () => {
@@ -40,9 +40,9 @@ describe("düz metin cümleleri", () => {
   });
 
   it("kısaltmalar küçük harfe çevrilmez, llms.txt sayfaları tanıtır", () => {
-    expect(faqByLocale.tr.find(({ question }) => question.startsWith("Hangi konularda"))?.answer).toContain("yapay zekâ ve RAG");
-    const text = llmsText("tr", false);
+    expect(allFaq("tr", "once").find(({ question }) => question.startsWith("Hangi konularda"))?.answer).toContain("yapay zekâ ve RAG");
+    const text = llmsText("tr", false, "once");
     for (const path of ["/hizmetler.md", "/hakkimda.md", "/ozgecmis.md", "/araclar.md"]) expect(text).toContain(path);
-    expect(llmsText("en", false)).toContain("/en/tools.md");
+    expect(llmsText("en", false, "once")).toContain("/en/tools.md");
   });
 });

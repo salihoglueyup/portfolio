@@ -26,6 +26,12 @@ test("Markdown sürümleri ve makine dosyaları", async ({ request }) => {
   expect((await request.get("/projeler/olmayan.md")).status()).toBe(404);
 });
 
+test("security.txt'nin süresi hep ileride", async ({ request }) => {
+  const res = await request.get("/.well-known/security.txt");
+  expect(res.headers()["content-type"]).toContain("text/plain");
+  expect(Date.parse((await res.text()).match(/^Expires: (.+)$/m)![1])).toBeGreaterThan(Date.now() + 60 * 86_400_000);
+});
+
 test("güvenlik başlıkları", async ({ request }) => {
   const headers = (await request.get("/")).headers();
   expect(headers["x-frame-options"]).toBe("DENY");

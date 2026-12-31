@@ -1,8 +1,9 @@
-import { clientFaqByLocale, servicesFaq } from "./data/faq";
+import { clientFaq, servicesFaq } from "./data/faq";
 import { profiles } from "./data/profile";
 import { flowText } from "./data/flows";
 import { resume } from "./data/resume";
 import { servicesByLocale } from "./data/services";
+import { metin, type Donem } from "./donem";
 import { paths, type Locale } from "./i18n";
 import { body, entries, llmsText } from "./llms";
 import { markdownPath } from "./pages";
@@ -34,14 +35,14 @@ const link = (locale: Locale, title: string, path: string, note?: string) =>
 const scenarioLines = (locale: Locale, { scenario }: Service) => [`- ${ui[locale].scenario.today}: ${scenario.today}`, `- ${ui[locale].scenario.after}: ${scenario.after}`];
 
 /** Adresin Markdown sürümü; sayfa yoksa null. */
-export function markdownFor(path: string): string | null {
+export function markdownFor(path: string, donem: Donem): string | null {
   const locale: Locale = path === "/en" || path.startsWith("/en/") ? "en" : "tr";
   const p = paths[locale];
   const t = ui[locale];
   const L = LABELS[locale];
   const profile = profiles[locale];
 
-  if (path === p.home) return llmsText(locale, false);
+  if (path === p.home) return llmsText(locale, false, donem);
 
   if (path === p.projects)
     return page(locale, path, [
@@ -72,7 +73,7 @@ export function markdownFor(path: string): string | null {
       `## ${t.scenario.title}`,
       t.scenario.lead,
       ...servicesByLocale[locale].flatMap((s) => ["", `### ${s.scenario.title}`, ...scenarioLines(locale, s)]),
-      ...servicesFaq(locale).flatMap(({ question, answer }) => ["", `## ${question}`, answer]),
+      ...servicesFaq(locale, donem).flatMap(({ question, answer }) => ["", `## ${question}`, answer]),
     ]);
 
   if (path === p.tools)
@@ -92,10 +93,10 @@ export function markdownFor(path: string): string | null {
       `> ${profile.title}, ${profile.location}`,
       "",
       ...(path === p.resume ? profile.resumeSummary : profile.about),
-      profile.availability,
+      path === p.resume ? profile.resumeAvailability : metin(profile.availability, donem),
       ...(path === p.resume ? [`${profile.workMode}.`] : []),
       "",
-      ...(path === p.about ? [`## ${t.hiring.title}`, ...profile.hiring.map(([name, value]) => `- ${name}: ${value}`), ""] : []),
+      ...(path === p.about ? [`## ${t.hiring.title}`, ...profile.hiring.map(([name, value]) => `- ${name}: ${metin(value, donem)}`), ""] : []),
       ...(path === p.resume ? [`## ${t.resume.skills}`, ...profile.skillGroups.map((g) => `- ${g.title}: ${g.items.join(", ")}`), `- ${t.resume.languages}: ${profile.languages}`, ""] : []),
       `## ${t.about.experience}`,
       ...entries(history.experience),
@@ -157,7 +158,7 @@ export function markdownFor(path: string): string | null {
       ...scenarioLines(locale, service),
       "",
       flowText(service.flow, locale),
-      ...clientFaqByLocale[locale].flatMap(({ question, answer }) => ["", `## ${question}`, answer]),
+      ...clientFaq(locale, donem).flatMap(({ question, answer }) => ["", `## ${question}`, answer]),
       ...(related.length ? ["", `## ${t.service.related}`, ...related.map((pr) => link(locale, pr.title, p.project(pr.slug), pr.summary))] : []),
       ...(posts.length ? ["", `## ${t.service.posts}`, ...posts.map((po) => link(locale, po.title, p.post(po.slug)))] : []),
       "",

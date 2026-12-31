@@ -60,7 +60,7 @@ Kapak proje metninin üstünde görünür; yoksa sayfa sistem çizimiyle açıl�
 
 - Ad, unvan, başlık, iletişim: `lib/data/profile.ts`
 - Özgeçmişteki projeler: `lib/data/oneCikan.ts` içindeki `RESUME_PROJECTS`. `lines`, projenin "Benim rolüm" maddelerinin sırasıdır; maddelerin yerini değiştirirsen burayı da güncelle
-- Ne aradığın (tek satır): `lib/data/profile.ts` içindeki `availability`; silersen siteden kalkar. Askerlik dönüşünde `hiring` satırları ve `lib/data/faq.ts` içindeki destek ve küçük iş yanıtları da yenilenir
+- Ne aradığın: `lib/data/profile.ts` içindeki `availability`, `formNote` ve `hiring`; iki soru-cevap da `lib/data/faq.ts` içinde. Her birinin askerlikten önce, askerde ve sonrası için ayrı cümlesi var, hangisinin görüneceğini `lib/donem.ts` içindeki tarihler seçer. Özgeçmişte `resumeAvailability` yazar. Ayrıntı: `docs/gitmeden-once.md`
 - Özgeçmişin resmî dilli tanıtımı: aynı dosyada `resumeSummary` (sitedeki samimi metin `about`)
 - Hizmetler ve hizmet sayfaları: `lib/data/services.ts`. Her hizmetin `scenario` alanı örnek senaryodur; Hizmetler sayfasında ve kendi sayfasında "yapılmış iş değil" notuyla görünür. Müşteri adı, rakam ya da sonuç iddiası yazma; `flow` akışıyla aynı şeyi anlatsın. `note`, formda hazır gelen cümledir
 - Çalışma adımları: `lib/data/process.ts` (buradaki "Elinize geçen" satırları müşteriye verilmiş sözdür)

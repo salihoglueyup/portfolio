@@ -11,9 +11,9 @@ describe("asistan", () => {
   });
 
   it("sistem metni sitenin içeriğini ve dil talimatını içerir", () => {
-    const tr = systemPrompt("tr");
+    const tr = systemPrompt("tr", "once");
     expect(tr).toContain("Answer in Turkish");
     expect(tr).toContain("CyberGuard AI");
-    expect(systemPrompt("en")).toContain("Answer in English");
+    expect(systemPrompt("en", "once")).toContain("Answer in English");
   });
 });

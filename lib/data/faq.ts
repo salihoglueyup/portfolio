@@ -1,3 +1,4 @@
+import { metin, type Donem, type Donemli } from "../donem";
 import type { Locale } from "../i18n";
 import { processByLocale } from "./process";
 import { profiles } from "./profile";
@@ -9,29 +10,47 @@ interface Question {
 }
 
 /** Müşterinin işe başlamadan sorduğu sorular; hizmet sayfalarında da durur. Yanıtlar Eyüp'ün kendi cevabı: değiştirmeden önce sor. */
-export const clientFaqByLocale: Record<Locale, Question[]> = {
+const CLIENT: Record<Locale, { question: string; answer: Donemli }[]> = {
   tr: [
     { question: "İlk görüşme ücretli mi?", answer: "Hayır. Önce derdini dinler, bana uygun bir iş olup olmadığını söylerim." },
     { question: "Fiyatı nasıl belirliyorsun?", answer: "İşe göre değişiyor. Kapsamı belli işe sabit fiyat veririm, ucu açık işte harcadığım süreye göre ücret alırım. Ödemenin yarısını genelde işe başlarken, kalanını teslimde alırım." },
-    { question: "Küçük işler için de yazabilir miyim?", answer: "Evet. Tek bir form, küçük bir düzeltme ya da tek bir otomasyon için de yazabilirsin. Şubat 2027'ye kadar kısa projelere açığım. Sonra askere gidiyorum, 2028'e kadar yeni iş alamayacağım." },
+    { question: "Küçük işler için de yazabilir miyim?", answer: {
+      once: "Evet. Tek bir form, küçük bir düzeltme ya da tek bir otomasyon için de yazabilirsin. Şubat 2027'de askere gidene kadar kısa projelere açığım, sonra 2028'e kadar yeni iş alamayacağım.",
+      askerde: "Şu an askerdeyim, 2028'e kadar yeni iş alamıyorum. 2028 için yazabilirsin; tek bir form, küçük bir düzeltme ya da tek bir otomasyon da olur.",
+      sonra: "Evet. Tek bir form, küçük bir düzeltme ya da tek bir otomasyon için de yazabilirsin. Ne zaman başlayabileceğimi yanıtımda söylerim.",
+    } },
     { question: "Kod ve hesaplar kimin oluyor?", answer: "Senin. İş bitince kod, alan adı ve hesaplar sende kalır." },
-    { question: "Yayından sonra bir şey bozulursa?", answer: "Bana yaz, bakarım. Teslimden sonra da destek veriyorum. Şubat 2027 ile 2028 arasında askerde olacağım için o dönemde yanıtım gecikebilir." },
+    { question: "Yayından sonra bir şey bozulursa?", answer: {
+      once: "Bana yaz, bakarım. Teslimden sonra da destek veriyorum. Şubat 2027 ile 2028 arasında askerde olacağım için o dönemde yanıtım gecikebilir.",
+      askerde: "Bana yaz, bakarım. Teslimden sonra da destek veriyorum. Şu an askerde olduğum için yanıtım gecikebilir.",
+      sonra: "Bana yaz, bakarım. Teslimden sonra da destek veriyorum. Yanıtım biraz gecikebilir.",
+    } },
     { question: "Fatura kesiyor musun?", answer: "Evet, fatura kesebiliyorum." },
   ],
   en: [
     { question: "Is the first conversation paid?", answer: "No. I listen to the problem first and tell you whether it is a good fit for me." },
     { question: "How do you set the price?", answer: "It depends on the work. If the scope is clear, I give a fixed price; if it is open-ended, I charge for the time I spend. I usually take half of the payment at the start and the rest at handover." },
-    { question: "Can I write to you about a small job?", answer: "Yes. A single form, a small fix or one automation is fine. I'm open to short projects until February 2027. Then I start my military service and can't take on new work until 2028." },
+    { question: "Can I write to you about a small job?", answer: {
+      once: "Yes. A single form, a small fix or one automation is fine. I'm open to short projects until I start my military service in February 2027. After that I can't take on new work until 2028.",
+      askerde: "I'm doing my military service now and can't take on new work until 2028. You can write to me about work in 2028, even if it is a single form, a small fix or one automation.",
+      sonra: "Yes. A single form, a small fix or one automation is fine. In my reply I'll tell you when I can start.",
+    } },
     { question: "Who owns the code and the accounts?", answer: "You do. When the work is done, the code, the domain and the accounts stay with you." },
-    { question: "What if something breaks after launch?", answer: "Write to me and I'll look into it. I also provide support after handover. I'll be doing my military service between February 2027 and 2028, so my reply may take longer in that period." },
+    { question: "What if something breaks after launch?", answer: {
+      once: "Write to me and I'll look into it. I also provide support after handover. I'll be doing my military service between February 2027 and 2028, so my reply may take longer in that period.",
+      askerde: "Write to me and I'll look into it. I also provide support after handover. I'm doing my military service now, so my reply may take longer.",
+      sonra: "Write to me and I'll look into it. I also provide support after handover. My reply may take a little longer.",
+    } },
     { question: "Do you issue invoices?", answer: "Yes, I can issue an invoice." },
   ],
 };
 
+export const clientFaq = (locale: Locale, donem: Donem): Question[] => CLIENT[locale].map(({ question, answer }) => ({ question, answer: metin(answer, donem) }));
+
 // Ziyaretçinin ve yapay zekâ aramalarının sorduğu sorular.
 // Yanıtlar tek başına okununca anlaşılmalı; rakam veya süre sözü yazma.
-function build(locale: Locale): Question[] {
-  const [first, price, ...rest] = clientFaqByLocale[locale];
+export function allFaq(locale: Locale, donem: Donem): Question[] {
+  const [first, price, ...rest] = clientFaq(locale, donem);
   const profile = profiles[locale];
   // Cümle içinde küçük harfle başlar; RAG gibi kısaltmalar olduğu gibi kalır.
   const names = (list: { title: string }[]) => list.map((i) => i.title.replace(/^\p{Lu}(?=\p{Ll})/u, (c) => c.toLocaleLowerCase(locale))).join(", ");
@@ -96,13 +115,11 @@ function build(locale: Locale): Question[] {
   ];
 }
 
-export const faqByLocale: Record<Locale, Question[]> = { tr: build("tr"), en: build("en") };
-
 /** Ana sayfada duran sorular: yazmadan önce akla gelenler. Bir kısmı hizmet sayfalarında da var. */
 const HOME: Record<Locale, string[]> = {
   tr: ["Teknik bilgim yok, yine de yazabilir miyim?", "İlk görüşme ücretli mi?", "Fiyatı nasıl belirliyorsun?", "İşin sonunda elimde ne kalıyor?", "Kod ve hesaplar kimin oluyor?", "Yayından sonra bir şey bozulursa?"],
   en: ["I'm not technical. Can I still write to you?", "Is the first conversation paid?", "How do you set the price?", "What do I have at the end?", "Who owns the code and the accounts?", "What if something breaks after launch?"],
 };
-export const homeFaq = (locale: Locale) => faqByLocale[locale].filter(({ question }) => HOME[locale].includes(question));
+export const homeFaq = (locale: Locale, donem: Donem) => allFaq(locale, donem).filter(({ question }) => HOME[locale].includes(question));
 /** Kalanlar Hizmetler sayfasında */
-export const servicesFaq = (locale: Locale) => faqByLocale[locale].filter(({ question }) => !HOME[locale].includes(question));
+export const servicesFaq = (locale: Locale, donem: Donem) => allFaq(locale, donem).filter(({ question }) => !HOME[locale].includes(question));

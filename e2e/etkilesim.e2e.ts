@@ -1,4 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
+import { profiles } from "../lib/data/profile";
+import { donemOf, metin } from "../lib/donem";
 
 test("dil bağlantısı bulunulan sayfanın karşılığına gider ve geri döner", async ({ page }) => {
   await page.goto("/projeler/cyberguard-ai");
@@ -386,6 +388,16 @@ test("hesaplayıcı seçenekleri ok tuşuyla değişir", async ({ page }) => {
   await page.getByRole("radio", { name: /4 bit/ }).focus();
   await page.keyboard.press("ArrowLeft");
   await expect(page.getByRole("radio", { name: "8 bit" })).toBeChecked();
+});
+
+test("her formun başında müsaitlik yazar, özgeçmişte her dönemde doğru kalan cümle durur", async ({ page }) => {
+  const donem = donemOf(new Date());
+  for (const [path, locale] of [["/", "tr"], ["/hizmetler", "tr"], ["/hizmetler/otomasyon", "tr"], ["/en/services", "en"]] as const) {
+    await page.goto(path);
+    await expect(page.locator("main form").getByText(metin(profiles[locale].formNote, donem)), path).toHaveCount(1);
+  }
+  await page.goto("/ozgecmis");
+  await expect(page.getByText(profiles.tr.resumeAvailability)).toBeVisible();
 });
 
 test("form konusu bağlam yokken yapay zekâ seçili gelmez", async ({ page }) => {
@@ -927,7 +939,7 @@ test("ana sayfada son üç iş durur, hepsi Hakkımda'dadır; eski /#egitim adre
 
 test("ne aradığım tanıtım cümlesinin altında, düğmelerin üstünde yazar", async ({ page }) => {
   await page.goto("/");
-  const text = (await page.getByText("2028'den itibaren tam zamanlı işe açığım").first().boundingBox())!;
+  const text = (await page.getByText(metin(profiles.tr.availability, donemOf(new Date()))).first().boundingBox())!;
   const intro = (await page.getByText("Otomasyonu, web uygulamasını ve güvenliği").first().boundingBox())!;
   const button = (await page.locator('main a[href="#iletisim"]').first().boundingBox())!;
   expect(intro.y + intro.height).toBeLessThanOrEqual(text.y);
@@ -1122,7 +1134,7 @@ test("ana sayfada mezuniyet ve gönüllülük bir kez yazar", async ({ page }) =
 
 test("katkı tablosu ekran okuyucuya tek cümleyle anlatılır, telefonda son haftaları gösterir", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByText(/Son bir yılda GitHub'da [\d.]+ katkı/).first()).toBeVisible();
+  await expect(page.getByText(/(Son|Askerlikten önceki) bir yılda GitHub'da [\d.]+ katkı/).first()).toBeVisible();
   const [left, width, full] = await page.locator(".katki-kaydir").evaluate((e) => [Math.abs(e.scrollLeft), e.clientWidth, e.scrollWidth]);
   if (full > width) expect(await page.locator(".katki-kaydir").evaluate((e) => getComputedStyle(e).direction)).toBe("rtl");
   expect(left).toBeLessThanOrEqual(1);

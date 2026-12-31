@@ -1,7 +1,11 @@
-import { describe, expect, it } from "vitest";
+import fs from "node:fs";
+import { describe, expect, it, vi } from "vitest";
 import yedek from "./data/katki.json";
-import { contributionGrid, fetchContributions, lastDay, parseContributions } from "./katki";
+import { contributionGrid, fetchContributions, getContributions, lastDay, parseContributions } from "./katki";
 import { dayAt } from "./katki-gun";
+
+// cacheLife yalnızca Next.js içinde çalışır
+vi.mock("next/cache", () => ({ cacheLife: () => {} }));
 
 const DAY = 86_400_000;
 const START = Date.parse("2025-12-21");
@@ -22,6 +26,21 @@ describe("GitHub katkı tablosu", () => {
     expect(parseContributions(page(year.slice(0, 40)))).toBeNull();
     expect(parseContributions(page(year.filter((_, i) => i !== 100)))).toBeNull();
     expect(parseContributions(page(year.slice(1)))).toBeNull();
+  });
+
+  it("hiç katkı olmayan yıl da geçerlidir", () => {
+    expect(parseContributions(page(year.map((_, i) => cell(i, 0)), "0"))).toMatchObject({ total: 0 });
+  });
+
+  it("gidiş gününden sonra depodaki son kayıt durur", async () => {
+    for (const donem of ["askerde", "sonra"] as const) expect(await getContributions(donem)).toEqual(yedek);
+  });
+
+  // npm run katki: depodaki kaydı GitHub'daki son hâliyle yeniler
+  it.runIf(process.env.KATKI_YAZ === "1")("kaydı yeniler", async () => {
+    const live = await fetchContributions();
+    expect(live, "GitHub'a ulaşılamadı").not.toBeNull();
+    fs.writeFileSync("lib/data/katki.json", JSON.stringify(live, null, 2) + "\n");
   });
 
   it("GitHub'a ulaşılamazsa null döner", async () => {

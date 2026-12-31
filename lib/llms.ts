@@ -2,10 +2,11 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { flowText, getHub } from "./data/flows";
-import { faqByLocale } from "./data/faq";
+import { allFaq } from "./data/faq";
 import { profiles } from "./data/profile";
 import { resume, type Entry } from "./data/resume";
 import { servicesByLocale } from "./data/services";
+import { metin, type Donem } from "./donem";
 import { paths, type Locale } from "./i18n";
 import { POSTS_DIR, getPosts } from "./posts";
 import { TOOL_LINES } from "./tools/metin";
@@ -40,7 +41,7 @@ export const entries = (list: Entry[]) =>
  * Yapay zekâ araçları için düz metin. `full` proje metinlerini ve özgeçmişi de ekler.
  * İçerik dosyalarından üretilir; ayrıca elle güncellenmez.
  */
-export function llmsText(locale: Locale, full: boolean) {
+export function llmsText(locale: Locale, full: boolean, donem: Donem) {
   const profile = profiles[locale];
   const t = ui[locale];
   const base = profile.siteUrl;
@@ -53,10 +54,10 @@ export function llmsText(locale: Locale, full: boolean) {
     `> ${profile.title}, ${profile.location}. ${profile.intro}`,
     "",
     ...profile.about,
-    ...(profile.availability ? [profile.availability] : []),
+    metin(profile.availability, donem),
     "",
     `## ${t.hiring.title}`,
-    ...profile.hiring.map(([name, value]) => `- ${name}: ${value}`),
+    ...profile.hiring.map(([name, value]) => `- ${name}: ${metin(value, donem)}`),
     "",
     `## ${t.nav.services}`,
     ...servicesByLocale[locale].map((s) => `- [${s.title}](${base}${markdownPath(paths[locale].service(s.slug))}): ${s.description}`),
@@ -101,7 +102,7 @@ export function llmsText(locale: Locale, full: boolean) {
         ]
       : []),
     `## ${t.faq.title}`,
-    ...faqByLocale[locale].flatMap((item) => [`### ${item.question}`, item.answer, ""]),
+    ...allFaq(locale, donem).flatMap((item) => [`### ${item.question}`, item.answer, ""]),
     `## ${t.nav.contact}`,
     `- ${t.footer.email}: ${profile.email}`,
     `- GitHub: ${profile.github}`,

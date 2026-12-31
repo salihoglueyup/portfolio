@@ -62,6 +62,8 @@ export interface BriefFormProps {
   /** Önceden seçili konu (hizmet adı); yoksa "emin değilim" seçilidir */
   defaultService?: string;
   title?: string;
+  /** Müsaitlik satırı (lib/data/profile.ts, `formNote`) */
+  note?: string;
   /** Mesaj kutusunun üstündeki hazır cümleler: konu seçiliyse onunkiler, değilse her konudan ilki. Basınca konu seçilir, cümle kutuya eklenir. */
   examples?: { service: string; text: string }[];
   /** Sayfaya özgü kimlik. Next gizlenen sayfaları belgede tuttuğu için her sayfada farklı olmalı. */
@@ -73,7 +75,7 @@ export interface BriefFormProps {
  * gönderir; yoksa bilgileri hazır bir e-postaya dönüştürür (mailto) ve hiçbir yere veri göndermez.
  * Bot kontrolü yüklenemezse (reklam engelleyici, yanlış ayar) form kendiliğinden ikinci yola geçer.
  */
-export function BriefForm({ locale, email, services, siteKey, defaultService, title, examples = [], id }: BriefFormProps) {
+export function BriefForm({ locale, email, services, siteKey, defaultService, title, note, examples = [], id }: BriefFormProps) {
   const t = ui[locale].brief;
   const [blocked, setBlocked] = useState(false);
   /** Son gönderim başarısız: Gmail ve kopyala düğmeleri de çıkar */
@@ -350,6 +352,7 @@ export function BriefForm({ locale, email, services, siteKey, defaultService, ti
         <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="lazyOnload" onLoad={scriptReady} onReady={scriptReady} onError={block} />
       )}
       <h3 className="font-semibold">{title ?? t.title}</h3>
+      {note && <p className="mt-1 text-sm">{note}</p>}
       <p className="mt-1 text-sm text-muted">{server ? t.leadServer : t.lead}</p>
 
       {/* Gönderilirken alanlar kilitli: giden metinle ekrandaki aynı kalsın */}

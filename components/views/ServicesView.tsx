@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHead } from "@/components/ui/PageHead";
 import { Senaryo } from "@/components/ui/Senaryo";
 import { Sayfa } from "@/components/ui/Sayfa";
+import { getDonem } from "@/lib/bugun";
 import { servicesByLocale } from "@/lib/data/services";
 import { ILERI } from "@/lib/gecis";
 import { paths, type Locale } from "@/lib/i18n";
@@ -15,7 +16,7 @@ import { servicesPageGraph } from "@/lib/jsonld";
 import { ui } from "@/lib/ui";
 
 /** Hizmetlerin ortak sayfası: bir işletmeye tek bağlantıyla gönderilebilsin diye. */
-export function ServicesView({ locale }: { locale: Locale }) {
+export async function ServicesView({ locale }: { locale: Locale }) {
   const t = ui[locale].servicesPage;
   return (
     <Sayfa>
@@ -39,7 +40,7 @@ export function ServicesView({ locale }: { locale: Locale }) {
         ))}
       </Bolum>
       <Faq locale={locale} />
-      <Bolum id="yaz" title={t.cta}>
+      <Bolum id="yaz" title={(await getDonem()) === "askerde" ? t.ctaAskerde : t.cta}>
         <Satir>
           <p>
             {t.tools}{" "}

@@ -15,11 +15,21 @@ const tr: Profile = {
     "Yönetim Bilişim Sistemleri mezunuyum. Yapay zekâ, veri, bilgi teknolojileri ve güvenlik tarafında stajlar yaptım. AFAD'da da gönüllü bir ekibe liderlik ediyorum.",
     "Bana bir iş anlatıldığında aklıma önce teknoloji gelmez. Seni neyin yorduğunu, zamanını neyin yediğini sorarım. Sonra o derdi çözecek kadarını kurarım, fazlasını değil.",
   ],
-  // Güncellenmese de doğru kalsın diye "bu ay", "şu an" gibi sözler yok. Dönüşte bu satır, `hiring` ve faq.ts'teki destek yanıtı yenilenir.
-  availability: "Şubat 2027'de askere gidiyorum. Ondan önce kısa projelere, 2028'den itibaren tam zamanlı işe açığım.",
+  // Üç dönemin cümleleri; hangisinin görüneceğini tarih seçer (lib/donem.ts). Dönüşte buradakiler ve faq.ts'tekiler tek cümleye iner.
+  availability: {
+    once: "Şubat 2027'de askere gidiyorum. Ondan önce kısa projelere, 2028'den itibaren tam zamanlı işe açığım.",
+    askerde: "Şu an askerdeyim, 2028'e kadar yeni iş almıyorum. 2028'den itibaren tam zamanlı işe açığım.",
+    sonra: "Askerlik dönüşü tam zamanlı işe başlamak istiyorum. Kesin tarihi bana yazıp sorabilirsin.",
+  },
+  formNote: {
+    once: "Şubat 2027'de askere gidene kadar kısa projelere, 2028'den itibaren tam zamanlı işe açığım.",
+    askerde: "Şu an askerdeyim, 2028'e kadar yeni iş almıyorum. 2028 için yazabilirsin, fırsat buldukça bakarım.",
+    sonra: "Ne zaman başlayabileceğimi yanıtımda söylerim.",
+  },
+  resumeAvailability: "Askerlik: Şubat 2027 – 2028. 2028'den itibaren tam zamanlı pozisyonlara açığım.",
   hiring: [
     ["Aradığım pozisyonlar", "Yapay zekâ ve otomasyon geliştirici, full-stack geliştirici, veri analisti, sistem ve iş analisti"],
-    ["Başlangıç", "2028. Şubat 2027'de askere gidiyorum."],
+    ["Başlangıç", { once: "2028. Şubat 2027'de askere gidiyorum.", askerde: "2028, askerlik dönüşü", sonra: "Askerlik dönüşü" }],
     ["Çalışma şekli", WORK_MODE.tr],
     ["Diller", LANGUAGES.tr],
   ],
@@ -53,10 +63,20 @@ const en: Profile = {
     "I have a degree in Management Information Systems and did internships in AI, data, IT and security. I also lead a volunteer team at AFAD, Türkiye's disaster and emergency authority.",
     "When someone describes a job to me, technology isn't the first thing I think of. I ask what slows you down and where your time goes. Then I build enough to fix that, and no more.",
   ],
-  availability: "I start my military service in February 2027. Open to short projects before then, and to full-time work from 2028.",
+  availability: {
+    once: "I start my military service in February 2027. Open to short projects before then, and to full-time work from 2028.",
+    askerde: "I'm doing my military service now and not taking on new work until 2028. Open to full-time work from 2028.",
+    sonra: "I'd like to start a full-time job after my military service. Write to me to ask for the exact date.",
+  },
+  formNote: {
+    once: "I'm open to short projects until I start my military service in February 2027, and to full-time work from 2028.",
+    askerde: "I'm doing my military service now and not taking on new work until 2028. You can still write to me about work in 2028; I check messages when I can.",
+    sonra: "In my reply I'll tell you when I can start.",
+  },
+  resumeAvailability: "Military service: February 2027 – 2028. Open to full-time positions from 2028.",
   hiring: [
     ["Roles I'm looking for", "AI and automation developer, full-stack developer, data analyst, systems and business analyst"],
-    ["Start", "2028. I start my military service in February 2027."],
+    ["Start", { once: "2028. I start my military service in February 2027.", askerde: "2028, after my military service", sonra: "After my military service" }],
     ["Way of working", WORK_MODE.en],
     ["Languages", LANGUAGES.en],
   ],
